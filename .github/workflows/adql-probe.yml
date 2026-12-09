@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       query: {description: "ADQL", required: true}
+      url: {description: "TAP sync URL", default: "https://gea.esac.esa.int/tap-server/tap/sync"}
 permissions:
   contents: read
 jobs:
@@ -11,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Query
-        env: {Q: "${{ inputs.query }}"}
+        env: {Q: "${{ inputs.query }}", U: "${{ inputs.url }}"}
         run: |
-          curl -sS -m 600 https://gea.esac.esa.int/tap-server/tap/sync \
+          curl -sS -m 600 "$U" \
             --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv \
             --data-urlencode MAXREC=500 --data-urlencode "QUERY=$Q" | head -300
