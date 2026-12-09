@@ -1,0 +1,48 @@
+# Runs the Track A pipeline on GitHub's machines (free for public repos) and commits the results.
+# The number-crunching happens here, so it costs no Claude tokens.
+name: run-units
+on:
+  workflow_dispatch:
+    inputs:
+      units:
+        description: "Unit ids separated by spaces (e.g. 'A-0000 A-0001'), or 'next'"
+        default: next
+      count:
+        description: "How many units when units = next"
+        default: "4"
+concurrency: {group: run-units, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Run units
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UNITS: ${{ inputs.units }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          if [ "$UNITS" = "next" ]; then
+            for i in $(seq 1 "$COUNT"); do
+              u=$(python -m pipeline.next_unit); [ "$u" = "ALL_DONE" ] && break
+              python -m pipeline.run_unit "$u" --contributor "${{ github.actor }}" || echo "::warning::$u failed"
+            done
+          else
+            for u in $UNITS; do
+              python -m pipeline.run_unit "$u" --contributor "${{ github.actor }}" || echo "::warning::$u failed"
+            done
+          fi
+          python -m pipeline.aggregate
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "Results: $(ls results/units | wc -l) units done"
+          git pull --rebase && git push

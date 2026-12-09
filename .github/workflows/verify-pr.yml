@@ -1,0 +1,31 @@
+# Re-runs every unit a pull request adds or changes and checks that the submitted result matches.
+# This is what makes volunteer submissions trustworthy: nothing is merged on the submitter's word.
+name: verify-results
+on:
+  pull_request:
+    paths: ["results/units/**"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Re-run and compare
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD -- 'results/units/A-*.json')
+          [ -z "$changed" ] && { echo "no unit files changed"; exit 0; }
+          mkdir -p /tmp/submitted
+          for f in $changed; do cp "$f" /tmp/submitted/; done
+          for f in $changed; do
+            u=$(basename "$f" .json)
+            python -m pipeline.run_unit "$u"
+            python -m pipeline.compare "/tmp/submitted/$u.json" "results/units/$u.json"
+          done

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Track A work-unit result",
+  "type": "object",
+  "required": ["unit_id", "track", "status", "counts", "candidates", "provenance"],
+  "properties": {
+    "unit_id": {"type": "string", "pattern": "^A-[0-9]{4}$"},
+    "track": {"const": "A"},
+    "status": {"enum": ["ok", "too_few_clean_stars"]},
+    "counts": {"type": "object"},
+    "limits": {"type": ["object", "null"]},
+    "candidates": {"type": "array"},
+    "injection_recovery": {"type": "object"},
+    "provenance": {
+      "type": "object",
+      "required": ["pipeline_version", "gaia_release", "input_rows", "input_sha256", "run_utc", "contributor"]
+    }
+  }
+}
