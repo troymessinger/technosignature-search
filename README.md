@@ -19,6 +19,9 @@ in physical units (covering fraction, terawatts of compute, kilograms of hardwar
 
 ## Status
 
+Public results site (for people and AI agents): https://troymessinger.github.io/technosignature-search
+(`llms.txt`, `CONTINUE.md`, data files).
+
 See [results/SUMMARY.md](results/SUMMARY.md) for progress across the 768 sky units, candidates and
 current limits.
 
