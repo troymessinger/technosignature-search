@@ -46,20 +46,34 @@ def unit_bounds(pixel: int) -> tuple[int, int]:
     return pixel * 2**53, (pixel + 1) * 2**53
 
 
-def build_query(pixel: int, release: str = GAIA_RELEASE) -> str:
-    lo, hi = unit_bounds(pixel)
-    return ADQL.format(rel=release, lo=lo, hi=hi, min_plx=1000.0 / MAX_DIST_PC)
+def build_query(pixel: int, release: str = GAIA_RELEASE, lo: int | None = None, hi: int | None = None) -> str:
+    plo, phi = unit_bounds(pixel)
+    return ADQL.format(rel=release, lo=plo if lo is None else lo, hi=phi if hi is None else hi,
+                       min_plx=1000.0 / MAX_DIST_PC)
 
 
-def fetch_unit(pixel: int, release: str = GAIA_RELEASE, retries: int = 3) -> pd.DataFrame:
-    q = build_query(pixel, release)
+def _query_range(pixel, lo, hi, release, depth=0, retries=2):
+    """Query one source_id range; on a server timeout split it in four (down to HEALPix level 7)."""
+    q = build_query(pixel, release, lo, hi)
+    r = None
     for attempt in range(retries):
         r = requests.post(TAP_SYNC, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
                                           "QUERY": q, "MAXREC": 2000000}, timeout=900)
         if r.ok and not r.text.lstrip().startswith("<"):
             return pd.read_csv(io.StringIO(r.text), dtype={"ph_qual": str, "cc_flags": str, "var_flg": str,
                                                            "tmass_ph_qual": str})
+        if r.status_code == 408 and depth < 4:
+            step = (hi - lo) // 4
+            parts = [_query_range(pixel, lo + i * step, lo + (i + 1) * step if i < 3 else hi, release, depth + 1)
+                     for i in range(4)]
+            return pd.concat(parts, ignore_index=True)
         time.sleep(30 * (attempt + 1))
     import re
     info = re.findall(r"<INFO[^>]*>(.*?)</INFO>", r.text, re.S)
-    raise RuntimeError(f"Gaia TAP query failed for pixel {pixel}: HTTP {r.status_code}: {' | '.join(info) or r.text[-800:]}")
+    raise RuntimeError(f"Gaia TAP query failed for pixel {pixel} [{lo},{hi}): HTTP {r.status_code}: "
+                       f"{' | '.join(info) or r.text[-800:]}")
+
+
+def fetch_unit(pixel: int, release: str = GAIA_RELEASE) -> pd.DataFrame:
+    lo, hi = unit_bounds(pixel)
+    return _query_range(pixel, lo, hi, release)
