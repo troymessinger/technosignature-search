@@ -121,7 +121,12 @@ def f_upper_limits(df: pd.DataFrame, nsig=3.0, eta=ph.ETA_DEFAULT) -> np.ndarray
     for band in ("W3", "W4"):
         # excess per unit g where g = f / (1 - f)
         k = ph.swarm_excess_jy(band, 0.5, Tr, Ta, fb, eta)  # f=0.5 -> g=1
-        allowed = np.maximum(df[f"exc_{band}_jy"].to_numpy(), 0.0) + nsig * df[f"exc_{band}_err_jy"].to_numpy()
+        exc = df[f"exc_{band}_jy"].to_numpy()
+        err = df[f"exc_{band}_err_jy"].to_numpy()
+        # AllWISE gives no error when the magnitude is a 95 % upper limit: then the whole flux is the limit.
+        upper = np.isnan(err)
+        allowed = np.where(upper, exc + df[f"phot_{band}_jy"].to_numpy(), np.maximum(exc, 0.0) + nsig * err)
+        allowed = np.where(np.isfinite(allowed), allowed, np.inf)
         g = allowed[:, None, None] / k
         lims = np.minimum(lims, g / (1.0 + g))
     return lims
@@ -136,6 +141,8 @@ def _fit_swarm(row, eta=ph.ETA_DEFAULT):
                 f = 10.0**lg
                 s = 0.0
                 for b in ("W2", "W3", "W4"):
+                    if not np.isfinite(row[f"exc_{b}_err_jy"]):
+                        continue
                     m = ph.swarm_excess_jy(b, f, Tr, Ta, row["fbol_obs_wm2"], eta)
                     s += ((row[f"exc_{b}_jy"] - m) / row[f"exc_{b}_err_jy"]) ** 2
                 return s
@@ -151,6 +158,8 @@ def _fit_dust(row):
         def chi2(lg):
             s = 0.0
             for b in ("W2", "W3", "W4"):
+                if not np.isfinite(row[f"exc_{b}_err_jy"]):
+                    continue
                 m = ph.dust_excess_jy(b, Td, 10.0**lg, row["fbol_obs_wm2"])
                 s += ((row[f"exc_{b}_jy"] - m) / row[f"exc_{b}_err_jy"]) ** 2
             return s
@@ -188,9 +197,9 @@ def run(df: pd.DataFrame, unit_id: str, eta=ph.ETA_DEFAULT) -> dict:
     res["limits"] = {
         "n_stars": int(len(ps)),
         "n_sensitive_by_Trad_and_f": sens,
-        "median_f_max_by_Trad": np.median(worst_over_arr, axis=0).tolist(),
+        "median_f_max_by_Trad": np.nanmedian(np.where(np.isfinite(worst_over_arr), worst_over_arr, np.nan), axis=0).tolist(),
     }
-    sig = ps[(ps["chi_W3"] >= 5) | (ps["chi_W4"] >= 5)]
+    sig = ps[(ps["chi_W3"].fillna(0) >= 5) | (ps["chi_W4"].fillna(0) >= 5)]
     cands = []
     for _, row in sig.iterrows():
         chi_s, p_s = _fit_swarm(row, eta)

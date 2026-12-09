@@ -54,3 +54,12 @@ def test_injection_recovery_increases_with_f():
 
 def test_array_temperature_earth_orbit():
     assert 250 < ph.array_temperature_k(1.0, 1.0) < 330
+
+
+def test_w4_upper_limits_do_not_break_limits():
+    df = synthetic()
+    df.loc[:200, "w4mpro_error"] = np.nan  # AllWISE upper limits
+    res = analysis.run(df, "A-TEST")
+    med = res["limits"]["median_f_max_by_Trad"]
+    assert all(np.isfinite(m) for m in med)
+    assert res["limits"]["n_sensitive_by_Trad_and_f"][0][-1] > 500
