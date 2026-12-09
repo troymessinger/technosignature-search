@@ -42,7 +42,8 @@ Details: [docs/method.md](docs/method.md).
 ## Help search
 
 Anyone can process a sky unit, by hand or with Claude Code, and submit it as a pull request.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). With Claude Code, `/search-unit 3` claims and processes three
+free units and opens a pull request, using only a small part of your own plan's usage.
 
 ```bash
 pip install -r requirements.txt
