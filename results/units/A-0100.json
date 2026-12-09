@@ -38,61 +38,61 @@
   "n_sensitive_by_Trad_and_f": [
    [
     8,
-    47,
-    177,
-    232,
-    259,
-    263,
-    264,
-    264
+    59,
+    408,
+    787,
+    1213,
+    1272,
+    1274,
+    1274
    ],
    [
     8,
-    46,
-    177,
-    232,
-    259,
-    263,
-    264,
-    264
+    58,
+    407,
+    784,
+    1210,
+    1272,
+    1274,
+    1274
    ],
    [
     8,
-    45,
-    177,
-    232,
-    259,
-    263,
-    264,
-    264
+    54,
+    405,
+    776,
+    1208,
+    1272,
+    1274,
+    1274
    ],
    [
     8,
-    44,
-    177,
-    232,
-    259,
-    263,
-    264,
-    264
+    53,
+    405,
+    771,
+    1201,
+    1272,
+    1274,
+    1274
    ],
    [
     8,
-    44,
-    175,
-    232,
-    259,
-    263,
-    264,
-    264
+    53,
+    400,
+    764,
+    1192,
+    1272,
+    1274,
+    1274
    ]
   ],
   "median_f_max_by_Trad": [
-   NaN,
-   NaN,
-   NaN,
-   NaN,
-   NaN
+   0.00192150887771494,
+   0.0019408231234837956,
+   0.0019672428543777358,
+   0.001993663972405352,
+   0.0020180434552719093
   ]
  },
  "candidates": [
@@ -142,51 +142,51 @@
   ],
   "recovered_fraction": [
    [
-    0.31496062992125984,
-    0.5590551181102362,
-    0.7322834645669292,
-    0.937007874015748,
-    0.9448818897637795
+    0.3464566929133858,
+    0.5669291338582677,
+    0.7637795275590551,
+    0.9291338582677166,
+    0.968503937007874
    ],
    [
-    0.29133858267716534,
-    0.4881889763779528,
-    0.7322834645669292,
+    0.3464566929133858,
+    0.4409448818897638,
+    0.7952755905511811,
+    0.9448818897637795,
+    0.9921259842519685
+   ],
+   [
+    0.33858267716535434,
+    0.5196850393700787,
+    0.7165354330708661,
+    0.8818897637795275,
+    0.968503937007874
+   ],
+   [
+    0.3543307086614173,
+    0.5275590551181102,
+    0.7716535433070866,
     0.9212598425196851,
     0.9763779527559056
    ],
    [
-    0.33070866141732286,
-    0.5275590551181102,
-    0.7165354330708661,
-    0.889763779527559,
-    0.968503937007874
-   ],
-   [
-    0.3228346456692913,
-    0.4881889763779528,
-    0.6929133858267716,
-    0.8740157480314961,
-    0.9212598425196851
-   ],
-   [
-    0.36220472440944884,
-    0.5669291338582677,
-    0.7795275590551181,
-    0.8976377952755905,
-    0.984251968503937
+    0.25984251968503935,
+    0.47244094488188976,
+    0.8110236220472441,
+    0.9291338582677166,
+    0.9291338582677166
    ]
   ],
   "n_injected_per_cell": 127
  },
  "provenance": {
   "pipeline_version": "0.1.0",
-  "git_commit": "1c3f5e720b6f1bb96b0eaa0c527dc7d232bd2bb6",
+  "git_commit": "75c9d9925d8bba34ec6ef1ca62dbf81855ec34b1",
   "gaia_release": "gaiadr3",
   "query": "\nSELECT g.source_id, g.ra, g.dec, g.parallax, g.parallax_over_error, g.ruwe,\n       g.phot_g_mean_mag, g.bp_rp, g.teff_gspphot,\n       aw.w1mpro, aw.w1mpro_error, aw.w2mpro, aw.w2mpro_error,\n       aw.w3mpro, aw.w3mpro_error, aw.w4mpro, aw.w4mpro_error,\n       aw.ph_qual, aw.cc_flags, aw.ext_flag AS ext_flg, aw.var_flag AS var_flg,\n       awn.number_of_neighbours AS allwise_neighbours, awn.angular_distance AS allwise_sep_arcsec,\n       tm.ks_m, tm.ks_msigcom, tm.ph_qual AS tmass_ph_qual\nFROM gaiadr3.gaia_source AS g\nJOIN gaiadr3.allwise_best_neighbour AS awn ON awn.source_id = g.source_id\nJOIN gaiadr1.allwise_original_valid AS aw ON aw.allwise_oid = awn.allwise_oid\nJOIN gaiadr3.tmass_psc_xsc_best_neighbour AS tmn ON tmn.source_id = g.source_id\nJOIN gaiadr3.tmass_psc_xsc_join AS tmj ON tmj.clean_tmass_psc_xsc_oid = tmn.clean_tmass_psc_xsc_oid\nJOIN gaiadr1.tmass_original_valid AS tm ON tm.designation = tmj.original_psc_source_id\nWHERE g.source_id >= 900719925474099200 AND g.source_id < 909727124728840192\n  AND g.parallax > 3.3333333333333335 AND g.parallax_over_error > 10 AND g.ruwe < 1.4\n",
   "input_rows": 5010,
   "input_sha256": "347d3b41db431ed9f87e0c4212f25fc6dfce8a6af2d1c25b11692f869fea81f3",
-  "run_utc": "2026-12-09T04:49:46+00:00",
+  "run_utc": "2026-12-09T04:51:59+00:00",
   "contributor": "troymessinger"
  }
 }
