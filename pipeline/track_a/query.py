@@ -26,7 +26,7 @@ SELECT g.source_id, g.ra, g.dec, g.parallax, g.parallax_over_error, g.ruwe,
        g.phot_g_mean_mag, g.bp_rp, g.teff_gspphot,
        aw.w1mpro, aw.w1mpro_error, aw.w2mpro, aw.w2mpro_error,
        aw.w3mpro, aw.w3mpro_error, aw.w4mpro, aw.w4mpro_error,
-       aw.ph_qual, aw.cc_flags, aw.ext_flg, aw.var_flg,
+       aw.ph_qual, aw.cc_flags, aw.ext_flag AS ext_flg, aw.var_flag AS var_flg,
        awn.number_of_neighbours AS allwise_neighbours, awn.angular_distance AS allwise_sep_arcsec,
        tm.ks_m, tm.ks_msigcom, tm.ph_qual AS tmass_ph_qual
 FROM {rel}.gaia_source AS g
@@ -34,7 +34,7 @@ JOIN {rel}.allwise_best_neighbour AS awn ON awn.source_id = g.source_id
 JOIN gaiadr1.allwise_original_valid AS aw ON aw.allwise_oid = awn.allwise_oid
 JOIN {rel}.tmass_psc_xsc_best_neighbour AS tmn ON tmn.source_id = g.source_id
 JOIN {rel}.tmass_psc_xsc_join AS tmj ON tmj.clean_tmass_psc_xsc_oid = tmn.clean_tmass_psc_xsc_oid
-JOIN gaiadr1.tmass_original_valid AS tm ON tm.tmass_oid = tmj.original_psc_source_id
+JOIN gaiadr1.tmass_original_valid AS tm ON tm.designation = tmj.original_psc_source_id
 WHERE g.source_id >= {lo} AND g.source_id < {hi}
   AND g.parallax > {min_plx} AND g.parallax_over_error > 10 AND g.ruwe < 1.4
 """
