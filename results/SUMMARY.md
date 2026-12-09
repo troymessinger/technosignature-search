@@ -30,6 +30,6 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0500 | 4505507559233325824 | 99 | 7.0 | nan | 0.07 | no | - | unvetted |
 | A-0500 | 4512582195009849984 | 203 | 6.6 | nan | 0.024 | no | - | unvetted |
 | A-0300 | 2703967206035208576 | 245 | 5.9 | nan | 0.02 | no | - | unvetted |
-| A-0101 | 916773138837599232 | 251 | 5.3 | 4.2 | 0.23 | yes | - | unvetted |
+| A-0101 | 916773138837599232 | 251 | 5.3 | 4.2 | 0.23 | yes | - | needs_followup |
 | A-0500 | 4503999166740715136 | 167 | 5.3 | 0.1 | 0.003 | no | wise_variability_w3w4 | unvetted |
 | A-0100 | 908055699551626368 | 101 | 5.1 | 1.0 | 0.0078 | no | - | unvetted |
