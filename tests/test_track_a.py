@@ -63,3 +63,17 @@ def test_w4_upper_limits_do_not_break_limits():
     med = res["limits"]["median_f_max_by_Trad"]
     assert all(np.isfinite(m) for m in med)
     assert res["limits"]["n_sensitive_by_Trad_and_f"][0][-1] > 500
+
+
+def test_optical_deficit_finds_dimmed_star():
+    from pipeline.track_a import optical
+    df = synthetic()
+    # main sequence: M_G = 2 + 3 * bp_rp with 0.2 mag scatter
+    rng = np.random.default_rng(3)
+    mg = 2 + 3 * df["bp_rp"] + rng.normal(0, 0.2, len(df))
+    df["phot_g_mean_mag"] = mg - 5 * np.log10(df["parallax"] / 100)
+    df.loc[5, "phot_g_mean_mag"] += 1.5  # a star dimmed by a swarm with f ~ 0.75
+    summary, d = optical.run(df)
+    ids = [u["source_id"] for u in summary["underluminous"]]
+    assert int(df.loc[5, "source_id"]) in ids
+    assert summary["n_underluminous"] <= 3

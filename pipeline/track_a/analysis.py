@@ -169,6 +169,23 @@ def _fit_dust(row):
     return best
 
 
+def _r(v):
+    return None if v is None or not np.isfinite(v) else round(float(v), 4)
+
+
+def _balance(dM, f_ir):
+    """Compare the covering fraction implied by the optical deficit with the one from the infrared excess.
+
+    A swarm needs both, roughly equal.  Dust around a normal star gives infrared excess with no deficit.
+    """
+    if dM is None or not np.isfinite(dM):
+        return None
+    f_opt = 1 - 10 ** (-0.4 * max(dM, 0.0))
+    ratio = f_opt / f_ir if f_ir > 0 else np.inf
+    return {"f_opt": round(f_opt, 4), "f_ir": round(float(f_ir), 4), "ratio": round(float(ratio), 3),
+            "consistent_within_3x": bool(1 / 3 <= ratio <= 3)}
+
+
 def contaminant_flags(row) -> list[str]:
     flags = []
     if row.get("w1mpro") is not None and row.get("w2mpro") is not None and (row["w1mpro"] - row["w2mpro"]) > 0.8:
@@ -183,9 +200,13 @@ def contaminant_flags(row) -> list[str]:
 
 
 def run(df: pd.DataFrame, unit_id: str, eta=ph.ETA_DEFAULT) -> dict:
+    from pipeline.track_a import optical
+    opt_summary, opt = optical.run(df)
+    dm = dict(zip(opt["source_id"], opt["dM"]))
     clean, counts = quality_cuts(df)
     res = {"unit_id": unit_id, "track": "A", "counts": counts, "eta": eta,
            "T_rad_grid_K": T_RAD_GRID.tolist(), "T_arr_grid_K": T_ARR_GRID.tolist(), "f_bins": F_BINS.tolist()}
+    res["optical_deficit"] = opt_summary
     if len(clean) < 20:
         res.update({"status": "too_few_clean_stars", "candidates": [], "limits": None})
         return res
@@ -215,6 +236,8 @@ def run(df: pd.DataFrame, unit_id: str, eta=ph.ETA_DEFAULT) -> dict:
             "dust_fit": {**p_d, "chi2": float(chi_d)},
             "prefers_swarm_template": bool(chi_s + 2.0 < chi_d),
             "flags": contaminant_flags(row),
+            "optical_dM": _r(dm.get(row["source_id"])),
+            "energy_balance": _balance(dm.get(row["source_id"]), f),
             "status": "unvetted",  # image, SPHEREx and literature checks happen in vetting, not here
         })
     res["candidates"] = cands

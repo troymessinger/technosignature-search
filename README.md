@@ -25,6 +25,7 @@ current limits.
 | Track | What | Status |
 |---|---|---|
 | A | WISE mid-infrared excess around Gaia stars within 300 pc, swarm template vs dust | running |
+| A2 | Stars too faint for their colour (optical deficit), checked against infrared excess | running |
 | B | "Clarke belt" shoulders around transiting planets (Kepler/TESS) | planned |
 
 ## How it works

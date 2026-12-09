@@ -15,6 +15,32 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
+def write_catalogues(cands, under):
+    """Flat CSV catalogues for reuse by anyone (CC BY 4.0)."""
+    import csv
+    d = ROOT / "results" / "catalogue"
+    d.mkdir(exist_ok=True)
+    cols = ["source_id", "unit_id", "ra", "dec", "dist_pc", "bp_rp", "teff_K", "chi_W3", "chi_W4",
+            "dust_T_K", "dust_Lir_over_L", "dust_chi2", "swarm_f", "swarm_T_rad_K", "swarm_T_arr_K", "swarm_chi2",
+            "prefers_swarm_template", "optical_dM", "flags", "vetting_status", "vetting_reason"]
+    with open(d / "ir_excess.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for c in sorted(cands, key=lambda c: c["source_id"]):
+            w.writerow([c["source_id"], c["unit_id"], round(c["ra"], 6), round(c["dec"], 6), round(c["dist_pc"], 2),
+                        round(c["bp_rp"], 4), round(c["teff_K"]), round(c["chi_W3"], 2), round(c["chi_W4"], 2),
+                        round(c["dust_fit"]["T_dust_K"]), f"{c['dust_fit']['L_ir_over_L']:.3g}", round(c["dust_fit"]["chi2"], 2),
+                        f"{c['swarm_fit']['f']:.3g}", c["swarm_fit"]["T_rad_K"], c["swarm_fit"]["T_arr_K"],
+                        round(c["swarm_fit"]["chi2"], 2), c["prefers_swarm_template"], c.get("optical_dM"),
+                        ";".join(c["flags"]), c["vetting"]["status"], c["vetting"].get("reason", "")])
+    ucols = ["source_id", "unit_id", "bp_rp", "M_G", "dM", "dM_sig", "f_opt"]
+    with open(d / "underluminous.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(ucols)
+        for u in sorted(under, key=lambda u: u["source_id"]):
+            w.writerow([u[k] for k in ucols])
+
+
 def main():
     units = sorted((ROOT / "results" / "units").glob("A-*.json"))
     vetting_path = ROOT / "results" / "vetting.json"
@@ -66,6 +92,12 @@ def main():
             lines.append(f"| {c['unit_id']} | {c['source_id']} | {c['dist_pc']:.0f} | {c['chi_W3']:.1f} | "
                          f"{c['chi_W4']:.1f} | {c['swarm_fit']['f']:.2g} | {'yes' if c['prefers_swarm_template'] else 'no'} | "
                          f"{', '.join(c['flags']) or '-'} | {c['vetting']['status']} |")
+    under = [dict(u, unit_id=r["unit_id"]) for r in res for u in (r.get("optical_deficit") or {}).get("underluminous", [])]
+    lines += ["", "## Stars too faint for their colour", "",
+              f"{len(under)} stars sit 0.75–3 mag below the main sequence at > 4 sigma "
+              "(subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). "
+              "See results/catalogue/underluminous.csv.", ""]
+    write_catalogues(cands, under)
     (ROOT / "results" / "SUMMARY.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({k: summary[k] for k in ("units_done", "stars_analysed", "candidates_total")}))
 

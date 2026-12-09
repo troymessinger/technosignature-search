@@ -33,3 +33,8 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0101 | 916773138837599232 | 251 | 5.3 | 4.2 | 0.23 | yes | - | needs_followup |
 | A-0500 | 4503999166740715136 | 167 | 5.3 | 0.1 | 0.003 | no | wise_variability_w3w4 | unvetted |
 | A-0100 | 908055699551626368 | 101 | 5.1 | 1.0 | 0.0078 | no | - | unvetted |
+
+## Stars too faint for their colour
+
+0 stars sit 0.75–3 mag below the main sequence at > 4 sigma (subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). See results/catalogue/underluminous.csv.
+
