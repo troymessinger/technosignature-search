@@ -1,0 +1,85 @@
+{
+ "source_id": 4503999166740715136,
+ "ra": 280.7662327985074,
+ "dec": 11.11703776956742,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 4503999166740709504,
+   "phot_g_mean_mag": 15.914,
+   "parallax": 0.606,
+   "sep": 10.114
+  },
+  {
+   "source_id": 4503999166729380224,
+   "phot_g_mean_mag": NaN,
+   "parallax": 0.92,
+   "sep": 1.971
+  },
+  {
+   "source_id": 4503999166732256640,
+   "phot_g_mean_mag": 20.665,
+   "parallax": NaN,
+   "sep": 9.716
+  },
+  {
+   "source_id": 4503999166729358720,
+   "phot_g_mean_mag": 20.051,
+   "parallax": -0.059,
+   "sep": 10.545
+  },
+  {
+   "source_id": 4503999166732257152,
+   "phot_g_mean_mag": 20.742,
+   "parallax": NaN,
+   "sep": 6.776
+  },
+  {
+   "source_id": 4503999166743733888,
+   "phot_g_mean_mag": 20.867,
+   "parallax": NaN,
+   "sep": 10.101
+  },
+  {
+   "source_id": 4503999166729365760,
+   "phot_g_mean_mag": 20.389,
+   "parallax": -0.8,
+   "sep": 6.914
+  },
+  {
+   "source_id": 4503999162409604352,
+   "phot_g_mean_mag": 17.93,
+   "parallax": 0.255,
+   "sep": 8.033
+  },
+  {
+   "source_id": 4503999166729390336,
+   "phot_g_mean_mag": 19.617,
+   "parallax": 0.782,
+   "sep": 5.516
+  },
+  {
+   "source_id": 4503999166735063680,
+   "phot_g_mean_mag": 20.393,
+   "parallax": 0.471,
+   "sep": 3.788
+  },
+  {
+   "source_id": 4503999166729398912,
+   "phot_g_mean_mag": 20.237,
+   "parallax": -0.803,
+   "sep": 8.116
+  },
+  {
+   "source_id": 4503999166729373440,
+   "phot_g_mean_mag": 19.525,
+   "parallax": -0.434,
+   "sep": 5.042
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "cutouts": [
+  "legacy_dr10.jpg",
+  "unwise_neo7.jpg"
+ ],
+ "auto_verdict": null
+}

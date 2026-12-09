@@ -1,0 +1,61 @@
+{
+ "source_id": 4507969670696045568,
+ "ra": 284.11976137163333,
+ "dec": 15.921472651823667,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 4507969674991271552,
+   "phot_g_mean_mag": 20.484,
+   "parallax": 1.619,
+   "sep": 11.636
+  },
+  {
+   "source_id": 4507969674991273472,
+   "phot_g_mean_mag": 19.709,
+   "parallax": 1.013,
+   "sep": 9.616
+  },
+  {
+   "source_id": 4507969674991270144,
+   "phot_g_mean_mag": 20.916,
+   "parallax": NaN,
+   "sep": 1.042
+  },
+  {
+   "source_id": 4507969675012987904,
+   "phot_g_mean_mag": 21.13,
+   "parallax": NaN,
+   "sep": 10.333
+  },
+  {
+   "source_id": 4507969674991274496,
+   "phot_g_mean_mag": 20.102,
+   "parallax": -0.518,
+   "sep": 7.815
+  },
+  {
+   "source_id": 4507966720056249216,
+   "phot_g_mean_mag": 20.878,
+   "parallax": 2.388,
+   "sep": 8.524
+  },
+  {
+   "source_id": 4507969674991271936,
+   "phot_g_mean_mag": 20.404,
+   "parallax": -0.378,
+   "sep": 8.038
+  },
+  {
+   "source_id": 4507969674992688640,
+   "phot_g_mean_mag": 20.785,
+   "parallax": -1.029,
+   "sep": 9.605
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "cutouts": [
+  "legacy_dr10.jpg",
+  "unwise_neo7.jpg"
+ ],
+ "auto_verdict": null
+}
