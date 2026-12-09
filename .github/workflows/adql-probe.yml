@@ -1,0 +1,18 @@
+# Maintainer tool: run a small ADQL query against the Gaia Archive and print the result.
+name: adql-probe
+on:
+  workflow_dispatch:
+    inputs:
+      query: {description: "ADQL", required: true}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query
+        env: {Q: "${{ inputs.query }}"}
+        run: |
+          curl -sS -m 600 https://gea.esac.esa.int/tap-server/tap/sync \
+            --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv \
+            --data-urlencode MAXREC=500 --data-urlencode "QUERY=$Q" | head -300

@@ -60,4 +60,6 @@ def fetch_unit(pixel: int, release: str = GAIA_RELEASE, retries: int = 3) -> pd.
             return pd.read_csv(io.StringIO(r.text), dtype={"ph_qual": str, "cc_flags": str, "var_flg": str,
                                                            "tmass_ph_qual": str})
         time.sleep(30 * (attempt + 1))
-    raise RuntimeError(f"Gaia TAP query failed for pixel {pixel}: HTTP {r.status_code}: {r.text[:500]}")
+    import re
+    info = re.findall(r"<INFO[^>]*>(.*?)</INFO>", r.text, re.S)
+    raise RuntimeError(f"Gaia TAP query failed for pixel {pixel}: HTTP {r.status_code}: {' | '.join(info) or r.text[-800:]}")
