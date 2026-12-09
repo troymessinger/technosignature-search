@@ -13,9 +13,8 @@ gh repo fork troymessinger/technosignature-search --clone && cd technosignature-
 claude "/search-unit 3"      # processes 3 free units and opens a pull request
 ```
 
-Processing a unit costs very few Claude tokens, because Python does the work. A rough guide is about
-one unit per 1 % of a weekly plan you want to give; check your plan's usage page after the first run
-and adjust the number. You can stop at any time. Only use your own account.
+Processing a unit costs few Claude tokens, because Python does the work. Start with one unit, check
+your plan's usage page to see what it cost, and pick a number that fits the share you want to give. You can stop at any time. Only use your own account.
 
 **Without Claude:** `python -m pipeline.next_unit`, open an issue `claim: A-xxxx`,
 `python -m pipeline.run_unit A-xxxx --contributor <you>`, then open a pull request with the JSON file.
