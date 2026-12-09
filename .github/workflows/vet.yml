@@ -1,0 +1,26 @@
+# Automatic checks and image cutouts for unvetted candidates; commits them for review.
+name: vet
+on:
+  workflow_dispatch:
+    inputs:
+      max: {description: "Candidates to check", default: "15"}
+concurrency: {group: run-units, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {MAX: "${{ inputs.max }}"}
+        run: python -m pipeline.vet --max "$MAX" && python -m pipeline.aggregate
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "Automatic vetting checks"
+          git pull --rebase && git push
