@@ -1,0 +1,192 @@
+{
+ "unit_id": "A-0300",
+ "track": "A",
+ "counts": {
+  "input": 5144,
+  "has_photometry": 5095,
+  "clean_cc_flags_w3w4": 5072,
+  "point_source": 5034,
+  "w3_ph_qual_AB": 1684,
+  "snr_gt5_w3_or_w4": 1139
+ },
+ "eta": 0.25,
+ "T_rad_grid_K": [
+  300.0,
+  320.0,
+  340.0,
+  360.0,
+  380.0
+ ],
+ "T_arr_grid_K": [
+  150.0,
+  250.0,
+  350.0,
+  500.0
+ ],
+ "f_bins": [
+  0.0001,
+  0.0003,
+  0.001,
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  0.3
+ ],
+ "limits": {
+  "n_stars": 1139,
+  "n_sensitive_by_Trad_and_f": [
+   [
+    0,
+    27,
+    351,
+    723,
+    1080,
+    1135,
+    1138,
+    1139
+   ],
+   [
+    0,
+    27,
+    350,
+    721,
+    1079,
+    1135,
+    1138,
+    1139
+   ],
+   [
+    0,
+    27,
+    348,
+    716,
+    1075,
+    1135,
+    1138,
+    1139
+   ],
+   [
+    0,
+    26,
+    341,
+    712,
+    1073,
+    1135,
+    1138,
+    1139
+   ],
+   [
+    0,
+    25,
+    337,
+    712,
+    1072,
+    1135,
+    1138,
+    1139
+   ]
+  ],
+  "median_f_max_by_Trad": [
+   0.001887791879676398,
+   0.0019048567546918753,
+   0.001922439933680124,
+   0.0019499452757822174,
+   0.001985086464846442
+  ]
+ },
+ "candidates": [
+  {
+   "source_id": 2703967206035208576,
+   "ra": 337.7438047871062,
+   "dec": 3.3323562745166537,
+   "dist_pc": 244.6203608067797,
+   "bp_rp": 2.532404,
+   "teff_K": 3416.63,
+   "chi_W3": 5.912457005409427,
+   "chi_W4": NaN,
+   "swarm_fit": {
+    "f": 0.019504584296263314,
+    "T_rad_K": 300.0,
+    "T_arr_K": 500.0,
+    "chi2": 0.2503733623353022,
+    "compute_TW": 72516664324.52098,
+    "mass_kg": 1.2327832935168567e+21
+   },
+   "dust_fit": {
+    "L_ir_over_L": 0.019182748417110523,
+    "T_dust_K": 434.9326639891764,
+    "chi2": 0.013135431817314318
+   },
+   "prefers_swarm_template": false,
+   "flags": [],
+   "status": "unvetted"
+  }
+ ],
+ "status": "ok",
+ "injection_recovery": {
+  "T_arr_K": 250.0,
+  "f_injected": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "T_rad_grid_K": [
+   300.0,
+   320.0,
+   340.0,
+   360.0,
+   380.0
+  ],
+  "recovered_fraction": [
+   [
+    0.25663716814159293,
+    0.4690265486725664,
+    0.8495575221238938,
+    0.8938053097345132,
+    0.9734513274336283
+   ],
+   [
+    0.3008849557522124,
+    0.5309734513274337,
+    0.8053097345132744,
+    0.8761061946902655,
+    0.9734513274336283
+   ],
+   [
+    0.30973451327433627,
+    0.4778761061946903,
+    0.7345132743362832,
+    0.8849557522123894,
+    0.9557522123893806
+   ],
+   [
+    0.35398230088495575,
+    0.4778761061946903,
+    0.8141592920353983,
+    0.9026548672566371,
+    0.9557522123893806
+   ],
+   [
+    0.336283185840708,
+    0.48672566371681414,
+    0.8584070796460177,
+    0.9380530973451328,
+    0.9734513274336283
+   ]
+  ],
+  "n_injected_per_cell": 113
+ },
+ "provenance": {
+  "pipeline_version": "0.1.0",
+  "git_commit": "82db7918622fe2c9fdabddb64dee9eaf68f49490",
+  "gaia_release": "gaiadr3",
+  "query": "\nSELECT g.source_id, g.ra, g.dec, g.parallax, g.parallax_over_error, g.ruwe,\n       g.phot_g_mean_mag, g.bp_rp, g.teff_gspphot,\n       aw.w1mpro, aw.w1mpro_error, aw.w2mpro, aw.w2mpro_error,\n       aw.w3mpro, aw.w3mpro_error, aw.w4mpro, aw.w4mpro_error,\n       aw.ph_qual, aw.cc_flags, aw.ext_flag AS ext_flg, aw.var_flag AS var_flg,\n       awn.number_of_neighbours AS allwise_neighbours, awn.angular_distance AS allwise_sep_arcsec,\n       tm.ks_m, tm.ks_msigcom, tm.ph_qual AS tmass_ph_qual\nFROM gaiadr3.gaia_source AS g\nJOIN gaiadr3.allwise_best_neighbour AS awn ON awn.source_id = g.source_id\nJOIN gaiadr1.allwise_original_valid AS aw ON aw.allwise_oid = awn.allwise_oid\nJOIN gaiadr3.tmass_psc_xsc_best_neighbour AS tmn ON tmn.source_id = g.source_id\nJOIN gaiadr3.tmass_psc_xsc_join AS tmj ON tmj.clean_tmass_psc_xsc_oid = tmn.clean_tmass_psc_xsc_oid\nJOIN gaiadr1.tmass_original_valid AS tm ON tm.designation = tmj.original_psc_source_id\nWHERE g.source_id >= 2702159776422297600 AND g.source_id < 2711166975677038592\n  AND g.parallax > 3.3333333333333335 AND g.parallax_over_error > 10 AND g.ruwe < 1.4\n",
+  "input_rows": 5144,
+  "input_sha256": "9786db1070381b748fedac372dd071f05eef55f6ac904e9a04979cb424933221",
+  "run_utc": "2026-12-09T05:07:03+00:00",
+  "contributor": "troymessinger"
+ }
+}
