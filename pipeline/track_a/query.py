@@ -52,7 +52,7 @@ def build_query(pixel: int, release: str = GAIA_RELEASE, lo: int | None = None, 
                        min_plx=1000.0 / MAX_DIST_PC)
 
 
-def _query_range(pixel, lo, hi, release, depth=0, retries=2):
+def _query_range(pixel, lo, hi, release, depth=0, retries=5):
     """Query one source_id range; on a server timeout split it in four (down to HEALPix level 7)."""
     q = build_query(pixel, release, lo, hi)
     r = None
@@ -67,7 +67,7 @@ def _query_range(pixel, lo, hi, release, depth=0, retries=2):
             parts = [_query_range(pixel, lo + i * step, lo + (i + 1) * step if i < 3 else hi, release, depth + 1)
                      for i in range(4)]
             return pd.concat(parts, ignore_index=True)
-        time.sleep(30 * (attempt + 1))
+        time.sleep(60 * (attempt + 1))  # the archive returns 503 when busy; back off
     import re
     info = re.findall(r"<INFO[^>]*>(.*?)</INFO>", r.text, re.S)
     raise RuntimeError(f"Gaia TAP query failed for pixel {pixel} [{lo},{hi}): HTTP {r.status_code}: "

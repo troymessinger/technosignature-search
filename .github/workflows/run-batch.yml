@@ -22,7 +22,7 @@ jobs:
       - id: p
         env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TOTAL: "${{ inputs.total }}", SHARDS: "${{ inputs.shards }}", RERUN: "${{ inputs.rerun }}"}
         run: |
-          if [ "$RERUN" = "yes" ]; then ls results/units/A-*.json | xargs -n1 basename | sed 's/.json$//' | head -n "$TOTAL" > units.txt
+          if [ "$RERUN" = "yes" ]; then python -c "import json,glob,pipeline as p; [print(f.split('/')[-1][:-5]) for f in sorted(glob.glob('results/units/A-*.json')) if json.load(open(f))['provenance']['pipeline_version'] != p.__version__]" | head -n "$TOTAL" > units.txt
           else python -m pipeline.next_unit --list "$TOTAL" > units.txt; fi
           wc -l units.txt
           echo "shards=$(python -c "import json,os; print(json.dumps(list(range(int(os.environ['SHARDS'])))))")" >> "$GITHUB_OUTPUT"
