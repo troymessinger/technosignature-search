@@ -1,10 +1,10 @@
-# Track B smoke test: build the target list and process three units against the live archives.
+# Track B smoke test: build the target list and process five units against the live archives.
 # Commits nothing; results are uploaded as an artifact.
 name: clarke-smoke
 on:
   workflow_dispatch:
     inputs:
-      units: {description: "Space-separated unit ids (blank = first three)", default: ""}
+      units: {description: "Space-separated unit ids (blank = first five)", default: ""}
   push:
     paths: ["pipeline/track_b/**", ".github/workflows/clarke-smoke.yml"]
 permissions:
@@ -22,7 +22,7 @@ jobs:
       - run: '[ -f work_units/track_b_units.csv ] || python -m pipeline.track_b.targets'
       - env: {UNITS: "${{ inputs.units }}"}
         run: |
-          [ -z "$UNITS" ] && UNITS="B-0000 B-0001 B-0002"
+          [ -z "$UNITS" ] && UNITS="B-0000 B-0001 B-0002 B-0003 B-0004"
           for u in $UNITS; do python -m pipeline.track_b.run "$u" --contributor github-actions || echo "FAILED $u"; done
           python -m pipeline.track_b.summarize
           cat results/clarke/SUMMARY.md

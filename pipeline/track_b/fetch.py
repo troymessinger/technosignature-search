@@ -27,29 +27,33 @@ def _retry(fn, *a, **k):
 
 
 def _products(ra, dec, tic_id=None):
-    """Return (mission, astropy Table of light-curve products) for the star nearest (ra, dec)."""
+    """Return (mission, astropy Table of light-curve products) for the target star.
+
+    Kepler: nearest Kepler target within 10" of the archive position.  TESS: by TIC id when known
+    (robust to proper motion), else nearest TESS target within 30".
+    """
     from astroquery.mast import Observations
-    obs = _retry(Observations.query_criteria, coordinates=f"{ra} {dec}", radius="0.0015 deg",
-                 obs_collection=["Kepler", "TESS"], dataproduct_type="timeseries")
-    if len(obs) == 0:
-        return None, None
     for mission in ("Kepler", "TESS"):
-        o = obs[obs["obs_collection"] == mission]
-        if mission == "TESS":
-            o = o[o["provenance_name"] == "SPOC"]
-            if tic_id:
-                o = o[np.array([str(t).lstrip("0") == str(int(tic_id)) for t in o["target_name"]])]
+        if mission == "TESS" and tic_id:
+            o = _retry(Observations.query_criteria, target_name=str(int(tic_id)), obs_collection="TESS",
+                       dataproduct_type="timeseries", provenance_name="SPOC")
+        else:
+            o = _retry(Observations.query_criteria, coordinates=f"{ra} {dec}",
+                       radius="0.003 deg" if mission == "Kepler" else "0.008 deg",
+                       obs_collection=mission, dataproduct_type="timeseries")
+            if mission == "TESS" and len(o):
+                o = o[o["provenance_name"] == "SPOC"]
+            if len(o):   # keep only the target nearest the position (crowded fields)
+                sep = np.hypot((np.asarray(o["s_ra"], float) - ra) * np.cos(np.radians(dec)),
+                               np.asarray(o["s_dec"], float) - dec)
+                o = o[np.array([t == o["target_name"][int(np.argmin(sep))] for t in o["target_name"]])]
         if len(o) == 0:
             continue
-        # keep only the target nearest the position (crowded Kepler field)
-        sep = np.hypot((np.asarray(o["s_ra"], float) - ra) * np.cos(np.radians(dec)), np.asarray(o["s_dec"], float) - dec)
-        o = o[np.array([t == o["target_name"][int(np.argmin(sep))] for t in o["target_name"]])]
         prods = _retry(Observations.get_product_list, o)
         desc = np.array([str(d) for d in prods["productSubGroupDescription"]])
-        want = "LLC" if mission == "Kepler" else "LC"
-        prods = prods[desc == want]
+        prods = prods[desc == ("LLC" if mission == "Kepler" else "LC")]
         if mission == "TESS":   # 2-min light curves only (not the 20-s fast ones)
-            prods = prods[np.array(["fast" not in str(f) for f in prods["productFilename"]])]
+            prods = prods[np.array(["fast" not in str(f) for f in prods["productFilename"]], bool)]
         if len(prods):
             return mission, prods
     return None, None

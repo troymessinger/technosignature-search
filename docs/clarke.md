@@ -54,4 +54,4 @@ python -m pipeline.track_b.run B-0007 --contributor <you>   # needs MAST access
 python -m pipeline.track_b.summarize        # results/clarke/summary.json and SUMMARY.md
 ```
 
-GitHub Actions: `clarke-smoke` (three units, no commit) and `run-clarke` (a range of units, committed).
+GitHub Actions: `clarke-smoke` (five units, no commit) and `run-clarke` (a range of units, committed).

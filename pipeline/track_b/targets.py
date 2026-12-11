@@ -5,7 +5,8 @@ Keeps confirmed transiting planets (pscomppars) that could hold a Clarke belt:
     planet's geosynchronous radius lies outside its Hill sphere, so no belt is stable;
   * room for a belt: half the Hill radius is more than 2.4 planet radii;
   * enough information to fit: period, mid-transit time, planet radius, stellar radius and mass.
-Units are ordered brightest host first (best limits first).  Needs internet (run in GitHub Actions).
+Units are ordered by expected sensitivity (best limits first): rank = 2 log10(R*) + 0.2 mag + 0.5 log10(P),
+i.e. small, bright stars with many transits first.  Periods over 400 days (too few transits) are dropped.  Needs internet (run in GitHub Actions).
 
   python -m pipeline.track_b.targets
 """
@@ -44,7 +45,7 @@ def _f(x):
 def row_to_target(r):
     """Convert one archive row to a target dict, or None if it fails the cuts."""
     P, t0, rp_e, rs, ms = (_f(r[k]) for k in ("pl_orbper", "pl_tranmid", "pl_rade", "st_rad", "st_mass"))
-    if not all((P, t0, rp_e, rs, ms)) or P <= 0:
+    if not all((P, t0, rp_e, rs, ms)) or not 0 < P < 400:
         return None
     rstar, mstar, rp = rs * M.R_SUN, ms * M.M_SUN, rp_e * M.R_EARTH
     m_e, src = _f(r.get("pl_bmasse")), "archive"
@@ -70,12 +71,17 @@ def row_to_target(r):
             "dec": _f(r["dec"]), "mass_source": src, "t_lock_yr": tlock, "mag": mag}
 
 
+def rank(t):
+    """Lower is better: limit on S scales as R*^2 x photon noise / sqrt(number of transits)."""
+    return 2 * np.log10(t["rstar_m"] / M.R_SUN) + 0.2 * min(t["mag"], 20.0) + 0.5 * np.log10(t["period"])
+
+
 def main():
     resp = requests.get(TAP, params={"query": QUERY, "format": "csv"}, timeout=300)
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.text)))
     targets = [t for t in (row_to_target(r) for r in rows) if t]
-    targets.sort(key=lambda t: (t["mag"], t["pl_name"]))
+    targets.sort(key=lambda t: (round(rank(t), 4), t["pl_name"]))
     with OUT.open("w", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS)
         w.writeheader()
