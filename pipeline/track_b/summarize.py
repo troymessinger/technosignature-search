@@ -1,0 +1,51 @@
+"""Combine Track B unit results into results/clarke/summary.json and results/clarke/SUMMARY.md.
+
+  python -m pipeline.track_b.summarize
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DIR = ROOT / "results" / "clarke"
+UNITS = ROOT / "work_units" / "track_b_units.csv"
+
+
+def main():
+    rows = [json.loads(p.read_text()) for p in sorted(DIR.glob("B-*.json"))]
+    total = sum(1 for _ in csv.DictReader(UNITS.open())) if UNITS.exists() else None
+    status = collections.Counter(r["status"] for r in rows)
+    ok = [r for r in rows if r["status"] == "ok"]
+    flagged = [r for r in ok if r["flag"] != "none"]
+    table = sorted(({"unit": r["unit"], "planet": r["planet"], "mission": r["provenance"]["mission"],
+                     "n_transits": r["n_transits"], "max_snr": round(r["max_snr"], 2),
+                     "best_limit_km2": float(f"{r['best_limit_km2']:.3g}"),
+                     "injection_recovered_fraction": (round(r["injection"]["recovered_fraction"], 2)
+                                                      if r.get("injection") else None)} for r in ok),
+                   key=lambda x: x["best_limit_km2"])
+    summary = {"units_total": total, "units_done": len(rows), "status": dict(status),
+               "flagged": [x for x in table if x["max_snr"] >= 5], "planets": table}
+    (DIR / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    md = ["# Track B: Clarke-belt shoulders (summary)", "",
+          "Nothing here is a detection. A flag means a shoulder-shaped signal worth checking; rings, moons,",
+          "spots, limb darkening and detrending can all make one. See docs/clarke.md.", "",
+          f"Units done: {len(rows)} of {total}. Status: " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())),
+          f"Flagged (s/sigma >= 5): {len(flagged)}", "",
+          "Tightest limits (95 % upper limit on the belt's total cross-section, best radius):", "",
+          "| unit | planet | mission | transits | max s/sigma | limit (km^2) | injection recovered |",
+          "|---|---|---|---|---|---|---|"]
+    for x in table[:30]:
+        md.append(f"| {x['unit']} | {x['planet']} | {x['mission']} | {x['n_transits']} | {x['max_snr']} | "
+                  f"{x['best_limit_km2']:.3g} | {x['injection_recovered_fraction']} |")
+    if flagged:
+        md += ["", "## Flagged for vetting", ""] + [f"- {r['unit']} {r['planet']}: s/sigma = {r['max_snr']:.1f} at "
+                                                     f"{r['max_snr_r_planet_radii']:.1f} planet radii" for r in flagged]
+    (DIR / "SUMMARY.md").write_text("\n".join(md) + "\n")
+    print(f"{len(rows)} units, {len(flagged)} flagged")
+
+
+if __name__ == "__main__":
+    main()

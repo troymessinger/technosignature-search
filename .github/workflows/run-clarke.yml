@@ -1,0 +1,75 @@
+# Track B: Clarke-belt shoulder search over many units (one transiting planet each).
+name: run-clarke
+on:
+  workflow_dispatch:
+    inputs:
+      first: {description: "First unit index", default: "0"}
+      last: {description: "Last unit index (inclusive)", default: "199"}
+concurrency: {group: run-clarke, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: |
+          [ -f work_units/track_b_units.csv ] && exit 0
+          python -m pipeline.track_b.targets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work_units/track_b_units.csv
+          git commit -m "Track B target list"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+  run:
+    needs: targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull --ff-only origin "${GITHUB_REF_NAME}"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {FIRST: "${{ inputs.first }}", LAST: "${{ inputs.last }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          start=$(date +%s)
+          n=$(( $(wc -l < work_units/track_b_units.csv) - 2 ))
+          [ "$LAST" -gt "$n" ] && LAST=$n
+          for i in $(seq "$FIRST" "$LAST"); do
+            [ $(( i % 4 )) -ne "$SHARD" ] && continue
+            u=$(printf "B-%04d" "$i"); [ -f "results/clarke/$u.json" ] && continue
+            [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            python -m pipeline.track_b.run "$u" --contributor github-actions || echo "FAILED $u"
+            rm -rf data/mast
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "clarke-${{ matrix.shard }}", path: results/clarke/B-*.json, if-no-files-found: ignore}
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull --ff-only origin "${GITHUB_REF_NAME}"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: "clarke-*", path: incoming, merge-multiple: true}
+      - run: |
+          mkdir -p results/clarke
+          cp -n incoming/*.json results/clarke/ 2>/dev/null || true
+          python -m pipeline.track_b.summarize
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/clarke/
+          git diff --cached --quiet || git commit -m "Clarke-belt search: $(ls results/clarke/B-*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

@@ -1,0 +1,260 @@
+"""Track B search: fit a transiting planet, then test for Clarke-belt shoulders and set limits.
+
+Steps for one planet (all on the star's own light curve):
+
+ 1. Belt radii to test: 10 values, log-spaced from 2 planet radii to the smaller of half the Hill
+    radius (stability limit for prograde orbits) and the distance the planet moves in 1 day.
+ 2. Cut a window around every transit, mask the transit plus the widest shoulder, fit a quadratic to the
+    rest of the window and divide it out.  Positive 5-sigma outliers (flares) are dropped.
+ 3. Fit the folded, binned transit with a planet-only model (Rp/R*, a/R*, b, quadratic limb darkening,
+    a small time offset).  If single transits are strong (SNR >= 8), measure each transit time and
+    correct the ephemeris; per-transit times are used only if the timing scatter is real (TTVs).
+ 4. For each belt radius, fit the belt amplitude s together with linearised corrections to all planet
+    parameters, so a belt cannot be faked by a slightly wrong planet model.  Its error is scaled up by
+    the larger of sqrt(reduced chi^2) and the scatter of single-transit s estimates (red noise).
+ 5. 95 % upper limit s_up = max(s, 0) + 1.645 sigma, converted to a cross-section in km^2.
+ 6. Injection-recovery: add a belt of 5 sigma at the middle radius to the raw light curve and repeat.
+
+A significance s/sigma >= 5 at any radius is flagged as a "shoulder_candidate" for vetting.  Shoulders
+can also come from planetary rings, moons, trojan dust, spots, gravity darkening, bad limb darkening
+or detrending; see docs/clarke.md.  A flag is never a detection.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import least_squares
+
+from . import model as M
+
+N_R = 10
+FLAG_SNR = 5.0
+Z95 = 1.645
+MAX_SHOULDER_D = 1.0
+
+
+# ------------------------------------------------------------------------------------------ setup
+def radius_grid(pl):
+    """Belt radii (stellar radii) to test, or empty if no stable belt fits."""
+    p = pl["rp_m"] / pl["rstar_m"]
+    v = 2 * np.pi * pl["a_r"] / pl["period"]               # stellar radii per day at conjunction
+    r_hill = M.hill_radius(pl["a_m"], pl["mp_kg"], pl["mstar_kg"]) / pl["rstar_m"]
+    r_max = min(0.5 * r_hill, v * MAX_SHOULDER_D)
+    r_min = 2 * p
+    if r_max < 1.2 * r_min:
+        return np.array([])
+    return np.geomspace(r_min, r_max, N_R)
+
+
+def _ld(q1, q2):
+    s = np.sqrt(q1)
+    return 2 * s * q2, s * (1 - 2 * q2)
+
+
+def prepare(t, f, e, period, t0, mask, window):
+    """Detrend each transit window.  Returns dict of per-point arrays (tau, flux, err, epoch)."""
+    n = np.round((t - t0) / period)
+    tau = t - t0 - n * period
+    sel = np.abs(tau) < window
+    t, f, e, n, tau = t[sel], f[sel], e[sel], n[sel].astype(int), tau[sel]
+    keep_tau, keep_f, keep_e, keep_n = [], [], [], []
+    for ep in np.unique(n):
+        i = n == ep
+        out = i & (np.abs(tau) > mask)
+        if (tau[out] < 0).sum() < 5 or (tau[out] > 0).sum() < 5:
+            continue
+        c = np.polyfit(tau[out], f[out], 2, w=1 / e[out])
+        trend = np.polyval(c, tau[i])
+        ff, ee = f[i] / trend, e[i] / trend
+        resid = ff[np.abs(tau[i]) > mask] - 1
+        sig = 1.4826 * np.median(np.abs(resid - np.median(resid)))
+        ok = ff < 1 + 5 * max(sig, 1e-6)
+        keep_tau.append(tau[i][ok]); keep_f.append(ff[ok]); keep_e.append(ee[ok]); keep_n.append(n[i][ok])
+    if not keep_tau:
+        return None
+    return {"tau": np.concatenate(keep_tau), "flux": np.concatenate(keep_f), "err": np.concatenate(keep_e),
+            "epoch": np.concatenate(keep_n)}
+
+
+def fold_bin(tau, flux, width, window):
+    edges = np.arange(-window, window + width, width)
+    k = np.digitize(tau, edges) - 1
+    cen, mean, err = [], [], []
+    for j in np.unique(k):
+        y = flux[k == j]
+        if len(y) < 3:
+            continue
+        cen.append(tau[k == j].mean()); mean.append(y.mean()); err.append(max(y.std(ddof=1), 1e-7) / np.sqrt(len(y)))
+    return np.array(cen), np.array(mean), np.array(err)
+
+
+# --------------------------------------------------------------------------------------- fitting
+def fit_planet(x, y, err, period, init, exp_days, nsub):
+    """Least-squares planet-only fit.  Returns (params dict, scipy result)."""
+    p0 = [0.0, init["p"], init["a_r"], min(init["b"], 0.95), 0.36, 0.3]
+    lo = [-0.05, 1e-3, 1.5, 0.0, 0.0, 0.0]
+    hi = [0.05, 0.5, 1000.0, 1.0, 1.0, 1.0]
+    p0 = np.clip(p0, np.array(lo) + 1e-9, np.array(hi) - 1e-9)
+
+    def resid(v):
+        u1, u2 = _ld(v[4], v[5])
+        return (M.transit_model(x - v[0], period, v[1], v[2], v[3], u1, u2, exp_days=exp_days, nsub=nsub) - y) / err
+
+    res = least_squares(resid, p0, bounds=(lo, hi), x_scale=[0.01, 0.01, 1.0, 0.1, 0.1, 0.1], diff_step=1e-4)
+    u1, u2 = _ld(res.x[4], res.x[5])
+    par = {"dt": res.x[0], "p": res.x[1], "a_r": res.x[2], "b": res.x[3], "u1": u1, "u2": u2,
+           "chi2r": float(np.sum(res.fun ** 2) / max(len(y) - 6, 1))}
+    return par, res
+
+
+def transit_times(d, period, par, exp_days, nsub):
+    """Per-epoch time shifts (days), their errors and SNR, from a planet-template grid search."""
+    out = {}
+    dur = max(0.02, 2 * (1 + par["p"]) / (2 * np.pi * par["a_r"] / period))
+    shifts = np.linspace(-0.15 * dur, 0.15 * dur, 31)
+    for ep in np.unique(d["epoch"]):
+        i = d["epoch"] == ep
+        tau, y, e = d["tau"][i] - par["dt"], d["flux"][i], d["err"][i]
+        chi = np.array([np.sum(((M.transit_model(tau - s, period, par["p"], par["a_r"], par["b"], par["u1"],
+                                                 par["u2"], exp_days=exp_days, nsub=nsub) - y) / e) ** 2)
+                        for s in shifts])
+        chi0 = np.sum(((1 - y) / e) ** 2)
+        snr = np.sqrt(max(chi0 - chi.min(), 0))
+        j = int(np.clip(np.argmin(chi), 1, len(shifts) - 2))
+        a = np.polyfit(shifts[j - 1:j + 2], chi[j - 1:j + 2], 2)[0]
+        sig = np.sqrt(2 / a) if a > 0 else np.inf
+        out[int(ep)] = (shifts[int(np.argmin(chi))], sig, snr)
+    return out
+
+
+def apply_timing(d, period, par, exp_days, nsub):
+    """Correct the ephemeris from single-transit times when they are strong enough.  Returns info dict."""
+    tt = transit_times(d, period, par, exp_days, nsub)
+    eps = np.array(sorted(tt)); sh = np.array([tt[k][0] for k in eps]); sg = np.array([tt[k][1] for k in eps])
+    snr = np.array([tt[k][2] for k in eps])
+    info = {"median_single_snr": float(np.median(snr)) if len(snr) else 0.0, "mode": "fixed"}
+    good = np.isfinite(sg) & (snr >= 8)
+    if good.sum() < 3 or np.median(snr) < 8:
+        return info
+    c = np.polyfit(eps[good], sh[good], 1, w=1 / sg[good])
+    lin = np.polyval(c, eps)
+    z = (sh[good] - lin[good]) / sg[good]
+    ttv = 1.4826 * np.median(np.abs(z)) > 2.0
+    corr = {int(k): (sh[i] if (ttv and good[i]) else lin[i]) for i, k in enumerate(eps)}
+    d["tau"] = d["tau"] - np.array([corr[int(k)] for k in d["epoch"]])
+    info.update({"mode": "per_transit" if ttv else "linear", "dP_days": float(c[0]), "dt0_days": float(c[1]),
+                 "ttv_rms_min": float(np.std(sh[good] - lin[good]) * 1440)})
+    return info
+
+
+# ------------------------------------------------------------------------------------- belt test
+def belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub):
+    """Belt amplitude, error and limit at each radius (see module docstring, step 4)."""
+    jac = res.jac                                            # d(resid)/d(params), resid = (model-y)/err
+    resid = -res.fun                                         # (y - model)/err
+    scale = np.sqrt(max(par["chi2r"], 1.0))
+    tau_all = d["tau"] - par["dt"]
+    planet_all = M.transit_model(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"],
+                                 exp_days=exp_days, nsub=nsub)
+    out = []
+    for r in grid:
+        col = M.belt_column(x - par["dt"], period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
+                            exp_days=exp_days, nsub=nsub) / err
+        X = np.column_stack([col, jac])
+        cov = np.linalg.pinv(X.T @ X)
+        beta = cov @ X.T @ resid
+        s, sig = float(beta[0]), float(np.sqrt(max(cov[0, 0], 0)))
+        # red noise: scatter of single-transit estimates around their mean, in units of their errors
+        colu = M.belt_column(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
+                             exp_days=exp_days, nsub=nsub)
+        z = []
+        si = []
+        for ep in np.unique(d["epoch"]):
+            i = d["epoch"] == ep
+            w = 1 / d["err"][i] ** 2
+            den = np.sum(w * colu[i] ** 2)
+            if den > 0:
+                si.append((np.sum(w * colu[i] * (d["flux"][i] - planet_all[i])) / den, 1 / np.sqrt(den)))
+        if len(si) >= 6:
+            v = np.array(si)
+            mu = np.average(v[:, 0], weights=1 / v[:, 1] ** 2)
+            z = (v[:, 0] - mu) / v[:, 1]
+            red = 1.4826 * np.median(np.abs(z - np.median(z)))
+        else:
+            red = 1.0
+        sig *= max(scale, red, 1.0)
+        out.append({"r_star": float(r), "s": s, "sigma": sig, "snr": s / sig if sig > 0 else 0.0,
+                    "s_up95": max(s, 0.0) + Z95 * sig, "red_noise_factor": float(red)})
+    return out
+
+
+def measure(t, f, e, pl, grid, exp_days, init):
+    """Full measurement (steps 2-5) on one light curve.  Returns dict or None."""
+    period = pl["period"]
+    v = 2 * np.pi * init["a_r"] / period
+    half = pl["t14"] / 2 if pl.get("t14") else (1 + init["p"]) / v
+    mask = 1.15 * (half + grid[-1] / v) + 0.02
+    window = 3 * mask
+    nsub = 7 if exp_days > 0.01 else 1
+    d = prepare(t, f, e, period, pl["t0"], mask, window)
+    if d is None or len(np.unique(d["epoch"])) < 2:
+        return None
+    width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
+    x, y, err = fold_bin(d["tau"], d["flux"], width, window)
+    par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
+    timing = apply_timing(d, period, par, exp_days, nsub)
+    if timing["mode"] != "fixed":
+        x, y, err = fold_bin(d["tau"], d["flux"], width, window)
+        par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
+    scan = belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub)
+    return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
+            "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
+            "window_days": float(window), "mask_days": float(mask), "bin_days": float(width)}
+
+
+def inject(t, f, pl, par, r, s, exp_days):
+    """Multiply a belt signal (no planet) into the raw light curve at the fitted ephemeris."""
+    period = pl["period"]
+    n = np.round((t - pl["t0"]) / period)
+    tau = t - pl["t0"] - n * period - par["dt"]
+    near = np.abs(tau) < 3
+    out = f.copy()
+    nsub = 7 if exp_days > 0.01 else 1
+    out[near] *= 1 + s * M.belt_column(tau[near], period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"],
+                                       r, exp_days=exp_days, nsub=nsub)
+    return out
+
+
+def analyse(t, f, e, pl, exp_days):
+    """Steps 1-6.  pl: period, t0 (BJD), t14 (days), p, a_r, b, rp_m, mp_kg, rstar_m, mstar_kg, a_m."""
+    grid = radius_grid(pl)
+    if len(grid) == 0:
+        return {"status": "no_room", "note": "half the Hill radius is less than 2.4 planet radii"}
+    init = {"p": pl["p"], "a_r": pl["a_r"], "b": pl["b"]}
+    m = measure(t, f, e, pl, grid, exp_days, init)
+    if m is None:
+        return {"status": "insufficient_data", "note": "fewer than 2 usable transits"}
+    par = m["planet_fit"]
+    v = 2 * np.pi * par["a_r"] / pl["period"]
+    for row in m["scan"]:
+        r_m = row["r_star"] * pl["rstar_m"]
+        row.update({"r_planet_radii": r_m / pl["rp_m"], "r_km": r_m / 1e3,
+                    "p_rot_hours": float(M.rotation_period(pl["mp_kg"], r_m) / 3600),
+                    "shoulder_hours": float(row["r_star"] / v * 24),
+                    "S_up95_km2": row["s_up95"] * np.pi * (pl["rstar_m"] / 1e3) ** 2})
+        row["n_sat_10m2_up95"] = row["S_up95_km2"] / 1e-5
+    # injection-recovery at the middle radius
+    k = len(grid) // 2
+    s_inj = 5 * m["scan"][k]["sigma"]
+    f_inj = inject(t, f, pl, par, grid[k], s_inj, exp_days)
+    mi = measure(t, f_inj, e, pl, grid, exp_days, {"p": par["p"], "a_r": par["a_r"], "b": par["b"]})
+    inj = None
+    if mi is not None:
+        rec = mi["scan"][k]
+        got = rec["s"] - m["scan"][k]["s"]                   # relative to the same data without injection
+        inj = {"r_star": float(grid[k]), "s_injected": float(s_inj), "s_recovered": got, "sigma": rec["sigma"],
+               "recovered_fraction": got / s_inj if s_inj else None,
+               "recovered_snr": got / rec["sigma"] if rec["sigma"] > 0 else 0.0}
+    best = max(m["scan"], key=lambda r: r["snr"])
+    flag = "shoulder_candidate" if best["snr"] >= FLAG_SNR else "none"
+    return {"status": "ok", "flag": flag, "max_snr": best["snr"], "max_snr_r_planet_radii": best["r_planet_radii"],
+            "best_limit_km2": min(r["S_up95_km2"] for r in m["scan"]), **m, "injection": inj}
