@@ -47,9 +47,9 @@ def _git_commit():
 
 def run(unit, contributor=None):
     pl = target(units()[unit])
-    lc = fetch.fetch(pl["ra"], pl["dec"], pl["tic_id"] or None)
+    lc = fetch.fetch(pl.get("kic") or None, pl["tic_id"] or None)
     if lc is None:
-        res = {"status": "no_light_curve", "note": "no Kepler LLC or TESS SPOC 2-min light curve at MAST"}
+        res = {"status": "no_light_curve", "note": "no KIC/TIC id, or no Kepler LLC / TESS SPOC 2-min light curve at MAST"}
     else:
         res = search.analyse(lc["time"], lc["flux"], lc["flux_err"], pl, lc["exposure_days"])
     res = {"unit": unit, "track": "B", "planet": pl["pl_name"], "host": pl["hostname"], "inputs": pl, **res}

@@ -1,6 +1,7 @@
 """Fetch Kepler / TESS light curves for one star from MAST (astroquery; needs internet, e.g. GitHub Actions).
 
-Kepler long cadence (LLC) is used when it exists, otherwise TESS SPOC 2-min.  PDCSAP flux, QUALITY == 0,
+Kepler long cadence (LLC) is used when it exists, otherwise TESS SPOC 2-min.  Stars are looked up by KIC
+or TIC id (cone searches are far too slow).  PDCSAP flux, QUALITY == 0,
 finite values only, each quarter/sector divided by its median.  Times are returned as BJD_TDB.
 """
 from __future__ import annotations
@@ -26,34 +27,21 @@ def _retry(fn, *a, **k):
     raise RuntimeError(f"MAST failed: {err}")
 
 
-def in_kepler_field(ra, dec):
-    """Loose box around the Kepler field (RA 279-302 deg, Dec 35.5-53 deg)."""
-    return 279.0 <= ra <= 302.0 and 35.5 <= dec <= 53.0
-
-
-def _products(ra, dec, tic_id=None):
+def _products(kic=None, tic_id=None):
     """Return (mission, astropy Table of light-curve products) for the target star.
 
-    Kepler: nearest Kepler target within 10" of the archive position.  TESS: by TIC id when known
-    (robust to proper motion), else nearest TESS target within 30".
+    Lookups are by catalogue id only (Kepler: KIC via target_name kplrNNNNNNNNN; TESS: TIC).  MAST cone
+    searches took 7-30 minutes each from GitHub Actions, so stars with neither id are skipped.
     """
+    from astropy.table import Table
     from astroquery.mast import Observations
-    for mission in ("Kepler", "TESS"):
-        if mission == "Kepler" and not in_kepler_field(ra, dec):
-            continue   # MAST cone searches take minutes; skip the ones that cannot match
-        if mission == "TESS" and tic_id:
-            o = _retry(Observations.query_criteria, target_name=str(int(tic_id)), obs_collection="TESS",
-                       dataproduct_type="timeseries", provenance_name="SPOC")
-        else:
-            o = _retry(Observations.query_criteria, coordinates=f"{ra} {dec}",
-                       radius="0.003 deg" if mission == "Kepler" else "0.008 deg",
-                       obs_collection=mission, dataproduct_type="timeseries")
-            if mission == "TESS" and len(o):
-                o = o[o["provenance_name"] == "SPOC"]
-            if len(o):   # keep only the target nearest the position (crowded fields)
-                sep = np.hypot((np.asarray(o["s_ra"], float) - ra) * np.cos(np.radians(dec)),
-                               np.asarray(o["s_dec"], float) - dec)
-                o = o[np.array([t == o["target_name"][int(np.argmin(sep))] for t in o["target_name"]])]
+    for mission, ident in (("Kepler", kic), ("TESS", tic_id)):
+        if not ident:
+            continue
+        name = f"kplr{int(ident):09d}" if mission == "Kepler" else str(int(ident))
+        kw = {"provenance_name": "SPOC"} if mission == "TESS" else {}
+        o = _retry(Observations.query_criteria, target_name=name, obs_collection=mission,
+                   dataproduct_type="timeseries", **kw)
         if len(o) == 0:
             continue
         prods = _retry(Observations.get_product_list, o)
@@ -67,12 +55,20 @@ def _products(ra, dec, tic_id=None):
 
 
 def _read(path):
+    """One light-curve file -> (t, f, e, cadence) or None if unusable (missing columns, too few points)."""
     from astropy.io import fits
-    with fits.open(path, memmap=False) as h:
-        d, hdr = h[1].data, h[1].header
-        t = np.asarray(d["TIME"], float) + hdr.get("BJDREFI", 0) + hdr.get("BJDREFF", 0.0)
-        f, e, q = (np.asarray(d[c], float) for c in ("PDCSAP_FLUX", "PDCSAP_FLUX_ERR", "QUALITY"))
-        exp = hdr.get("TIMEDEL", np.nan)
+    try:
+        with fits.open(path, memmap=False) as h:
+            d, hdr = h[1].data, h[1].header
+            cols = set(d.columns.names)
+            if not {"TIME", "PDCSAP_FLUX", "PDCSAP_FLUX_ERR"} <= cols:
+                return None
+            t = np.asarray(d["TIME"], float) + hdr.get("BJDREFI", 0) + hdr.get("BJDREFF", 0.0)
+            f, e = np.asarray(d["PDCSAP_FLUX"], float), np.asarray(d["PDCSAP_FLUX_ERR"], float)
+            q = np.asarray(d["QUALITY"]) if "QUALITY" in cols else np.zeros(len(t), int)
+            exp = hdr.get("TIMEDEL", np.nan)
+    except (OSError, KeyError, ValueError, IndexError):
+        return None
     ok = np.isfinite(t) & np.isfinite(f) & np.isfinite(e) & (q == 0) & (e > 0)
     if ok.sum() < 50:
         return None
@@ -80,10 +76,10 @@ def _read(path):
     return t[ok], f[ok] / med, e[ok] / med, float(exp)
 
 
-def fetch(ra, dec, tic_id=None, max_files=40):
+def fetch(kic=None, tic_id=None, max_files=40):
     """Return dict(time, flux, flux_err, exposure_days, mission, files, sha256) or None if no data."""
     from astroquery.mast import Observations
-    mission, prods = _products(ra, dec, tic_id)
+    mission, prods = _products(kic, tic_id)
     if prods is None:
         return None
     prods = prods[:max_files]

@@ -17,12 +17,13 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: |
-          [ -f work_units/track_b_units.csv ] && exit 0
-          python -m pipeline.track_b.targets
+          if [ ! -f work_units/track_b_units.csv ]; then python -m pipeline.track_b.targets
+          elif ! head -1 work_units/track_b_units.csv | grep -q ',kic,'; then python -m pipeline.track_b.targets --add-kic
+          else exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add work_units/track_b_units.csv
-          git commit -m "Track B target list"
+          git commit -m "Track B target list (with KIC ids)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
   run:
     needs: targets

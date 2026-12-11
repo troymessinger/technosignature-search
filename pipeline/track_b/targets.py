@@ -30,7 +30,8 @@ COLS = ("pl_name,hostname,tic_id,disc_facility,ra,dec,pl_orbper,pl_tranmid,pl_tr
 QUERY = (f"select {COLS} from pscomppars where tran_flag = 1 and pl_orbper is not null and pl_tranmid is not null "
          "and pl_rade is not null and st_rad is not null and st_mass is not null")
 AU = 1.495978707e11
-FIELDS = ["unit", "pl_name", "hostname", "tic_id", "ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m",
+KOI = "select kepid, kepler_name from cumulative where kepler_name is not null"
+FIELDS = ["unit", "pl_name", "hostname", "kic", "tic_id", "ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m",
           "mp_kg", "mass_source", "rstar_m", "mstar_kg", "a_m", "t_lock_yr", "mag", "others"]
 
 
@@ -71,16 +72,43 @@ def row_to_target(r):
             "dec": _f(r["dec"]), "mass_source": src, "t_lock_yr": tlock, "mag": mag}
 
 
+def kepler_ids():
+    """pl_name -> KIC id for confirmed Kepler planets (KOI cumulative table)."""
+    resp = requests.get(TAP, params={"query": KOI, "format": "csv"}, timeout=300)
+    resp.raise_for_status()
+    return {r["kepler_name"].strip(): r["kepid"] for r in csv.DictReader(io.StringIO(resp.text)) if r["kepid"]}
+
+
 def rank(t):
     """Lower is better: limit on S scales as R*^2 x photon noise / sqrt(number of transits)."""
     return 2 * np.log10(t["rstar_m"] / M.R_SUN) + 0.2 * min(t["mag"], 20.0) + 0.5 * np.log10(t["period"])
 
 
+def add_kic():
+    """Add the kic column to an existing target list without renumbering units."""
+    with OUT.open() as fh:
+        rows = list(csv.DictReader(fh))
+    kic = kepler_ids()
+    for r in rows:
+        r["kic"] = kic.get(r["pl_name"], r.get("kic", ""))
+    with OUT.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, FIELDS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in FIELDS} for r in rows)
+    print(f"kic added for {sum(1 for r in rows if r['kic'])} of {len(rows)} units")
+
+
 def main():
+    import sys
+    if "--add-kic" in sys.argv:
+        return add_kic()
     resp = requests.get(TAP, params={"query": QUERY, "format": "csv"}, timeout=300)
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.text)))
     targets = [t for t in (row_to_target(r) for r in rows) if t]
+    kic = kepler_ids()
+    for t in targets:
+        t["kic"] = kic.get(t["pl_name"], "")
     # other transiting planets of the same star: their transits are masked out of the windows
     sib = {}
     for r in rows:
