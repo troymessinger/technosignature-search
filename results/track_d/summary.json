@@ -1,0 +1,173 @@
+{
+ "units_done": 0,
+ "units_total": 112,
+ "area_deg2": 0.0,
+ "sky_fraction": 0.0,
+ "counts": {},
+ "flag_counts": {},
+ "n_unexplained": 0,
+ "n_clean": 0,
+ "upper_limits": [
+  {
+   "class": "M dwarf",
+   "L_lsun": 0.02,
+   "T_K": 200.0,
+   "reach_pc": 810,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "M dwarf",
+   "L_lsun": 0.02,
+   "T_K": 300.0,
+   "reach_pc": 644,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "M dwarf",
+   "L_lsun": 0.02,
+   "T_K": 400.0,
+   "reach_pc": 498,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "M dwarf",
+   "L_lsun": 0.02,
+   "T_K": 600.0,
+   "reach_pc": 320,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "K dwarf",
+   "L_lsun": 0.3,
+   "T_K": 200.0,
+   "reach_pc": 3136,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "K dwarf",
+   "L_lsun": 0.3,
+   "T_K": 300.0,
+   "reach_pc": 2493,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "K dwarf",
+   "L_lsun": 0.3,
+   "T_K": 400.0,
+   "reach_pc": 1929,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "K dwarf",
+   "L_lsun": 0.3,
+   "T_K": 600.0,
+   "reach_pc": 1238,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "G dwarf",
+   "L_lsun": 1.0,
+   "T_K": 200.0,
+   "reach_pc": 5725,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "G dwarf",
+   "L_lsun": 1.0,
+   "T_K": 300.0,
+   "reach_pc": 4551,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "G dwarf",
+   "L_lsun": 1.0,
+   "T_K": 400.0,
+   "reach_pc": 3522,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "G dwarf",
+   "L_lsun": 1.0,
+   "T_K": 600.0,
+   "reach_pc": 2260,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "F dwarf",
+   "L_lsun": 3.5,
+   "T_K": 200.0,
+   "reach_pc": 10710,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "F dwarf",
+   "L_lsun": 3.5,
+   "T_K": 300.0,
+   "reach_pc": 8514,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "F dwarf",
+   "L_lsun": 3.5,
+   "T_K": 400.0,
+   "reach_pc": 6589,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "F dwarf",
+   "L_lsun": 3.5,
+   "T_K": 600.0,
+   "reach_pc": 4228,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "A star",
+   "L_lsun": 20.0,
+   "T_K": 200.0,
+   "reach_pc": 25602,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "A star",
+   "L_lsun": 20.0,
+   "T_K": 300.0,
+   "reach_pc": 20353,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "A star",
+   "L_lsun": 20.0,
+   "T_K": 400.0,
+   "reach_pc": 15752,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  },
+  {
+   "class": "A star",
+   "L_lsun": 20.0,
+   "T_K": 600.0,
+   "reach_pc": 10108,
+   "N_stars_searched": 0.0,
+   "f_enclosed_95_upper": null
+  }
+ ],
+ "notes": "Upper limits treat every source not rejected by vetting as possibly real; star counts are order-of-magnitude (see pipeline/track_d/limits.py). Nothing here is a detection."
+}
