@@ -23,34 +23,53 @@ import time
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BATCH = 50
+BATCH = 20
+DATA_URL = "https://gea.esac.esa.int/data-server/data"
 
 
 def _load(ids):
-    from astroquery.gaia import Gaia
+    """Download DR4 epoch photometry for up to 50 ids; returns {name: [astropy Table]}.
+
+    Direct HTTP with a hard timeout (astroquery's load_data can block indefinitely on large requests).
+    """
+    import io
+    import zipfile
+
+    import requests
+    from astropy.io.votable import parse
+    err = None
     for attempt in range(3):
         try:
-            return Gaia.load_data(ids=list(ids), data_release="Gaia DR4", retrieval_type="EPOCH_PHOTOMETRY",
-                                  data_structure="DATAMODEL_STANDARD", format="votable", linking_parameter="SOURCE_ID")
-        except Exception as e:  # network or archive hiccup
+            r = requests.post(DATA_URL, data={"RETRIEVAL_TYPE": "EPOCH_PHOTOMETRY", "RELEASE": "Gaia DR4",
+                                              "DATA_STRUCTURE": "DATAMODEL_STANDARD", "FORMAT": "votable",
+                                              "ID": ",".join(str(i) for i in ids)}, timeout=(30, 300))
+            r.raise_for_status()
+            out = {}
+            if r.content[:2] == b"PK":
+                with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                    for name in z.namelist():
+                        out[name] = [t.to_table() for t in parse(io.BytesIO(z.read(name))).iter_tables()]
+            else:
+                out["all"] = [t.to_table() for t in parse(io.BytesIO(r.content)).iter_tables()]
+            return out
+        except Exception as e:
             err = e
-            time.sleep(20 * (attempt + 1))
+            time.sleep(15 * (attempt + 1))
     raise RuntimeError(err)
 
 
 def _tables(result):
-    """Yield (source_id, astropy Table) from whatever structure load_data returned."""
+    """Yield (source_id, astropy Table) per source, splitting multi-source tables by source_id."""
     for key, items in result.items():
-        for t in (items if isinstance(items, list) else [items]):
-            tab = t.to_table() if hasattr(t, "to_table") else t
-            sid = None
-            for c in tab.colnames:
-                if c.lower() == "source_id" and len(tab):
-                    sid = int(tab[c][0])
-            if sid is None:
+        for tab in items:
+            cols = {c.lower(): c for c in tab.colnames}
+            if "source_id" in cols and len(tab):
+                sids = np.asarray(tab[cols["source_id"]]).astype(np.int64)
+                for sid in np.unique(sids):
+                    yield int(sid), tab[sids == sid]
+            else:
                 digits = "".join(ch if ch.isdigit() else " " for ch in key).split()
-                sid = int(max(digits, key=len)) if digits else None
-            yield sid, tab
+                yield (int(max(digits, key=len)) if digits else None), tab
 
 
 def _band(tab, band):
@@ -130,6 +149,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", type=int)
     ap.add_argument("--max", type=int, default=5000)
+    ap.add_argument("--time-limit", type=float, default=4.5 * 3600, help="stop after this many seconds")
     a = ap.parse_args(argv)
     if a.probe:
         for sid, tab in _tables(_load([a.probe])):
@@ -142,8 +162,13 @@ def main(argv=None):
     out_path = ROOT / "results" / "dippers_lc.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {}
     todo = [r["source_id_dr4"] for r in rows if r["source_id_dr4"] not in done]
+    t0 = time.time()
     for i in range(0, len(todo), BATCH):
+        if time.time() - t0 > a.time_limit:
+            print(f"time limit reached after {i} stars; progress saved, run again to resume")
+            break
         ids = todo[i:i + BATCH]
+        tb = time.time()
         try:
             for sid, tab in _tables(_load([int(x) for x in ids])):
                 if sid is not None:
@@ -152,9 +177,9 @@ def main(argv=None):
             print(f"::warning::batch {i} failed: {e}")
         for x in ids:
             done.setdefault(x, {"verdict": "no_light_curve"})
-        if i % 500 == 0:
+        print(f"batch {i // BATCH}: {len(ids)} stars in {time.time() - tb:.0f}s, {len(done)} done", flush=True)
+        if (i // BATCH) % 10 == 0:
             out_path.write_text(json.dumps(done, indent=0) + "\n")
-            print(i, len(done))
     out_path.write_text(json.dumps(done, indent=0) + "\n")
     from collections import Counter
     print(Counter(v["verdict"] for v in done.values()))
