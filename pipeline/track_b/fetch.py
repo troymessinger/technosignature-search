@@ -26,6 +26,11 @@ def _retry(fn, *a, **k):
     raise RuntimeError(f"MAST failed: {err}")
 
 
+def in_kepler_field(ra, dec):
+    """Loose box around the Kepler field (RA 279-302 deg, Dec 35.5-53 deg)."""
+    return 279.0 <= ra <= 302.0 and 35.5 <= dec <= 53.0
+
+
 def _products(ra, dec, tic_id=None):
     """Return (mission, astropy Table of light-curve products) for the target star.
 
@@ -34,6 +39,8 @@ def _products(ra, dec, tic_id=None):
     """
     from astroquery.mast import Observations
     for mission in ("Kepler", "TESS"):
+        if mission == "Kepler" and not in_kepler_field(ra, dec):
+            continue   # MAST cone searches take minutes; skip the ones that cannot match
         if mission == "TESS" and tic_id:
             o = _retry(Observations.query_criteria, target_name=str(int(tic_id)), obs_collection="TESS",
                        dataproduct_type="timeseries", provenance_name="SPOC")

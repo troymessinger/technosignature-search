@@ -121,3 +121,8 @@ def test_targets_keep_temperate_giant_drop_hot_jupiter():
     assert t is not None and t["tic_id"] == "123" and t["mass_source"] == "chen_kipping_2017"
     assert t["a_r"] == pytest.approx(66, rel=0.05)
     assert row_to_target(_row(pl_orbper="3.0")) is None          # tidally locked
+
+
+def test_kepler_field_box():
+    from pipeline.track_b.fetch import in_kepler_field
+    assert in_kepler_field(291.0, 44.5) and not in_kepler_field(151.0, 10.0)
