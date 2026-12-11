@@ -90,6 +90,13 @@ def fold_bin(tau, flux, width, window, sigma_pt):
 
 
 # --------------------------------------------------------------------------------------- fitting
+def fit_best(x, y, err, period, starts, exp_days, nsub, r=None):
+    """fit_planet from several starting points; keep the lowest chi^2 (avoids local minima, e.g. the
+    impact parameter / limb-darkening degeneracy)."""
+    fits = [fit_planet(x, y, err, period, st, exp_days, nsub, r=r) for st in starts]
+    return min(fits, key=lambda f: f[1].cost)
+
+
 def fit_planet(x, y, err, period, init, exp_days, nsub, r=None):
     """Least-squares fit of the folded transit: planet only, or planet plus a belt at radius r.
 
@@ -100,7 +107,7 @@ def fit_planet(x, y, err, period, init, exp_days, nsub, r=None):
     hi = [0.05, 0.5, 1000.0, 1.0, 1.0, 1.0]
     sc = [0.01, 0.01, 1.0, 0.1, 0.1, 0.1]
     if r is not None:
-        p0, lo, hi, sc = p0 + [0.0], lo + [-0.2], hi + [0.2], sc + [1e-4]
+        p0, lo, hi, sc = p0 + [init.get("s", 0.0)], lo + [-0.2], hi + [0.2], sc + [1e-4]
     p0 = np.clip(p0, np.array(lo) + 1e-9, np.array(hi) - 1e-9)
 
     def resid(v):
@@ -162,7 +169,7 @@ def apply_timing(d, period, par, exp_days, nsub):
 
 
 # ------------------------------------------------------------------------------------- belt test
-def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub):
+def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init):
     """Belt amplitude, error and limit at each radius (see module docstring, step 4)."""
     scale = np.sqrt(max(par["chi2r"], 1.0))
     tau_all = d["tau"] - par["dt"]
@@ -170,7 +177,17 @@ def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub):
                                  exp_days=exp_days, nsub=nsub)
     out = []
     for r in grid:
-        jp, _ = fit_planet(x, y, err, period, par, exp_days, nsub, r=r)
+        # starts: planet fit with s from a linear fit to its residuals, and the same from the input guess
+        starts = []
+        for st in (par, init):
+            mod = M.transit_model(x - st.get("dt", 0.0), period, st["p"], st["a_r"], st["b"],
+                                  *_ld(st.get("q1", 0.36), st.get("q2", 0.3)), exp_days=exp_days, nsub=nsub)
+            col = M.belt_column(x - st.get("dt", 0.0), period, st["p"], st["a_r"], st["b"],
+                                *_ld(st.get("q1", 0.36), st.get("q2", 0.3)), r, exp_days=exp_days, nsub=nsub)
+            w = 1 / err ** 2
+            s0 = float(np.sum(w * col * (y - mod)) / max(np.sum(w * col * col), 1e-30))
+            starts += [{**st, "s": float(np.clip(s0, -0.19, 0.19))}, {**st, "s": 0.0}]
+        jp, _ = fit_best(x, y, err, period, starts, exp_days, nsub, r=r)
         s, sig = jp["s"], jp["sigma_s"]
         # red noise: scatter of single-transit estimates around their mean, in units of their errors
         colu = M.belt_column(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
@@ -211,12 +228,13 @@ def measure(t, f, e, pl, grid, exp_days, init):
     oot = np.abs(d["tau"]) > mask
     sigma_pt = 1.4826 * np.median(np.abs(d["flux"][oot] - np.median(d["flux"][oot])))
     x, y, err = fold_bin(d["tau"], d["flux"], width, window, sigma_pt)
-    par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
+    starts = [init] + [{**init, "b": bb} for bb in (0.1, 0.5, 0.8) if abs(bb - init["b"]) > 0.15]
+    par, res = fit_best(x, y, err, period, starts, exp_days, nsub)
     timing = apply_timing(d, period, par, exp_days, nsub)
     if timing["mode"] != "fixed":
         x, y, err = fold_bin(d["tau"], d["flux"], width, window, sigma_pt)
-        par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
-    scan = belt_scan(d, x, y, err, period, par, grid, exp_days, nsub)
+        par, res = fit_best(x, y, err, period, [par, *starts], exp_days, nsub)
+    scan = belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init)
     return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
             "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
             "window_days": float(window), "mask_days": float(mask), "bin_days": float(width),
