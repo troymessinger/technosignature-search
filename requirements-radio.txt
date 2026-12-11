@@ -1,0 +1,5 @@
+# Extra packages for Track R (radio); install together with requirements.txt
+h5py>=3.10
+hdf5plugin>=4.4
+fsspec>=2024.2
+aiohttp>=3.9
