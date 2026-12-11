@@ -6,7 +6,8 @@ For each candidate it saves results/vetting_auto/<source_id>/checks.json and ima
   * Legacy Survey DR10 optical and unWISE (NEOWISE-7) infrared JPEG cutouts for a person or Claude to inspect
 
 It never sets a final verdict except obvious rejections: a SIMBAD galaxy/QSO/YSO/disk type within 6 arcsec.
-Priority order: candidates that prefer the swarm template, then highest significance.
+Priority order: energy-balance-consistent and swarm-preferring, then energy-balance-consistent, then
+swarm-preferring, then highest significance.
 
   python -m pipeline.vet --max 15
 """
@@ -87,7 +88,8 @@ def main(argv=None):
             sid = str(c["source_id"])
             if sid not in vetting and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
                 cands.append(c)
-    cands.sort(key=lambda c: (not c["prefers_swarm_template"], -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0)))
+    eb = lambda c: bool((c.get("energy_balance") or {}).get("consistent_within_3x"))
+    cands.sort(key=lambda c: (not (eb(c) and c["prefers_swarm_template"]), not eb(c), not c["prefers_swarm_template"], -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0)))
     for c in cands[: a.max]:
         auto = check(c)
         if auto:
