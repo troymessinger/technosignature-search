@@ -10,7 +10,7 @@ shape. This search ranks stars whose dips break those rules:
 
 | Flag | What it means | Natural explanations to rule out first |
 |---|---|---|
-| `aperiodic_deep_dips` | two or more deep (> 0.5 %) dips that fit no period, as on Boyajian's star (KIC 8462852) | dusty young stars ("dippers"), occulting disks, comet swarms, background blends |
+| `aperiodic_deep_dips` | two or more deep dips (> 0.5 % and > 10× the star's own variability) that fit no period, after up to three periodic families (e.g. primary and secondary eclipses) are removed, as on Boyajian's star (KIC 8462852) | dusty young stars ("dippers"), occulting disks, comet swarms, background blends |
 | `multi_day_dips` | an aperiodic deep dip lasting more than half a day | the same, and long-period eclipses |
 | `periodic_variable_depth` | dips repeat on one period but the depth changes far more than the noise | disintegrating planets (KIC 12557548), spotted EBs, blends |
 | `periodic_asymmetric` | the folded dip is lopsided (e.g. sharp ingress, slow egress), as in comet tails or the non-spherical "artificial transiters" of Arnold (2005, ApJ 627, 534) | comet-like tails, gravity darkening, spot crossings, timing variations |
@@ -30,9 +30,12 @@ Down-weighting flags: `strong_stellar_variability` and `mostly_near_gaps` halve 
    duration, SNR, an asymmetry statistic and a flag if it touches a data gap.
 4. Period finding from the events themselves: a period is accepted only if ≥ 3 events lie on one
    ephemeris and events occur at ≥ 60 % of the predicted epochs that fall on data.
-5. For periodic events: depth scatter against the noise, odd/even depth ratio, and the folded profile's
+5. Events left over are searched again for up to two more periodic families (secondary eclipses, a second
+   planet), so only truly aperiodic dips count as aperiodic. Noise for every test is the larger of the
+   short-window scatter and the star's 10-day variability.
+6. For periodic events: depth scatter against the noise, odd/even depth ratio, and the folded profile's
    left-vs-mirrored-right χ² after re-centring within ±1 bin.
-6. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
+7. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
    time are spacecraft systematics; those events are dropped and the stars re-analysed.
 
 The anomaly score only ranks stars for a person to look at. It is not a probability.

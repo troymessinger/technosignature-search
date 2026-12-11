@@ -26,7 +26,7 @@ from pipeline.transits import fetch, shapes, units
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "transits"
 KEEP = ("label", "flags", "anomaly_score", "n_points", "baseline_d", "sigma_ppm", "rms_long_ppm", "n_events",
-        "n_events_near_gap", "n_common_mode_events_removed", "n_aperiodic", "aperiodic_max_depth", "periodic",
+        "n_events_near_gap", "n_common_mode_events_removed", "n_other_periodic_groups", "n_aperiodic", "aperiodic_max_depth", "periodic",
         "n_quarters")
 
 
@@ -56,7 +56,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("unit")
     ap.add_argument("--max-targets", type=int)
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--contributor", default="anonymous")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", help="write here instead of results/transits/<unit>.json")
@@ -109,6 +109,7 @@ def main(argv=None):
         "stars": stars,
         "provenance": {"pipeline_version": __version__, "git_commit": _git_commit(),
                        "first_id": row["first_id"], "last_id": row["last_id"],
+                       "shapes_version": shapes.VERSION,
                        "criteria": {"bin_days": shapes.BIN_DAYS, "thresh_sigma": shapes.THRESH, "min_snr": shapes.MIN_SNR,
                                     "windows_d": [shapes.SHORT_WINDOW, shapes.LONG_WINDOW]},
                        "run_seconds": round(time.time() - t_start),

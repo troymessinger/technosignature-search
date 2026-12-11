@@ -87,3 +87,22 @@ def test_common_mode_dips_are_found_and_removed():
     assert bad and abs(bad[0] - 22.0) < 0.2
     again = shapes.analyse(*stars[0], exclude_times=bad)
     assert again["n_events"] == 0 and again["label"] == "quiet"
+
+
+def test_eb_secondary_eclipses_are_not_aperiodic():
+    t, f = base()
+    f = box(t, f, P=7.3, t0=1.0, dur=0.2, depth=0.03)
+    f = box(t, f, P=7.3, t0=1.0 + 0.37 * 7.3, dur=0.2, depth=0.012)   # eccentric secondary
+    res = shapes.analyse(t, f)
+    assert "aperiodic_deep_dips" not in res["flags"]
+    assert res["n_aperiodic"] <= 1
+
+
+def test_variable_star_wiggles_are_not_deep_dips():
+    t, f = base()
+    rng = np.random.default_rng(3)
+    # red-giant-like variability: 0.5 % wiggles on 1-3 day time-scales
+    for _ in range(40):
+        f = f + 0.005 * rng.normal() * np.exp(-0.5 * ((t - rng.uniform(0, 80)) / rng.uniform(0.3, 1.0)) ** 2)
+    res = shapes.analyse(t, f)
+    assert "aperiodic_deep_dips" not in res["flags"]
