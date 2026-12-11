@@ -1,0 +1,46 @@
+{
+ "unit": "B-0055",
+ "track": "B",
+ "planet": "HD 80606 b",
+ "host": "HD 80606",
+ "inputs": {
+  "unit": "B-0055",
+  "pl_name": "HD 80606 b",
+  "hostname": "HD 80606",
+  "tic_id": "457134360",
+  "ra": 140.6569501,
+  "dec": 50.6037764,
+  "period": 111.436765,
+  "t0": 2458888.07466,
+  "t14": 0.4991666666666667,
+  "p": 0.1009,
+  "a_r": 94.452,
+  "b": 0.75,
+  "rp_m": 73697613.33768,
+  "mp_kg": 7.903758477991481e+27,
+  "mass_source": "archive",
+  "rstar_m": 730485000.0,
+  "mstar_kg": 2.08845e+30,
+  "a_m": 68859899883.20999,
+  "t_lock_yr": 799909290253.7269,
+  "mag": 8.3446,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2020020091053-s0021-0000000457134360-0167-s_lc.fits",
+   "tess2021364111932-s0047-0000000457134360-0218-s_lc.fits"
+  ],
+  "input_sha256": "7d92f6c8289d86962beaca33a73ae061c213ba040981afa4a5fd58ab58cfe6ef",
+  "input_points": 35159,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T16:41:29+00:00",
+  "contributor": "github-actions"
+ }
+}

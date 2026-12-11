@@ -1,0 +1,47 @@
+{
+ "unit": "B-0171",
+ "track": "B",
+ "planet": "HD 715 b",
+ "host": "HD 715",
+ "inputs": {
+  "unit": "B-0171",
+  "pl_name": "HD 715 b",
+  "hostname": "HD 715",
+  "tic_id": "272125414",
+  "ra": 2.8927229,
+  "dec": 4.7672123,
+  "period": 56.222,
+  "t0": 2460231.548,
+  "t14": 0.5559,
+  "p": 0.04184,
+  "a_r": 27.0,
+  "b": 0.41,
+  "rp_m": 73983263.04771,
+  "mp_kg": 1.1900906716266802e+27,
+  "mass_source": "archive",
+  "rstar_m": 1769165100.0,
+  "mstar_kg": 2.734875e+30,
+  "a_m": 47781559901.58,
+  "t_lock_yr": 7749680165.366986,
+  "mag": 8.18933,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2021232031932-s0042-0000000272125414-0213-s_lc.fits",
+   "tess2021258175143-s0043-0000000272125414-0214-s_lc.fits",
+   "tess2023263165758-s0070-0000000272125414-0265-s_lc.fits"
+  ],
+  "input_sha256": "822538ba657b3c73288db2ef7f50db455246da8bcbb8bfae46963e028c42d552",
+  "input_points": 39543,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T17:53:32+00:00",
+  "contributor": "github-actions"
+ }
+}

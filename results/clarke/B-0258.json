@@ -1,0 +1,56 @@
+{
+ "unit": "B-0258",
+ "track": "B",
+ "planet": "EPIC 249893012 d",
+ "host": "EPIC 249893012",
+ "inputs": {
+  "unit": "B-0258",
+  "pl_name": "EPIC 249893012 d",
+  "hostname": "EPIC 249893012",
+  "tic_id": "432254760",
+  "ra": 228.2482353,
+  "dec": -16.7246474,
+  "period": 35.747,
+  "t0": 2458008.652,
+  "t14": 0.3983333333333334,
+  "p": 0.0211,
+  "a_r": 27.42,
+  "b": 0.25,
+  "rp_m": 25101740.0,
+  "mp_kg": 6.079496e+25,
+  "mass_source": "archive",
+  "rstar_m": 1189647000.0,
+  "mstar_kg": 2.08845e+30,
+  "a_m": 32911531554.0,
+  "t_lock_yr": 1856152621.2323024,
+  "mag": 11.364,
+  "others": [
+   [
+    3.5951,
+    2457994.396,
+    0.1804
+   ],
+   [
+    15.624,
+    2457998.841,
+    0.2654
+   ]
+  ]
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2025099153000-s0091-0000000432254760-0288-s_lc.fits"
+  ],
+  "input_sha256": "3015fde421e4dbbc663f677a94d81d0549f4c3fdcf8a55d9b40ac361263662f4",
+  "input_points": 12488,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T18:37:42+00:00",
+  "contributor": "github-actions"
+ }
+}

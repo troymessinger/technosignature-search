@@ -1,0 +1,45 @@
+{
+ "unit": "B-0068",
+ "track": "B",
+ "planet": "EPIC 201238110 b",
+ "host": "EPIC 201238110",
+ "inputs": {
+  "unit": "B-0068",
+  "pl_name": "EPIC 201238110 b",
+  "hostname": "EPIC 201238110",
+  "tic_id": "35019000",
+  "ra": 179.7058532,
+  "dec": -3.3894613,
+  "period": 28.1656,
+  "t0": 2456852.6572,
+  "t14": 0.13999999999999999,
+  "p": 0.0458,
+  "a_r": 61.5,
+  "b": 0.24,
+  "rp_m": 11913770.0,
+  "mp_kg": 2.4843520000000003e+25,
+  "mass_source": "archive",
+  "rstar_m": 260191800.0,
+  "mstar_kg": 8.154899999999999e+29,
+  "a_m": 20136065338.80043,
+  "t_lock_yr": 2440580177.563388,
+  "mag": 14.904,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2021336043614-s0046-0000000035019000-0217-s_lc.fits"
+  ],
+  "input_sha256": "3c6ab7aded6c1905c198df99edb21c7f3af8a8232808df24849ade0b55d94524",
+  "input_points": 15988,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T16:39:14+00:00",
+  "contributor": "github-actions"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "unit": "B-0145",
+ "track": "B",
+ "planet": "TOI-5893 b",
+ "host": "TOI-5893",
+ "inputs": {
+  "unit": "B-0145",
+  "pl_name": "TOI-5893 b",
+  "hostname": "TOI-5893",
+  "tic_id": "321790238",
+  "ra": 317.9264681,
+  "dec": 8.9806732,
+  "period": 40.369376,
+  "t0": 2459817.1737,
+  "t14": 0.25320000000000004,
+  "p": 0.0856,
+  "a_r": 43.2,
+  "b": 0.675,
+  "rp_m": 69484280.79962,
+  "mp_kg": 1.9208481015393602e+27,
+  "mass_source": "archive",
+  "rstar_m": 813273300.0,
+  "mstar_kg": 2.104362e+30,
+  "a_m": 35125580040.36,
+  "t_lock_yr": 4024858739.87616,
+  "mag": 11.4879,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2024223182411-s0082-0000000321790238-0278-s_lc.fits"
+  ],
+  "input_sha256": "85643ad9ae27675aff3c2d42ec917a326b0dbded12f0b0c9300bc3822fe13585",
+  "input_points": 17173,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T18:03:25+00:00",
+  "contributor": "github-actions"
+ }
+}

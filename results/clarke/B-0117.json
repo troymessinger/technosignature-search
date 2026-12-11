@@ -1,0 +1,47 @@
+{
+ "unit": "B-0117",
+ "track": "B",
+ "planet": "K2-13 b",
+ "host": "K2-13",
+ "inputs": {
+  "unit": "B-0117",
+  "pl_name": "K2-13 b",
+  "hostname": "K2-13",
+  "tic_id": "363479723",
+  "ra": 170.1554763,
+  "dec": 2.5027534,
+  "period": 39.91488,
+  "t0": 2456812.525,
+  "t14": 0.26416666666666666,
+  "p": 0.0226,
+  "a_r": 79.69,
+  "b": 0.0,
+  "rp_m": 12041190.0,
+  "mp_kg": 2.5261560000000005e+25,
+  "mass_source": "archive",
+  "rstar_m": 542646000.0,
+  "mstar_kg": 1.5912e+30,
+  "a_m": 31624989865.98,
+  "t_lock_yr": 9475496213.08404,
+  "mag": 12.727,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2021310001228-s0045-0000000363479723-0216-s_lc.fits",
+   "tess2021336043614-s0046-0000000363479723-0217-s_lc.fits",
+   "tess2023315124025-s0072-0000000363479723-0267-s_lc.fits"
+  ],
+  "input_sha256": "3113bfd3ca20f43ade34d22a86416a17fe014196960c9aa43244a76e8d60a3b6",
+  "input_points": 47347,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T16:40:01+00:00",
+  "contributor": "github-actions"
+ }
+}

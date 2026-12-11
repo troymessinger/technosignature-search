@@ -1,0 +1,57 @@
+{
+ "unit": "B-0118",
+ "track": "B",
+ "planet": "TOI-7510 d",
+ "host": "TOI-7510",
+ "inputs": {
+  "unit": "B-0118",
+  "pl_name": "TOI-7510 d",
+  "hostname": "TOI-7510",
+  "tic_id": "118798035",
+  "ra": 273.728188,
+  "dec": -54.4340547,
+  "period": 48.864468,
+  "t0": 2458693.788019,
+  "t14": 0.20727454166666667,
+  "p": 0.0933,
+  "a_r": 55.78,
+  "b": 0.681,
+  "rp_m": 67022920.0,
+  "mp_kg": 1.13468e+27,
+  "mass_source": "archive",
+  "rstar_m": 720049500.0,
+  "mstar_kg": 2.1143069999999998e+30,
+  "a_m": 39972551051.04,
+  "t_lock_yr": 5699748053.76399,
+  "mag": 11.2937,
+  "others": [
+   [
+    22.5687423,
+    2458664.157045,
+    0.2167
+   ],
+   [
+    11.530869,
+    2458656.213656,
+    0.2006
+   ]
+  ]
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2026111101500-s0103-0000000118798035-0305-s_lc.fits",
+   "tess2026137223500-s0104-0000000118798035-0306-s_lc.fits"
+  ],
+  "input_sha256": "16932e922f532a24d8784cf8ddd9ac32cceb19e6f279ada0885bd0fa28cda049",
+  "input_points": 31381,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T17:48:59+00:00",
+  "contributor": "github-actions"
+ }
+}

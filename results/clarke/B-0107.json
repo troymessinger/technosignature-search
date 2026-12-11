@@ -1,0 +1,49 @@
+{
+ "unit": "B-0107",
+ "track": "B",
+ "planet": "BD+20 594 b",
+ "host": "BD+20 594",
+ "inputs": {
+  "unit": "B-0107",
+  "pl_name": "BD+20 594 b",
+  "hostname": "BD+20 594",
+  "tic_id": "26123781",
+  "ra": 53.6511231,
+  "dec": 20.5990205,
+  "period": 41.68547,
+  "t0": 2457151.9014,
+  "t14": 0.2675,
+  "p": 0.0188,
+  "a_r": 55.8,
+  "b": 0.5,
+  "rp_m": 14207330.0,
+  "mp_kg": 3.1054400000000004e+25,
+  "mass_source": "archive",
+  "rstar_m": 756921600.0,
+  "mstar_kg": 1.684683e+30,
+  "a_m": 33300486017.82,
+  "t_lock_yr": 8623230152.600437,
+  "mag": 11.04,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2021232031932-s0042-0000000026123781-0213-s_lc.fits",
+   "tess2021258175143-s0043-0000000026123781-0214-s_lc.fits",
+   "tess2021284114741-s0044-0000000026123781-0215-s_lc.fits",
+   "tess2023263165758-s0070-0000000026123781-0265-s_lc.fits",
+   "tess2023289093419-s0071-0000000026123781-0266-s_lc.fits"
+  ],
+  "input_sha256": "1e8d83b102f0c66031cf7c4ed27b7cc2219f10d9a0f216a2cdbdcf80085781f1",
+  "input_points": 73969,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T17:47:42+00:00",
+  "contributor": "github-actions"
+ }
+}

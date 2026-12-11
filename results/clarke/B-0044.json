@@ -1,0 +1,43 @@
+{
+ "unit": "B-0044",
+ "track": "B",
+ "planet": "TOI-7176 b",
+ "host": "TOI-7176",
+ "inputs": {
+  "unit": "B-0044",
+  "pl_name": "TOI-7176 b",
+  "hostname": "TOI-7176",
+  "tic_id": "44161614",
+  "ra": 345.3498327,
+  "dec": 32.9496906,
+  "period": 47.88,
+  "t0": 2459835.668,
+  "t14": 0.1896,
+  "p": 0.1152,
+  "a_r": 71.6,
+  "b": 0.474,
+  "rp_m": 55130385.180099994,
+  "mp_kg": 1.1995810278298401e+27,
+  "mass_source": "archive",
+  "rstar_m": 478641599.99999994,
+  "mstar_kg": 1.3923e+30,
+  "a_m": 34287831964.44,
+  "t_lock_yr": 9945994340.334385,
+  "mag": 10.4361,
+  "others": []
+ },
+ "status": "no_light_curve",
+ "note": "no Kepler LLC or TESS SPOC 2-min light curve at MAST",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": null,
+  "files": null,
+  "input_sha256": null,
+  "input_points": null,
+  "exposure_days": null,
+  "run_utc": "2026-12-11T16:38:18+00:00",
+  "contributor": "github-actions"
+ }
+}

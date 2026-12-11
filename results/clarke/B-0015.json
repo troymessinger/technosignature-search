@@ -1,0 +1,63 @@
+{
+ "unit": "B-0015",
+ "track": "B",
+ "planet": "LHS 1903 e",
+ "host": "LHS 1903",
+ "inputs": {
+  "unit": "B-0015",
+  "pl_name": "LHS 1903 e",
+  "hostname": "LHS 1903",
+  "tic_id": "318022259",
+  "ra": 107.865826,
+  "dec": 48.3279327,
+  "period": 29.31773,
+  "t0": 2458868.8152,
+  "t14": 0.1575,
+  "p": 0.02947,
+  "a_r": 60.35,
+  "b": 0.12,
+  "rp_m": 11034572.0,
+  "mp_kg": 3.457788e+25,
+  "mass_source": "archive",
+  "rstar_m": 374982300.0,
+  "mstar_kg": 1.070082e+30,
+  "a_m": 22641637730.445004,
+  "t_lock_yr": 5018361986.232205,
+  "mag": 10.3595,
+  "others": [
+   [
+    12.566287,
+    2458844.3901,
+    0.1151
+   ],
+   [
+    6.226185,
+    2458844.3692,
+    0.0828
+   ],
+   [
+    2.1555098,
+    2458844.5771,
+    0.0651
+   ]
+  ]
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2019357164649-s0020-0000000318022259-0165-s_lc.fits",
+   "tess2021364111932-s0047-0000000318022259-0218-s_lc.fits",
+   "tess2022357055054-s0060-0000000318022259-0249-s_lc.fits"
+  ],
+  "input_sha256": "db31c655dab5fef3112ef01f39e5687e59868c242b76cafc849f748e4f513b01",
+  "input_points": 45976,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T16:40:20+00:00",
+  "contributor": "github-actions"
+ }
+}

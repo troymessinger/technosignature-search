@@ -1,0 +1,48 @@
+{
+ "unit": "B-0333",
+ "track": "B",
+ "planet": "NGTS-38 b",
+ "host": "NGTS-38",
+ "inputs": {
+  "unit": "B-0333",
+  "pl_name": "NGTS-38 b",
+  "hostname": "NGTS-38",
+  "tic_id": "65910228",
+  "ra": 108.7147541,
+  "dec": -29.4306223,
+  "period": 180.52797,
+  "t0": 2459209.2282,
+  "t14": 0.6191666666666666,
+  "p": 0.0591,
+  "a_r": 79.68127,
+  "b": 0.8536,
+  "rp_m": 77196821.75994,
+  "mp_kg": 9.05379984630108e+27,
+  "mass_source": "archive",
+  "rstar_m": 1307916000.0,
+  "mstar_kg": 2.90394e+30,
+  "a_m": 104269715877.9,
+  "t_lock_yr": 4970770182642.655,
+  "mag": 9.73414,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2024353092137-s0087-0000000065910228-0284-s_lc.fits",
+   "tess2025014115807-s0088-0000000065910228-0285-s_lc.fits",
+   "tess2026250081459-s0108-0000000065910228-0310-s_lc.fits",
+   "tess2026277215959-s0109-0000000065910228-0311-s_lc.fits"
+  ],
+  "input_sha256": "178fa77c74d4dc3218b62d38ffb68a53e85aee397dfe8e6273c55d64a3a3fe32",
+  "input_points": 60305,
+  "exposure_days": 0.00138888888894445,
+  "run_utc": "2026-12-11T18:36:12+00:00",
+  "contributor": "github-actions"
+ }
+}

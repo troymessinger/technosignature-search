@@ -1,0 +1,45 @@
+{
+ "unit": "B-0302",
+ "track": "B",
+ "planet": "K2-194 b",
+ "host": "K2-194",
+ "inputs": {
+  "unit": "B-0302",
+  "pl_name": "K2-194 b",
+  "hostname": "K2-194",
+  "tic_id": "706595",
+  "ra": 204.6089755,
+  "dec": -8.9271609,
+  "period": 39.721386,
+  "t0": 2457243.00697,
+  "t14": 0.355,
+  "p": 0.026065,
+  "a_r": 30.98886,
+  "b": 0.273,
+  "rp_m": 23205084.253179997,
+  "mp_kg": 7.703880000000001e+25,
+  "mass_source": "archive",
+  "rstar_m": 891271705.5,
+  "mstar_kg": 2.2079610539999996e+30,
+  "a_m": 35294180303.09761,
+  "t_lock_yr": 4051473821.24148,
+  "mag": 12.846,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2025099153000-s0091-0000000000706595-0288-s_lc.fits"
+  ],
+  "input_sha256": "91699c42055df2d946e40b2c6cbafbb771957c81912dce2a99f435342f643c01",
+  "input_points": 11343,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T18:36:00+00:00",
+  "contributor": "github-actions"
+ }
+}

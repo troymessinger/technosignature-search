@@ -1,0 +1,43 @@
+{
+ "unit": "B-0139",
+ "track": "B",
+ "planet": "NGTS-39 b",
+ "host": "NGTS-39",
+ "inputs": {
+  "unit": "B-0139",
+  "pl_name": "NGTS-39 b",
+  "hostname": "NGTS-39",
+  "tic_id": "453147896",
+  "ra": 109.9386973,
+  "dec": 9.9412647,
+  "period": 58.20472,
+  "t0": 2460157.03626,
+  "t14": 0.19329166666666667,
+  "p": 0.09651,
+  "a_r": 57.11,
+  "b": 0.639,
+  "rp_m": 77696708.641,
+  "mp_kg": 2.78447051877404e+27,
+  "mass_source": "archive",
+  "rstar_m": 807012000.0,
+  "mstar_kg": 2.3072399999999998e+30,
+  "a_m": 46031264814.39,
+  "t_lock_yr": 17582630831.22217,
+  "mag": 11.0255,
+  "others": []
+ },
+ "status": "no_light_curve",
+ "note": "no Kepler LLC or TESS SPOC 2-min light curve at MAST",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": null,
+  "files": null,
+  "input_sha256": null,
+  "input_points": null,
+  "exposure_days": null,
+  "run_utc": "2026-12-11T17:50:43+00:00",
+  "contributor": "github-actions"
+ }
+}

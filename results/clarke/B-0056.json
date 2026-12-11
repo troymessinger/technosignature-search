@@ -1,0 +1,45 @@
+{
+ "unit": "B-0056",
+ "track": "B",
+ "planet": "K2-286 b",
+ "host": "K2-286",
+ "inputs": {
+  "unit": "B-0056",
+  "pl_name": "K2-286 b",
+  "hostname": "K2-286",
+  "tic_id": "297373047",
+  "ra": 233.3698192,
+  "dec": -16.7737113,
+  "period": 27.359,
+  "t0": 2458010.417,
+  "t14": 0.125,
+  "p": 0.0315,
+  "a_r": 63.0,
+  "b": 0.35,
+  "rp_m": 13379100.0,
+  "mp_kg": 3.021832e+25,
+  "mass_source": "archive",
+  "rstar_m": 431334000.0,
+  "mstar_kg": 1.27296e+30,
+  "a_m": 26448903539.760002,
+  "t_lock_yr": 4417975797.70504,
+  "mag": 12.201,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2025099153000-s0091-0000000297373047-0288-s_lc.fits"
+  ],
+  "input_sha256": "67d6454499bae717c43cc2b63a919fe33d9e2887a4aca0ae7e83ab7932e53f3e",
+  "input_points": 12480,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T17:49:06+00:00",
+  "contributor": "github-actions"
+ }
+}

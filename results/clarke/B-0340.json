@@ -1,0 +1,45 @@
+{
+ "unit": "B-0340",
+ "track": "B",
+ "planet": "TIC 241249530 b",
+ "host": "TIC 241249530",
+ "inputs": {
+  "unit": "B-0340",
+  "pl_name": "TIC 241249530 b",
+  "hostname": "TIC 241249530",
+  "tic_id": "241249530",
+  "ra": 95.3088995,
+  "dec": 53.2950203,
+  "period": 165.7719,
+  "t0": 2458860.8007,
+  "t14": null,
+  "p": 0.0873,
+  "a_r": 98.66543434847605,
+  "b": 0.581,
+  "rp_m": 84695125.42181,
+  "mp_kg": 9.452394808087921e+27,
+  "mass_source": "archive",
+  "rstar_m": 971892900.0,
+  "mstar_kg": 2.5280189999999996e+30,
+  "a_m": 95892235118.7,
+  "t_lock_yr": 3137066914336.1724,
+  "mag": 11.1328,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2022357055054-s0060-0000000241249530-0249-s_lc.fits"
+  ],
+  "input_sha256": "3d4296e968c69c4c0e761edc0bf4594bd45da7938868932b58e8cb86c1ce3108",
+  "input_points": 12914,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-11T18:41:12+00:00",
+  "contributor": "github-actions"
+ }
+}

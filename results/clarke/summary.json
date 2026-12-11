@@ -1,0 +1,1053 @@
+{
+ "units_total": 852,
+ "units_done": 154,
+ "status": {
+  "ok": 102,
+  "insufficient_data": 49,
+  "no_light_curve": 3
+ },
+ "flagged": [
+  {
+   "unit": "B-0085",
+   "planet": "TOI-2010 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 8.65,
+   "best_limit_km2": 1190000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.94
+  },
+  {
+   "unit": "B-0390",
+   "planet": "TOI-791 c",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 5.29,
+   "best_limit_km2": 3880000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.97
+  }
+ ],
+ "planets": [
+  {
+   "unit": "B-0018",
+   "planet": "HD 95338 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -0.38,
+   "best_limit_km2": 85800000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.84
+  },
+  {
+   "unit": "B-0000",
+   "planet": "LHS 1140 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 1.36,
+   "best_limit_km2": 92900000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.1
+  },
+  {
+   "unit": "B-0075",
+   "planet": "TOI-4633 c",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 1.86,
+   "best_limit_km2": 99900000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -5.07
+  },
+  {
+   "unit": "B-0005",
+   "planet": "HD 136352 d",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 1.27,
+   "best_limit_km2": 105000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.5
+  },
+  {
+   "unit": "B-0001",
+   "planet": "HD 136352 c",
+   "mission": "TESS",
+   "n_transits": 5,
+   "max_snr": 0.18,
+   "best_limit_km2": 135000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.91
+  },
+  {
+   "unit": "B-0010",
+   "planet": "TOI-6981 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.69,
+   "best_limit_km2": 136000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.73
+  },
+  {
+   "unit": "B-0088",
+   "planet": "TOI-1221 b",
+   "mission": "TESS",
+   "n_transits": 12,
+   "max_snr": -0.12,
+   "best_limit_km2": 137000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.93
+  },
+  {
+   "unit": "B-0043",
+   "planet": "TOI-904 c",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.29,
+   "best_limit_km2": 139000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.15
+  },
+  {
+   "unit": "B-0033",
+   "planet": "HD 22946 d",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.01,
+   "best_limit_km2": 149000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.18
+  },
+  {
+   "unit": "B-0035",
+   "planet": "TOI-712 c",
+   "mission": "TESS",
+   "n_transits": 12,
+   "max_snr": 0.38,
+   "best_limit_km2": 154000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.25
+  },
+  {
+   "unit": "B-0017",
+   "planet": "TOI-2322 c",
+   "mission": "TESS",
+   "n_transits": 36,
+   "max_snr": 0.06,
+   "best_limit_km2": 158000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.17
+  },
+  {
+   "unit": "B-0022",
+   "planet": "TOI-2257 b",
+   "mission": "TESS",
+   "n_transits": 6,
+   "max_snr": -0.03,
+   "best_limit_km2": 169000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.05
+  },
+  {
+   "unit": "B-0029",
+   "planet": "TOI-1443 b",
+   "mission": "TESS",
+   "n_transits": 25,
+   "max_snr": 0.38,
+   "best_limit_km2": 174000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.1
+  },
+  {
+   "unit": "B-0025",
+   "planet": "TOI-286 c",
+   "mission": "TESS",
+   "n_transits": 22,
+   "max_snr": 0.21,
+   "best_limit_km2": 208000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.07
+  },
+  {
+   "unit": "B-0014",
+   "planet": "TOI-2094 b",
+   "mission": "TESS",
+   "n_transits": 44,
+   "max_snr": 0.41,
+   "best_limit_km2": 209000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.99
+  },
+  {
+   "unit": "B-0084",
+   "planet": "TOI-786 c",
+   "mission": "TESS",
+   "n_transits": 22,
+   "max_snr": 0.56,
+   "best_limit_km2": 211000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.01
+  },
+  {
+   "unit": "B-0037",
+   "planet": "HIP 9618 c",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.17,
+   "best_limit_km2": 213000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.08
+  },
+  {
+   "unit": "B-0050",
+   "planet": "TOI-561 e",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.03,
+   "best_limit_km2": 223000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.14
+  },
+  {
+   "unit": "B-0007",
+   "planet": "TOI-2285 b",
+   "mission": "TESS",
+   "n_transits": 16,
+   "max_snr": -0.0,
+   "best_limit_km2": 227000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.97
+  },
+  {
+   "unit": "B-0020",
+   "planet": "TOI-4310 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.31,
+   "best_limit_km2": 241000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.87
+  },
+  {
+   "unit": "B-0009",
+   "planet": "HD 23472 c",
+   "mission": "TESS",
+   "n_transits": 11,
+   "max_snr": 0.61,
+   "best_limit_km2": 255000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.89
+  },
+  {
+   "unit": "B-0038",
+   "planet": "TOI-713 c",
+   "mission": "TESS",
+   "n_transits": 23,
+   "max_snr": 0.61,
+   "best_limit_km2": 257000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.43
+  },
+  {
+   "unit": "B-0034",
+   "planet": "HD 35843 c",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.75,
+   "best_limit_km2": 264000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.96
+  },
+  {
+   "unit": "B-0059",
+   "planet": "TOI-1751 b",
+   "mission": "TESS",
+   "n_transits": 24,
+   "max_snr": -0.0,
+   "best_limit_km2": 282000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.06
+  },
+  {
+   "unit": "B-0101",
+   "planet": "TOI-4409 b",
+   "mission": "TESS",
+   "n_transits": 6,
+   "max_snr": 0.43,
+   "best_limit_km2": 324000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.03
+  },
+  {
+   "unit": "B-0069",
+   "planet": "TOI-707 b",
+   "mission": "TESS",
+   "n_transits": 15,
+   "max_snr": 0.79,
+   "best_limit_km2": 328000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.08
+  },
+  {
+   "unit": "B-0048",
+   "planet": "K2-77 b",
+   "mission": "TESS",
+   "n_transits": 17,
+   "max_snr": 0.41,
+   "best_limit_km2": 337000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.96
+  },
+  {
+   "unit": "B-0028",
+   "planet": "TOI-5696 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.55,
+   "best_limit_km2": 349000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.16
+  },
+  {
+   "unit": "B-0024",
+   "planet": "HD 191939 d",
+   "mission": "TESS",
+   "n_transits": 16,
+   "max_snr": 1.42,
+   "best_limit_km2": 353000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.96
+  },
+  {
+   "unit": "B-0086",
+   "planet": "K2-323 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -0.01,
+   "best_limit_km2": 355000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.0
+  },
+  {
+   "unit": "B-0019",
+   "planet": "HD 191939 c",
+   "mission": "TESS",
+   "n_transits": 22,
+   "max_snr": 1.7,
+   "best_limit_km2": 359000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.91
+  },
+  {
+   "unit": "B-0045",
+   "planet": "TOI-712 d",
+   "mission": "TESS",
+   "n_transits": 7,
+   "max_snr": 0.01,
+   "best_limit_km2": 393000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -1.94
+  },
+  {
+   "unit": "B-0004",
+   "planet": "HD 110067 e",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.19,
+   "best_limit_km2": 397000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.37
+  },
+  {
+   "unit": "B-0073",
+   "planet": "TOI-5678 b",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": -0.18,
+   "best_limit_km2": 407000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.9
+  },
+  {
+   "unit": "B-0109",
+   "planet": "TOI-2589 b",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.81,
+   "best_limit_km2": 460000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.97
+  },
+  {
+   "unit": "B-0031",
+   "planet": "TOI-561 d",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 1.57,
+   "best_limit_km2": 476000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.2
+  },
+  {
+   "unit": "B-0052",
+   "planet": "TOI-2093 c",
+   "mission": "TESS",
+   "n_transits": 14,
+   "max_snr": 0.93,
+   "best_limit_km2": 486000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.98
+  },
+  {
+   "unit": "B-0076",
+   "planet": "TOI-1670 c",
+   "mission": "TESS",
+   "n_transits": 16,
+   "max_snr": -0.02,
+   "best_limit_km2": 497000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.96
+  },
+  {
+   "unit": "B-0016",
+   "planet": "TOI-1824 b",
+   "mission": "TESS",
+   "n_transits": 7,
+   "max_snr": -0.0,
+   "best_limit_km2": 515000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.99
+  },
+  {
+   "unit": "B-0104",
+   "planet": "TOI-2088 b",
+   "mission": "TESS",
+   "n_transits": 8,
+   "max_snr": 0.67,
+   "best_limit_km2": 516000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.02
+  },
+  {
+   "unit": "B-0062",
+   "planet": "TOI-201 b",
+   "mission": "TESS",
+   "n_transits": 18,
+   "max_snr": 0.69,
+   "best_limit_km2": 533000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.18
+  },
+  {
+   "unit": "B-0074",
+   "planet": "TOI-2447 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 2.34,
+   "best_limit_km2": 538000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.83
+  },
+  {
+   "unit": "B-0124",
+   "planet": "TOI-1859 b",
+   "mission": "TESS",
+   "n_transits": 14,
+   "max_snr": -0.86,
+   "best_limit_km2": 548000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.1
+  },
+  {
+   "unit": "B-0032",
+   "planet": "K2-18 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.91,
+   "best_limit_km2": 558000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -8.58
+  },
+  {
+   "unit": "B-0281",
+   "planet": "TOI-791 b",
+   "mission": "TESS",
+   "n_transits": 5,
+   "max_snr": -0.4,
+   "best_limit_km2": 667000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.11
+  },
+  {
+   "unit": "B-0030",
+   "planet": "HD 21520 b",
+   "mission": "TESS",
+   "n_transits": 6,
+   "max_snr": 0.15,
+   "best_limit_km2": 697000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.09
+  },
+  {
+   "unit": "B-0129",
+   "planet": "TOI-2537 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.69,
+   "best_limit_km2": 721000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.08
+  },
+  {
+   "unit": "B-0058",
+   "planet": "TOI-1752 c",
+   "mission": "TESS",
+   "n_transits": 26,
+   "max_snr": 1.04,
+   "best_limit_km2": 740000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.82
+  },
+  {
+   "unit": "B-0053",
+   "planet": "TOI-1898 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 1.9,
+   "best_limit_km2": 750000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.67
+  },
+  {
+   "unit": "B-0119",
+   "planet": "TOI-1439 b",
+   "mission": "TESS",
+   "n_transits": 30,
+   "max_snr": 0.28,
+   "best_limit_km2": 768000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.0
+  },
+  {
+   "unit": "B-0077",
+   "planet": "NGTS-11 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.4,
+   "best_limit_km2": 773000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.85
+  },
+  {
+   "unit": "B-0054",
+   "planet": "K2-346 b",
+   "mission": "TESS",
+   "n_transits": 5,
+   "max_snr": -0.0,
+   "best_limit_km2": 798000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.34
+  },
+  {
+   "unit": "B-0027",
+   "planet": "TOI-815 c",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.63,
+   "best_limit_km2": 804000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -6.0
+  },
+  {
+   "unit": "B-0040",
+   "planet": "TOI-1823 b",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": -0.09,
+   "best_limit_km2": 805000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.03
+  },
+  {
+   "unit": "B-0061",
+   "planet": "TOI-1422 c",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 1.18,
+   "best_limit_km2": 809000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.99
+  },
+  {
+   "unit": "B-0065",
+   "planet": "K2-241 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.12,
+   "best_limit_km2": 837000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.86
+  },
+  {
+   "unit": "B-0039",
+   "planet": "TOI-1136 g",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.31,
+   "best_limit_km2": 922000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.11
+  },
+  {
+   "unit": "B-0090",
+   "planet": "HD 56414 b",
+   "mission": "TESS",
+   "n_transits": 31,
+   "max_snr": -0.01,
+   "best_limit_km2": 928000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.9
+  },
+  {
+   "unit": "B-0046",
+   "planet": "K2-416 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.01,
+   "best_limit_km2": 976000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.39
+  },
+  {
+   "unit": "B-0064",
+   "planet": "TOI-216.01",
+   "mission": "TESS",
+   "n_transits": 23,
+   "max_snr": 0.03,
+   "best_limit_km2": 986000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.95
+  },
+  {
+   "unit": "B-0112",
+   "planet": "K2-123 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.03,
+   "best_limit_km2": 991000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.83
+  },
+  {
+   "unit": "B-0128",
+   "planet": "TOI-6457 b",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 1.44,
+   "best_limit_km2": 1000000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.03
+  },
+  {
+   "unit": "B-0150",
+   "planet": "TOI-4504 d",
+   "mission": "TESS",
+   "n_transits": 19,
+   "max_snr": 0.01,
+   "best_limit_km2": 1060000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.84
+  },
+  {
+   "unit": "B-0181",
+   "planet": "TOI-5542 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -2.06,
+   "best_limit_km2": 1070000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.94
+  },
+  {
+   "unit": "B-0097",
+   "planet": "TOI-2338 b",
+   "mission": "TESS",
+   "n_transits": 6,
+   "max_snr": 0.92,
+   "best_limit_km2": 1090000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.0
+  },
+  {
+   "unit": "B-0210",
+   "planet": "TOI-3457 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 1.38,
+   "best_limit_km2": 1100000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.06
+  },
+  {
+   "unit": "B-0247",
+   "planet": "TOI-2529 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 1.3,
+   "best_limit_km2": 1110000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.08
+  },
+  {
+   "unit": "B-0085",
+   "planet": "TOI-2010 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 8.65,
+   "best_limit_km2": 1190000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.94
+  },
+  {
+   "unit": "B-0196",
+   "planet": "TOI-6695 b",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": 0.12,
+   "best_limit_km2": 1200000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.08
+  },
+  {
+   "unit": "B-0179",
+   "planet": "TOI-2180 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -0.43,
+   "best_limit_km2": 1240000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.15
+  },
+  {
+   "unit": "B-0060",
+   "planet": "HIP 41378 c",
+   "mission": "TESS",
+   "n_transits": 7,
+   "max_snr": 0.01,
+   "best_limit_km2": 1260000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.08
+  },
+  {
+   "unit": "B-0159",
+   "planet": "K2-185 c",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.07,
+   "best_limit_km2": 1380000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.05
+  },
+  {
+   "unit": "B-0143",
+   "planet": "K2-186 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -0.0,
+   "best_limit_km2": 1450000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.35
+  },
+  {
+   "unit": "B-0121",
+   "planet": "TOI-4600 b",
+   "mission": "TESS",
+   "n_transits": 9,
+   "max_snr": -0.15,
+   "best_limit_km2": 1710000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.0
+  },
+  {
+   "unit": "B-0096",
+   "planet": "HD 28109 d",
+   "mission": "TESS",
+   "n_transits": 8,
+   "max_snr": 0.13,
+   "best_limit_km2": 1800000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.28
+  },
+  {
+   "unit": "B-0023",
+   "planet": "K2-288 B b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.0,
+   "best_limit_km2": 1820000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.31
+  },
+  {
+   "unit": "B-0057",
+   "planet": "TOI-1230.01",
+   "mission": "TESS",
+   "n_transits": 10,
+   "max_snr": 0.18,
+   "best_limit_km2": 1880000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.94
+  },
+  {
+   "unit": "B-0251",
+   "planet": "TOI-813 b",
+   "mission": "TESS",
+   "n_transits": 13,
+   "max_snr": 0.63,
+   "best_limit_km2": 2110000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.98
+  },
+  {
+   "unit": "B-0072",
+   "planet": "TOI-1246 e",
+   "mission": "TESS",
+   "n_transits": 21,
+   "max_snr": 1.62,
+   "best_limit_km2": 2190000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -2.92
+  },
+  {
+   "unit": "B-0169",
+   "planet": "TOI-2525 c",
+   "mission": "TESS",
+   "n_transits": 9,
+   "max_snr": 0.26,
+   "best_limit_km2": 2520000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -3.14
+  },
+  {
+   "unit": "B-0106",
+   "planet": "TOI-4507 b",
+   "mission": "TESS",
+   "n_transits": 9,
+   "max_snr": 0.29,
+   "best_limit_km2": 2560000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.01
+  },
+  {
+   "unit": "B-0318",
+   "planet": "TOI-4562 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.25,
+   "best_limit_km2": 2680000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.36
+  },
+  {
+   "unit": "B-0080",
+   "planet": "K2-58 d",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.05,
+   "best_limit_km2": 3170000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.01
+  },
+  {
+   "unit": "B-0021",
+   "planet": "HD 108236 f",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": -0.01,
+   "best_limit_km2": 3340000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.04
+  },
+  {
+   "unit": "B-0172",
+   "planet": "K2-118 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": 0.03,
+   "best_limit_km2": 3620000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.89
+  },
+  {
+   "unit": "B-0390",
+   "planet": "TOI-791 c",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 5.29,
+   "best_limit_km2": 3880000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.97
+  },
+  {
+   "unit": "B-0152",
+   "planet": "K2-47 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.04,
+   "best_limit_km2": 4360000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.27
+  },
+  {
+   "unit": "B-0147",
+   "planet": "TIC 279401253 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.74,
+   "best_limit_km2": 4450000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.92
+  },
+  {
+   "unit": "B-0087",
+   "planet": "HD 148797 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 1.98,
+   "best_limit_km2": 4650000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.81
+  },
+  {
+   "unit": "B-0141",
+   "planet": "K2-205 b",
+   "mission": "TESS",
+   "n_transits": 3,
+   "max_snr": -0.0,
+   "best_limit_km2": 4790000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.1
+  },
+  {
+   "unit": "B-0135",
+   "planet": "K2-268 f",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": -0.0,
+   "best_limit_km2": 4890000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.01
+  },
+  {
+   "unit": "B-0041",
+   "planet": "TOI-4641 b",
+   "mission": "TESS",
+   "n_transits": 8,
+   "max_snr": 0.07,
+   "best_limit_km2": 4920000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.01
+  },
+  {
+   "unit": "B-0051",
+   "planet": "K2-285 e",
+   "mission": "TESS",
+   "n_transits": 4,
+   "max_snr": -0.0,
+   "best_limit_km2": 5700000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.59
+  },
+  {
+   "unit": "B-0264",
+   "planet": "TOI-5110 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 1.1,
+   "best_limit_km2": 6380000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.1
+  },
+  {
+   "unit": "B-0094",
+   "planet": "K2-80 d",
+   "mission": "TESS",
+   "n_transits": 7,
+   "max_snr": -0.01,
+   "best_limit_km2": 6530000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.59
+  },
+  {
+   "unit": "B-0205",
+   "planet": "TOI-4504 c",
+   "mission": "TESS",
+   "n_transits": 9,
+   "max_snr": -0.1,
+   "best_limit_km2": 7160000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.73
+  },
+  {
+   "unit": "B-0157",
+   "planet": "K2-84 c",
+   "mission": "TESS",
+   "n_transits": 5,
+   "max_snr": -0.0,
+   "best_limit_km2": 7650000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 0.98
+  },
+  {
+   "unit": "B-0127",
+   "planet": "K2-243 c",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.0,
+   "best_limit_km2": 9810000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": -0.01
+  },
+  {
+   "unit": "B-0067",
+   "planet": "TOI-199 b",
+   "mission": "TESS",
+   "n_transits": 8,
+   "max_snr": 4.83,
+   "best_limit_km2": 11600000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.2
+  },
+  {
+   "unit": "B-0379",
+   "planet": "K2-340 b",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": 0.14,
+   "best_limit_km2": 12600000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.15
+  },
+  {
+   "unit": "B-0049",
+   "planet": "K2-133 e",
+   "mission": "TESS",
+   "n_transits": 2,
+   "max_snr": -0.04,
+   "best_limit_km2": 13300000000.0,
+   "limits_reliable": false,
+   "injection_recovered_fraction": 0.02
+  },
+  {
+   "unit": "B-0260",
+   "planet": "TOI-1338 b",
+   "mission": "TESS",
+   "n_transits": 8,
+   "max_snr": 0.1,
+   "best_limit_km2": 13300000000.0,
+   "limits_reliable": true,
+   "injection_recovered_fraction": 1.0
+  }
+ ]
+}

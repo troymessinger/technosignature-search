@@ -1,0 +1,48 @@
+{
+ "unit": "B-0195",
+ "track": "B",
+ "planet": "TIC 52059926 b",
+ "host": "TIC 52059926",
+ "inputs": {
+  "unit": "B-0195",
+  "pl_name": "TIC 52059926 b",
+  "hostname": "TIC 52059926",
+  "tic_id": "52059926",
+  "ra": 16.7726869,
+  "dec": -68.3681031,
+  "period": 175.532,
+  "t0": 2458350.1844,
+  "t14": 0.20291666666666666,
+  "p": 0.1376,
+  "a_r": 166.4,
+  "b": 0.46,
+  "rp_m": 68233410.0,
+  "mp_kg": 3.2129360000000003e+28,
+  "mass_source": "archive",
+  "rstar_m": 500904000.0,
+  "mstar_kg": 1.45197e+30,
+  "a_m": 82727622497.1,
+  "t_lock_yr": 25486841283820.184,
+  "mag": 12.7296,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2023209231226-s0068-0000000052059926-0262-s_lc.fits",
+   "tess2023237165326-s0069-0000000052059926-0264-s_lc.fits",
+   "tess2025206162959-s0095-0000000052059926-0292-s_lc.fits",
+   "tess2025232030459-s0096-0000000052059926-0293-s_lc.fits"
+  ],
+  "input_sha256": "4009b8a24a640b51610a8926c47ee5f1ce43246a02136db878071782b72d069a",
+  "input_points": 59920,
+  "exposure_days": 0.0013888888888888944,
+  "run_utc": "2026-12-11T17:56:48+00:00",
+  "contributor": "github-actions"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "unit": "B-0274",
+ "track": "B",
+ "planet": "CoRoT-9 b",
+ "host": "CoRoT-9",
+ "inputs": {
+  "unit": "B-0274",
+  "pl_name": "CoRoT-9 b",
+  "hostname": "CoRoT-9",
+  "tic_id": "130162252",
+  "ra": 280.7866461,
+  "dec": 6.2040783,
+  "period": 95.272656,
+  "t0": 2455365.52723,
+  "t14": 0.34450000000000003,
+  "p": 0.11402,
+  "a_r": 89.9,
+  "b": 0.16,
+  "rp_m": 76125766.574,
+  "mp_kg": 1.5943878384e+27,
+  "mass_source": "archive",
+  "rstar_m": 667872000.0,
+  "mstar_kg": 1.90944e+30,
+  "a_m": 60153303808.47,
+  "t_lock_yr": 77832505070.3751,
+  "mag": 12.9497,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2024170053053-s0080-0000000130162252-0275-s_lc.fits"
+  ],
+  "input_sha256": "fb47aab27f6b7b6c93651a7df1579c6eb16735eefb89a034b563c933ac862346",
+  "input_points": 11954,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T18:41:47+00:00",
+  "contributor": "github-actions"
+ }
+}

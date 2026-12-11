@@ -1,0 +1,51 @@
+{
+ "unit": "B-0285",
+ "track": "B",
+ "planet": "TOI-6692 b",
+ "host": "TOI-6692",
+ "inputs": {
+  "unit": "B-0285",
+  "pl_name": "TOI-6692 b",
+  "hostname": "TOI-6692",
+  "tic_id": "324609409",
+  "ra": 312.6940436,
+  "dec": -81.2723982,
+  "period": 131.125,
+  "t0": 2459378.4174,
+  "t14": 0.4608333333333334,
+  "p": 0.07722708968520914,
+  "a_r": 79.5,
+  "b": 0.618,
+  "rp_m": 74411737.51719,
+  "mp_kg": 1.17680417289448e+27,
+  "mass_source": "archive",
+  "rstar_m": 963544500.0,
+  "mstar_kg": 2.0824829999999998e+30,
+  "a_m": 76594109798.40001,
+  "t_lock_yr": 220397348662.86597,
+  "mag": 11.1163,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "mission": "TESS",
+  "files": [
+   "tess2021146024351-s0039-0000000324609409-0210-s_lc.fits",
+   "tess2023153011303-s0066-0000000324609409-0260-s_lc.fits",
+   "tess2023181235917-s0067-0000000324609409-0261-s_lc.fits",
+   "tess2025154050500-s0093-0000000324609409-0290-s_lc.fits",
+   "tess2025180145000-s0094-0000000324609409-0291-s_lc.fits",
+   "tess2026060005000-s0101-0000000324609409-0303-s_lc.fits",
+   "tess2026086090000-s0102-0000000324609409-0304-s_lc.fits"
+  ],
+  "input_sha256": "5c33cdaed28a990d0abbc861c516a99c7d1e6fed4d9d8bb6bb7ba0a63ad99e7a",
+  "input_points": 110794,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-11T18:18:38+00:00",
+  "contributor": "github-actions"
+ }
+}
