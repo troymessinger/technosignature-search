@@ -30,7 +30,8 @@ young star, nothing odd). A maintainer records the verdict in `results/vetting.j
 ## 3. Improve the method
 
 Issues and pull requests to `pipeline/` are welcome; run `python -m pytest -q` first. Track B
-(Clarke-belt transits) is not started yet.
+(Clarke-belt transits) is described in [docs/clarke.md](docs/clarke.md); its units are `B-xxxx`
+(`python -m pipeline.track_b.run --next 1`).
 
 Please be careful in public: nothing here is a detection, and candidates are almost always ordinary
 astrophysics.
