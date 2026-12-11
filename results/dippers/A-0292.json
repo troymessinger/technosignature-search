@@ -1,0 +1,49 @@
+{
+ "unit_id": "A-0292",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1410,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 2,
+ "n_dippers_unclassified": 0,
+ "dippers": [
+  {
+   "source_id_dr4": 2636600953235145856,
+   "ra": 345.097755,
+   "dec": -3.819584,
+   "dist_pc": 188.1,
+   "G": 13.881,
+   "bp_rp": 2.035,
+   "n_epochs": 57,
+   "skew": 1.979,
+   "trimmed_range_mag": 0.2529,
+   "scatter_over_err": 35.48,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 2634853210783256064,
+   "ra": 346.614819,
+   "dec": -5.925858,
+   "dist_pc": 123.0,
+   "G": 15.702,
+   "bp_rp": 2.45,
+   "n_epochs": 81,
+   "skew": 1.218,
+   "trimmed_range_mag": 0.1802,
+   "scatter_over_err": 17.01,
+   "flags": [
+    "gaia_eclipsing_binary",
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T03:14:30+00:00"
+}

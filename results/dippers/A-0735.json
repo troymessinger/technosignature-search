@@ -1,0 +1,104 @@
+{
+ "unit_id": "A-0735",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1449,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 2,
+ "dippers": [
+  {
+   "source_id_dr4": 6627323795462848768,
+   "ra": 338.282773,
+   "dec": -22.779768,
+   "dist_pc": 119.3,
+   "G": 16.236,
+   "bp_rp": 2.643,
+   "n_epochs": 71,
+   "skew": 1.97,
+   "trimmed_range_mag": 0.0545,
+   "scatter_over_err": 3.73,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 6621275622516590208,
+   "ra": 338.16384,
+   "dec": -26.709828,
+   "dist_pc": 178.2,
+   "G": 16.188,
+   "bp_rp": 2.459,
+   "n_epochs": 58,
+   "skew": 1.894,
+   "trimmed_range_mag": 0.144,
+   "scatter_over_err": 11.44,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 6625174383373947264,
+   "ra": 333.5956,
+   "dec": -25.891509,
+   "dist_pc": 289.3,
+   "G": 13.337,
+   "bp_rp": 1.334,
+   "n_epochs": 53,
+   "skew": 1.817,
+   "trimmed_range_mag": 0.6478,
+   "scatter_over_err": 114.08,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 6626048087096391296,
+   "ra": 333.208733,
+   "dec": -24.925095,
+   "dist_pc": 241.6,
+   "G": 16.442,
+   "bp_rp": 2.354,
+   "n_epochs": 33,
+   "skew": 1.611,
+   "trimmed_range_mag": 0.1083,
+   "scatter_over_err": 3.42,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6623511028439607680,
+   "ra": 340.847141,
+   "dec": -24.4155,
+   "dist_pc": 36.8,
+   "G": 13.425,
+   "bp_rp": 3.089,
+   "n_epochs": 63,
+   "skew": 1.37,
+   "trimmed_range_mag": 0.0594,
+   "scatter_over_err": 8.87,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6626081175524391936,
+   "ra": 333.829302,
+   "dec": -24.991063,
+   "dist_pc": 180.4,
+   "G": 8.712,
+   "bp_rp": 0.549,
+   "n_epochs": 46,
+   "skew": 1.072,
+   "trimmed_range_mag": 0.1973,
+   "scatter_over_err": 29.51,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T04:31:27+00:00"
+}

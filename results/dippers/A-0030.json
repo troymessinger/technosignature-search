@@ -1,0 +1,202 @@
+{
+ "unit_id": "A-0030",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1874,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 13,
+ "n_dippers_unclassified": 6,
+ "dippers": [
+  {
+   "source_id_dr4": 276482236148693376,
+   "ra": 63.652447,
+   "dec": 54.90612,
+   "dist_pc": 175.6,
+   "G": 16.143,
+   "bp_rp": 2.673,
+   "n_epochs": 119,
+   "skew": 4.617,
+   "trimmed_range_mag": 0.055,
+   "scatter_over_err": 13.73,
+   "flags": [
+    "gaia_eclipsing_binary",
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 277808556406389248,
+   "ra": 72.994156,
+   "dec": 57.905616,
+   "dist_pc": 259.6,
+   "G": 16.932,
+   "bp_rp": 2.772,
+   "n_epochs": 73,
+   "skew": 4.269,
+   "trimmed_range_mag": 0.0519,
+   "scatter_over_err": 5.94,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 273116562335688448,
+   "ra": 72.319894,
+   "dec": 53.586502,
+   "dist_pc": 293.8,
+   "G": 13.354,
+   "bp_rp": 1.343,
+   "n_epochs": 77,
+   "skew": 3.977,
+   "trimmed_range_mag": 0.151,
+   "scatter_over_err": 26.58,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 271552300889450752,
+   "ra": 65.429318,
+   "dec": 51.549793,
+   "dist_pc": 248.1,
+   "G": 14.016,
+   "bp_rp": 1.824,
+   "n_epochs": 36,
+   "skew": 1.761,
+   "trimmed_range_mag": 0.2467,
+   "scatter_over_err": 32.6,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 275907122849739520,
+   "ra": 61.986048,
+   "dec": 53.598921,
+   "dist_pc": 150.6,
+   "G": 16.367,
+   "bp_rp": 2.638,
+   "n_epochs": 92,
+   "skew": 1.404,
+   "trimmed_range_mag": 0.0603,
+   "scatter_over_err": 3.61,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 276429734467760896,
+   "ra": 63.779594,
+   "dec": 54.741999,
+   "dist_pc": 186.9,
+   "G": 16.456,
+   "bp_rp": 2.887,
+   "n_epochs": 119,
+   "skew": 1.376,
+   "trimmed_range_mag": 0.0671,
+   "scatter_over_err": 4.67,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 273617630401518464,
+   "ra": 68.305931,
+   "dec": 53.225531,
+   "dist_pc": 205.8,
+   "G": 16.593,
+   "bp_rp": 2.42,
+   "n_epochs": 60,
+   "skew": 1.352,
+   "trimmed_range_mag": 0.2391,
+   "scatter_over_err": 4.45,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 271780724429515520,
+   "ra": 64.46353,
+   "dec": 51.726437,
+   "dist_pc": 139.8,
+   "G": 14.134,
+   "bp_rp": 2.386,
+   "n_epochs": 76,
+   "skew": 1.317,
+   "trimmed_range_mag": 0.445,
+   "scatter_over_err": 68.34,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 273630618380915200,
+   "ra": 69.180206,
+   "dec": 53.322326,
+   "dist_pc": 264.1,
+   "G": 15.122,
+   "bp_rp": 2.248,
+   "n_epochs": 80,
+   "skew": 1.314,
+   "trimmed_range_mag": 0.0624,
+   "scatter_over_err": 8.53,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 274212363112990848,
+   "ra": 72.244004,
+   "dec": 55.110205,
+   "dist_pc": 195.1,
+   "G": 16.91,
+   "bp_rp": 2.794,
+   "n_epochs": 52,
+   "skew": 1.157,
+   "trimmed_range_mag": 0.1558,
+   "scatter_over_err": 4.23,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 276389636654464256,
+   "ra": 62.804859,
+   "dec": 55.613448,
+   "dist_pc": 271.4,
+   "G": 14.315,
+   "bp_rp": 1.697,
+   "n_epochs": 109,
+   "skew": 1.085,
+   "trimmed_range_mag": 0.1038,
+   "scatter_over_err": 14.4,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 279080034229921536,
+   "ra": 69.934703,
+   "dec": 59.534076,
+   "dist_pc": 170.2,
+   "G": 14.27,
+   "bp_rp": 1.842,
+   "n_epochs": 73,
+   "skew": 1.062,
+   "trimmed_range_mag": 0.0533,
+   "scatter_over_err": 8.22,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 273885670719408128,
+   "ra": 68.361323,
+   "dec": 53.873466,
+   "dist_pc": 87.6,
+   "G": 16.285,
+   "bp_rp": 3.049,
+   "n_epochs": 70,
+   "skew": 1.003,
+   "trimmed_range_mag": 0.0642,
+   "scatter_over_err": 4.51,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T02:36:00+00:00"
+}

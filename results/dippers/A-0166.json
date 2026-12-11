@@ -1,0 +1,102 @@
+{
+ "unit_id": "A-0166",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1577,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 1499927138109837056,
+   "ra": 205.824387,
+   "dec": 40.374462,
+   "dist_pc": 169.8,
+   "G": 11.005,
+   "bp_rp": 0.783,
+   "n_epochs": 125,
+   "skew": 6.093,
+   "trimmed_range_mag": 0.0535,
+   "scatter_over_err": 7.59,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1503770755884281344,
+   "ra": 206.304808,
+   "dec": 46.311114,
+   "dist_pc": 86.6,
+   "G": 13.293,
+   "bp_rp": 2.34,
+   "n_epochs": 114,
+   "skew": 4.039,
+   "trimmed_range_mag": 0.4063,
+   "scatter_over_err": 64.34,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 1495950101474742272,
+   "ra": 210.814275,
+   "dec": 38.781076,
+   "dist_pc": 249.5,
+   "G": 15.027,
+   "bp_rp": 2.092,
+   "n_epochs": 111,
+   "skew": 3.957,
+   "trimmed_range_mag": 0.0536,
+   "scatter_over_err": 4.21,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1499350684780991616,
+   "ra": 210.992309,
+   "dec": 43.224345,
+   "dist_pc": 162.6,
+   "G": 14.474,
+   "bp_rp": 2.407,
+   "n_epochs": 120,
+   "skew": 2.379,
+   "trimmed_range_mag": 0.3583,
+   "scatter_over_err": 55.83,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 1499973867355558528,
+   "ra": 206.09387,
+   "dec": 40.759203,
+   "dist_pc": 223.9,
+   "G": 15.401,
+   "bp_rp": 2.341,
+   "n_epochs": 144,
+   "skew": 1.505,
+   "trimmed_range_mag": 0.0827,
+   "scatter_over_err": 10.89,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1500861173239153664,
+   "ra": 204.208592,
+   "dec": 40.715873,
+   "dist_pc": 135.0,
+   "G": 16.407,
+   "bp_rp": 3.091,
+   "n_epochs": 143,
+   "skew": 1.361,
+   "trimmed_range_mag": 0.0697,
+   "scatter_over_err": 3.83,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T02:53:48+00:00"
+}

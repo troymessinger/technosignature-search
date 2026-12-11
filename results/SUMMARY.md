@@ -38,3 +38,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 
 176 stars sit 0.75–3 mag below the main sequence at > 4 sigma (subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). See results/catalogue/underluminous.csv.
 
+## Irregular dimming (Gaia DR4)
+
+Sky units searched: 767 / 768. Nearby stars with dip-like light-curve statistics: 8164, of which 4577 are not already classified by Gaia (eclipsing binary, rotation, RR Lyrae, microlensing, AGN). See results/catalogue/dippers.csv.
+

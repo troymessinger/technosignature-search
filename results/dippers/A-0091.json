@@ -1,0 +1,105 @@
+{
+ "unit_id": "A-0091",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1558,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 2,
+ "dippers": [
+  {
+   "source_id_dr4": 824595139142216192,
+   "ra": 144.558727,
+   "dec": 46.991013,
+   "dist_pc": 64.6,
+   "G": 16.514,
+   "bp_rp": 3.537,
+   "n_epochs": 99,
+   "skew": 7.429,
+   "trimmed_range_mag": 0.0553,
+   "scatter_over_err": 9.56,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 827111612020422528,
+   "ra": 150.428193,
+   "dec": 51.092645,
+   "dist_pc": 83.7,
+   "G": 14.101,
+   "bp_rp": 2.827,
+   "n_epochs": 98,
+   "skew": 6.128,
+   "trimmed_range_mag": 0.0719,
+   "scatter_over_err": 37.59,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 821443217263415040,
+   "ra": 146.928989,
+   "dec": 45.924737,
+   "dist_pc": 278.2,
+   "G": 11.065,
+   "bp_rp": 0.698,
+   "n_epochs": 117,
+   "skew": 5.72,
+   "trimmed_range_mag": 0.0696,
+   "scatter_over_err": 27.22,
+   "flags": [
+    "gaia_eclipsing_binary",
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 821385218025095936,
+   "ra": 147.447974,
+   "dec": 45.603416,
+   "dist_pc": 289.1,
+   "G": 16.816,
+   "bp_rp": 2.4,
+   "n_epochs": 115,
+   "skew": 3.579,
+   "trimmed_range_mag": 0.081,
+   "scatter_over_err": 3.63,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 826297453723925760,
+   "ra": 145.105553,
+   "dec": 50.185389,
+   "dist_pc": 220.1,
+   "G": 15.991,
+   "bp_rp": 2.309,
+   "n_epochs": 49,
+   "skew": 3.459,
+   "trimmed_range_mag": 0.0705,
+   "scatter_over_err": 3.52,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 825940185460987520,
+   "ra": 144.121594,
+   "dec": 48.879193,
+   "dist_pc": 258.5,
+   "G": 11.04,
+   "bp_rp": 0.892,
+   "n_epochs": 79,
+   "skew": 1.132,
+   "trimmed_range_mag": 0.6375,
+   "scatter_over_err": 115.35,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T02:45:03+00:00"
+}

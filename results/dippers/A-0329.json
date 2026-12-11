@@ -1,0 +1,206 @@
+{
+ "unit_id": "A-0329",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 2146,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 13,
+ "n_dippers_unclassified": 4,
+ "dippers": [
+  {
+   "source_id_dr4": 2969793722805636736,
+   "ra": 81.85821,
+   "dec": -18.178332,
+   "dist_pc": 209.2,
+   "G": 15.226,
+   "bp_rp": 2.478,
+   "n_epochs": 80,
+   "skew": 4.421,
+   "trimmed_range_mag": 0.0978,
+   "scatter_over_err": 11.27,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 2969366322020474496,
+   "ra": 79.304112,
+   "dec": -19.374728,
+   "dist_pc": 289.7,
+   "G": 16.84,
+   "bp_rp": 2.314,
+   "n_epochs": 114,
+   "skew": 4.105,
+   "trimmed_range_mag": 0.1413,
+   "scatter_over_err": 4.29,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 2971766457120866176,
+   "ra": 82.330622,
+   "dec": -16.288437,
+   "dist_pc": 169.0,
+   "G": 11.28,
+   "bp_rp": 1.124,
+   "n_epochs": 120,
+   "skew": 2.711,
+   "trimmed_range_mag": 0.4216,
+   "scatter_over_err": 50.72,
+   "flags": [
+    "gaia_eclipsing_binary",
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2967406962238034304,
+   "ra": 86.893037,
+   "dec": -18.735755,
+   "dist_pc": 285.1,
+   "G": 16.258,
+   "bp_rp": 2.581,
+   "n_epochs": 127,
+   "skew": 2.275,
+   "trimmed_range_mag": 0.5146,
+   "scatter_over_err": 41.41,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 2967575015718842496,
+   "ra": 87.691143,
+   "dec": -17.945307,
+   "dist_pc": 146.6,
+   "G": 11.942,
+   "bp_rp": 1.394,
+   "n_epochs": 153,
+   "skew": 1.786,
+   "trimmed_range_mag": 0.1424,
+   "scatter_over_err": 33.76,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2971134341015086976,
+   "ra": 85.633907,
+   "dec": -16.5434,
+   "dist_pc": 112.6,
+   "G": 15.553,
+   "bp_rp": 2.985,
+   "n_epochs": 140,
+   "skew": 1.681,
+   "trimmed_range_mag": 0.0611,
+   "scatter_over_err": 6.42,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2970961855128179072,
+   "ra": 86.560451,
+   "dec": -16.540485,
+   "dist_pc": 242.6,
+   "G": 13.582,
+   "bp_rp": 1.291,
+   "n_epochs": 121,
+   "skew": 1.499,
+   "trimmed_range_mag": 0.0571,
+   "scatter_over_err": 12.37,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2964827061282812800,
+   "ra": 82.834338,
+   "dec": -21.966515,
+   "dist_pc": 224.2,
+   "G": 16.402,
+   "bp_rp": 2.554,
+   "n_epochs": 116,
+   "skew": 1.366,
+   "trimmed_range_mag": 0.3407,
+   "scatter_over_err": 13.67,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 2970288022002208256,
+   "ra": 84.792707,
+   "dec": -18.514374,
+   "dist_pc": 298.2,
+   "G": 12.302,
+   "bp_rp": 0.861,
+   "n_epochs": 107,
+   "skew": 1.306,
+   "trimmed_range_mag": 0.0615,
+   "scatter_over_err": 16.82,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2966946606164754048,
+   "ra": 86.689046,
+   "dec": -19.423989,
+   "dist_pc": 271.0,
+   "G": 11.9,
+   "bp_rp": 0.929,
+   "n_epochs": 109,
+   "skew": 1.225,
+   "trimmed_range_mag": 0.0957,
+   "scatter_over_err": 21.78,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2968282787671348096,
+   "ra": 80.549194,
+   "dec": -20.395903,
+   "dist_pc": 269.7,
+   "G": 16.477,
+   "bp_rp": 2.746,
+   "n_epochs": 47,
+   "skew": 1.194,
+   "trimmed_range_mag": 0.9482,
+   "scatter_over_err": 31.78,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 2972077687631935360,
+   "ra": 84.959517,
+   "dec": -15.467007,
+   "dist_pc": 198.9,
+   "G": 16.689,
+   "bp_rp": 3.056,
+   "n_epochs": 149,
+   "skew": 1.042,
+   "trimmed_range_mag": 0.0971,
+   "scatter_over_err": 5.14,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 2968325982161606272,
+   "ra": 81.491395,
+   "dec": -20.270134,
+   "dist_pc": 222.1,
+   "G": 13.544,
+   "bp_rp": 1.348,
+   "n_epochs": 156,
+   "skew": 1.019,
+   "trimmed_range_mag": 0.0754,
+   "scatter_over_err": 12.28,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T03:19:51+00:00"
+}

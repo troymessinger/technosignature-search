@@ -1,0 +1,102 @@
+{
+ "unit_id": "A-0169",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1694,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 1530235377992860032,
+   "ra": 193.560022,
+   "dec": 44.837179,
+   "dist_pc": 162.4,
+   "G": 13.42,
+   "bp_rp": 1.785,
+   "n_epochs": 77,
+   "skew": 6.02,
+   "trimmed_range_mag": 0.1668,
+   "scatter_over_err": 28.58,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1525488000318749952,
+   "ra": 200.699696,
+   "dec": 42.495268,
+   "dist_pc": 111.0,
+   "G": 15.606,
+   "bp_rp": 2.541,
+   "n_epochs": 129,
+   "skew": 4.059,
+   "trimmed_range_mag": 0.0649,
+   "scatter_over_err": 4.98,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1522797357925896320,
+   "ra": 198.136677,
+   "dec": 37.393359,
+   "dist_pc": 268.2,
+   "G": 14.725,
+   "bp_rp": 1.726,
+   "n_epochs": 118,
+   "skew": 3.577,
+   "trimmed_range_mag": 0.1782,
+   "scatter_over_err": 30.0,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1529699817047758464,
+   "ra": 197.171141,
+   "dec": 44.647982,
+   "dist_pc": 159.9,
+   "G": 16.626,
+   "bp_rp": 2.676,
+   "n_epochs": 50,
+   "skew": 2.715,
+   "trimmed_range_mag": 0.5102,
+   "scatter_over_err": 17.75,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1526971619461627392,
+   "ra": 194.724459,
+   "dec": 40.419175,
+   "dist_pc": 278.7,
+   "G": 14.475,
+   "bp_rp": 1.624,
+   "n_epochs": 128,
+   "skew": 1.841,
+   "trimmed_range_mag": 0.0973,
+   "scatter_over_err": 14.01,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1529009529902700160,
+   "ra": 197.015983,
+   "dec": 42.335191,
+   "dist_pc": 236.2,
+   "G": 16.961,
+   "bp_rp": 2.809,
+   "n_epochs": 61,
+   "skew": 1.641,
+   "trimmed_range_mag": 1.0203,
+   "scatter_over_err": 19.52,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T02:55:44+00:00"
+}

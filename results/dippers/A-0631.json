@@ -1,0 +1,117 @@
+{
+ "unit_id": "A-0631",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1432,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 7,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 5688416315031937664,
+   "ra": 142.245091,
+   "dec": -15.820231,
+   "dist_pc": 200.6,
+   "G": 8.08,
+   "bp_rp": 0.512,
+   "n_epochs": 69,
+   "skew": 5.915,
+   "trimmed_range_mag": 0.0912,
+   "scatter_over_err": 20.82,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 5692527084066015872,
+   "ra": 146.487375,
+   "dec": -9.88958,
+   "dist_pc": 174.1,
+   "G": 16.112,
+   "bp_rp": 2.69,
+   "n_epochs": 71,
+   "skew": 3.225,
+   "trimmed_range_mag": 0.4408,
+   "scatter_over_err": 33.42,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 5684853970373232768,
+   "ra": 146.115336,
+   "dec": -17.056493,
+   "dist_pc": 218.8,
+   "G": 11.452,
+   "bp_rp": 0.862,
+   "n_epochs": 56,
+   "skew": 1.92,
+   "trimmed_range_mag": 0.0558,
+   "scatter_over_err": 3.62,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 5690182925275794432,
+   "ra": 143.232491,
+   "dec": -12.853206,
+   "dist_pc": 156.3,
+   "G": 14.479,
+   "bp_rp": 2.066,
+   "n_epochs": 88,
+   "skew": 1.451,
+   "trimmed_range_mag": 0.0685,
+   "scatter_over_err": 12.06,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 5689265692060117504,
+   "ra": 141.369969,
+   "dec": -15.128107,
+   "dist_pc": 191.7,
+   "G": 15.533,
+   "bp_rp": 2.544,
+   "n_epochs": 68,
+   "skew": 1.196,
+   "trimmed_range_mag": 0.3548,
+   "scatter_over_err": 37.53,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 5684673581747058688,
+   "ra": 144.800347,
+   "dec": -18.085135,
+   "dist_pc": 287.7,
+   "G": 12.572,
+   "bp_rp": 0.985,
+   "n_epochs": 69,
+   "skew": 1.195,
+   "trimmed_range_mag": 0.0688,
+   "scatter_over_err": 9.53,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 5690929253152975744,
+   "ra": 148.00576,
+   "dec": -12.472572,
+   "dist_pc": 202.6,
+   "G": 16.997,
+   "bp_rp": 2.792,
+   "n_epochs": 85,
+   "skew": 1.083,
+   "trimmed_range_mag": 0.0621,
+   "scatter_over_err": 3.58,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T04:18:05+00:00"
+}

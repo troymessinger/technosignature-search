@@ -1,0 +1,102 @@
+{
+ "unit_id": "A-0197",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1714,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 1775199701009346176,
+   "ra": 333.691622,
+   "dec": 16.888254,
+   "dist_pc": 146.9,
+   "G": 16.636,
+   "bp_rp": 2.632,
+   "n_epochs": 53,
+   "skew": 4.828,
+   "trimmed_range_mag": 0.0963,
+   "scatter_over_err": 5.71,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1778625573083171328,
+   "ra": 335.361627,
+   "dec": 21.04808,
+   "dist_pc": 236.8,
+   "G": 7.689,
+   "bp_rp": 0.103,
+   "n_epochs": 79,
+   "skew": 3.863,
+   "trimmed_range_mag": 0.1252,
+   "scatter_over_err": 11.17,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1781385759585948160,
+   "ra": 332.286365,
+   "dec": 20.527844,
+   "dist_pc": 174.1,
+   "G": 9.579,
+   "bp_rp": 0.726,
+   "n_epochs": 72,
+   "skew": 2.859,
+   "trimmed_range_mag": 0.1836,
+   "scatter_over_err": 34.75,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 1775332875059853824,
+   "ra": 332.909117,
+   "dec": 17.244925,
+   "dist_pc": 292.2,
+   "G": 9.91,
+   "bp_rp": 0.599,
+   "n_epochs": 78,
+   "skew": 2.828,
+   "trimmed_range_mag": 0.102,
+   "scatter_over_err": 16.89,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 1775505876344605568,
+   "ra": 332.809751,
+   "dec": 17.741096,
+   "dist_pc": 164.2,
+   "G": 12.919,
+   "bp_rp": 1.7,
+   "n_epochs": 69,
+   "skew": 1.788,
+   "trimmed_range_mag": 0.0767,
+   "scatter_over_err": 18.17,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1777309217146748032,
+   "ra": 335.574667,
+   "dec": 18.680563,
+   "dist_pc": 206.9,
+   "G": 12.554,
+   "bp_rp": 1.317,
+   "n_epochs": 38,
+   "skew": 1.119,
+   "trimmed_range_mag": 0.8115,
+   "scatter_over_err": 191.47,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T03:00:38+00:00"
+}

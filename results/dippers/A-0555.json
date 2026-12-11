@@ -1,0 +1,102 @@
+{
+ "unit_id": "A-0555",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1449,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 5005762500630488960,
+   "ra": 11.514234,
+   "dec": -35.338377,
+   "dist_pc": 88.1,
+   "G": 11.347,
+   "bp_rp": 1.375,
+   "n_epochs": 117,
+   "skew": 2.39,
+   "trimmed_range_mag": 0.0811,
+   "scatter_over_err": 5.52,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 4999608430972371456,
+   "ra": 13.052438,
+   "dec": -39.435709,
+   "dist_pc": 168.8,
+   "G": 15.501,
+   "bp_rp": 2.498,
+   "n_epochs": 108,
+   "skew": 1.519,
+   "trimmed_range_mag": 0.0836,
+   "scatter_over_err": 4.74,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 5005762500629817600,
+   "ra": 11.514428,
+   "dec": -35.338611,
+   "dist_pc": 88.3,
+   "G": 11.368,
+   "bp_rp": 1.389,
+   "n_epochs": 111,
+   "skew": 1.486,
+   "trimmed_range_mag": 0.0896,
+   "scatter_over_err": 5.27,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 5000492953715313792,
+   "ra": 8.592588,
+   "dec": -38.722491,
+   "dist_pc": 97.1,
+   "G": 16.226,
+   "bp_rp": 3.185,
+   "n_epochs": 77,
+   "skew": 1.38,
+   "trimmed_range_mag": 0.0699,
+   "scatter_over_err": 3.88,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 5002966820518388736,
+   "ra": 14.113904,
+   "dec": -35.097033,
+   "dist_pc": 267.7,
+   "G": 14.058,
+   "bp_rp": 1.718,
+   "n_epochs": 98,
+   "skew": 1.085,
+   "trimmed_range_mag": 0.0876,
+   "scatter_over_err": 12.66,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 4999633960256307712,
+   "ra": 12.267649,
+   "dec": -39.656703,
+   "dist_pc": 288.5,
+   "G": 14.439,
+   "bp_rp": 1.798,
+   "n_epochs": 101,
+   "skew": 1.033,
+   "trimmed_range_mag": 0.0569,
+   "scatter_over_err": 8.46,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T04:06:56+00:00"
+}

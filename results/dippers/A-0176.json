@@ -1,0 +1,102 @@
+{
+ "unit_id": "A-0176",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1355,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 3,
+ "dippers": [
+  {
+   "source_id_dr4": 1593375112392045184,
+   "ra": 223.946074,
+   "dec": 51.315505,
+   "dist_pc": 208.7,
+   "G": 13.125,
+   "bp_rp": 1.473,
+   "n_epochs": 98,
+   "skew": 4.719,
+   "trimmed_range_mag": 0.0965,
+   "scatter_over_err": 37.31,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 1594147725469406464,
+   "ra": 225.193504,
+   "dec": 53.21464,
+   "dist_pc": 211.5,
+   "G": 10.336,
+   "bp_rp": 0.741,
+   "n_epochs": 91,
+   "skew": 3.258,
+   "trimmed_range_mag": 0.1288,
+   "scatter_over_err": 19.82,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 1593408029021746816,
+   "ra": 224.266923,
+   "dec": 51.591987,
+   "dist_pc": 276.7,
+   "G": 11.47,
+   "bp_rp": 0.764,
+   "n_epochs": 82,
+   "skew": 2.756,
+   "trimmed_range_mag": 0.0911,
+   "scatter_over_err": 5.96,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1590655264221504640,
+   "ra": 222.96316,
+   "dec": 47.922931,
+   "dist_pc": 230.3,
+   "G": 13.228,
+   "bp_rp": 1.481,
+   "n_epochs": 32,
+   "skew": 1.794,
+   "trimmed_range_mag": 0.1427,
+   "scatter_over_err": 12.26,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1591482062606869248,
+   "ra": 221.50708,
+   "dec": 48.493249,
+   "dist_pc": 142.3,
+   "G": 16.079,
+   "bp_rp": 2.801,
+   "n_epochs": 99,
+   "skew": 1.291,
+   "trimmed_range_mag": 0.0586,
+   "scatter_over_err": 4.38,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 1593845909527103488,
+   "ra": 225.130212,
+   "dec": 52.578397,
+   "dist_pc": 101.5,
+   "G": 14.817,
+   "bp_rp": 2.645,
+   "n_epochs": 87,
+   "skew": 1.188,
+   "trimmed_range_mag": 0.0698,
+   "scatter_over_err": 3.49,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T02:55:57+00:00"
+}

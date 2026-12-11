@@ -1,0 +1,44 @@
+{
+ "unit_id": "A-0521",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1194,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 2,
+ "n_dippers_unclassified": 2,
+ "dippers": [
+  {
+   "source_id_dr4": 4694971348467833088,
+   "ra": 33.633496,
+   "dec": -66.977874,
+   "dist_pc": 241.5,
+   "G": 14.207,
+   "bp_rp": 1.898,
+   "n_epochs": 88,
+   "skew": 3.99,
+   "trimmed_range_mag": 0.0607,
+   "scatter_over_err": 14.71,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 4693133961458811648,
+   "ra": 28.50109,
+   "dec": -70.729583,
+   "dist_pc": 190.6,
+   "G": 15.074,
+   "bp_rp": 2.133,
+   "n_epochs": 68,
+   "skew": 1.262,
+   "trimmed_range_mag": 0.0506,
+   "scatter_over_err": 3.79,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T04:02:43+00:00"
+}

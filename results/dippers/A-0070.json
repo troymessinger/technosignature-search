@@ -1,0 +1,101 @@
+{
+ "unit_id": "A-0070",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1352,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 6,
+ "n_dippers_unclassified": 4,
+ "dippers": [
+  {
+   "source_id_dr4": 630836794914843264,
+   "ra": 140.514932,
+   "dec": 15.80778,
+   "dist_pc": 247.9,
+   "G": 15.908,
+   "bp_rp": 2.543,
+   "n_epochs": 64,
+   "skew": 3.817,
+   "trimmed_range_mag": 0.1847,
+   "scatter_over_err": 25.05,
+   "flags": [
+    "gaia_eclipsing_binary",
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 634459131675315456,
+   "ra": 143.49959,
+   "dec": 19.802725,
+   "dist_pc": 170.3,
+   "G": 12.131,
+   "bp_rp": 1.155,
+   "n_epochs": 75,
+   "skew": 3.321,
+   "trimmed_range_mag": 0.0559,
+   "scatter_over_err": 7.35,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 637775056881878528,
+   "ra": 139.972386,
+   "dec": 21.361624,
+   "dist_pc": 196.8,
+   "G": 16.731,
+   "bp_rp": 2.786,
+   "n_epochs": 71,
+   "skew": 2.927,
+   "trimmed_range_mag": 0.0581,
+   "scatter_over_err": 3.07,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 634964395925341568,
+   "ra": 143.105671,
+   "dec": 21.454963,
+   "dist_pc": 272.1,
+   "G": 16.98,
+   "bp_rp": 2.632,
+   "n_epochs": 86,
+   "skew": 1.737,
+   "trimmed_range_mag": 0.0741,
+   "scatter_over_err": 3.07,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 630871566968155136,
+   "ra": 139.718678,
+   "dec": 15.758399,
+   "dist_pc": 220.7,
+   "G": 16.647,
+   "bp_rp": 2.561,
+   "n_epochs": 34,
+   "skew": 1.55,
+   "trimmed_range_mag": 0.1855,
+   "scatter_over_err": 11.46,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 631113528247183616,
+   "ra": 142.654471,
+   "dec": 16.313762,
+   "dist_pc": 213.5,
+   "G": 15.68,
+   "bp_rp": 2.261,
+   "n_epochs": 53,
+   "skew": 1.244,
+   "trimmed_range_mag": 0.0833,
+   "scatter_over_err": 8.36,
+   "flags": []
+  }
+ ],
+ "run_utc": "2026-12-11T02:40:51+00:00"
+}

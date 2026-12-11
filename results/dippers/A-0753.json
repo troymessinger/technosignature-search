@@ -1,0 +1,115 @@
+{
+ "unit_id": "A-0753",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1576,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 7,
+ "n_dippers_unclassified": 4,
+ "dippers": [
+  {
+   "source_id_dr4": 6790302376824673792,
+   "ra": 319.231604,
+   "dec": -28.60496,
+   "dist_pc": 119.1,
+   "G": 10.039,
+   "bp_rp": 0.847,
+   "n_epochs": 51,
+   "skew": 3.34,
+   "trimmed_range_mag": 0.1257,
+   "scatter_over_err": 7.91,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6788755501401256704,
+   "ra": 318.506242,
+   "dec": -29.235107,
+   "dist_pc": 129.7,
+   "G": 11.083,
+   "bp_rp": 1.027,
+   "n_epochs": 40,
+   "skew": 3.257,
+   "trimmed_range_mag": 0.0745,
+   "scatter_over_err": 9.51,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6787535146575285632,
+   "ra": 319.760942,
+   "dec": -30.701928,
+   "dist_pc": 185.1,
+   "G": 16.216,
+   "bp_rp": 2.904,
+   "n_epochs": 45,
+   "skew": 2.757,
+   "trimmed_range_mag": 0.0919,
+   "scatter_over_err": 3.82,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6785193526109084416,
+   "ra": 323.083449,
+   "dec": -30.581206,
+   "dist_pc": 156.5,
+   "G": 11.872,
+   "bp_rp": 1.163,
+   "n_epochs": 84,
+   "skew": 2.648,
+   "trimmed_range_mag": 0.3793,
+   "scatter_over_err": 88.2,
+   "flags": [
+    "gaia_eclipsing_binary"
+   ]
+  },
+  {
+   "source_id_dr4": 6786896948793995520,
+   "ra": 323.449922,
+   "dec": -27.692183,
+   "dist_pc": 268.5,
+   "G": 16.791,
+   "bp_rp": 2.796,
+   "n_epochs": 90,
+   "skew": 1.28,
+   "trimmed_range_mag": 0.1254,
+   "scatter_over_err": 6.98,
+   "flags": []
+  },
+  {
+   "source_id_dr4": 6783946821661073408,
+   "ra": 318.78463,
+   "dec": -32.398564,
+   "dist_pc": 255.4,
+   "G": 16.053,
+   "bp_rp": 2.52,
+   "n_epochs": 59,
+   "skew": 1.104,
+   "trimmed_range_mag": 0.1125,
+   "scatter_over_err": 4.86,
+   "flags": [
+    "gaia_rotation"
+   ]
+  },
+  {
+   "source_id_dr4": 6790558494314192256,
+   "ra": 320.138776,
+   "dec": -26.991225,
+   "dist_pc": 187.9,
+   "G": 16.914,
+   "bp_rp": 2.777,
+   "n_epochs": 54,
+   "skew": 1.034,
+   "trimmed_range_mag": 0.0515,
+   "scatter_over_err": 3.16,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T04:37:11+00:00"
+}

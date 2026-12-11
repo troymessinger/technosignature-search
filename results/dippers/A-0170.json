@@ -1,0 +1,33 @@
+{
+ "unit_id": "A-0170",
+ "track": "C",
+ "gaia_release": "gaiadr4",
+ "n_stars": 1431,
+ "criteria": {
+  "skew_min": 1.0,
+  "range_min": 0.05,
+  "sig_min": 3.0,
+  "min_epochs": 30,
+  "G_max": 17.0
+ },
+ "n_dippers": 1,
+ "n_dippers_unclassified": 0,
+ "dippers": [
+  {
+   "source_id_dr4": 1534111985410558336,
+   "ra": 189.650712,
+   "dec": 40.833688,
+   "dist_pc": 261.2,
+   "G": 12.677,
+   "bp_rp": 1.017,
+   "n_epochs": 102,
+   "skew": 1.141,
+   "trimmed_range_mag": 0.1096,
+   "scatter_over_err": 26.34,
+   "flags": [
+    "gaia_rotation"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-11T02:54:21+00:00"
+}
