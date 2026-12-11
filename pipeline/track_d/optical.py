@@ -22,10 +22,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 D = ROOT / "results" / "track_d"
 DATALAB = "https://datalab.noirlab.edu/tap/sync"
 RADIUS_ARCSEC = 2.0
-Q = ("SELECT ra, dec, type, mag_g, mag_r, mag_z, brick_primary FROM ls_dr10.tractor "
-     "WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r:.6f})) = 1")
+# Data Lab passes queries to PostgreSQL, so use its q3c cone search rather than ADQL CONTAINS.
+Q = ("SELECT ra, dec, type, mag_g, mag_r, mag_z FROM ls_dr10.tractor "
+     "WHERE q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, {r:.6f})")
 Q_COVER = ("SELECT COUNT(*) AS n FROM ls_dr10.tractor "
-           "WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.0167)) = 1")
+           "WHERE q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, 0.0167)")
 
 
 def tap(q):
