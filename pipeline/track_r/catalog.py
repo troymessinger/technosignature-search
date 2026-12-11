@@ -144,7 +144,7 @@ def price2020_targets():
     return sorted({row["Source"].strip() for row in csv.DictReader(io.StringIO(txt)) if row.get("Source")})
 
 
-def build(targets=None, max_units=None, band=DEFAULT_BAND, log=print):
+def build(targets=None, max_units=None, band=DEFAULT_BAND, log=lambda *a: print(*a, flush=True)):
     """Query the index for every survey target, pool all files, then find cadences in the pooled time line.
 
     Pooling matters: in most cadences the OFF scans point at other survey stars, whose files are listed under
@@ -154,18 +154,24 @@ def build(targets=None, max_units=None, band=DEFAULT_BAND, log=print):
         targets = price2020_targets()
         log(f"{len(targets)} targets from the Price et al. 2020 L-band event table")
     pool, failed = {}, []
-    for n, t in enumerate(targets):
+
+    def one(t):
         try:
-            rows = _rows(archive.api_query({"target": t, "limit": 5000}))
+            return t, _rows(archive.api_query({"target": t, "limit": 5000}, timeout=60)), None
         except Exception as e:                       # noqa: BLE001
-            failed.append(t)
-            log(f"  {t}: query failed {e!r}"[:200])
-            continue
-        for r in rows:
-            if isinstance(r, dict) and r.get("url") and is_lband_fine(r):
-                pool[r["url"]] = r
-        if n % 50 == 0:
-            log(f"  {n + 1}/{len(targets)} targets queried, {len(pool)} fine L-band files")
+            return t, [], e
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for n, (t, rows, err) in enumerate(ex.map(one, targets)):
+            if err is not None:
+                failed.append(t)
+                log(f"  {t}: query failed {err!r}"[:200])
+            for r in rows:
+                if isinstance(r, dict) and r.get("url") and is_lband_fine(r):
+                    pool[r["url"]] = r
+            if n % 50 == 0:
+                log(f"  {n + 1}/{len(targets)} targets queried, {len(pool)} fine L-band files")
     cads = cadences_from_files(list(pool.values()))
     wanted = {t.upper() for t in targets}
     per_target = collections.defaultdict(list)

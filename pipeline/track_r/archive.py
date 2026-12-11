@@ -21,7 +21,7 @@ API = "http://seti.berkeley.edu/opendata/api/query-files"
 GBT_COARSE_HZ = 187.5e6 / 64
 
 
-def api_query(params: dict, retries: int = 3, timeout: int = 120):
+def api_query(params: dict, retries: int = 3, timeout: int = 120):  # noqa: D103
     url = f"{API}?{urllib.parse.urlencode(params)}"
     for i in range(retries):
         try:
