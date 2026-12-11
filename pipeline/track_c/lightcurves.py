@@ -31,7 +31,7 @@ def _load(ids):
     for attempt in range(3):
         try:
             return Gaia.load_data(ids=list(ids), data_release="Gaia DR4", retrieval_type="EPOCH_PHOTOMETRY",
-                                  data_structure="INDIVIDUAL", format="votable", linking_parameter="SOURCE_ID")
+                                  data_structure="DATAMODEL_STANDARD", format="votable", linking_parameter="SOURCE_ID")
         except Exception as e:  # network or archive hiccup
             err = e
             time.sleep(20 * (attempt + 1))
