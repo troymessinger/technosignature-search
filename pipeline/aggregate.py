@@ -15,7 +15,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def write_catalogues(cands, under):
+def write_catalogues(cands, under, dips=()):
     """Flat CSV catalogues for reuse by anyone (CC BY 4.0)."""
     import csv
     d = ROOT / "results" / "catalogue"
@@ -39,6 +39,13 @@ def write_catalogues(cands, under):
         w.writerow(ucols)
         for u in sorted(under, key=lambda u: u["source_id"]):
             w.writerow([u[k] for k in ucols])
+    dcols = ["source_id_dr4", "unit_id", "ra", "dec", "dist_pc", "G", "bp_rp", "n_epochs", "skew",
+             "trimmed_range_mag", "scatter_over_err", "flags"]
+    with open(d / "dippers.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(dcols)
+        for x in sorted(dips, key=lambda x: -x["skew"]):
+            w.writerow([";".join(x[k]) if k == "flags" else x[k] for k in dcols])
 
 
 def main():
@@ -97,7 +104,18 @@ def main():
               f"{len(under)} stars sit 0.75–3 mag below the main sequence at > 4 sigma "
               "(subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). "
               "See results/catalogue/underluminous.csv.", ""]
-    write_catalogues(cands, under)
+    dips = [dict(d, unit_id=r["unit_id"]) for p in sorted((ROOT / "results" / "dippers").glob("A-*.json"))
+            for r in [json.loads(p.read_text())] for d in r["dippers"]]
+    n_dip_units = len(list((ROOT / "results" / "dippers").glob("A-*.json")))
+    if n_dip_units:
+        unclassified = [d for d in dips if not d["flags"]]
+        lines += ["## Irregular dimming (Gaia DR4)", "",
+                  f"Sky units searched: {n_dip_units} / 768. Nearby stars with dip-like light-curve statistics: "
+                  f"{len(dips)}, of which {len(unclassified)} are not already classified by Gaia "
+                  "(eclipsing binary, rotation, RR Lyrae, microlensing, AGN). See results/catalogue/dippers.csv.", ""]
+        summary["dimming"] = {"units_searched": n_dip_units, "dippers": len(dips), "unclassified": len(unclassified)}
+        (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    write_catalogues(cands, under, dips)
     (ROOT / "results" / "SUMMARY.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({k: summary[k] for k in ("units_done", "stars_analysed", "candidates_total")}))
 

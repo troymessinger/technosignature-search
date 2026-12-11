@@ -77,3 +77,10 @@ def test_optical_deficit_finds_dimmed_star():
     ids = [u["source_id"] for u in summary["underluminous"]]
     assert int(df.loc[5, "source_id"]) in ids
     assert summary["n_underluminous"] <= 3
+
+
+def test_dipper_selection():
+    from pipeline.track_c import dippers
+    df = pd.DataFrame({"skewness_mag_g_fov": [0.2, 2.0, 2.0], "trimmed_range_mag_g_fov": [0.2, 0.2, 0.01],
+                       "std_dev_over_rms_err_mag_g_fov": [10, 10, 10]})
+    assert list(dippers.select(df).index) == [1]

@@ -1,0 +1,54 @@
+# Track C: Gaia DR4 irregular-dimming search over many sky units (one fast query each).
+name: run-dippers
+on:
+  workflow_dispatch:
+    inputs:
+      first: {description: "First HEALPix pixel", default: "0"}
+      last: {description: "Last HEALPix pixel (inclusive)", default: "767"}
+      shards: {description: "Parallel machines", default: "4"}
+concurrency: {group: run-dippers, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {FIRST: "${{ inputs.first }}", LAST: "${{ inputs.last }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          start=$(date +%s)
+          for p in $(seq "$FIRST" "$LAST"); do
+            [ $(( p % 4 )) -ne "$SHARD" ] && continue
+            u=$(printf "A-%04d" "$p"); [ -f "results/dippers/$u.json" ] && continue
+            [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            python -m pipeline.track_c.dippers "$u"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "dippers-${{ matrix.shard }}", path: results/dippers/*.json, if-no-files-found: ignore}
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: "dippers-*", path: incoming, merge-multiple: true}
+      - run: |
+          cp -n incoming/*.json results/dippers/ 2>/dev/null || true
+          python -m pipeline.aggregate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "Dimming search: $(ls results/dippers/*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

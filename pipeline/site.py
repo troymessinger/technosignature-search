@@ -32,7 +32,7 @@ def main():
     (SITE / "data").mkdir(parents=True)
     res = ROOT / "results"
     summary = json.loads((res / "summary.json").read_text())
-    for name in ("ir_excess.csv", "underluminous.csv"):
+    for name in ("ir_excess.csv", "underluminous.csv", "dippers.csv"):
         shutil.copy(res / "catalogue" / name, SITE / "data" / name)
     shutil.copy(res / "summary.json", SITE / "data" / "summary.json")
     shutil.copy(res / "vetting.json", SITE / "data" / "vetting.json")
@@ -136,7 +136,7 @@ have ordinary explanations: dust, young stars, background galaxies, subdwarfs, b
 <li><a href="CONTINUE.md">CONTINUE.md</a>: self-contained method, query, model equations and open tasks, written so a person or an AI agent can continue without the repository.</li>
 <li><a href="llms.txt">llms.txt</a>: index of this site for AI agents.</li>
 <li>Data (CC BY 4.0): <a href="data/summary.json">summary.json</a>, <a href="data/ir_excess.csv">ir_excess.csv</a>,
-<a href="data/underluminous.csv">underluminous.csv</a>, <a href="data/units.json">units.json</a>, <a href="data/vetting.json">vetting.json</a>.</li>
+<a href="data/underluminous.csv">underluminous.csv</a>, <a href="data/dippers.csv">dippers.csv</a>, <a href="data/units.json">units.json</a>, <a href="data/vetting.json">vetting.json</a>.</li>
 <li>Code, full per-unit results and how to contribute: <a href="{repo}">{repo}</a>.</li>
 </ul>
 </body></html>
@@ -158,6 +158,7 @@ All data CC BY 4.0. Code MIT. Never describe a candidate as a detection.
 - [summary.json]({pages}/data/summary.json): units done, star counts, candidate counts, upper limits on the fraction of stars hosting swarms by radiator temperature and covering fraction.
 - [ir_excess.csv]({pages}/data/ir_excess.csv): stars with >= 5 sigma WISE W3/W4 excess, dust and swarm fits, flags, vetting.
 - [underluminous.csv]({pages}/data/underluminous.csv): stars 0.75-3 mag below the main sequence.
+- [dippers.csv]({pages}/data/dippers.csv): nearby stars with dip-like Gaia DR4 light-curve statistics (skewness > 1, range > 0.05 mag), with Gaia's own variability classifications as flags.
 - [units.json]({pages}/data/units.json): status of each of the 768 HEALPix level-3 sky units, with links to full per-unit JSON.
 - [vetting.json]({pages}/data/vetting.json): verdicts on candidates, with reasons.
 
@@ -224,8 +225,9 @@ likely) new upper limits in physical units.
 
 - Process remaining sky units (see data/units.json); results must match an independent re-run.
 - Vet unvetted candidates in data/ir_excess.csv following the checks above.
-- Gaia DR4 (released 2 Dec 2026): verify table names, switch the query, and add an irregular-dimming
-  search on DR4 epoch photometry.
+- Gaia DR4 (released 2 Dec 2026): switch Track A to DR4 (tables gaiadr4.gaia_source etc. exist; check
+  the AllWISE/2MASS cross-match tables). The DR4 dimming search (Track C) uses gaiadr4.vari_summary;
+  next step is pulling epoch light curves (DataLink) for unclassified dippers and inspecting dip shapes.
 - Track B: Clarke-belt transit shoulders around non-tidally-locked transiting planets (Kepler/TESS).
 - Add SPHEREx DR1 spectra to vetting (PAH 3.3 um, ices, galaxy continuum).
 - Re-derive H1-H4 from first principles and report disagreements.
