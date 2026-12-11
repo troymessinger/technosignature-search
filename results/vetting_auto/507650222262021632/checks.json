@@ -1,0 +1,31 @@
+{
+ "source_id": 507650222262021632,
+ "ra": 33.87115121119559,
+ "dec": 60.7253599156613,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 507650260922581248,
+   "phot_g_mean_mag": 17.887,
+   "parallax": 0.476,
+   "sep": 9.854
+  },
+  {
+   "source_id": 507650226559212544,
+   "phot_g_mean_mag": 20.315,
+   "parallax": 2.697,
+   "sep": 9.296
+  },
+  {
+   "source_id": 507650226560329216,
+   "phot_g_mean_mag": 20.818,
+   "parallax": -3.367,
+   "sep": 11.693
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "cutouts": [
+  "legacy_dr10.jpg",
+  "unwise_neo7.jpg"
+ ],
+ "auto_verdict": null
+}
