@@ -30,6 +30,7 @@ current limits.
 | A | WISE mid-infrared excess around Gaia stars within 300 pc, swarm template vs dust | running |
 | A2 | Stars too faint for their colour (optical deficit), checked against infrared excess | running |
 | B | "Clarke belt" shoulders around transiting planets (Kepler/TESS); see [docs/clarke.md](docs/clarke.md) | built, first runs pending |
+| R | Narrowband radio signals in Breakthrough Listen Green Bank data: wide drift rates, intermittent tones ([docs/track-r.md](docs/track-r.md)) | first slice |
 
 ## How it works
 

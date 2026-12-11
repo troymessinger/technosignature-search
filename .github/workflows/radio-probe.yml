@@ -1,0 +1,45 @@
+# Track R maintainer check: archive index probe, Voyager 1 known-signal cadence, and a small real unit.
+name: radio-probe
+on:
+  workflow_dispatch:
+    inputs:
+      max_units: {description: "Units to catalogue in the trial build", default: "20"}
+      max_coarse: {description: "Coarse channels of the trial unit", default: "2"}
+  push:
+    branches: [claude/project-thread-7d39l6]
+    paths: ["pipeline/track_r/**", ".github/workflows/radio-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {MAX_UNITS: "${{ inputs.max_units || '20' }}", MAX_COARSE: "${{ inputs.max_coarse || '2' }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r requirements-radio.txt
+      - name: Archive index probe
+        continue-on-error: true
+        run: python -m pipeline.track_r.catalog --probe 2>&1 | head -150
+      - name: Voyager 1 known-signal cadence
+        continue-on-error: true
+        run: |
+          mkdir -p probe
+          python -m pipeline.track_r.run R-CHECK-VOYAGER1 --out probe/R-CHECK-VOYAGER1.json
+          python -c "import json;r=json.load(open('probe/R-CHECK-VOYAGER1.json'));print(json.dumps(r['counts']));[print(e['class'],e['f_mhz'],e['drift_hz_s'],e['max_on_snr'],e['off_max_snr'],e['anomaly']) for e in r['events'][:15]];print(json.dumps(r['injection_recovery']['recovery']) if r['injection_recovery'] else 'no injection');print(json.dumps(r['provenance']))"
+      - name: Trial catalogue build
+        continue-on-error: true
+        run: |
+          python -m pipeline.track_r.catalog --build --max-units "$MAX_UNITS" --out probe/track_r_units.json
+          python -c "import json;c=json.load(open('probe/track_r_units.json'));print(len(c['units']));[print(json.dumps(u)[:700]) for u in c['units'][:3]]"
+      - name: Trial unit
+        continue-on-error: true
+        run: |
+          cp probe/track_r_units.json work_units/track_r_units.json
+          python -m pipeline.track_r.run R-0000 --max-coarse "$MAX_COARSE" --out probe/R-0000.json
+          python -c "import json;r=json.load(open('probe/R-0000.json'));print(json.dumps(r['counts']));print(json.dumps(r['coarse']));[print(e['class'],e['f_mhz'],e['drift_hz_s'],e['max_on_snr'],e['off_max_snr'],e['anomaly']) for e in r['events'][:15]];print(json.dumps(r['provenance']))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: radio-probe, path: probe/, if-no-files-found: ignore}
