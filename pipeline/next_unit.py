@@ -34,14 +34,17 @@ def claimed() -> set[str]:
 
 
 def main():
+    import sys
+    n = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "--list" else 1
     done = {p.stem for p in (ROOT / "results" / "units").glob("A-*.json")}
     taken = done | claimed()
+    free = []
     with open(ROOT / "work_units" / "track_a_units.csv") as f:
-        for row in csv.DictReader(f):
-            if row["unit_id"] not in taken:
-                print(row["unit_id"])
-                return
-    print("ALL_DONE")
+        free = [row["unit_id"] for row in csv.DictReader(f) if row["unit_id"] not in taken]
+    if not free:
+        print("ALL_DONE")
+    for u in free[:n]:
+        print(u)
 
 
 if __name__ == "__main__":
