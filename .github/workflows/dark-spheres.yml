@@ -1,0 +1,73 @@
+# Track D: all-sky search for fully covered Dyson spheres (IR sources with no optical counterpart).
+# Units already in results/track_d/units are skipped, so a re-run resumes.
+name: dark-spheres
+on:
+  workflow_dispatch:
+    inputs:
+      redo: {description: "Re-run units that already have results (true/false)", default: "false"}
+      optical_max: {description: "Clean sources to check against Legacy Survey", default: "400"}
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/track_d/**", ".github/workflows/dark-spheres.yml"]
+concurrency: {group: "dark-spheres-${{ github.ref }}", cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  smoke:  # one small polar unit end to end, so a broken query fails in minutes, not hours
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.track_d.run D-111 --contributor github-actions
+      - uses: actions/upload-artifact@v4
+        with: {name: "track-d-smoke", path: results/track_d/units/*.json}
+  run:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {SHARD: "${{ matrix.shard }}", REDO: "${{ inputs.redo || 'false' }}"}
+        run: |
+          start=$(date +%s)
+          for p in $(seq 0 111); do
+            [ $(( p % 8 )) -ne "$SHARD" ] && continue
+            [ "$p" -eq 111 ] && continue  # done by the smoke job
+            u=$(printf "D-%03d" "$p")
+            [ "$REDO" != "true" ] && [ -f "results/track_d/units/$u.json" ] && continue
+            [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            python -m pipeline.track_d.run "$u" --contributor github-actions || echo "FAILED $u"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "track-d-${{ matrix.shard }}", path: results/track_d/units/*.json, if-no-files-found: ignore}
+  commit:
+    needs: [smoke, run]
+    if: always() && needs.smoke.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: "track-d-*", path: incoming, merge-multiple: true}
+      - run: |
+          mkdir -p results/track_d/units
+          cp incoming/*.json results/track_d/units/ 2>/dev/null || true
+          python -m pipeline.track_d.optical --max "${{ inputs.optical_max || '400' }}" || echo "optical check failed"
+          python -m pipeline.track_d.aggregate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/track_d
+          git diff --cached --quiet || git commit -m "Track D: $(ls results/track_d/units/*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
