@@ -30,10 +30,21 @@ def main():
     unexplained = [s for s in sources if s["vetting"]["status"] != "rejected"]
     lim = limits.table(len(unexplained), sky_fraction)
     clean = sorted((s for s in unexplained if s["tier"] == "clean"), key=lambda s: s["W3"])
+    # Surface density of clean sources against |b|: a Galactic population piles up towards the plane,
+    # an extragalactic one (dusty galaxies, obscured AGN) is flat.  Bin areas from the unit boxes are not
+    # aligned with b, so use the analytic all-sky fraction times the processed sky fraction.
+    import math
+    bins = [(0, 5), (5, 10), (10, 20), (20, 30), (30, 60), (60, 90)]
+    dens = []
+    for b0, b1 in bins:
+        n = sum(1 for s in clean if b0 <= abs(s["glat"]) < b1)
+        a = 41252.96 * (math.sin(math.radians(b1)) - math.sin(math.radians(b0))) * sky_fraction
+        dens.append({"abs_b": f"{b0}-{b1}", "n_clean": n, "per_deg2": round(n / a, 4) if a else None})
     summary = {
         "units_done": len(units), "units_total": len(query.units()), "area_deg2": round(area, 1),
         "sky_fraction": round(sky_fraction, 4), "counts": dict(counts), "flag_counts": dict(flags.most_common()),
         "n_unexplained": len(unexplained), "n_clean": len(clean),
+        "clean_density_vs_latitude": dens,
         "upper_limits": lim,
         "notes": "Upper limits treat every source not rejected by vetting as possibly real; star counts are "
                  "order-of-magnitude (see pipeline/track_d/limits.py). Nothing here is a detection.",
@@ -63,6 +74,9 @@ def main():
           f"| rejected by vetting | {len(sources) - len(unexplained)} |\n",
           "## Flag counts (a source can carry several)\n", "| flag | n |", "|---|---|"]
     md += [f"| {k} | {v} |" for k, v in flags.most_common()]
+    md += ["\n## Clean sources per deg² against Galactic latitude\n",
+           "Flat means extragalactic-dominated; a rise towards the plane would point to a Galactic population.\n",
+           "| abs(b) | n | per deg² |", "|---|---|---|"] + [f"| {d['abs_b']} | {d['n_clean']} | {d['per_deg2']} |" for d in dens]
     md += ["\n## 95 % upper limits on the fraction of stars that are fully enclosed\n",
            f"Conservative: all {len(unexplained)} unexplained sources counted as possibly real. Star counts are order-of-magnitude.\n",
            "| class | L (L☉) | T (K) | reach (pc) | stars searched | f < |", "|---|---|---|---|---|---|"]

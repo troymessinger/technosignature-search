@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       redo: {description: "Re-run units that already have results (true/false)", default: "false"}
+      optical_max: {description: "Clean sources to check against Legacy Survey", default: "400"}
   push:
     branches: ["claude/**"]
     paths: ["pipeline/track_d/**", ".github/workflows/dark-spheres.yml"]
@@ -63,6 +64,7 @@ jobs:
       - run: |
           mkdir -p results/track_d/units
           cp incoming/*.json results/track_d/units/ 2>/dev/null || true
+          python -m pipeline.track_d.optical --max "${{ inputs.optical_max || '400' }}" || echo "optical check failed"
           python -m pipeline.track_d.aggregate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
