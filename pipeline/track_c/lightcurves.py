@@ -174,6 +174,8 @@ def main(argv=None):
         tb = time.time()
         try:
             for sid, tab in _tables(_load([int(x) for x in ids])):
+                if sid is None and len(ids) == 1:
+                    sid = int(ids[0])
                 if sid is not None:
                     done[str(sid)] = assess(tab)
         except Exception as e:
