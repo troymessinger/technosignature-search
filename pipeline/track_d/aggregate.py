@@ -13,7 +13,12 @@ D = ROOT / "results" / "track_d"
 
 
 def main():
-    units = [json.loads(p.read_text()) for p in sorted((D / "units").glob("D-*.json"))]
+    from pipeline.track_d.run import write_unit
+    units = []
+    for p in sorted((D / "units").glob("D-*.json")):
+        u = json.loads(p.read_text())
+        write_unit(p, u)  # normalise older indented files to the compact layout (content unchanged)
+        units.append(u)
     vet_path = D / "vetting.json"
     vetting = json.loads(vet_path.read_text()) if vet_path.exists() else {}
     counts, flags = collections.Counter(), collections.Counter()

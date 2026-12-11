@@ -22,6 +22,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "track_d" / "units"
 
 
+def write_unit(path, res):
+    """Compact JSON: header fields indented, one source per line (units can hold thousands of sources)."""
+    head = {k: v for k, v in res.items() if k != "sources"}
+    body = ",\n".join(json.dumps(s, separators=(",", ":")) for s in res["sources"])
+    txt = json.dumps(head, indent=1)[:-2] + ',\n "sources": [\n' + body + "\n ]\n}\n"
+    json.loads(txt)
+    path.write_text(txt)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("unit")
@@ -46,7 +55,7 @@ def main(argv=None):
                        "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "contributor": a.contributor},
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{a.unit}.json").write_text(json.dumps(res, indent=1) + "\n")
+    write_unit(OUT / f"{a.unit}.json", res)
     print(f"{a.unit}: {res['counts']}")
 
 
