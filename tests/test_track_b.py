@@ -123,9 +123,20 @@ def test_targets_keep_temperate_giant_drop_hot_jupiter():
     assert row_to_target(_row(pl_orbper="3.0")) is None          # tidally locked
 
 
-def test_kepler_field_box():
-    from pipeline.track_b.fetch import in_kepler_field
-    assert in_kepler_field(291.0, 44.5) and not in_kepler_field(151.0, 10.0)
+def test_read_light_curve_without_quality_column(tmp_path):
+    from astropy.io import fits
+    from pipeline.track_b.fetch import _read
+    n = 100
+    cols = [fits.Column(name="TIME", format="D", array=np.arange(n) * 0.01),
+            fits.Column(name="PDCSAP_FLUX", format="E", array=np.full(n, 500.0)),
+            fits.Column(name="PDCSAP_FLUX_ERR", format="E", array=np.full(n, 0.5))]
+    path = tmp_path / "lc.fits"
+    fits.HDUList([fits.PrimaryHDU(), fits.BinTableHDU.from_columns(cols)]).writeto(path)
+    t, f, e, _ = _read(path)
+    assert len(t) == n and f[0] == pytest.approx(1.0)
+    cols[1] = fits.Column(name="SAP_FLUX", format="E", array=np.full(n, 500.0))
+    fits.HDUList([fits.PrimaryHDU(), fits.BinTableHDU.from_columns(cols)]).writeto(tmp_path / "b.fits")
+    assert _read(tmp_path / "b.fits") is None
 
 
 def test_injection_follows_corrected_ephemeris():
