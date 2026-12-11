@@ -21,8 +21,40 @@
   "wise_variable": 2103,
   "moon_contamination_possible": 1192
  },
- "n_unexplained": 63796,
- "n_clean": 39698,
+ "n_unexplained": 63711,
+ "n_clean": 39613,
+ "clean_density_vs_latitude": [
+  {
+   "abs_b": "0-5",
+   "n_clean": 0,
+   "per_deg2": 0.0
+  },
+  {
+   "abs_b": "5-10",
+   "n_clean": 2413,
+   "per_deg2": 0.6763
+  },
+  {
+   "abs_b": "10-20",
+   "n_clean": 5901,
+   "per_deg2": 0.8496
+  },
+  {
+   "abs_b": "20-30",
+   "n_clean": 6912,
+   "per_deg2": 1.0606
+  },
+  {
+   "abs_b": "30-60",
+   "n_clean": 18023,
+   "per_deg2": 1.1936
+  },
+  {
+   "abs_b": "60-90",
+   "n_clean": 6364,
+   "per_deg2": 1.1515
+  }
+ ],
  "upper_limits": [
   {
    "class": "M dwarf",
@@ -150,7 +182,7 @@
    "T_K": 600.0,
    "reach_pc": 4228,
    "N_stars_searched": 110000000.0,
-   "f_enclosed_95_upper": 0.00059
+   "f_enclosed_95_upper": 0.00058
   },
   {
    "class": "A star",
