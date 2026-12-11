@@ -1,0 +1,174 @@
+{
+ "units_done": 15,
+ "units_total": 7843,
+ "targets": 3750,
+ "analysed": 3650,
+ "labels": {
+  "mostly_near_gaps": 544,
+  "quiet": 2030,
+  "few_dips": 470,
+  "periodic_regular": 26,
+  "download_failed": 98,
+  "aperiodic_deep_dips": 260,
+  "periodic_variable_depth": 63,
+  "single_deep_dip": 90,
+  "odd_even_mismatch_eb_like": 91,
+  "periodic_asymmetric": 38,
+  "strong_stellar_variability": 38,
+  "insufficient_data": 2
+ },
+ "n_flagged": 534,
+ "flag_counts": {
+  "odd_even_mismatch_eb_like": 83,
+  "periodic_variable_depth": 135,
+  "periodic_asymmetric": 86,
+  "aperiodic_deep_dips": 361,
+  "multi_day_dips": 468,
+  "strong_stellar_variability": 231,
+  "mostly_near_gaps": 183,
+  "single_deep_dip": 116
+ },
+ "top20": [
+  {
+   "mission": "Kepler",
+   "id": "KIC 1572114",
+   "score": 7.95,
+   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2437296",
+   "score": 7.468,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2438061",
+   "score": 7.205,
+   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2445134",
+   "score": 6.983,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1026032",
+   "score": 6.664,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2570131",
+   "score": 6.624,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2436450",
+   "score": 6.507,
+   "flags": "odd_even_mismatch_eb_like;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1026474",
+   "score": 6.482,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2309587",
+   "score": 6.473,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2557669",
+   "score": 6.44,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2304604",
+   "score": 6.392,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2309585",
+   "score": 6.387,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1724968",
+   "score": 6.381,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2162994",
+   "score": 6.351,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2019076",
+   "score": 6.345,
+   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1720673",
+   "score": 6.32,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2285548",
+   "score": 6.285,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2308761",
+   "score": 6.285,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2439144",
+   "score": 6.285,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2308957",
+   "score": 6.278,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  }
+ ],
+ "note": "Ranked for follow-up only. None of these is a detection; see docs/transits.md."
+}
