@@ -147,12 +147,15 @@ def assess(tab) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--probe", type=int)
+    ap.add_argument("--probe", help="comma-separated DR4 source_ids")
     ap.add_argument("--max", type=int, default=5000)
     ap.add_argument("--time-limit", type=float, default=4.5 * 3600, help="stop after this many seconds")
     a = ap.parse_args(argv)
     if a.probe:
-        for sid, tab in _tables(_load([a.probe])):
+        res = _load([int(x) for x in a.probe.split(",")])
+        for k, v in res.items():
+            print("KEY", k, [(t.meta, getattr(t, "ID", None)) for t in v][:3])
+        for sid, tab in _tables(res):
             print(sid, tab.colnames, len(tab))
             print(tab[:5])
             print(json.dumps(assess(tab), indent=1))
