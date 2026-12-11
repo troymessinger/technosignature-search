@@ -30,6 +30,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rows = [r for r in csv.DictReader(open(ROOT / "results" / "catalogue" / "dippers.csv")) if not r["flags"]]
     rows.sort(key=lambda r: float(r["dist_pc"]))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
     todo = [r for r in rows if r["source_id_dr4"] not in done][: a.max]
     for i, r in enumerate(todo):
@@ -52,7 +53,6 @@ def main(argv=None):
         if i % 25 == 0:
             OUT.write_text(json.dumps(done, indent=0) + "\n")
             print(i, sid, len(files))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(done, indent=0) + "\n")
     covered = [v for v in done.values() if v["n_files"]]
     print(f"{len(done)} dippers checked, {len(covered)} with Kepler/TESS light curves, "

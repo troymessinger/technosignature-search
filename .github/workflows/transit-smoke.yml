@@ -26,6 +26,10 @@ jobs:
               r = shapes.analyse(t, f)
               r.pop("events", None)
               print(name, nq, "quarters", json.dumps(r))
+              if kic == 8462852:
+                  assert "aperiodic_deep_dips" in r["flags"], "Boyajian's star should be flagged"
+              else:
+                  assert r["anomaly_score"] == 0 and abs(r["periodic"]["period_d"] - 45.29) < 0.1, "Kepler-10c expected"
           PY
       - name: Unit lists (Kepler + TESS sector 1)
         run: python -m pipeline.transits.units --sectors 1-1 && wc -l work_units/transit_units.csv
