@@ -11,14 +11,19 @@ import json
 import pathlib
 from collections import Counter
 
-from pipeline.transits import units
+from pipeline.transits import shapes, units
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "transits"
 
 
+def current(p) -> bool:
+    return json.loads(p.read_text())["provenance"].get("shapes_version", 1) == shapes.VERSION
+
+
 def done_units() -> set[str]:
-    return {p.stem for p in RES.glob("*.json") if p.stem[:1] in "KT" and "-" in p.stem}
+    """Units with results from the current shape-analysis version (older ones are re-run)."""
+    return {p.stem for p in RES.glob("[KT]*-*.json") if current(p)}
 
 
 def free_units(n: int) -> list[str]:
@@ -34,7 +39,8 @@ def main(argv=None):
         for u in free_units(a.next) or ["ALL_DONE"]:
             print(u)
         return
-    labels, flagged, n_t, n_a, files = Counter(), [], 0, 0, sorted(RES.glob("[KT]*-*.json"))
+    labels, flagged, n_t, n_a = Counter(), [], 0, 0
+    files = [p for p in sorted(RES.glob("[KT]*-*.json")) if current(p)]
     for p in files:
         d = json.loads(p.read_text())
         labels.update(d["labels"])

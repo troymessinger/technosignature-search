@@ -32,7 +32,7 @@ def main(argv=None):
     rows.sort(key=lambda r: float(r["dist_pc"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
-    todo = [r for r in rows if r["source_id_dr4"] not in done][: a.max]
+    todo = [r for r in rows if done.get(r["source_id_dr4"], {}).get("v") != shapes.VERSION][: a.max]
     for i, r in enumerate(todo):
         sid = r["source_id_dr4"]
         try:
@@ -48,7 +48,7 @@ def main(argv=None):
                 res.append({"file": p["file"], **{k: an[k] for k in KEEP if k in an}})
             except Exception as e:
                 res.append({"file": p["file"], "label": "download_failed", "error": str(e)[:120]})
-        done[sid] = {"dist_pc": float(r["dist_pc"]), "n_files": len(files), "results": res,
+        done[sid] = {"v": shapes.VERSION, "dist_pc": float(r["dist_pc"]), "n_files": len(files), "results": res,
                      "best_score": max((x.get("anomaly_score", 0) for x in res), default=None)}
         if i % 25 == 0:
             OUT.write_text(json.dumps(done, indent=0) + "\n")

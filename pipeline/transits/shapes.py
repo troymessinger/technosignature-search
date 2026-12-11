@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import numpy as np
 
+VERSION = 2               # bump when results change; older unit files are re-run
 BIN_DAYS = 0.0208          # 30 min
 GAP_DAYS = 0.5
 SHORT_WINDOW = 1.0         # days; running-median window for transit-length dips
@@ -272,6 +273,8 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15):
     out["n_events"] = len(ev)
     clean = [e for e in ev if not e["near_gap"]]
     out["n_events_near_gap"] = len(ev) - len(clean)
+    # stellar variability left after the 10-day detrend raises the bar for every test below
+    sigma_eff = max(sigma, sigma_long)
     per = find_period([e["t_min"] for e in clean], [e["duration_d"] for e in clean], t) if len(clean) >= 3 else None
     periodic, aperiodic = [], clean
     if per:
@@ -279,21 +282,30 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15):
         periodic = [e for e, m in zip(clean, member) if m]
         aperiodic = [e for e, m in zip(clean, member) if not m]
         P, t0 = refine_ephemeris(periodic, P, t0)
+        # secondary eclipses and other periodic families: peel off up to two more periodic groups
+        out["n_other_periodic_groups"] = 0
+        for _ in range(2):
+            more = find_period([e["t_min"] for e in aperiodic], [e["duration_d"] for e in aperiodic], t) \
+                if len(aperiodic) >= 3 else None
+            if not more:
+                break
+            aperiodic = [e for e, m in zip(aperiodic, more[2]) if not m]
+            out["n_other_periodic_groups"] += 1
         depths = np.array([e["depth"] for e in periodic])
         dur = float(np.median([e["duration_d"] for e in periodic]))
         n = np.round((np.array([e["t_min"] for e in periodic]) - t0) / P).astype(int)
         odd, even = depths[n % 2 == 1], depths[n % 2 == 0]
-        expected = sigma / np.sqrt(max(dur / BIN_DAYS, 1))  # depth error of one event from white noise
+        expected = sigma_eff / np.sqrt(max(dur / BIN_DAYS, 1))  # depth error of one event from white noise
         out["periodic"] = {
             "period_d": round(P, 5), "t0": round(t0, 4), "n_events": len(periodic),
             "duration_d": round(dur, 4), "depth_median": round(float(np.median(depths)), 6),
             "depth_cv": round(float(np.std(depths) / np.mean(depths)), 3),
-            "depth_scatter_over_noise": round(float(np.std(depths) / max(sigma, expected)), 2),
+            "depth_scatter_over_noise": round(float(np.std(depths) / max(sigma_eff, expected)), 2),
             "odd_even_ratio": round(float(np.mean(odd) / np.mean(even)), 3) if len(odd) and len(even) else None,
             }
         out["periodic"]["folded_asymmetry_chi2"], out["periodic"]["folded_asymmetry_frac"] = \
-            folded_asymmetry(t, r, P, t0, dur, sigma, float(np.median(depths)))
-    deep_ap = [e for e in aperiodic if e["depth"] > max(0.005, 10 * sigma)]
+            folded_asymmetry(t, r, P, t0, dur, sigma_eff, float(np.median(depths)))
+    deep_ap = [e for e in aperiodic if e["depth"] > max(0.005, 10 * sigma_eff)]
     long_ap = [e for e in aperiodic if e["duration_d"] > 0.5]
     out["n_aperiodic"] = len(aperiodic)
     out["aperiodic_max_depth"] = round(max((e["depth"] for e in aperiodic), default=0.0), 6)
