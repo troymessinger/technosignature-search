@@ -157,8 +157,8 @@
  },
  "589125481283408000": {
   "status": "needs_followup",
-  "reason": "TOP PRIORITY. Isolated red dwarf at 151 pc, high Galactic latitude (not a star-forming region). Infrared excess (W3 5.8\u03c3, W4 4.1\u03c3) and optical deficit agree within a factor 2.5. Legacy DR10 image clean, no Gaia neighbour within 12\". Next: SIMBAD/literature, SPHEREx spectrum, NEOWISE variability.",
-  "checked_by": "Claude (review of top 30)",
+  "reason": "Deep check 2026-12-11: AllWISE W3=11.15 (S/N 6.3), W4=8.17 (S/N 4.3), cc_flags 0000, point source, no neighbours, good PSF fits (rchi2 ~0.95). W2-W3 = 2.9 mag, far redder than an M5 photosphere, but both detections are near the survey limits, so Eddington bias or a faint background galaxy remain likely. NEOWISE (257 epochs, 2014-2024): W1 scatter 0.09, W2 0.22 mag, consistent with noise; no strong variability. Isolated, high latitude, clean Legacy DR10 image. SIMBAD unavailable. Next: SPHEREx forced photometry at 3-5 um, deeper mid-IR imaging (JWST/MIRI or ground).",
+  "checked_by": "Claude (deep check)",
   "date": "2026-12-11"
  },
  "65190667182097536": {
