@@ -5,6 +5,7 @@ on:
     inputs:
       total: {description: "Units to process", default: "150"}
       shards: {description: "Parallel machines (keep <= 8 to be kind to the Gaia Archive)", default: "6"}
+      rerun: {description: "yes = re-run every unit already done (after a pipeline change) instead of new ones", default: "no"}
 concurrency: {group: run-units, cancel-in-progress: false}
 permissions:
   contents: write
@@ -19,9 +20,10 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - id: p
-        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TOTAL: "${{ inputs.total }}", SHARDS: "${{ inputs.shards }}"}
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TOTAL: "${{ inputs.total }}", SHARDS: "${{ inputs.shards }}", RERUN: "${{ inputs.rerun }}"}
         run: |
-          python -m pipeline.next_unit --list "$TOTAL" > units.txt
+          if [ "$RERUN" = "yes" ]; then ls results/units/A-*.json | xargs -n1 basename | sed 's/.json$//' | head -n "$TOTAL" > units.txt
+          else python -m pipeline.next_unit --list "$TOTAL" > units.txt; fi
           wc -l units.txt
           echo "shards=$(python -c "import json,os; print(json.dumps(list(range(int(os.environ['SHARDS'])))))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -48,10 +50,13 @@ jobs:
           while read u; do
             # stop starting new units after 5 h so the job finishes inside GitHub's 6 h limit
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            rm -f "results/units/$u.json"
             python -m pipeline.run_unit "$u" --contributor "${{ github.actor }}" || echo "::warning::$u failed"
           done < mine.txt
+          # upload only what this shard produced
+          mkdir -p out && while read u; do [ -f "results/units/$u.json" ] && cp "results/units/$u.json" out/; done < mine.txt
       - uses: actions/upload-artifact@v4
-        with: {name: "results-${{ matrix.shard }}", path: results/units/*.json, if-no-files-found: ignore}
+        with: {name: "results-${{ matrix.shard }}", path: out/*.json, if-no-files-found: ignore}
   commit:
     needs: run
     if: always()
@@ -64,7 +69,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "results-*", path: incoming, merge-multiple: true}
       - run: |
-          mkdir -p results/units && cp -n incoming/*.json results/units/ 2>/dev/null || true
+          mkdir -p results/units && cp incoming/*.json results/units/ 2>/dev/null || true
           python -m pipeline.aggregate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

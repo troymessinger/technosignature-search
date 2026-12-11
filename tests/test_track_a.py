@@ -84,3 +84,18 @@ def test_dipper_selection():
     df = pd.DataFrame({"skewness_mag_g_fov": [0.2, 2.0, 2.0], "trimmed_range_mag_g_fov": [0.2, 0.2, 0.01],
                        "std_dev_over_rms_err_mag_g_fov": [10, 10, 10]})
     assert list(dippers.select(df).index) == [1]
+
+
+def test_steep_red_trend_does_not_create_excess():
+    """Real M dwarfs get steeply redder in Ks-W3 at the red end; the calibration must follow it."""
+    df = synthetic(n=1500)
+    tail = synthetic(n=80, seed=7)
+    tail["bp_rp"] = np.linspace(3.5, 5.0, 80)
+    tail["source_id"] += 10**6
+    df = pd.concat([df, tail], ignore_index=True)
+    red = np.clip(df["bp_rp"] - 2.5, 0, None)
+    df["w3mpro"] = df["w3mpro"] - 0.4 * red**2
+    df["w4mpro"] = df["w4mpro"] - 0.5 * red**2
+    res = analysis.run(df, "A-TEST")
+    reds = [c for c in res["candidates"] if c["bp_rp"] > 3.0]
+    assert len(reds) <= 1

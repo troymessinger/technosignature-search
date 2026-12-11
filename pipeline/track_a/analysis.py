@@ -52,8 +52,15 @@ def quality_cuts(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return df[m].copy(), counts
 
 
-def _running_median(x, y, nbins=12, min_per_bin=15):
-    """Running median and robust sigma of y in quantile bins of x; returns interpolators."""
+def _running_median(x, y, nbins=None, min_per_bin=15):
+    """Running median and robust sigma of y in quantile bins of x; returns interpolators.
+
+    Bins scale with sample size (about 60 stars each, 12-40 bins) so steep colour trends at the red end
+    are followed, and the trend is extrapolated linearly beyond the outermost bin centres instead of
+    being clamped flat (v0.1 clamped, which made the reddest M dwarfs look like they had an excess).
+    """
+    if nbins is None:
+        nbins = int(np.clip(len(x) // 60, 12, 40))
     qs = np.unique(np.quantile(x, np.linspace(0, 1, nbins + 1)))
     centres, med, sig = [], [], []
     for lo, hi in zip(qs[:-1], qs[1:]):
@@ -70,7 +77,16 @@ def _running_median(x, y, nbins=12, min_per_bin=15):
         s = 1.4826 * np.median(np.abs(y - mm))
         return (lambda z: np.full_like(np.asarray(z, float), mm)), (lambda z: np.full_like(np.asarray(z, float), s))
     centres, med, sig = map(np.asarray, (centres, med, sig))
-    return (lambda z: np.interp(z, centres, med)), (lambda z: np.interp(z, centres, sig))
+
+    def interp_lin(z, yv):
+        z = np.asarray(z, float)
+        out = np.interp(z, centres, yv)
+        lo_slope = (yv[1] - yv[0]) / max(centres[1] - centres[0], 1e-6)
+        hi_slope = (yv[-1] - yv[-2]) / max(centres[-1] - centres[-2], 1e-6)
+        out = np.where(z < centres[0], yv[0] + lo_slope * (z - centres[0]), out)
+        return np.where(z > centres[-1], yv[-1] + hi_slope * (z - centres[-1]), out)
+
+    return (lambda z: interp_lin(z, med)), (lambda z: np.maximum(interp_lin(z, sig), np.min(sig)))
 
 
 def photosphere(df: pd.DataFrame) -> pd.DataFrame:
