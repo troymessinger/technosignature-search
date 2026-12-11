@@ -1,0 +1,73 @@
+# Track C, transit anomalies: odd dips in Kepler and TESS light curves
+
+**Nothing this search flags is a detection.** Almost every odd dip has an ordinary explanation; see
+"Mimics" below and [cautions.md](cautions.md).
+
+## What we look for
+
+Planets and eclipsing binaries make dips that repeat with one period, one depth and a symmetric U or V
+shape. This search ranks stars whose dips break those rules:
+
+| Flag | What it means | Natural explanations to rule out first |
+|---|---|---|
+| `aperiodic_deep_dips` | two or more deep (> 0.5 %) dips that fit no period, as on Boyajian's star (KIC 8462852) | dusty young stars ("dippers"), occulting disks, comet swarms, background blends |
+| `multi_day_dips` | an aperiodic deep dip lasting more than half a day | the same, and long-period eclipses |
+| `periodic_variable_depth` | dips repeat on one period but the depth changes far more than the noise | disintegrating planets (KIC 12557548), spotted EBs, blends |
+| `periodic_asymmetric` | the folded dip is lopsided (e.g. sharp ingress, slow egress), as in comet tails or the non-spherical "artificial transiters" of Arnold (2005, ApJ 627, 534) | comet-like tails, gravity darkening, spot crossings, timing variations |
+| `odd_even_mismatch_eb_like` | alternate dips differ in depth: almost always an eclipsing binary | (this one lowers interest) |
+| `single_deep_dip` | one deep dip only | systematics, single eclipses, long-period planets |
+
+Down-weighting flags: `strong_stellar_variability` and `mostly_near_gaps` halve the score.
+
+## Method
+
+`pipeline/transits/shapes.py` (pure numpy, tested offline in `tests/test_transits.py`):
+
+1. Bin to 30 min; split at gaps > 0.5 d.
+2. Divide each segment by a running median (1-day window for transit-length dips, 10-day for multi-day
+   dips). Dips found in a first pass are masked and the trend refitted, so the trend does not eat them.
+3. Events: runs of ≥ 2 binned points more than 4 robust σ low, total SNR ≥ 8. Each event keeps depth,
+   duration, SNR, an asymmetry statistic and a flag if it touches a data gap.
+4. Period finding from the events themselves: a period is accepted only if ≥ 3 events lie on one
+   ephemeris and events occur at ≥ 60 % of the predicted epochs that fall on data.
+5. For periodic events: depth scatter against the noise, odd/even depth ratio, and the folded profile's
+   left-vs-mirrored-right χ² after re-centring within ±1 bin.
+6. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
+   time are spacecraft systematics; those events are dropped and the stars re-analysed.
+
+The anomaly score only ranks stars for a person to look at. It is not a probability.
+
+## Work units
+
+`work_units/transit_units.csv` (built by the `transit-units` workflow) splits targets into units of 250:
+`K-0000`… for Kepler DR25 targets (long cadence, all quarters) and `T014-0003` for TESS sector 14,
+chunk 3 (SPOC 2-minute light curves). Each row stores its first and last target id, so a unit always means
+the same stars. Light curves come from MAST by plain HTTP (`pipeline/transits/fetch.py`): PDCSAP flux,
+quality = 0, each quarter or sector normalised by its median.
+
+```bash
+python -m pipeline.transits.summary --next 3          # free units
+python -m pipeline.transits.run K-0012 --contributor <you>
+python -m pipeline.transits.summary                   # results/transits_summary.json + catalogue CSV
+```
+
+GitHub Actions: `run-transits` (several units on 4 machines, commits results), `transit-units` (unit
+list), `transit-smoke` (runs on pull requests: Boyajian's star and Kepler-10 as known answers, plus a few
+real targets).
+
+## Cross-check with the Gaia DR4 dippers
+
+Track C stage 1 found 8,164 Gaia DR4 "dippers", mostly single bad points. `python -m
+pipeline.transits.gaia_dippers --max 300` looks up Kepler/TESS light curves within 8″ of each
+unclassified dipper (nearest first) and runs the same analysis. A dipper with continuous coverage and no
+dips is not ruled out, since dips can be rare, but it moves down the list.
+
+## Mimics and vetting
+
+Before calling a star interesting, check and record in `results/vetting.json`:
+
+1. Is it a known KOI/TOI, eclipsing binary, young star or dipper (SIMBAD, VizieR, the Kepler EB catalogue)?
+2. Contamination: TESS pixels are 21″; check Gaia neighbours within ~1′ and the difference-image centroid.
+3. Do the dips appear in SAP flux too, and not at momentum dumps or sector edges?
+4. Is the star very young or does it have an infrared excess (dust)? Cross-check Track A.
+5. Literature: has the star's variability already been explained?
