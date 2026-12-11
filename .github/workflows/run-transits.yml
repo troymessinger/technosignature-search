@@ -1,0 +1,68 @@
+# Transit anomalies: process the next free Kepler/TESS units on several machines, then commit.
+name: run-transits
+on:
+  workflow_dispatch:
+    inputs:
+      units: {description: "How many free units (Kepler first, then TESS)", default: "8"}
+      gaia_dippers: {description: "Also cross-check this many Gaia DR4 dippers (0 = none)", default: "0"}
+concurrency: {group: run-transits, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {N: "${{ inputs.units }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          start=$(date +%s); i=0
+          for u in $(python -m pipeline.transits.summary --next "$N"); do
+            [ "$u" = ALL_DONE ] && break
+            i=$((i + 1)); [ $(( (i - 1) % 4 )) -ne "$SHARD" ] && continue
+            [ $(( $(date +%s) - start )) -gt 17000 ] && break
+            python -m pipeline.transits.run "$u" --contributor github-actions || echo "::warning::$u failed"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "transits-${{ matrix.shard }}", path: "results/transits/[KT]*.json", if-no-files-found: ignore}
+  dippers:
+    if: inputs.gaia_dippers != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {MAX: "${{ inputs.gaia_dippers }}"}
+        run: python -m pipeline.transits.gaia_dippers --max "$MAX"
+      - uses: actions/upload-artifact@v4
+        with: {name: "transits-gaia-dippers", path: results/transits/gaia_dippers.json}
+  commit:
+    needs: [run, dippers]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: "transits-*", path: incoming, merge-multiple: true}
+      - run: |
+          mkdir -p results/transits
+          cp -n incoming/[KT]*.json results/transits/ 2>/dev/null || true
+          [ -f incoming/gaia_dippers.json ] && cp incoming/gaia_dippers.json results/transits/
+          python -m pipeline.transits.summary
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/transits results/transits_summary.json results/catalogue/transit_anomalies.csv
+          git diff --cached --quiet || git commit -m "Transit anomalies: $(ls results/transits/[KT]*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

@@ -25,7 +25,7 @@ def claimed() -> set[str]:
         r.raise_for_status()
         items = r.json()
         for it in items:
-            m = re.match(r"claim:\s*(A-\d{4})", it["title"], re.I)
+            m = re.match(r"claim:\s*([AB]-\d{4})", it["title"], re.I)
             if m:
                 out.add(m.group(1).upper())
         if len(items) < 100:
