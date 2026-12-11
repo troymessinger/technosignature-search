@@ -155,6 +155,7 @@ def apply_timing(d, period, par, exp_days, nsub):
     ttv = 1.4826 * np.median(np.abs(z)) > 2.0
     corr = {int(k): (sh[i] if (ttv and good[i]) else lin[i]) for i, k in enumerate(eps)}
     d["tau"] = d["tau"] - np.array([corr[int(k)] for k in d["epoch"]])
+    d["shift"] = corr
     info.update({"mode": "per_transit" if ttv else "linear", "dP_days": float(c[0]), "dt0_days": float(c[1]),
                  "ttv_rms_min": float(np.std(sh[good] - lin[good]) * 1440)})
     return info
@@ -218,14 +219,17 @@ def measure(t, f, e, pl, grid, exp_days, init):
     scan = belt_scan(d, x, y, err, period, par, grid, exp_days, nsub)
     return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
             "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
-            "window_days": float(window), "mask_days": float(mask), "bin_days": float(width)}
+            "window_days": float(window), "mask_days": float(mask), "bin_days": float(width),
+            "epoch_shift": {int(k): float(v) for k, v in d.get("shift", {}).items()}}
 
 
-def inject(t, f, pl, par, r, s, exp_days):
-    """Multiply a belt signal (no planet) into the raw light curve at the fitted ephemeris."""
-    period = pl["period"]
+def inject(t, f, pl, m, r, s, exp_days):
+    """Multiply a belt signal (no planet) into the raw light curve at the measured transit times
+    (archive ephemeris + timing correction + fitted offset), so it lands where the planet is."""
+    par, period = m["planet_fit"], pl["period"]
     n = np.round((t - pl["t0"]) / period)
-    tau = t - pl["t0"] - n * period - par["dt"]
+    shift = m.get("epoch_shift", {})
+    tau = t - pl["t0"] - n * period - np.array([shift.get(int(k), 0.0) for k in n]) - par["dt"]
     near = np.abs(tau) < 3
     out = f.copy()
     nsub = 7 if exp_days > 0.01 else 1
@@ -255,7 +259,7 @@ def analyse(t, f, e, pl, exp_days):
     # injection-recovery at the middle radius
     k = len(grid) // 2
     s_inj = 5 * m["scan"][k]["sigma"]
-    f_inj = inject(t, f, pl, par, grid[k], s_inj, exp_days)
+    f_inj = inject(t, f, pl, m, grid[k], s_inj, exp_days)
     mi = measure(t, f_inj, e, pl, grid, exp_days, {k: par[k] for k in ("p", "a_r", "b", "q1", "q2")})
     inj = None
     if mi is not None:

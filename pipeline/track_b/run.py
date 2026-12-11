@@ -64,6 +64,11 @@ def run(unit, contributor=None):
     lim = res.get("best_limit_km2")
     print(f"{unit} {pl['pl_name']}: {res['status']}, flag={res.get('flag')}, "
           f"max snr={res.get('max_snr', float('nan')):.1f}, best 95% limit={lim if lim is None else f'{lim:.3g} km2'}")
+    if res["status"] == "ok":
+        inj, pf = res.get("injection") or {}, res["planet_fit"]
+        print(f"  transits={res['n_transits']} timing={res['timing']} fit p={pf['p']:.4f} b={pf['b']:.2f} "
+              f"a/R*={pf['a_r']:.1f} dt={pf['dt'] * 1440:.1f} min chi2r={pf['chi2r']:.2f}; injection "
+              f"{inj.get('recovered_fraction', float('nan')):.2f} of s={inj.get('s_injected', float('nan')):.2g}")
     return res
 
 

@@ -126,3 +126,14 @@ def test_targets_keep_temperate_giant_drop_hot_jupiter():
 def test_kepler_field_box():
     from pipeline.track_b.fetch import in_kepler_field
     assert in_kepler_field(291.0, 44.5) and not in_kepler_field(151.0, 10.0)
+
+
+def test_injection_follows_corrected_ephemeris():
+    # archive period slightly off: transits drift by ~40 min over the light curve, so the injected
+    # belt must be placed at the measured transit times, not the archive ephemeris
+    pl = _system()
+    t, f, e, exp = _lightcurve(pl, seed=3)
+    pl["period"] += 0.0015
+    res = S.analyse(t, f, e, pl, exp)
+    assert res["timing"]["mode"] != "fixed"
+    assert res["injection"]["recovered_fraction"] == pytest.approx(1.0, abs=0.4)
