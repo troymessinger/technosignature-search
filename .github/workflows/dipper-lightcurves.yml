@@ -1,0 +1,29 @@
+# Track C stage 2: download DR4 light curves of unclassified dippers and keep only repeated, real dips.
+name: dipper-lightcurves
+on:
+  workflow_dispatch:
+    inputs:
+      probe: {description: "A DR4 source_id to print columns for (leave empty to run)", default: ""}
+      max: {description: "Max stars", default: "5000"}
+concurrency: {group: dipper-lc, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {PROBE: "${{ inputs.probe }}", MAX: "${{ inputs.max }}"}
+        run: |
+          if [ -n "$PROBE" ]; then python -m pipeline.track_c.lightcurves --probe "$PROBE"; exit 0; fi
+          python -m pipeline.track_c.lightcurves --max "$MAX"
+          python -m pipeline.aggregate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "Dipper light-curve checks"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
