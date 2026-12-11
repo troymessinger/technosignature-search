@@ -1,0 +1,42 @@
+# Transit anomalies: check against real MAST data on every pull request that changes the code.
+# Boyajian's star (KIC 8462852) should be flagged; Kepler-10 (KIC 11904151) should look like a normal planet.
+name: transit-smoke
+on:
+  pull_request:
+    paths: ["pipeline/transits/**", ".github/workflows/transit-smoke.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Known stars
+        run: |
+          python - <<'PY'
+          import json
+          from pipeline.transits import fetch, shapes
+          for name, kic in [("Boyajian's star", 8462852), ("Kepler-10", 11904151)]:
+              t, f, e, nq = fetch.kepler_lightcurve(kic)
+              r = shapes.analyse(t, f)
+              r.pop("events", None)
+              print(name, nq, "quarters", json.dumps(r))
+              if kic == 8462852:
+                  assert "aperiodic_deep_dips" in r["flags"], "Boyajian's star should be flagged"
+              else:
+                  assert r["anomaly_score"] == 0 and abs(r["periodic"]["period_d"] - 45.29) < 0.1, "Kepler-10c expected"
+          PY
+      - name: Unit lists (Kepler + TESS sector 1)
+        run: python -m pipeline.transits.units --sectors 1-1 && wc -l work_units/transit_units.csv
+      - name: Small units
+        run: |
+          python -m pipeline.transits.run T001-0000 --max-targets 20 --out /tmp/T.json
+          python -m pipeline.transits.run K-0000 --max-targets 4 --out /tmp/K.json
+          python -c "import json; d=json.load(open('/tmp/T.json')); d.pop('stars'); print(json.dumps(d))"
+      - name: Gaia dipper cross-check (3 stars)
+        run: python -m pipeline.transits.gaia_dippers --max 3

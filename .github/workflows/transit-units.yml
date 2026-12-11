@@ -1,0 +1,26 @@
+# Transit anomalies: (re)build work_units/transit_units.csv from MAST and the NASA Exoplanet Archive.
+# Existing units keep their target ranges; new TESS sectors are appended.
+name: transit-units
+on:
+  workflow_dispatch:
+    inputs:
+      sectors: {description: "TESS sectors, e.g. 1-120", default: "1-120"}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {SECTORS: "${{ inputs.sectors }}"}
+        run: |
+          python -m pipeline.transits.units --sectors "$SECTORS"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work_units/transit_units.csv
+          git diff --cached --quiet || git commit -m "Transit units: $(($(wc -l < work_units/transit_units.csv) - 1)) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
