@@ -31,7 +31,7 @@ QUERY = (f"select {COLS} from pscomppars where tran_flag = 1 and pl_orbper is no
          "and pl_rade is not null and st_rad is not null and st_mass is not null")
 AU = 1.495978707e11
 FIELDS = ["unit", "pl_name", "hostname", "tic_id", "ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m",
-          "mp_kg", "mass_source", "rstar_m", "mstar_kg", "a_m", "t_lock_yr", "mag"]
+          "mp_kg", "mass_source", "rstar_m", "mstar_kg", "a_m", "t_lock_yr", "mag", "others"]
 
 
 def _f(x):
@@ -81,6 +81,15 @@ def main():
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.text)))
     targets = [t for t in (row_to_target(r) for r in rows) if t]
+    # other transiting planets of the same star: their transits are masked out of the windows
+    sib = {}
+    for r in rows:
+        P, t0, dur = _f(r["pl_orbper"]), _f(r["pl_tranmid"]), _f(r.get("pl_trandur"))
+        if P and t0:
+            sib.setdefault(r["hostname"], []).append((r["pl_name"], P, t0, (dur or 6.0) / 24))
+    for t in targets:
+        t["others"] = ";".join(f"{P:.7f}:{t0:.6f}:{d:.4f}" for n, P, t0, d in sib.get(t["hostname"], [])
+                               if n != t["pl_name"])
     targets.sort(key=lambda t: (round(rank(t), 4), t["pl_name"]))
     with OUT.open("w", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS)

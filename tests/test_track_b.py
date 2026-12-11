@@ -137,3 +137,13 @@ def test_injection_follows_corrected_ephemeris():
     res = S.analyse(t, f, e, pl, exp)
     assert res["timing"]["mode"] != "fixed"
     assert res["injection"]["recovered_fraction"] == pytest.approx(1.0, abs=0.4)
+
+
+def test_sibling_transits_masked():
+    t = np.arange(0, 20, 0.01)
+    bad = S.sibling_mask(t, [(5.0, 1.0, 0.2)])
+    assert bad[np.argmin(abs(t - 6.0))] and not bad[np.argmin(abs(t - 3.5))]
+    from pipeline.track_b.run import target
+    row = {k: "1" for k in ("ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m", "mp_kg", "rstar_m",
+                            "mstar_kg", "a_m", "t_lock_yr", "mag")}
+    assert target({**row, "others": "5.0:1.0:0.2;7.5:2.0:0.1"})["others"] == [(5.0, 1.0, 0.2), (7.5, 2.0, 0.1)]

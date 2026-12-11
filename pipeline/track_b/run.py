@@ -34,6 +34,7 @@ def target(row):
     t = dict(row)
     for k in NUM:
         t[k] = float(t[k]) if t.get(k) not in (None, "") else None
+    t["others"] = [tuple(float(v) for v in o.split(":")) for o in (t.get("others") or "").split(";") if o]
     return t
 
 

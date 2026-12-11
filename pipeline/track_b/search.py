@@ -14,6 +14,8 @@ Steps for one planet (all on the star's own light curve):
     the larger of sqrt(reduced chi^2) and the scatter of single-transit s estimates (red noise).
  5. 95 % upper limit s_up = max(s, 0) + 1.645 sigma, converted to a cross-section in km^2.
  6. Injection-recovery: add a belt of 5 sigma at the middle radius to the raw light curve and repeat.
+    Limits are marked reliable only if 50-150 % of the injected belt comes back.  Transits of the star's
+    other known planets are masked throughout.
 
 A significance s/sigma >= 5 at any radius is flagged as a "shoulder_candidate" for vetting.  Shoulders
 can also come from planetary rings, moons, trojan dust, spots, gravity darkening, bad limb darkening
@@ -50,8 +52,20 @@ def _ld(q1, q2):
     return 2 * s * q2, s * (1 - 2 * q2)
 
 
-def prepare(t, f, e, period, t0, mask, window):
-    """Detrend each transit window.  Returns dict of per-point arrays (tau, flux, err, epoch)."""
+def sibling_mask(t, others):
+    """True for points inside a transit of another planet of the same star (period, t0, duration)."""
+    bad = np.zeros(len(t), bool)
+    for P, t0, dur in others or []:
+        ph = (t - t0 + P / 2) % P - P / 2
+        bad |= np.abs(ph) < 0.6 * dur + 0.02
+    return bad
+
+
+def prepare(t, f, e, period, t0, mask, window, others=None):
+    """Detrend each transit window, dropping other planets' transits.  Returns dict of per-point arrays
+    (tau, flux, err, epoch)."""
+    ok = ~sibling_mask(t, others)
+    t, f, e = t[ok], f[ok], e[ok]
     n = np.round((t - t0) / period)
     tau = t - t0 - n * period
     sel = np.abs(tau) < window
@@ -221,7 +235,7 @@ def measure(t, f, e, pl, grid, exp_days, init):
     mask = 1.15 * (half + grid[-1] / v) + 0.02
     window = 3 * mask
     nsub = 7 if exp_days > 0.01 else 1
-    d = prepare(t, f, e, period, pl["t0"], mask, window)
+    d = prepare(t, f, e, period, pl["t0"], mask, window, pl.get("others"))
     if d is None or len(np.unique(d["epoch"])) < 2:
         return None
     width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
@@ -286,7 +300,10 @@ def analyse(t, f, e, pl, exp_days):
         inj = {"r_star": float(grid[k]), "s_injected": float(s_inj), "s_recovered": got, "sigma": rec["sigma"],
                "recovered_fraction": got / s_inj if s_inj else None,
                "recovered_snr": got / rec["sigma"] if rec["sigma"] > 0 else 0.0}
+    # limits count as reliable only if the injection test recovers the injected belt (50-150 %)
+    reliable = bool(inj and inj["recovered_fraction"] is not None and 0.5 <= inj["recovered_fraction"] <= 1.5)
     best = max(m["scan"], key=lambda r: r["snr"])
     flag = "shoulder_candidate" if best["snr"] >= FLAG_SNR else "none"
     return {"status": "ok", "flag": flag, "max_snr": best["snr"], "max_snr_r_planet_radii": best["r_planet_radii"],
-            "best_limit_km2": min(r["S_up95_km2"] for r in m["scan"]), **m, "injection": inj}
+            "best_limit_km2": min(r["S_up95_km2"] for r in m["scan"]), "limits_reliable": reliable, **m,
+            "injection": inj}

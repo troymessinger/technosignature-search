@@ -23,6 +23,7 @@ def main():
     table = sorted(({"unit": r["unit"], "planet": r["planet"], "mission": r["provenance"]["mission"],
                      "n_transits": r["n_transits"], "max_snr": round(r["max_snr"], 2),
                      "best_limit_km2": float(f"{r['best_limit_km2']:.3g}"),
+                     "limits_reliable": r.get("limits_reliable"),
                      "injection_recovered_fraction": (round(r["injection"]["recovered_fraction"], 2)
                                                       if r.get("injection") else None)} for r in ok),
                    key=lambda x: x["best_limit_km2"])
@@ -33,11 +34,12 @@ def main():
           "Nothing here is a detection. A flag means a shoulder-shaped signal worth checking; rings, moons,",
           "spots, limb darkening and detrending can all make one. See docs/clarke.md.", "",
           f"Units done: {len(rows)} of {total}. Status: " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())),
-          f"Flagged (s/sigma >= 5): {len(flagged)}", "",
-          "Tightest limits (95 % upper limit on the belt's total cross-section, best radius):", "",
+          f"Flagged (s/sigma >= 5): {len(flagged)}",
+          f"Limits passing the injection test: {sum(1 for x in table if x['limits_reliable'])} of {len(table)}", "",
+          "Tightest limits that pass the injection test (95 % upper limit on the belt's total cross-section, best radius):", "",
           "| unit | planet | mission | transits | max s/sigma | limit (km^2) | injection recovered |",
           "|---|---|---|---|---|---|---|"]
-    for x in table[:30]:
+    for x in [x for x in table if x["limits_reliable"]][:30]:
         md.append(f"| {x['unit']} | {x['planet']} | {x['mission']} | {x['n_transits']} | {x['max_snr']} | "
                   f"{x['best_limit_km2']:.3g} | {x['injection_recovered_fraction']} |")
     if flagged:
