@@ -28,14 +28,14 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 65068758831377152,A-0007,56.169681,23.363555,272.89,2.0979,4314,5.09,2.26,191,0.00964,0.71,0.012,300.0,150.0,0.88,False,-0.285,,unvetted,
 65113559634339200,A-0007,54.921665,23.290687,138.05,0.7111,6056,5.89,2.9,207,0.000504,0.16,0.00041,300.0,250.0,1.31,False,0.3796,,unvetted,
 65175480179315840,A-0007,56.364696,23.632341,132.15,3.0939,3220,5.1,1.42,340,0.04,0.34,0.0386,340.0,350.0,0.32,False,0.1634,,unvetted,
-65190667182097536,A-0007,56.376768,23.787155,127.19,2.8765,3346,8.68,9.72,244,1,36.44,0.665,300.0,150.0,2.63,True,3.7689,,unvetted,
-65190838982357760,A-0007,56.412166,23.815387,134.45,3.3417,4820,10.68,4.07,313,0.0626,7.11,0.114,360.0,150.0,0.25,True,0.1623,,unvetted,
+65190667182097536,A-0007,56.376768,23.787155,127.19,2.8765,3346,8.68,9.72,244,1,36.44,0.665,300.0,150.0,2.63,True,3.7689,,needs_followup,"Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
+65190838982357760,A-0007,56.412166,23.815387,134.45,3.3417,4820,10.68,4.07,313,0.0626,7.11,0.114,360.0,150.0,0.25,True,0.1623,,needs_followup,"Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 65199669435111552,A-0007,56.70946,23.789711,293.3,1.4657,4690,3.89,5.2,175,0.0164,0.25,0.0177,300.0,150.0,0.64,False,-0.2432,,unvetted,
 65201039527567232,A-0007,56.511596,23.737182,134.67,1.7131,5107,7.26,0.45,557,0.00331,0.0,0.00265,380.0,500.0,0.91,False,-1.1366,,unvetted,
-65203723882387200,A-0007,56.592785,23.873916,137.87,3.2247,3225,12.82,7.46,162,1,36.24,0.493,360.0,150.0,7.06,True,1.8515,,unvetted,
+65203723882387200,A-0007,56.592785,23.873916,137.87,3.2247,3225,12.82,7.46,162,1,36.24,0.493,360.0,150.0,7.06,True,1.8515,,needs_followup,"Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 65203758244032512,A-0007,56.592574,23.877931,140.61,3.1593,3366,16.94,6.76,175,0.118,1.31,0.113,340.0,150.0,0.64,False,-1.1923,,unvetted,
 65209560743193728,A-0007,56.847012,24.006466,257.86,2.7996,3375,5.11,2.25,265,0.229,0.93,0.188,340.0,250.0,0.63,False,1.1859,,unvetted,
-65215887229784320,A-0007,56.422038,23.902573,132.42,3.1435,3252,8.17,2.99,313,0.612,4.64,0.553,360.0,150.0,0.02,True,2.3751,wise_variability_w3w4,unvetted,
+65215887229784320,A-0007,56.422038,23.902573,132.42,3.1435,3252,8.17,2.99,313,0.612,4.64,0.553,360.0,150.0,0.02,True,2.3751,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 65216363971331072,A-0007,56.412531,23.950118,131.11,3.1693,3166,5.94,nan,435,0.057,0.09,0.0529,300.0,500.0,0.92,False,0.0359,,unvetted,
 65225469302220800,A-0007,56.714389,24.104323,134.72,3.2574,3219,7.9,7.1,191,0.174,18.05,0.185,380.0,150.0,3.52,True,-0.2231,wise_variability_w3w4,unvetted,
 65225851555715328,A-0007,56.726951,24.111718,227.27,1.5366,4553,6.84,nan,340,0.00457,0.0,0.00457,300.0,350.0,0.0,False,-0.0273,wise_variability_w3w4,unvetted,
@@ -128,7 +128,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 148172179824515968,A-0016,70.451073,25.575071,136.98,3.0131,3296,34.4,15.33,513,0.2,127.2,0.156,380.0,500.0,152.06,False,1.3858,,unvetted,
 148196510814073728,A-0016,70.294965,25.919783,151.63,4.1244,2925,26.64,5.02,557,0.15,6.55,0.11,380.0,500.0,44.47,False,0.2026,,unvetted,
 148354733113981696,A-0016,69.766536,25.740558,140.97,4.75,2694,29.37,5.76,513,0.134,10.01,0.108,380.0,500.0,15.71,False,-0.4887,elevated_ruwe_possible_binary,unvetted,
-148384179410294272,A-0016,70.284458,25.935283,146.99,2.9116,3333,53.86,29.45,557,0.468,450.35,0.286,380.0,500.0,713.42,False,0.8559,agn_like_w1w2_colour;elevated_ruwe_possible_binary,unvetted,
+148384179410294272,A-0016,70.284458,25.935283,146.99,2.9116,3333,53.86,29.45,557,0.468,450.35,0.286,380.0,500.0,713.42,False,0.8559,agn_like_w1w2_colour;elevated_ruwe_possible_binary,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 148400156688543104,A-0016,69.947875,26.027873,140.41,5.0143,2600,41.17,9.6,557,0.219,37.73,0.15,380.0,500.0,100.57,False,0.0546,agn_like_w1w2_colour;elevated_ruwe_possible_binary;wise_variability_w3w4,unvetted,
 148400229703257856,A-0016,69.937039,26.03121,139.68,4.372,2835,26.96,6.97,605,0.113,28.23,0.074,380.0,500.0,74.52,False,-2.7083,,unvetted,
 148450875956969344,A-0016,69.562034,26.194334,140.26,3.3624,3179,46.02,30.91,605,1,721.37,0.465,380.0,500.0,1271.43,False,2.116,agn_like_w1w2_colour,unvetted,
@@ -168,7 +168,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 164474986623118592,A-0018,64.050494,27.943911,134.66,4.123,3443,29.51,9.48,842,0.159,55.29,0.059,380.0,500.0,526.44,False,-1.7271,,unvetted,
 164506116546058112,A-0018,64.456531,28.22538,135.81,3.3795,3160,31.53,9.02,244,0.0593,1.46,0.0543,300.0,250.0,3.57,False,-1.0997,agn_like_w1w2_colour,unvetted,
 164519276325850752,A-0018,64.571318,28.4782,127.39,4.414,2820,34.54,8.88,605,0.153,33.96,0.102,380.0,500.0,108.24,False,0.3556,,unvetted,
-164546038266077824,A-0018,65.107699,28.323172,141.83,2.5908,3455,71.41,37.57,513,1,1263.81,0.542,380.0,500.0,1110.9,True,3.3115,agn_like_w1w2_colour,unvetted,
+164546038266077824,A-0018,65.107699,28.323172,141.83,2.5908,3455,71.41,37.57,513,1,1263.81,0.542,380.0,500.0,1110.9,True,3.3115,agn_like_w1w2_colour,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 164550371890158848,A-0018,65.403393,28.416139,257.72,1.914,3865,15.45,-1.07,1500,0.13,13.93,0.0113,380.0,500.0,53.94,False,-6.1852,,unvetted,
 164593115404749440,A-0018,65.067188,28.35892,131.29,4.0791,2736,15.19,2.02,605,0.131,0.84,0.0962,380.0,500.0,69.01,False,0.0463,,unvetted,
 164684340508950144,A-0018,63.913228,28.31615,132.64,3.4542,3149,24.02,10.08,657,0.0793,68.34,0.0485,380.0,500.0,121.43,False,-3.3838,elevated_ruwe_possible_binary,unvetted,
@@ -182,7 +182,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 180658045438376320,A-0020,78.318274,32.109313,262.09,2.5201,3513,5.2,2.07,191,0.0292,2.13,0.038,380.0,150.0,0.87,False,-0.4592,,unvetted,
 180706801906989440,A-0020,78.752706,32.764109,187.47,1.4625,4414,5.45,2.31,191,0.00519,0.21,0.00678,380.0,150.0,0.35,False,0.1777,,unvetted,
 180953539190305664,A-0020,80.850098,32.8476,185.91,2.5382,3457,8.14,5.96,175,0.111,1.67,0.11,360.0,150.0,0.46,False,0.5121,wise_variability_w3w4,unvetted,
-180964362507643136,A-0020,81.144414,33.090033,203.42,3.1033,3195,7.78,7.29,175,0.501,14.47,0.363,360.0,150.0,0.27,True,0.1469,wise_variability_w3w4,unvetted,
+180964362507643136,A-0020,81.144414,33.090033,203.42,3.1033,3195,7.78,7.29,175,0.501,14.47,0.363,360.0,150.0,0.27,True,0.1469,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 180970272382168832,A-0020,81.03342,33.259764,133.9,2.1895,3740,9.39,3.29,207,0.0184,4.05,0.0275,380.0,150.0,3.12,False,0.2962,wise_variability_w3w4,unvetted,
 181186253400855680,A-0020,80.406429,33.582835,276.66,2.4376,3656,5.02,4.43,149,0.235,2.69,0.138,360.0,150.0,4.79,False,0.4723,wise_variability_w3w4,unvetted,
 181192747391692800,A-0020,80.489365,33.65878,127.9,3.3477,3184,5.92,2.93,191,0.228,2.64,0.216,300.0,150.0,5.41,False,1.2428,wise_variability_w3w4,unvetted,
@@ -214,9 +214,9 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 182905683426824064,A-0020,81.371768,35.076468,289.52,3.0266,3017,9.55,4.65,191,0.36,0.14,0.308,300.0,150.0,1.36,False,-0.2227,,unvetted,
 182939119750339456,A-0020,81.771119,35.353582,228.96,1.2403,4803,7.75,2.78,225,0.00475,0.05,0.00422,300.0,250.0,0.78,False,0.0227,,unvetted,
 182943788377290368,A-0020,81.48435,35.297071,167.23,2.7441,3340,15.51,7.47,191,0.265,0.92,0.251,300.0,150.0,0.41,False,0.6198,,unvetted,
-182951484959489024,A-0020,81.526873,35.436433,73.59,2.5349,3483,9.35,6.9,175,0.494,16.02,0.351,360.0,150.0,0.8,True,5.7864,,unvetted,
+182951484959489024,A-0020,81.526873,35.436433,73.59,2.5349,3483,9.35,6.9,175,0.494,16.02,0.351,360.0,150.0,0.8,True,5.7864,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 183243581389906688,A-0020,82.307502,35.11509,231.04,3.1554,2929,6.08,6.77,149,0.415,0.36,0.225,300.0,150.0,10.09,False,0.2568,,unvetted,
-183523574604027648,A-0020,80.169746,34.376227,157.98,3.234,3222,8.4,8.84,175,0.972,18.83,0.518,320.0,150.0,2.6,True,1.3857,wise_variability_w3w4,unvetted,
+183523574604027648,A-0020,80.169746,34.376227,157.98,3.234,3222,8.4,8.84,175,0.972,18.83,0.518,320.0,150.0,2.6,True,1.3857,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 183585112892857984,A-0020,80.516011,35.086102,264.53,2.9577,3347,8.48,nan,313,0.0845,0.05,0.154,340.0,150.0,0.0,False,-0.5989,,unvetted,
 183606862606935168,A-0020,79.846856,34.996632,281.56,2.8445,3359,10.08,4.65,191,0.244,0.86,0.236,300.0,150.0,0.14,False,-0.0862,,unvetted,
 183632808507369216,A-0020,80.015129,35.121665,245.66,2.8447,3389,7.03,2.1,244,0.0714,0.85,0.0646,300.0,250.0,1.18,False,-0.4544,,unvetted,
@@ -230,7 +230,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 189160122179932544,A-0021,84.579309,35.902082,209.56,1.6348,4177,5.15,5.25,175,0.0223,0.26,0.0236,300.0,150.0,0.42,False,0.0478,,unvetted,
 189189117500843008,A-0021,84.857938,36.209611,259.5,2.74,3438,10.88,7.81,175,0.376,0.32,0.286,300.0,150.0,1.79,False,-0.3011,,unvetted,
 189235881106407424,A-0021,84.077404,36.405648,146.13,3.0675,3278,7.64,2.97,265,1,2.61,0.504,320.0,250.0,1.09,False,2.5395,wise_variability_w3w4,unvetted,
-189252305061677824,A-0021,84.11234,36.697536,154.98,2.8227,3276,8.37,9.19,175,0.528,16.91,0.371,340.0,150.0,0.46,True,0.7216,wise_variability_w3w4,unvetted,
+189252305061677824,A-0021,84.11234,36.697536,154.98,2.8227,3276,8.37,9.19,175,0.528,16.91,0.371,340.0,150.0,0.46,True,0.7216,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 189283542359761536,A-0021,84.369099,36.851534,225.08,0.8566,5826,5.24,2.51,191,0.00116,1.93,0.00153,380.0,150.0,1.66,False,0.2924,wise_variability_w3w4,unvetted,
 190351855344991872,A-0021,82.533895,37.64646,294.42,1.3033,5017,13.01,-1.63,1500,0.0566,50.61,0.00428,380.0,500.0,256.5,False,-5.73,,unvetted,
 190517636785898880,A-0021,83.435972,38.876552,76.18,0.7436,5905,5.26,-0.99,1500,0.00634,11.79,0.000461,380.0,500.0,64.63,False,0.4198,,unvetted,
@@ -258,7 +258,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 216621004901747584,A-0024,56.108728,31.87748,276.69,4.0471,3585,5.9,nan,472,0.0189,0.0,0.0185,380.0,500.0,0.01,False,-0.8248,,unvetted,
 216629113800122368,A-0024,56.2169,31.973648,292.35,3.7137,3658,9.91,2.41,775,0.0768,4.41,0.0409,380.0,500.0,95.31,False,-0.898,,unvetted,
 216667150030373376,A-0024,55.924544,31.858372,273.22,3.9444,3475,9.36,1.79,369,0.0424,1.36,0.0402,380.0,350.0,1.5,False,-1.1023,,unvetted,
-216672823681503104,A-0024,55.93313,31.995407,226.47,2.9098,3275,5.36,8.75,175,0.939,14.77,0.512,320.0,150.0,0.8,True,0.4829,,unvetted,
+216672823681503104,A-0024,55.93313,31.995407,226.47,2.9098,3275,5.36,8.75,175,0.939,14.77,0.512,320.0,150.0,0.8,True,0.4829,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 216675125785515136,A-0024,56.124194,32.015133,294.2,4.192,2903,10.99,2.65,605,0.134,4.06,0.104,380.0,500.0,51.38,False,-1.0567,wise_variability_w3w4,unvetted,
 216679626911236352,A-0024,56.0283,32.131668,299.45,3.6309,3611,15.14,1.38,513,0.099,0.49,0.0877,380.0,500.0,4.55,False,-2.4791,,unvetted,
 216680515968018304,A-0024,55.980317,32.131448,288.2,4.105,2932,8.28,nan,605,0.132,0.15,0.111,380.0,500.0,44.46,False,-1.5792,,unvetted,
@@ -327,7 +327,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 250879008383193472,A-0027,59.360759,51.253448,283.08,2.512,3482,6.3,4.0,162,0.0462,1.24,0.0387,300.0,150.0,2.7,False,-0.29,,unvetted,
 250898730872913792,A-0027,59.311273,51.530524,298.98,2.001,3700,6.36,3.0,175,0.0281,0.09,0.0292,300.0,150.0,0.11,False,0.4345,,unvetted,
 251272599185908224,A-0027,58.252799,51.242407,202.36,2.8043,3373,8.22,6.3,175,0.0951,4.36,0.0978,380.0,150.0,1.0,True,-0.2524,wise_variability_w3w4,unvetted,
-251296371826910720,A-0027,57.812713,51.171867,132.93,3.2632,3212,7.02,5.11,340,0.277,16.65,0.379,380.0,150.0,1.74,True,2.1962,wise_variability_w3w4,unvetted,
+251296371826910720,A-0027,57.812713,51.171867,132.93,3.2632,3212,7.02,5.11,340,0.277,16.65,0.379,380.0,150.0,1.74,True,2.1962,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 251296719721951616,A-0027,57.691499,51.139444,132.02,2.7756,3404,5.4,1.56,225,0.0164,1.42,0.0143,300.0,250.0,1.79,False,-0.1101,,unvetted,
 251296921583168768,A-0027,57.717647,51.176115,172.15,2.9491,3286,5.11,2.78,175,0.123,0.15,0.117,300.0,150.0,0.03,False,0.7202,,unvetted,
 251638800979951872,A-0027,58.907853,51.315083,270.58,3.0288,3290,7.67,4.72,175,0.298,1.33,0.244,300.0,150.0,0.05,False,0.2387,,unvetted,
@@ -340,7 +340,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 252058853079711872,A-0027,58.741971,53.433364,159.27,3.037,3330,12.02,7.26,191,0.253,3.03,0.241,320.0,150.0,0.12,True,0.081,,unvetted,
 254092090595748096,A-0028,70.838739,46.701563,127.56,-0.4996,10000,2.98,9.84,107,0.0312,29.22,0.00609,300.0,150.0,95.27,False,3.1725,wise_variability_w3w4,unvetted,
 254596044877162752,A-0028,73.280674,45.916565,237.62,3.2293,3224,2.96,6.2,116,0.762,1.38,0.19,340.0,150.0,19.57,False,0.6651,,unvetted,
-254922634193672448,A-0028,74.146564,47.357038,91.05,3.6655,3078,11.99,5.84,175,0.304,5.57,0.25,360.0,150.0,0.42,True,1.0466,,unvetted,
+254922634193672448,A-0028,74.146564,47.357038,91.05,3.6655,3078,11.99,5.84,175,0.304,5.57,0.25,360.0,150.0,0.42,True,1.0466,,needs_followup,Strongest excess of the set (W3 12σ) at 91 pc; no Legacy DR10 coverage at dec +47. Needs other imaging (Pan-STARRS) and SPHEREx.
 255379614413790592,A-0028,74.627936,48.112639,212.75,0.9251,5496,5.39,2.33,225,0.0015,0.08,0.00136,300.0,250.0,0.41,False,0.2613,,unvetted,
 256038569772277504,A-0028,73.102111,48.692124,206.38,2.4037,3627,7.02,1.18,400,0.0168,0.2,0.0154,380.0,350.0,0.34,False,-0.1169,,unvetted,
 256695184375791488,A-0028,75.810424,50.987982,258.67,1.672,4382,5.63,nan,472,0.0064,0.02,0.00634,380.0,500.0,0.03,False,0.2848,,unvetted,
@@ -434,10 +434,10 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 406544806624342912,A-0045,22.221846,50.548951,299.68,1.273,4778,5.73,nan,513,0.00311,0.01,0.00283,380.0,500.0,0.23,False,-0.0024,,unvetted,
 406682623535624064,A-0045,22.822655,51.302469,183.59,3.2311,3121,10.59,nan,340,0.117,0.22,0.204,380.0,150.0,0.05,False,0.2603,,unvetted,
 408444174306382464,A-0045,26.954188,54.002351,229.13,2.6211,3409,5.16,4.51,162,0.0956,2.11,0.0824,380.0,150.0,1.88,False,0.1348,,unvetted,
-408449053389249024,A-0045,27.392797,54.081877,225.85,2.8192,3368,5.05,4.17,313,0.35,10.45,0.401,380.0,150.0,0.66,True,1.7546,,unvetted,
+408449053389249024,A-0045,27.392797,54.081877,225.85,2.8192,3368,5.05,4.17,313,0.35,10.45,0.401,380.0,150.0,0.66,True,1.7546,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 408960571111352832,A-0045,25.379425,54.755264,203.26,2.7396,3376,5.54,nan,340,0.0349,0.0,0.0704,380.0,150.0,0.0,False,0.068,,unvetted,
 409337149548243200,A-0045,25.483473,54.903056,290.45,2.6158,3456,6.37,nan,116,0.824,0.98,0.0651,300.0,250.0,2.19,False,0.2448,,unvetted,
-410183017584971904,A-0045,18.617875,52.615881,153.38,3.2747,3087,9.63,3.75,340,0.148,6.01,0.232,380.0,150.0,0.99,True,0.4537,wise_variability_w3w4,unvetted,
+410183017584971904,A-0045,18.617875,52.615881,153.38,3.2747,3087,9.63,3.75,340,0.148,6.01,0.232,380.0,150.0,0.99,True,0.4537,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 410986352566306688,A-0045,17.425681,53.455407,289.69,1.2169,5541,5.18,2.25,657,0.00237,3.64,0.00152,380.0,500.0,7.65,False,-0.4925,wise_variability_w3w4,unvetted,
 411024491872460928,A-0045,17.276095,53.262406,190.53,2.9928,3303,11.45,3.88,207,0.209,0.16,0.141,300.0,250.0,4.18,False,1.667,,unvetted,
 411883622780555008,A-0045,16.209146,55.955343,289.06,3.1698,3243,6.1,nan,435,0.0504,0.23,0.0482,300.0,500.0,0.03,False,-0.074,,unvetted,
@@ -469,7 +469,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 422156325558092160,A-0046,4.869053,58.17609,256.08,2.5857,3483,6.59,2.06,207,0.0348,0.05,0.0268,300.0,250.0,0.51,False,-0.107,,unvetted,
 422283280490216192,A-0046,2.903876,56.329561,216.29,2.2234,3673,5.08,2.38,175,0.0143,0.03,0.0151,300.0,150.0,0.03,False,0.0355,,unvetted,
 422954914597820032,A-0046,4.033844,58.727115,193.15,2.3879,3612,6.8,nan,98,0.585,0.07,0.0152,300.0,250.0,0.18,False,0.1655,,unvetted,
-423032528945440768,A-0046,2.994587,59.262424,284.07,2.7389,3308,9.7,6.37,175,0.241,3.94,0.208,340.0,150.0,0.92,True,0.4322,,unvetted,
+423032528945440768,A-0046,2.994587,59.262424,284.07,2.7389,3308,9.7,6.37,175,0.241,3.94,0.208,340.0,150.0,0.92,True,0.4322,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 423055382471979904,A-0046,2.431839,59.574104,224.11,3.1776,3352,5.58,nan,225,0.0238,0.0,0.0205,300.0,250.0,0.01,False,-1.2529,elevated_ruwe_possible_binary,unvetted,
 423165402355080960,A-0046,1.026308,59.104452,270.71,2.5349,3483,9.17,nan,107,0.864,3.83,0.0406,300.0,250.0,5.47,False,0.1637,elevated_ruwe_possible_binary,unvetted,
 423171999424812672,A-0046,1.045495,59.199475,297.19,1.9681,4256,6.0,nan,91,0.502,0.61,0.00646,300.0,250.0,0.76,False,0.0031,,unvetted,
@@ -513,7 +513,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 430728874125829376,A-0047,8.261853,62.456655,174.23,0.7038,6011,3.66,7.93,149,0.000909,0.08,0.000792,300.0,150.0,6.95,False,-0.1921,,unvetted,
 431095492529666176,A-0047,7.078114,63.895799,210.64,1.3045,4673,6.89,nan,472,0.0034,0.02,0.00332,340.0,500.0,0.0,False,0.2559,,unvetted,
 431228563496224896,A-0047,4.710877,62.168615,220.77,2.7525,3463,8.73,5.37,191,0.209,0.01,0.204,300.0,150.0,1.39,False,-0.3659,wise_variability_w3w4,unvetted,
-431369270928566656,A-0047,4.835331,62.912116,297.18,2.5314,3526,11.91,5.18,207,0.103,5.44,0.132,380.0,150.0,3.35,True,0.0961,,unvetted,
+431369270928566656,A-0047,4.835331,62.912116,297.18,2.5314,3526,11.91,5.18,207,0.103,5.44,0.132,380.0,150.0,3.35,True,0.0961,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 431821956175511040,A-0047,4.847175,64.057446,272.0,2.8383,3248,8.07,4.71,191,0.297,5.1,0.26,300.0,150.0,11.32,False,0.5513,wise_variability_w3w4,unvetted,
 431957127388244736,A-0047,4.242012,64.865575,243.22,2.8787,3346,8.29,2.64,225,0.317,0.1,0.217,300.0,250.0,1.53,False,0.4718,,unvetted,
 431998393432343552,A-0047,3.520437,64.69456,293.6,2.642,3431,18.86,5.96,225,0.339,0.92,0.231,300.0,250.0,4.16,False,0.4332,,unvetted,
@@ -533,7 +533,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 444199399088032896,A-0049,57.612437,53.353009,198.98,3.0025,3299,6.41,5.65,162,0.392,0.86,0.259,300.0,150.0,5.2,False,1.4205,wise_variability_w3w4,unvetted,
 444210089264492800,A-0049,58.373214,53.489017,171.26,3.0248,3292,5.64,1.38,225,0.0384,0.16,0.0328,300.0,250.0,0.44,False,-0.6913,wise_variability_w3w4,unvetted,
 444218537461476224,A-0049,58.582452,53.637351,259.86,3.1543,3249,8.72,4.43,175,0.346,0.13,0.269,300.0,150.0,0.74,False,0.465,wise_variability_w3w4,unvetted,
-444233934922667008,A-0049,58.275361,53.738926,204.62,2.9034,3262,5.65,3.36,313,0.193,6.07,0.286,360.0,150.0,0.18,True,1.2295,,unvetted,
+444233934922667008,A-0049,58.275361,53.738926,204.62,2.9034,3262,5.65,3.36,313,0.193,6.07,0.286,360.0,150.0,0.18,True,1.2295,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 445056537122165248,A-0049,54.148443,54.225216,280.34,2.9747,3414,6.06,nan,116,0.811,0.02,0.065,300.0,250.0,0.28,False,-0.0833,,unvetted,
 445314544395596544,A-0049,56.226165,54.746945,142.46,3.4855,3001,5.81,nan,400,0.0854,0.02,0.0782,380.0,350.0,2.48,False,0.6217,,unvetted,
 445418929281409920,A-0049,56.518009,55.438045,284.42,3.0215,3293,8.74,3.34,191,0.225,0.44,0.221,300.0,150.0,0.62,False,0.3875,,unvetted,
@@ -544,7 +544,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 448301268951877120,A-0049,54.60341,56.00055,189.93,2.0271,4153,11.62,0.95,369,0.013,0.08,0.0127,380.0,350.0,0.12,False,0.3911,wise_variability_w3w4,unvetted,
 448372531048769408,A-0049,53.601036,56.138258,55.39,3.9168,2994,5.45,nan,369,0.0316,0.0,0.0302,380.0,350.0,0.03,False,2.0858,,unvetted,
 448671495134198656,A-0049,54.764702,55.924496,235.44,2.9548,3488,14.18,4.46,207,0.108,0.81,0.138,320.0,150.0,1.57,False,-0.726,elevated_ruwe_possible_binary;wise_variability_w3w4,unvetted,
-449570891345666048,A-0049,50.461057,57.356148,270.5,2.673,3546,8.26,4.66,175,0.149,9.69,0.146,380.0,150.0,0.51,True,0.4104,,unvetted,
+449570891345666048,A-0049,50.461057,57.356148,270.5,2.673,3546,8.26,4.66,175,0.149,9.69,0.146,380.0,150.0,0.51,True,0.4104,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 449759835547609856,A-0049,50.812812,58.388446,250.97,3.1909,3236,5.58,nan,126,0.657,4.11,0.0811,300.0,250.0,6.14,False,0.0911,,unvetted,
 449762206370425984,A-0049,51.270143,58.222046,169.27,2.232,3634,7.12,nan,244,0.192,0.01,0.155,300.0,250.0,0.38,False,4.9891,,unvetted,
 449774266637014656,A-0049,51.623797,58.542798,232.85,3.0359,3415,5.47,3.93,175,0.106,0.19,0.103,300.0,150.0,0.25,False,-0.823,,unvetted,
@@ -573,8 +573,8 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 459947708431345024,A-0051,46.724527,56.085119,185.61,2.0214,4199,5.74,1.88,244,0.00818,0.07,0.00786,300.0,250.0,0.18,False,-0.035,wise_variability_w3w4,unvetted,
 460012579616823552,A-0051,46.821102,56.604963,270.47,1.5923,4236,4.71,5.3,191,0.0358,1.72,0.0415,340.0,150.0,0.19,False,0.0816,,unvetted,
 460036012958696576,A-0051,46.952689,56.682771,228.6,1.2773,4972,7.09,4.21,207,0.00717,0.3,0.00597,300.0,250.0,2.19,False,-0.1137,,unvetted,
-460044358077547776,A-0051,47.032932,56.998707,224.8,2.7691,3231,12.72,6.38,288,1,21.14,0.701,300.0,150.0,1.32,True,1.2453,wise_variability_w3w4,unvetted,
-460407471791326336,A-0051,47.529115,58.103841,123.47,2.6761,3428,8.65,5.13,191,0.175,5.96,0.183,360.0,150.0,0.1,True,0.4734,,unvetted,
+460044358077547776,A-0051,47.032932,56.998707,224.8,2.7691,3231,12.72,6.38,288,1,21.14,0.701,300.0,150.0,1.32,True,1.2453,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
+460407471791326336,A-0051,47.529115,58.103841,123.47,2.6761,3428,8.65,5.13,191,0.175,5.96,0.183,360.0,150.0,0.1,True,0.4734,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 460571543842154752,A-0051,42.44081,56.544735,273.77,1.2466,4862,7.05,4.61,191,0.00879,0.84,0.0111,380.0,150.0,1.03,False,0.1231,,unvetted,
 460899404466441088,A-0051,41.642125,57.708668,286.62,1.0611,5381,7.47,2.11,244,0.00181,0.24,0.00179,380.0,250.0,0.31,False,-0.1308,,unvetted,
 461126281818709504,A-0051,45.551121,58.510333,266.47,1.4747,4647,5.1,1.6,225,0.00376,0.65,0.00342,380.0,250.0,0.63,False,0.0366,,unvetted,
@@ -592,7 +592,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 463021530620770816,A-0051,48.62203,61.032135,280.72,2.6743,3422,5.47,5.13,162,0.543,0.51,0.324,300.0,150.0,5.4,False,1.8153,,unvetted,
 463145672360597760,A-0051,46.365288,60.790842,154.68,1.2407,4901,5.52,1.72,225,0.00201,0.62,0.00182,380.0,250.0,0.78,False,0.1735,,unvetted,
 463308846759259520,A-0051,49.569425,60.551646,246.7,2.3595,3645,5.98,nan,288,0.0473,0.0,0.0477,340.0,250.0,0.0,False,-0.2312,,unvetted,
-463336162751360768,A-0051,49.556637,60.952329,227.41,2.5502,3534,5.76,3.02,191,0.0769,3.06,0.0914,380.0,150.0,0.33,True,0.2965,wise_variability_w3w4,unvetted,
+463336162751360768,A-0051,49.556637,60.952329,227.41,2.5502,3534,5.76,3.02,191,0.0769,3.06,0.0914,380.0,150.0,0.33,True,0.2965,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 464464124244282880,A-0051,42.999939,59.542082,138.36,2.6051,3448,7.26,2.63,369,0.0763,2.65,0.072,380.0,350.0,2.26,False,1.1158,wise_variability_w3w4,unvetted,
 464533049880508032,A-0051,42.345496,59.837397,212.02,1.9664,3825,12.16,3.66,340,0.0293,1.99,0.0296,380.0,250.0,1.4,False,0.4073,,unvetted,
 464577958058026496,A-0051,43.988081,59.868277,207.3,2.2516,3805,7.02,3.26,191,0.0361,0.97,0.0453,380.0,150.0,0.51,False,0.2461,,unvetted,
@@ -611,12 +611,12 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 464939731742407040,A-0051,42.300919,61.157322,296.79,2.6255,3455,9.19,3.21,265,0.221,1.2,0.183,320.0,250.0,0.66,False,0.2585,,unvetted,
 464949215030224896,A-0051,41.707651,61.199098,277.53,1.1483,5157,14.08,8.15,175,0.0169,0.23,0.0179,300.0,150.0,0.01,False,-0.2642,wise_variability_w3w4,unvetted,
 464951963809234944,A-0051,41.702543,61.294341,230.51,2.4334,3572,5.58,nan,107,0.688,2.39,0.0324,300.0,250.0,3.38,False,0.6475,,unvetted,
-465169628451213696,A-0051,39.143646,60.246019,271.01,2.9876,3305,5.21,5.11,175,0.791,2.45,0.46,300.0,150.0,0.18,True,0.9778,wise_variability_w3w4,unvetted,
+465169628451213696,A-0051,39.143646,60.246019,271.01,2.9876,3305,5.21,5.11,175,0.791,2.45,0.46,300.0,150.0,0.18,True,0.9778,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 465223405742246400,A-0051,39.126461,60.490056,160.21,2.4669,3558,6.19,3.88,288,0.115,2.39,0.107,360.0,250.0,1.38,False,0.2558,wise_variability_w3w4,unvetted,
 465226154521269504,A-0051,38.667072,60.349881,236.99,1.7246,4054,8.26,3.99,207,0.0367,2.48,0.05,380.0,150.0,2.4,False,0.353,,unvetted,
-465232064396229760,A-0051,38.533199,60.4725,184.16,2.5538,3467,7.14,4.25,175,0.0957,8.32,0.0999,380.0,150.0,1.38,True,0.1754,,unvetted,
+465232064396229760,A-0051,38.533199,60.4725,184.16,2.5538,3467,7.14,4.25,175,0.0957,8.32,0.0999,380.0,150.0,1.38,True,0.1754,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 465282843787795456,A-0051,37.124674,59.815777,191.59,2.8545,3355,7.9,1.69,313,0.274,0.24,0.23,380.0,250.0,0.12,False,2.2633,wise_variability_w3w4,unvetted,
-465399563821033728,A-0051,37.28142,60.882285,156.23,3.4688,3094,7.68,6.75,288,1,27.3,0.721,320.0,150.0,1.66,True,0.3194,wise_variability_w3w4,unvetted,
+465399563821033728,A-0051,37.28142,60.882285,156.23,3.4688,3094,7.68,6.75,288,1,27.3,0.721,320.0,150.0,1.66,True,0.3194,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 465442376055071488,A-0051,37.670395,60.825468,177.9,1.2253,4758,4.6,6.09,162,0.00953,1.76,0.00989,380.0,150.0,1.33,False,0.2156,wise_variability_w3w4,unvetted,
 465467664822483328,A-0051,38.796024,61.155764,143.54,1.0127,5261,14.2,6.79,191,0.00868,2.14,0.0113,380.0,150.0,1.7,False,0.8009,,unvetted,
 465655612589654784,A-0051,39.369307,61.278436,292.14,1.1887,5246,5.47,nan,340,0.00467,0.01,0.01,380.0,150.0,0.0,False,-0.2079,,unvetted,
@@ -648,7 +648,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 502453694086356352,A-0055,74.928752,73.533221,79.88,1.9801,3815,5.55,nan,513,0.109,0.24,0.113,380.0,500.0,1.66,False,7.8674,,unvetted,
 504914435478636544,A-0056,28.256099,56.498798,234.14,3.2226,3226,5.11,nan,107,0.861,1.44,0.0403,300.0,250.0,2.14,False,-0.4079,,unvetted,
 505860702670259200,A-0056,26.22681,57.433243,140.53,2.7808,3384,9.64,2.41,175,0.0435,0.03,0.0443,300.0,150.0,0.16,False,-0.1991,,unvetted,
-506003669239901312,A-0056,26.905726,58.303777,179.63,3.1453,3252,11.6,2.96,340,0.114,3.42,0.191,380.0,150.0,1.42,True,0.0774,,unvetted,
+506003669239901312,A-0056,26.905726,58.303777,179.63,3.1453,3252,11.6,2.96,340,0.114,3.42,0.191,380.0,150.0,1.42,True,0.0774,,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 506455053124559616,A-0056,26.680113,58.874394,260.71,2.7982,3387,11.04,4.86,175,0.192,2.04,0.172,340.0,150.0,0.19,False,-0.0256,,unvetted,
 506487699177585536,A-0056,26.579438,59.264729,291.06,2.1596,3820,7.99,2.74,225,0.0274,0.42,0.0244,380.0,250.0,0.88,False,0.0955,wise_variability_w3w4,unvetted,
 506539994689628416,A-0056,27.236545,59.416008,238.95,1.1887,4923,7.41,0.32,557,0.0028,0.07,0.00224,380.0,500.0,0.75,False,0.2714,elevated_ruwe_possible_binary,unvetted,
@@ -664,7 +664,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 507511030961731968,A-0056,33.274389,60.046335,142.51,3.5536,3115,5.05,1.85,369,0.0848,1.58,0.0797,380.0,350.0,1.38,False,0.8092,,unvetted,
 507543883172685824,A-0056,33.503885,60.33879,255.37,2.9132,3314,8.0,nan,126,0.945,3.29,0.113,300.0,250.0,6.62,False,0.4642,,unvetted,
 507581777663984512,A-0056,32.517466,60.458349,255.92,3.4128,3162,5.36,2.58,175,0.0808,1.65,0.0833,380.0,150.0,0.23,False,-1.4654,,unvetted,
-507650222262021632,A-0056,33.871151,60.72536,292.52,2.9252,3328,10.08,3.24,313,0.172,4.37,0.262,360.0,150.0,0.27,True,0.4698,wise_variability_w3w4,unvetted,
+507650222262021632,A-0056,33.871151,60.72536,292.52,2.9252,3328,10.08,3.24,313,0.172,4.37,0.262,360.0,150.0,0.27,True,0.4698,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 507650432721273856,A-0056,33.862828,60.724862,215.52,3.1781,3282,13.16,7.41,175,0.36,3.15,0.28,320.0,150.0,0.22,True,-0.1343,,unvetted,
 507671628379462912,A-0056,33.511623,61.01217,288.72,2.8127,3316,9.06,2.78,313,0.311,0.55,0.252,380.0,250.0,0.02,False,0.6454,wise_variability_w3w4,unvetted,
 507671868897630592,A-0056,33.452353,61.008754,193.62,2.8871,3270,10.08,4.27,175,0.206,2.08,0.179,300.0,150.0,4.58,False,0.3327,,unvetted,
@@ -696,7 +696,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 512876338471449344,A-0056,24.707923,63.962044,226.8,2.8013,3375,5.08,2.09,207,0.256,0.23,0.259,300.0,150.0,2.14,False,2.3057,,unvetted,
 512898882752720768,A-0056,25.329041,64.290837,182.09,3.1706,3243,5.44,nan,126,0.691,7.58,0.0831,300.0,250.0,10.69,False,1.4643,,unvetted,
 512928221672805632,A-0056,24.164737,64.12405,266.08,3.6181,3094,5.18,3.79,137,0.114,0.43,0.0551,380.0,150.0,4.27,False,-2.0562,wise_variability_w3w4,unvetted,
-513495470892822912,A-0057,35.271136,61.220669,175.51,2.6871,3411,7.61,5.88,191,0.244,4.61,0.233,340.0,150.0,0.11,True,0.6506,wise_variability_w3w4,unvetted,
+513495470892822912,A-0057,35.271136,61.220669,175.51,2.6871,3411,7.61,5.88,191,0.244,4.61,0.233,340.0,150.0,0.11,True,0.6506,wise_variability_w3w4,needs_followup,"Likely natural: young red dwarf in the Taurus-Auriga / Perseus / Cassiopeia direction, near the Galactic plane and young star-forming regions. Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest."
 513510516159286528,A-0057,35.202093,61.377908,229.66,0.9232,5803,5.45,4.59,191,0.00246,1.75,0.00313,380.0,150.0,1.11,False,-0.0423,wise_variability_w3w4,unvetted,
 513530174229114880,A-0057,35.859145,61.602207,243.4,1.6841,4109,7.51,3.89,191,0.0128,0.76,0.0156,300.0,150.0,1.81,False,0.0229,wise_variability_w3w4,unvetted,
 513698949264591360,A-0057,34.521821,61.45216,220.33,0.8803,5826,6.37,1.54,400,0.00125,0.37,0.00142,300.0,500.0,0.32,False,-0.1504,elevated_ruwe_possible_binary;wise_variability_w3w4,unvetted,
@@ -756,7 +756,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 575693980382246656,A-0063,7.977917,86.975473,256.04,1.0592,5670,7.65,4.96,162,0.0031,4.34,0.0028,380.0,150.0,5.92,False,-0.2093,wise_variability_w3w4,unvetted,
 579486337721068416,A-0064,140.25106,5.040723,222.82,2.2504,3665,5.12,2.25,191,0.0172,1.77,0.0225,380.0,150.0,0.93,False,-0.2935,,unvetted,
 588570154897123328,A-0065,143.995184,9.153446,275.44,1.1827,4935,5.33,0.81,400,0.00324,0.1,0.00353,300.0,500.0,0.48,False,0.131,,unvetted,
-589125481283408000,A-0065,142.779472,10.101996,150.61,3.2079,2938,5.85,4.08,162,0.282,8.65,0.213,380.0,150.0,0.58,True,0.8141,,unvetted,
+589125481283408000,A-0065,142.779472,10.101996,150.61,3.2079,2938,5.85,4.08,162,0.282,8.65,0.213,380.0,150.0,0.58,True,0.8141,,needs_followup,"TOP PRIORITY. Isolated red dwarf at 151 pc, high Galactic latitude (not a star-forming region). Infrared excess (W3 5.8σ, W4 4.1σ) and optical deficit agree within a factor 2.5. Legacy DR10 image clean, no Gaia neighbour within 12"". Next: SIMBAD/literature, SPHEREx spectrum, NEOWISE variability."
 600927772240104064,A-0066,127.425173,11.104788,204.19,2.8643,3231,5.68,4.07,149,0.281,1.34,0.165,340.0,150.0,2.46,False,0.2864,,unvetted,
 603417375802848768,A-0066,128.985792,13.728968,192.71,3.0905,3136,10.04,2.0,313,0.138,0.2,0.129,380.0,250.0,0.01,False,-0.0887,,unvetted,
 613745024098111360,A-0068,144.559977,11.761172,282.35,2.0504,3872,6.11,3.0,175,0.0262,1.05,0.0286,380.0,150.0,0.32,False,0.0153,,unvetted,
@@ -966,7 +966,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 1242055480592672896,A-0137,219.331704,22.036457,186.59,1.0704,5369,5.62,-0.73,1500,0.0116,6.6,0.000946,380.0,500.0,95.17,False,-0.3575,elevated_ruwe_possible_binary,unvetted,
 1251430569566084352,A-0138,206.669334,23.101164,181.09,2.362,3569,-0.11,5.47,60,0.593,0.03,0.00559,300.0,150.0,25.84,False,-0.0604,,unvetted,
 1251844398254952960,A-0138,207.22858,23.608506,240.22,2.5525,3480,6.77,1.8,400,0.0245,1.44,0.0224,380.0,350.0,2.36,False,-0.3835,elevated_ruwe_possible_binary,unvetted,
-1261659498038120064,A-0140,225.935187,21.29164,266.71,2.735,3319,5.64,3.9,162,0.158,7.34,0.129,380.0,150.0,2.26,True,0.3927,,unvetted,
+1261659498038120064,A-0140,225.935187,21.29164,266.71,2.735,3319,5.64,3.9,162,0.158,7.34,0.129,380.0,150.0,2.26,True,0.3927,,needs_followup,"Excess and deficit agree, high latitude, but Legacy DR10 shows a compact bluish source ~9"" away (inside the W4 beam, not in Gaia): probable background galaxy or quasar contaminating W4."
 1264923810622207232,A-0140,226.577827,25.546346,181.61,2.5662,3487,8.43,1.32,435,0.0161,0.54,0.0167,300.0,500.0,0.61,False,-0.2032,wise_variability_w3w4,unvetted,
 1265371002616796928,A-0140,227.83361,26.004271,277.91,2.5052,3508,9.97,2.98,225,0.0494,1.38,0.0431,380.0,250.0,0.97,False,-0.0447,,unvetted,
 1266271227762421504,A-0140,224.602264,24.654103,285.43,1.7732,4040,8.93,nan,400,0.0107,0.02,0.00988,380.0,350.0,0.21,False,0.0327,,unvetted,
