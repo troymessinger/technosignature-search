@@ -91,6 +91,7 @@ _rr = (np.arange(_NR) + 0.5) / _NR
 _tt = 2 * np.pi * (np.arange(_NT) + 0.5) / _NT
 _PR, _PT = np.meshgrid(np.sqrt(_rr), _tt)          # equal-area rings
 _PX, _PY = (_PR * np.cos(_PT)).ravel(), (_PR * np.sin(_PT)).ravel()
+_EDGE = np.sqrt(np.pi / (_NR * _NT))                # sample spacing in planet radii
 
 
 def planet_blocked(xp, yp, front, p, u1, u2):
@@ -99,7 +100,13 @@ def planet_blocked(xp, yp, front, p, u1, u2):
     out = np.zeros(xp.shape)
     near = front & (np.hypot(xp, yp) < 1 + p)
     if near.any():
-        i = intensity(xp[near, None] + p * _PX, yp[near, None] + p * _PY, u1, u2)
+        x, y = xp[near, None] + p * _PX, yp[near, None] + p * _PY
+        # soft stellar edge, one sample spacing wide, so the model is continuous in position and the
+        # fitter's finite-difference derivatives are not dominated by samples popping across the limb
+        edge = np.clip(0.5 + (1 - np.hypot(x, y)) / (p * _EDGE), 0, 1)
+        r2 = np.minimum(x * x + y * y, 1.0)
+        mu = np.sqrt(1 - r2)
+        i = (1 - u1 * (1 - mu) - u2 * (1 - mu) ** 2) * edge
         out[near] = i.mean(axis=1) * np.pi * p * p / total_flux(u1, u2)
     return out
 

@@ -22,7 +22,7 @@ planets that are probably **not** locked are searched (Gladman et al. 1996 despi
 | Belt radii: 10 values from 2 planet radii to min(half the Hill radius, 1 day of orbital motion) | `search.radius_grid` |
 | Per-transit quadratic detrend outside a mask covering the transit and the widest shoulder | `search.prepare` |
 | Planet fit (Rp/R*, a/R*, b, quadratic limb darkening, time offset); ephemeris/TTV correction from single transits when they are strong | `search.fit_planet`, `apply_timing` |
-| Belt amplitude s fitted with linearised corrections to every planet parameter; error scaled by sqrt(reduced chi^2) and by the scatter of single-transit estimates | `search.belt_scan` |
+| Belt amplitude s fitted jointly with every planet parameter (refit at each radius); error scaled by sqrt(reduced chi^2) and by the scatter of single-transit estimates | `search.belt_scan` |
 | 95 % upper limit, s_up = max(s, 0) + 1.645 sigma, converted to km^2 | `search.analyse` |
 | Injection-recovery of a 5-sigma belt at the middle radius | `search.analyse` |
 

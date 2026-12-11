@@ -9,8 +9,8 @@ Steps for one planet (all on the star's own light curve):
  3. Fit the folded, binned transit with a planet-only model (Rp/R*, a/R*, b, quadratic limb darkening,
     a small time offset).  If single transits are strong (SNR >= 8), measure each transit time and
     correct the ephemeris; per-transit times are used only if the timing scatter is real (TTVs).
- 4. For each belt radius, fit the belt amplitude s together with linearised corrections to all planet
-    parameters, so a belt cannot be faked by a slightly wrong planet model.  Its error is scaled up by
+ 4. For each belt radius, refit the planet and the belt amplitude s together (all planet parameters
+    free), so a belt cannot be faked by, or hidden in, a slightly wrong planet model.  Its error is scaled up by
     the larger of sqrt(reduced chi^2) and the scatter of single-transit s estimates (red noise).
  5. 95 % upper limit s_up = max(s, 0) + 1.645 sigma, converted to a cross-section in km^2.
  6. Injection-recovery: add a belt of 5 sigma at the middle radius to the raw light curve and repeat.
@@ -75,7 +75,9 @@ def prepare(t, f, e, period, t0, mask, window):
             "epoch": np.concatenate(keep_n)}
 
 
-def fold_bin(tau, flux, width, window):
+def fold_bin(tau, flux, width, window, sigma_pt):
+    """Bin the folded light curve.  Bin errors use the global per-point scatter sigma_pt / sqrt(n)
+    (per-bin standard deviations from a handful of points are too noisy to weight with)."""
     edges = np.arange(-window, window + width, width)
     k = np.digitize(tau, edges) - 1
     cen, mean, err = [], [], []
@@ -83,26 +85,38 @@ def fold_bin(tau, flux, width, window):
         y = flux[k == j]
         if len(y) < 3:
             continue
-        cen.append(tau[k == j].mean()); mean.append(y.mean()); err.append(max(y.std(ddof=1), 1e-7) / np.sqrt(len(y)))
+        cen.append(tau[k == j].mean()); mean.append(y.mean()); err.append(sigma_pt / np.sqrt(len(y)))
     return np.array(cen), np.array(mean), np.array(err)
 
 
 # --------------------------------------------------------------------------------------- fitting
-def fit_planet(x, y, err, period, init, exp_days, nsub):
-    """Least-squares planet-only fit.  Returns (params dict, scipy result)."""
-    p0 = [0.0, init["p"], init["a_r"], min(init["b"], 0.95), 0.36, 0.3]
+def fit_planet(x, y, err, period, init, exp_days, nsub, r=None):
+    """Least-squares fit of the folded transit: planet only, or planet plus a belt at radius r.
+
+    Returns (params dict, scipy result).  With a belt, params also has s and its error sigma_s from the
+    covariance at the joint optimum (all planet parameters free, so they cannot hide a belt)."""
+    p0 = [0.0, init["p"], init["a_r"], min(init["b"], 0.95), init.get("q1", 0.36), init.get("q2", 0.3)]
     lo = [-0.05, 1e-3, 1.5, 0.0, 0.0, 0.0]
     hi = [0.05, 0.5, 1000.0, 1.0, 1.0, 1.0]
+    sc = [0.01, 0.01, 1.0, 0.1, 0.1, 0.1]
+    if r is not None:
+        p0, lo, hi, sc = p0 + [0.0], lo + [-0.2], hi + [0.2], sc + [1e-4]
     p0 = np.clip(p0, np.array(lo) + 1e-9, np.array(hi) - 1e-9)
 
     def resid(v):
         u1, u2 = _ld(v[4], v[5])
-        return (M.transit_model(x - v[0], period, v[1], v[2], v[3], u1, u2, exp_days=exp_days, nsub=nsub) - y) / err
+        m = M.transit_model(x - v[0], period, v[1], v[2], v[3], u1, u2, s=v[6] if r is not None else 0.0, r=r,
+                            exp_days=exp_days, nsub=nsub)
+        return (m - y) / err
 
-    res = least_squares(resid, p0, bounds=(lo, hi), x_scale=[0.01, 0.01, 1.0, 0.1, 0.1, 0.1], diff_step=1e-4)
+    res = least_squares(resid, p0, bounds=(lo, hi), x_scale=sc, diff_step=1e-4)
     u1, u2 = _ld(res.x[4], res.x[5])
+    npar = len(p0)
     par = {"dt": res.x[0], "p": res.x[1], "a_r": res.x[2], "b": res.x[3], "u1": u1, "u2": u2,
-           "chi2r": float(np.sum(res.fun ** 2) / max(len(y) - 6, 1))}
+           "q1": res.x[4], "q2": res.x[5], "chi2r": float(np.sum(res.fun ** 2) / max(len(y) - npar, 1))}
+    if r is not None:
+        cov = np.linalg.pinv(res.jac.T @ res.jac)
+        par["s"], par["sigma_s"] = float(res.x[6]), float(np.sqrt(max(cov[6, 6], 0)))
     return par, res
 
 
@@ -147,22 +161,16 @@ def apply_timing(d, period, par, exp_days, nsub):
 
 
 # ------------------------------------------------------------------------------------- belt test
-def belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub):
+def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub):
     """Belt amplitude, error and limit at each radius (see module docstring, step 4)."""
-    jac = res.jac                                            # d(resid)/d(params), resid = (model-y)/err
-    resid = -res.fun                                         # (y - model)/err
     scale = np.sqrt(max(par["chi2r"], 1.0))
     tau_all = d["tau"] - par["dt"]
     planet_all = M.transit_model(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"],
                                  exp_days=exp_days, nsub=nsub)
     out = []
     for r in grid:
-        col = M.belt_column(x - par["dt"], period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
-                            exp_days=exp_days, nsub=nsub) / err
-        X = np.column_stack([col, jac])
-        cov = np.linalg.pinv(X.T @ X)
-        beta = cov @ X.T @ resid
-        s, sig = float(beta[0]), float(np.sqrt(max(cov[0, 0], 0)))
+        jp, _ = fit_planet(x, y, err, period, par, exp_days, nsub, r=r)
+        s, sig = jp["s"], jp["sigma_s"]
         # red noise: scatter of single-transit estimates around their mean, in units of their errors
         colu = M.belt_column(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
                              exp_days=exp_days, nsub=nsub)
@@ -199,13 +207,15 @@ def measure(t, f, e, pl, grid, exp_days, init):
     if d is None or len(np.unique(d["epoch"])) < 2:
         return None
     width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
-    x, y, err = fold_bin(d["tau"], d["flux"], width, window)
+    oot = np.abs(d["tau"]) > mask
+    sigma_pt = 1.4826 * np.median(np.abs(d["flux"][oot] - np.median(d["flux"][oot])))
+    x, y, err = fold_bin(d["tau"], d["flux"], width, window, sigma_pt)
     par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
     timing = apply_timing(d, period, par, exp_days, nsub)
     if timing["mode"] != "fixed":
-        x, y, err = fold_bin(d["tau"], d["flux"], width, window)
+        x, y, err = fold_bin(d["tau"], d["flux"], width, window, sigma_pt)
         par, res = fit_planet(x, y, err, period, init, exp_days, nsub)
-    scan = belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub)
+    scan = belt_scan(d, x, y, err, period, par, grid, exp_days, nsub)
     return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
             "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
             "window_days": float(window), "mask_days": float(mask), "bin_days": float(width)}
@@ -246,7 +256,7 @@ def analyse(t, f, e, pl, exp_days):
     k = len(grid) // 2
     s_inj = 5 * m["scan"][k]["sigma"]
     f_inj = inject(t, f, pl, par, grid[k], s_inj, exp_days)
-    mi = measure(t, f_inj, e, pl, grid, exp_days, {"p": par["p"], "a_r": par["a_r"], "b": par["b"]})
+    mi = measure(t, f_inj, e, pl, grid, exp_days, {k: par[k] for k in ("p", "a_r", "b", "q1", "q2")})
     inj = None
     if mi is not None:
         rec = mi["scan"][k]
