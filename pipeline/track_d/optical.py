@@ -23,14 +23,25 @@ D = ROOT / "results" / "track_d"
 DATALAB = "https://datalab.noirlab.edu/tap/sync"
 RADIUS_ARCSEC = 2.0
 # Data Lab passes queries to PostgreSQL, so use its q3c cone search rather than ADQL CONTAINS.
-Q = ("SELECT ra, dec, type, mag_g, mag_r, mag_z FROM ls_dr10.tractor "
-     "WHERE q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, {r:.6f})")
+Q = ("SELECT TOP 5 ra, dec, type, mag_g, mag_r, mag_z FROM ls_dr10.tractor "
+     "WHERE 't' = q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, {r:.6f})")
 Q_COVER = ("SELECT COUNT(*) AS n FROM ls_dr10.tractor "
-           "WHERE q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, 0.0167)")
+           "WHERE 't' = q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, 0.0167)")
+SIMBAD = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+Q_SIMBAD = ("SELECT main_id, otype, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra:.6f}, {dec:.6f})) * 3600 AS sep "
+            "FROM basic WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r:.6f})) = 1 ORDER BY sep")
 
 
-def tap(q):
-    r = requests.post(DATALAB, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=120)
+def simbad(ra, dec, r_arcsec=6.0):
+    r = requests.post(SIMBAD, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+                                    "QUERY": Q_SIMBAD.format(ra=ra, dec=dec, r=r_arcsec / 3600)}, timeout=60)
+    if not r.ok or r.text.lstrip().startswith("<"):
+        raise RuntimeError(f"SIMBAD HTTP {r.status_code}")
+    return pd.read_csv(io.StringIO(r.text))
+
+
+def tap(q, url=DATALAB):
+    r = requests.post(url, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=120)
     if not r.ok or r.text.lstrip().startswith("<"):
         raise RuntimeError(f"Data Lab HTTP {r.status_code}: {r.text[-300:]}")
     return pd.read_csv(io.StringIO(r.text))
@@ -48,6 +59,13 @@ def main(argv=None):
     today = dt.date.today().isoformat()
     done = 0
     for s in srcs[: a.max]:
+        known = ""
+        try:
+            sb = simbad(s["ra"], s["dec"])
+            if len(sb):
+                known = f"; SIMBAD: {sb.iloc[0]['main_id']} ({sb.iloc[0]['otype']}, {sb.iloc[0]['sep']:.1f}\")"
+        except Exception as e:
+            known = "; SIMBAD unavailable"
         try:
             hit = tap(Q.format(ra=s["ra"], dec=s["dec"], r=RADIUS_ARCSEC / 3600))
             if len(hit):
@@ -55,13 +73,13 @@ def main(argv=None):
                 vetting[s["designation"]] = {
                     "status": "rejected", "checked_by": "pipeline.track_d.optical", "date": today,
                     "reason": f"Legacy Survey DR10 {h['type']} source within {RADIUS_ARCSEC:g}\" "
-                              f"(g={h['mag_g']:.2f}, r={h['mag_r']:.2f}, z={h['mag_z']:.2f}); a fully enclosed star has no optical light"}
+                              f"(g={h['mag_g']:.2f}, r={h['mag_r']:.2f}, z={h['mag_z']:.2f}); a fully enclosed star has no optical light{known}"}
             else:
                 cover = int(tap(Q_COVER.format(ra=s["ra"], dec=s["dec"]))["n"].iloc[0])
                 vetting[s["designation"]] = {
                     "status": "unvetted", "checked_by": "pipeline.track_d.optical", "date": today,
                     "reason": ("no Legacy Survey DR10 source within 2\" (deep-optical dropout; check images)" if cover
-                               else "outside Legacy Survey DR10 footprint")}
+                               else "outside Legacy Survey DR10 footprint") + known}
             done += 1
         except Exception as e:  # keep going; unchecked sources stay out of vetting.json
             print(f"{s['designation']}: {e}")
