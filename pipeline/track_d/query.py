@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import pandas as pd
 
 from pipeline.track_d import tap
@@ -54,12 +55,12 @@ WHERE ra >= {ra0} AND ra < {ra1} AND dec >= {dec0} AND dec < {dec1}
   AND cc_flags LIKE '__00'
 """
 
+# IRSA rejects arithmetic inside CIRCLE and JOIN ... ON with CONTAINS, so use a WHERE join with a literal
+# radius and compute separations locally.
 GAIA_XMATCH = """
-SELECT u.cntr, g.source_id, g.phot_g_mean_mag, g.parallax,
-       DISTANCE(POINT('ICRS', u.ra, u.dec), POINT('ICRS', g.ra, g.dec)) * 3600.0 AS sep_arcsec
-FROM TAP_UPLOAD.t AS u
-JOIN gaia_dr3_source AS g
-  ON CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.ra, u.dec, {r} / 3600.0)) = 1
+SELECT u.cntr, u.ra AS u_ra, u.dec AS u_dec, g.source_id, g.ra, g.dec, g.phot_g_mean_mag, g.parallax
+FROM gaia_dr3_source AS g, TAP_UPLOAD.t AS u
+WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
 """
 
 
@@ -74,4 +75,10 @@ def fetch(u: dict) -> pd.DataFrame:
 def gaia_neighbours(df: pd.DataFrame, radius_arcsec: float = 10.0) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=["cntr", "source_id", "phot_g_mean_mag", "parallax", "sep_arcsec"])
-    return tap.query(GAIA_XMATCH.format(r=radius_arcsec), upload=df[["cntr", "ra", "dec"]].reset_index(drop=True))
+    g = tap.query(GAIA_XMATCH.format(r_deg=radius_arcsec / 3600.0), upload=df[["cntr", "ra", "dec"]].reset_index(drop=True))
+    if g.empty:
+        return g.assign(sep_arcsec=[])
+    d1, d2 = np.radians(g["u_dec"]), np.radians(g["dec"])
+    cosd = np.sin(d1) * np.sin(d2) + np.cos(d1) * np.cos(d2) * np.cos(np.radians(g["ra"] - g["u_ra"]))
+    g["sep_arcsec"] = np.degrees(np.arccos(np.clip(cosd, -1, 1))) * 3600.0
+    return g

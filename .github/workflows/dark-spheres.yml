@@ -12,7 +12,19 @@ concurrency: {group: "dark-spheres-${{ github.ref }}", cancel-in-progress: false
 permissions:
   contents: write
 jobs:
+  smoke:  # one small polar unit end to end, so a broken query fails in minutes, not hours
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.track_d.run D-111 --contributor github-actions
+      - uses: actions/upload-artifact@v4
+        with: {name: "track-d-smoke", path: results/track_d/units/*.json}
   run:
+    needs: smoke
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -29,6 +41,7 @@ jobs:
           start=$(date +%s)
           for p in $(seq 0 111); do
             [ $(( p % 8 )) -ne "$SHARD" ] && continue
+            [ "$p" -eq 111 ] && continue  # done by the smoke job
             u=$(printf "D-%03d" "$p")
             [ "$REDO" != "true" ] && [ -f "results/track_d/units/$u.json" ] && continue
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
@@ -37,8 +50,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: "track-d-${{ matrix.shard }}", path: results/track_d/units/*.json, if-no-files-found: ignore}
   commit:
-    needs: run
-    if: always()
+    needs: [smoke, run]
+    if: always() && needs.smoke.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

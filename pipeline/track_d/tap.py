@@ -37,7 +37,7 @@ def query(adql: str, upload: pd.DataFrame | None = None, url: str = IRSA_TAP, ti
                     break
                 if phase in ("ERROR", "ABORTED"):
                     err = requests.get(f"{job}/error", timeout=60).text
-                    raise RuntimeError(f"TAP job {phase}: {err[-800:]}")
+                    raise ValueError(f"TAP job {phase}: {err[-800:]}")  # query errors are not retried
                 if time.time() - t0 > timeout_s:
                     raise RuntimeError("TAP job timed out")
                 time.sleep(5 if time.time() - t0 < 60 else 20)
