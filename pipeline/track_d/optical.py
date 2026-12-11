@@ -14,6 +14,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import time
 
 import pandas as pd
 import requests
@@ -34,14 +35,14 @@ Q_SIMBAD = ("SELECT main_id, otype, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS
 
 def simbad(ra, dec, r_arcsec=6.0):
     r = requests.post(SIMBAD, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
-                                    "QUERY": Q_SIMBAD.format(ra=ra, dec=dec, r=r_arcsec / 3600)}, timeout=60)
+                                    "QUERY": Q_SIMBAD.format(ra=ra, dec=dec, r=r_arcsec / 3600)}, timeout=15)
     if not r.ok or r.text.lstrip().startswith("<"):
         raise RuntimeError(f"SIMBAD HTTP {r.status_code}")
     return pd.read_csv(io.StringIO(r.text))
 
 
 def tap(q, url=DATALAB):
-    r = requests.post(url, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=120)
+    r = requests.post(url, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=30)
     if not r.ok or r.text.lstrip().startswith("<"):
         raise RuntimeError(f"Data Lab HTTP {r.status_code}: {r.text[-300:]}")
     return pd.read_csv(io.StringIO(r.text))
@@ -50,6 +51,7 @@ def tap(q, url=DATALAB):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=400)
+    ap.add_argument("--max-minutes", type=float, default=40)
     a = ap.parse_args(argv)
     vet_path = D / "vetting.json"
     vetting = json.loads(vet_path.read_text()) if vet_path.exists() else {}
@@ -57,15 +59,21 @@ def main(argv=None):
             if s["tier"] == "clean" and s["designation"] not in vetting]
     srcs.sort(key=lambda s: s["W3"])
     today = dt.date.today().isoformat()
-    done = 0
+    done, simbad_fail = 0, 0
+    t0 = time.time()
     for s in srcs[: a.max]:
+        if time.time() - t0 > a.max_minutes * 60:
+            print("optical check: time limit reached")
+            break
         known = ""
-        try:
-            sb = simbad(s["ra"], s["dec"])
-            if len(sb):
-                known = f"; SIMBAD: {sb.iloc[0]['main_id']} ({sb.iloc[0]['otype']}, {sb.iloc[0]['sep']:.1f}\")"
-        except Exception as e:
-            known = "; SIMBAD unavailable"
+        if simbad_fail < 3:  # give up on SIMBAD after three failures in a row
+            try:
+                sb = simbad(s["ra"], s["dec"])
+                simbad_fail = 0
+                if len(sb):
+                    known = f"; SIMBAD: {sb.iloc[0]['main_id']} ({sb.iloc[0]['otype']}, {sb.iloc[0]['sep']:.1f}\")"
+            except Exception:
+                simbad_fail += 1
         try:
             hit = tap(Q.format(ra=s["ra"], dec=s["dec"], r=RADIUS_ARCSEC / 3600))
             if len(hit):
@@ -81,6 +89,8 @@ def main(argv=None):
                     "reason": ("no Legacy Survey DR10 source within 2\" (deep-optical dropout; check images)" if cover
                                else "outside Legacy Survey DR10 footprint") + known}
             done += 1
+            if done % 25 == 0:  # save progress in case the job is cut short
+                vet_path.write_text(json.dumps(dict(sorted(vetting.items())), indent=1) + "\n")
         except Exception as e:  # keep going; unchecked sources stay out of vetting.json
             print(f"{s['designation']}: {e}")
     vet_path.write_text(json.dumps(dict(sorted(vetting.items())), indent=1) + "\n")
