@@ -29,10 +29,13 @@ ON_SNR_MIN = dd.SNR_MIN
 ON_TOP2_MIN = 7.0       # raw top-two value counted as "seen" in an ON scan when measured on a predicted track
 
 
-def _tol(drift_ch_per_int: float, dt_s: float, tsamp: float, level: int) -> int:
-    """Frequency tolerance (channels) when extrapolating a track by dt_s seconds."""
+def _tol(drift_ch_per_int: float, dt_s: float, tsamp: float, level: int, t_scan: float) -> int:
+    """Frequency tolerance (channels) when extrapolating a track by dt_s seconds: the start-channel error, the
+    drift error of one scan (~1 channel per scan, times the boxcar width) carried over dt_s, and 2 % of the span
+    for drift-rate changes."""
+    w = 2 ** level
     span = abs(drift_ch_per_int) * dt_s / tsamp
-    return int(min(400, 4 * 2 ** level + math.ceil(0.02 * span)))
+    return int(min(600, 4 * w + math.ceil(w * dt_s / t_scan) + math.ceil(0.02 * span)))
 
 
 def events_for_channel(ys, tstarts_mjd, on_mask, hits_by_scan, foff_hz, tsamp_s, f0_hz, max_events=200):
@@ -70,7 +73,7 @@ def events_for_channel(ys, tstarts_mjd, on_mask, hits_by_scan, foff_hz, tsamp_s,
         per_scan = []
         for j, y in enumerate(ys):
             chan_j = chan_i + drift * (tsec[j] - tsec[i]) / foff_hz
-            tol = _tol(d_cpi, abs(tsec[j] - tsec[i]), tsamp_s, h["level"]) if j != i else 2 * 2 ** h["level"]
+            tol = _tol(d_cpi, abs(tsec[j] - tsec[i]), tsamp_s, h["level"], nt * tsamp_s) if j != i else 2
             if not (-tol <= chan_j < y.shape[1] + tol):
                 per_scan.append({"on": bool(on_mask[j]), "snr": None, "top2": None, "outside": True})
                 continue

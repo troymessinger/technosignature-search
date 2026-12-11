@@ -1,0 +1,25 @@
+# Track R: (re)build work_units/track_r_units.json from the Breakthrough Listen archive index and commit it.
+name: radio-catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-7d39l6]
+    paths: ["pipeline/track_r/catalog.py", ".github/workflows/radio-catalog.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r requirements-radio.txt
+      - run: python -m pipeline.track_r.catalog --build
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work_units/track_r_units.json
+          git diff --cached --quiet || git commit -m "Track R work units: $(python -c "import json;print(len(json.load(open('work_units/track_r_units.json'))['units']))") cadences"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

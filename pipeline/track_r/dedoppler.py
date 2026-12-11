@@ -196,6 +196,9 @@ def search(y: np.ndarray, foff_hz: float, tsamp_s: float, f0_hz: float, max_drif
         per_level.append({"level": L, "stride": s, "width": width, "k_range": [kmin, kmax], "hits": len(found)})
         hits.extend(found.values())
     hits = _merge(hits, foff_hz, nt * tsamp_s)
+    for h in hits:
+        refine(y, h, f0_hz, foff_hz, tsamp_s)
+    hits = _merge(hits, foff_hz, nt * tsamp_s)
     hits.sort(key=lambda h: -max(h["snr"], h["top2_z"]))
     if len(hits) > max_hits:
         overflow += len(hits) - max_hits
@@ -238,6 +241,35 @@ def _merge(hits, foff_hz, t_scan_s):
         else:
             kept.append(h)
     return kept
+
+
+def refine(y, h, f0_hz, foff_hz, tsamp_s, n_drift=41):
+    """Refine a hit's drift and start channel at full resolution.
+
+    Boxcar levels are not directly comparable for very strong signals (a narrow boxcar at the wrong drift can
+    beat a wide one at the right drift), and the cadence test extrapolates with the drift, so it must be
+    accurate.  The track is re-measured on a fine drift grid around the found value, adding the channels the
+    track crosses within each integration (the same smearing-matched statistic at every drift).
+    """
+    nt = y.shape[0]
+    d0 = h["drift_hz_s"] / foff_hz * tsamp_s                        # channels per integration
+    w = 2 ** h["level"]
+    lo, hi = (d0 - 1.0, d0 + 1.0) if abs(d0) < 2 else (d0 * 0.5, d0 * 1.5)
+    best = (-np.inf, h["chan"], d0)
+    for d in np.linspace(lo, hi, n_drift):
+        for off in range(-2 * w, 2 * w + 1, max(1, w // 4)):
+            c = h["chan"] + off
+            s = track_profile(y, c, d).sum() / math.sqrt(nt)
+            if s > best[0]:
+                best = (s, c, d)
+    s, c, d = best
+    if s > h["snr"] * 0.9:
+        h["snr_boxcar"] = h["snr"]
+        h["snr"] = float(s)
+        h["chan"] = float(c)
+        h["drift_hz_s"] = float(d * foff_hz / tsamp_s)
+        h["f_start_mhz"] = (f0_hz + c * foff_hz) / 1e6
+    return h
 
 
 def measure_track(y: np.ndarray, chan0: float, drift_ch_per_int: float, tol: int):

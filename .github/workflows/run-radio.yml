@@ -1,0 +1,56 @@
+# Track R: narrowband radio search of Breakthrough Listen cadences (one unit = one cadence over one band).
+name: run-radio
+on:
+  workflow_dispatch:
+    inputs:
+      units: {description: "'next' or space-separated unit ids", default: "next"}
+      count: {description: "Units when units=next", default: "12"}
+      shards: {description: "Parallel machines (1-4)", default: "4"}
+concurrency: {group: run-radio, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r requirements-radio.txt
+      - env: {UNITS: "${{ inputs.units }}", COUNT: "${{ inputs.count }}", SHARDS: "${{ inputs.shards }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          [ "$SHARD" -ge "$SHARDS" ] && exit 0
+          if [ "$UNITS" = "next" ]; then UNITS=$(python -m pipeline.track_r.summary --next "$COUNT"); fi
+          start=$(date +%s); i=0
+          for u in $UNITS; do
+            i=$((i + 1)); [ $(( (i - 1) % SHARDS )) -ne "$SHARD" ] && continue
+            [ -f "results/radio/$u.json" ] && continue
+            [ $(( $(date +%s) - start )) -gt 17000 ] && break
+            python -m pipeline.track_r.run "$u" --contributor github-actions || echo "::warning::$u failed"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "radio-${{ matrix.shard }}", path: results/radio/R-*.json, if-no-files-found: ignore}
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "radio-*", path: incoming, merge-multiple: true}
+      - run: |
+          mkdir -p results/radio
+          cp -n incoming/*.json results/radio/ 2>/dev/null || true
+          python -m pipeline.track_r.summary
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/radio/
+          git diff --cached --quiet || git commit -m "Radio search: $(ls results/radio/R-*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

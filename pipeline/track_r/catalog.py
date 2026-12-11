@@ -145,49 +145,50 @@ def price2020_targets():
 
 
 def build(targets=None, max_units=None, band=DEFAULT_BAND, log=print):
+    """Query the index for every survey target, pool all files, then find cadences in the pooled time line.
+
+    Pooling matters: in most cadences the OFF scans point at other survey stars, whose files are listed under
+    their own names, so one target's query alone rarely holds a whole cadence.
+    """
     if targets is None:
         targets = price2020_targets()
         log(f"{len(targets)} targets from the Price et al. 2020 L-band event table")
-    units, seen = [], set()
+    pool, failed = {}, []
     for n, t in enumerate(targets):
         try:
             rows = _rows(archive.api_query({"target": t, "limit": 5000}))
         except Exception as e:                       # noqa: BLE001
+            failed.append(t)
             log(f"  {t}: query failed {e!r}"[:200])
             continue
-        # OFF scans are listed under their own names; also ask for files near the ON scans' time is not possible
-        # with the index, so fetch the cadence's OFF targets by name when they are missing
-        cads = cadences_from_files(rows)
-        if not cads:
-            offs = collections.Counter()
-            for r in rows:
-                if is_lband_fine(r):
-                    pass
-            extra = []
-            for r in rows:
-                cu = r.get("cadence_url")
-                if cu and cu not in seen:
-                    seen.add(cu)
-                    try:
-                        extra.extend(_rows(archive.get_json(cu)))
-                    except Exception:                # noqa: BLE001
-                        pass
-            cads = cadences_from_files(rows + extra)
-        for w in cads[:1]:                           # one cadence per star in the first slice
-            units.append({"target": w[0]["target"], "band_mhz": list(band), "mjd": round(w[0]["mjd"], 6),
-                          "scans": [{"url": f["url"], "on": i % 2 == 0, "target": f["target"],
-                                     "size": f["size"]} for i, f in enumerate(w)]})
-        if n % 25 == 0:
-            log(f"  {n + 1}/{len(targets)} targets, {len(units)} cadences")
-        if max_units and len(units) >= max_units:
-            break
-    units.sort(key=lambda u: (u["target"], u["mjd"]))
+        for r in rows:
+            if isinstance(r, dict) and r.get("url") and is_lband_fine(r):
+                pool[r["url"]] = r
+        if n % 50 == 0:
+            log(f"  {n + 1}/{len(targets)} targets queried, {len(pool)} fine L-band files")
+    cads = cadences_from_files(list(pool.values()))
+    wanted = {t.upper() for t in targets}
+    per_target = collections.defaultdict(list)
+    for w in cads:
+        if w[0]["target"].upper() in wanted:
+            per_target[w[0]["target"].upper()].append(w)
+    units = []
+    for t in sorted(per_target):
+        w = per_target[t][0]                         # one cadence per star in the first slice
+        units.append({"target": w[0]["target"], "band_mhz": list(band), "mjd": round(w[0]["mjd"], 6),
+                      "scans": [{"url": f["url"], "on": i % 2 == 0, "target": f["target"], "size": f["size"]}
+                                for i, f in enumerate(w)]})
+    if max_units:
+        units = units[:max_units]
+    log(f"{len(cads)} cadences in the pool; {len(units)} units (one per star); {len(failed)} failed queries")
     for i, u in enumerate(units):
         u["unit"] = f"R-{i:04d}"
     return {"description": "Track R units: Green Bank L-band ABACAD cadences (fine-resolution HDF5) from the "
-                           "Breakthrough Listen Open Data Archive; band_mhz is the band searched.",
+                           "Breakthrough Listen Open Data Archive, one per star of the Price et al. 2020 survey; "
+                           "band_mhz is the band searched.",
             "built_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "source": archive.API, "units": [{"unit": u.pop("unit"), **u} for u in units]}
+            "source": archive.API, "n_targets_queried": len(targets), "failed_queries": failed,
+            "units": [{"unit": u.pop("unit"), **u} for u in units]}
 
 
 def main(argv=None):
