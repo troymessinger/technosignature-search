@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pip install -r requirements.txt)",
+      "Bash(python -m pytest -q)",
+      "Bash(python -m pipeline.next_unit:*)",
+      "Bash(python -m pipeline.run_unit:*)",
+      "Bash(python -m pipeline.aggregate)",
+      "Bash(git status:*)",
+      "Bash(git switch:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git add results/:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh issue create --repo troymessinger/technosignature-search:*)",
+      "Bash(gh pr create --repo troymessinger/technosignature-search:*)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(sudo:*)",
+      "Edit(pipeline/**)",
+      "Edit(.github/**)",
+      "Edit(.claude/**)",
+      "Edit(CLAUDE.md)",
+      "Edit(tests/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/**)",
+      "Read(~/.netrc)",
+      "Read(**/.env)"
+    ]
+  }
+}

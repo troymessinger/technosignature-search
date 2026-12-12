@@ -1,9 +1,14 @@
 # Re-runs every unit a pull request adds or changes and checks that the submitted result matches.
 # This is what makes volunteer submissions trustworthy: nothing is merged on the submitter's word.
+#
+# Security (docs/security.md): for pull requests from forks the re-run uses the pipeline from the BASE
+# branch, never code from the pull request, so a PR cannot change the checker and the result together.
+# A fork's results PR may only touch the files /search-unit produces; anything else (code, workflows,
+# other tracks' results) fails here and must go in a separate PR that a maintainer reviews by hand.
 name: verify-results
 on:
   pull_request:
-    paths: ["results/units/**"]
+    paths: ["results/**"]
 permissions:
   contents: read
 jobs:
@@ -11,21 +16,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Fork PRs: base code only. Same-repo PRs (people with write access) may change the pipeline
+          # and re-run units in one PR, so they are checked with their own code, as before.
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the submitted files (as data only)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+          [ "$(git rev-parse pr/head)" = "$HEAD_SHA" ] || { echo "::error::PR head moved; re-run"; exit 1; }
+          git diff --name-only --no-renames "$BASE...$HEAD_SHA" > changed.txt
+          cat changed.txt
+          # Only data files a volunteer run produces are allowed in a results PR.
+          bad=$(grep -Ev '^results/(units/A-[0-9]{4}\.json|summary\.json|SUMMARY\.md|catalogue/[a-z_]+\.csv)$' changed.txt || true)
+          if [ "$FROM_FORK" = true ] && [ -n "$bad" ]; then
+            echo "::error::A results pull request may only change results/units/A-*.json and the summary files. Put these in a separate PR:"
+            echo "$bad"; exit 1
+          fi
+          mkdir -p /tmp/submitted
+          for f in $(grep -E '^results/units/A-[0-9]{4}\.json$' changed.txt); do
+            git cat-file -e "$HEAD_SHA:$f" 2>/dev/null || { echo "::error::$f deleted"; exit 1; }
+            git show "$HEAD_SHA:$f" > "/tmp/submitted/$(basename "$f")"
+          done
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - name: Re-run and compare
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+      - name: Re-run with the base pipeline and compare
         run: |
-          changed=$(git diff --name-only "$BASE"...HEAD -- 'results/units/A-*.json')
-          [ -z "$changed" ] && { echo "no unit files changed"; exit 0; }
-          mkdir -p /tmp/submitted
-          for f in $changed; do cp "$f" /tmp/submitted/; done
-          for f in $changed; do
-            u=$(basename "$f" .json)
+          ls /tmp/submitted/*.json >/dev/null 2>&1 || { echo "no unit files changed"; exit 0; }
+          for s in /tmp/submitted/*.json; do
+            u=$(basename "$s" .json)
             python -m pipeline.run_unit "$u"
-            python -m pipeline.compare "/tmp/submitted/$u.json" "results/units/$u.json"
+            python -m pipeline.compare "$s" "results/units/$u.json"
           done
