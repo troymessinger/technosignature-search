@@ -30,7 +30,7 @@ run is exactly what you checked.
 **macOS and Linux** (Terminal):
 
 ```bash
-V=v0.3.0
+V=v0.2.0
 docker pull ghcr.io/troymessinger/technosignature-search:$V
 IMG=$(docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/troymessinger/technosignature-search:$V)
 echo "$IMG"
@@ -41,7 +41,7 @@ gh attestation verify "oci://$IMG" --repo troymessinger/technosignature-search \
 **Windows** (PowerShell):
 
 ```powershell
-$V = "v0.3.0"
+$V = "v0.2.0"
 docker pull ghcr.io/troymessinger/technosignature-search:$V
 $IMG = docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/troymessinger/technosignature-search:$V
 $IMG

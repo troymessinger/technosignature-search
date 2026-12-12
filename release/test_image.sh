@@ -4,9 +4,12 @@
 # 1. offline: version, self-test, sandbox properties (read-only code, unprivileged, no pip, no repo files)
 # 2. online, in the same sandbox: run one unit that already has a result on main and compare it with
 #    pipeline.compare, the same check verify-results applies to volunteer PRs.
+#    The reference unit must have been made by the current analysis code: A-0087 is a v0.2.0 result
+#    (units from v0.1.0, such as A-0000, differ because v0.2.0 changed the photosphere calibration).
+#    When the analysis changes again, pick a unit re-run with the new version.
 set -euo pipefail
 img=$1
-unit=${2:-A-0000}
+unit=${2:-A-0087}
 sandbox=(--rm --read-only --tmpfs /tmp:rw,size=2g --cap-drop ALL --security-opt no-new-privileges
          --user 65534:65534 --pids-limit 256 --memory 4g --cpus 2)
 

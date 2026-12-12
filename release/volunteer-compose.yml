@@ -9,7 +9,7 @@
 # Set TS_IMAGE to the exact image you verified, ideally by digest (ghcr.io/...@sha256:...).
 
 x-sandbox: &sandbox
-  image: ${TS_IMAGE:-ghcr.io/troymessinger/technosignature-search:v0.3.0}
+  image: ${TS_IMAGE:-ghcr.io/troymessinger/technosignature-search:v0.2.0}
   read_only: true
   user: "65534:65534"
   cap_drop: [ALL]
