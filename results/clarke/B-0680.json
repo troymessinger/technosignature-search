@@ -1,0 +1,49 @@
+{
+ "unit": "B-0680",
+ "track": "B",
+ "planet": "KOI-3680 b",
+ "host": "KOI-3680",
+ "inputs": {
+  "unit": "B-0680",
+  "pl_name": "KOI-3680 b",
+  "hostname": "KOI-3680",
+  "kic": "",
+  "tic_id": "275574174",
+  "ra": 293.2815266,
+  "dec": 45.3096572,
+  "period": 141.241671,
+  "t0": 2455936.65434,
+  "t14": 0.2807,
+  "p": 0.10646,
+  "a_r": 125.7,
+  "b": 0.15,
+  "rp_m": 70698413.61,
+  "mp_kg": 3.6632958668e+27,
+  "mass_source": "archive",
+  "rstar_m": 667872000.0,
+  "mstar_kg": 2.00889e+30,
+  "a_m": 79885262953.8,
+  "t_lock_yr": 1106490995170.34,
+  "mag": 14.524,
+  "others": []
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "62a13ff4082ddb775c00635bfdff1fc8bd4d6188",
+  "mission": "TESS",
+  "files": [
+   "tess2024003055635-s0074-0000000275574174-0269-s_lc.fits",
+   "tess2024030031500-s0075-0000000275574174-0270-s_lc.fits",
+   "tess2024196212429-s0081-0000000275574174-0276-s_lc.fits",
+   "tess2024223182411-s0082-0000000275574174-0278-s_lc.fits"
+  ],
+  "input_sha256": "01d3ed337da547c0ba6fd07e89f748b8c8506628d9a56935d31e71d5736abed1",
+  "input_points": 71431,
+  "exposure_days": 0.0013888888888889,
+  "run_utc": "2026-12-12T00:16:48+00:00",
+  "contributor": "github-actions"
+ }
+}
