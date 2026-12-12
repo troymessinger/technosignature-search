@@ -1,54 +1,46 @@
 {
- "units_done": 15,
+ "units_done": 16,
  "units_total": 7843,
- "targets": 3750,
- "analysed": 3650,
+ "targets": 4000,
+ "analysed": 3997,
  "labels": {
-  "mostly_near_gaps": 544,
-  "quiet": 2030,
-  "few_dips": 470,
-  "periodic_regular": 26,
-  "download_failed": 98,
-  "aperiodic_deep_dips": 260,
-  "periodic_variable_depth": 63,
-  "single_deep_dip": 90,
-  "odd_even_mismatch_eb_like": 91,
-  "periodic_asymmetric": 38,
-  "strong_stellar_variability": 38,
-  "insufficient_data": 2
+  "mostly_near_gaps": 625,
+  "quiet": 2229,
+  "few_dips": 640,
+  "periodic_regular": 37,
+  "strong_stellar_variability": 210,
+  "single_deep_dip": 69,
+  "odd_even_mismatch_eb_like": 97,
+  "aperiodic_deep_dips": 69,
+  "periodic_variable_depth": 14,
+  "insufficient_data": 3,
+  "periodic_asymmetric": 7
  },
- "n_flagged": 534,
+ "n_flagged": 183,
  "flag_counts": {
-  "odd_even_mismatch_eb_like": 83,
-  "periodic_variable_depth": 135,
-  "periodic_asymmetric": 86,
-  "aperiodic_deep_dips": 361,
-  "multi_day_dips": 468,
-  "strong_stellar_variability": 231,
-  "mostly_near_gaps": 183,
-  "single_deep_dip": 116
+  "aperiodic_deep_dips": 85,
+  "multi_day_dips": 152,
+  "odd_even_mismatch_eb_like": 24,
+  "periodic_variable_depth": 30,
+  "periodic_asymmetric": 10,
+  "strong_stellar_variability": 38,
+  "mostly_near_gaps": 68,
+  "single_deep_dip": 73
  },
  "top20": [
   {
    "mission": "Kepler",
-   "id": "KIC 1572114",
-   "score": 7.95,
-   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
    "id": "KIC 2437296",
-   "score": 7.468,
+   "score": 7.457,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2438061",
-   "score": 7.205,
-   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
+   "id": "KIC 1572114",
+   "score": 7.41,
+   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
+   "known": ""
   },
   {
    "mission": "Kepler",
@@ -59,66 +51,17 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 1026032",
-   "score": 6.664,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
    "id": "KIC 2570131",
-   "score": 6.624,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2436450",
-   "score": 6.507,
-   "flags": "odd_even_mismatch_eb_like;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1026474",
-   "score": 6.482,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2309587",
-   "score": 6.473,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2557669",
-   "score": 6.44,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2304604",
-   "score": 6.392,
+   "score": 6.561,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
    "mission": "Kepler",
    "id": "KIC 2309585",
-   "score": 6.387,
+   "score": 6.38,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1724968",
-   "score": 6.381,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
   },
   {
    "mission": "Kepler",
@@ -136,31 +79,10 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 1720673",
-   "score": 6.32,
+   "id": "KIC 2309587",
+   "score": 6.345,
    "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2285548",
-   "score": 6.285,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2308761",
-   "score": 6.285,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2439144",
-   "score": 6.285,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
+   "known": "FALSE POSITIVE"
   },
   {
    "mission": "Kepler",
@@ -168,6 +90,83 @@
    "score": 6.278,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1720673",
+   "score": 6.102,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2442569",
+   "score": 5.977,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1724968",
+   "score": 5.962,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2439144",
+   "score": 5.801,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2018437",
+   "score": 5.755,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2140389",
+   "score": 5.721,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2437209",
+   "score": 5.614,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2164791",
+   "score": 4.977,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2449101",
+   "score": 4.977,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2437149",
+   "score": 4.954,
+   "flags": "aperiodic_deep_dips",
+   "known": "FALSE POSITIVE"
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2156848",
+   "score": 4.86,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
   }
  ],
  "note": "Ranked for follow-up only. None of these is a detection; see docs/transits.md."
