@@ -2,7 +2,7 @@
  "designation": "J093730.45+754515.7",
  "ra": 144.376889,
  "dec": 75.754386,
- "run_utc": "2026-12-12T01:07:27+00:00",
+ "run_utc": "2026-12-12T01:27:24+00:00",
  "checks": {
   "allwise": {
    "ok": true,
@@ -1501,6 +1501,17 @@
    "points": [],
    "binned": [],
    "seconds": 51.5
+  },
+  "dust": {
+   "ok": true,
+   "refPixelValueSFD": "0.0317 (mag)",
+   "meanValueSFD": "0.0297 (mag)",
+   "maxValueSFD": "0.0381 (mag)",
+   "refPixelValueSandF": "0.0272 (mag)",
+   "meanValueSandF": "0.0256 (mag)",
+   "maxValueSandF": "0.0327 (mag)",
+   "sections": [],
+   "seconds": 0.4
   }
  },
  "images": {
