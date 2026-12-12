@@ -10,7 +10,7 @@ Units 112/112, 41253 deg² (100.0 % of sky).
 | rejected (optical/near-IR counterpart, or not a cool blackbody) | 139500 |
 | flagged (passes, but in a mimic-dominated regime) | 24098 |
 | clean (passes every automatic check) | 39698 |
-| rejected by vetting | 98 |
+| rejected by vetting | 99 |
 
 ## Flag counts (a source can carry several)
 
@@ -37,12 +37,12 @@ Flat means extragalactic-dominated; a rise towards the plane would point to a Ga
 | 5-10 | 2413 | 0.6763 |
 | 10-20 | 5899 | 0.8493 |
 | 20-30 | 6909 | 1.0601 |
-| 30-60 | 18018 | 1.1933 |
+| 30-60 | 18017 | 1.1932 |
 | 60-90 | 6361 | 1.1509 |
 
 ## 95 % upper limits on the fraction of stars that are fully enclosed
 
-Conservative: all 63698 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
+Conservative: all 63697 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
 
 | class | L (L☉) | T (K) | reach (pc) | stars searched | f < |
 |---|---|---|---|---|---|
@@ -94,10 +94,10 @@ Conservative: all 63698 unexplained sources counted as possibly real. Star count
 | J051742.45+123515.4 | 8.023 | 6.11 | 480 | -14.2 |  |
 | J034739.95+711709.6 | 8.042 | 5.389 | 450 | 13.1 |  |
 | J164203.24-364053.0 | 8.094 | 5.652 | 480 | 6.3 |  |
-| J093730.45+754515.7 | 8.098 | 6.014 | 380 | 36.0 |  |
 | J151305.53+870302.3 | 8.109 | 6.273 | 500 | 29.5 |  |
 | J055429.65-703529.3 | 8.116 | 6.22 | 430 | -30.2 |  |
 | J044337.56+210508.7 | 8.154 | 6.124 | 480 | -16.0 |  |
 | J160811.97-663138.8 | 8.176 | 5.409 | 370 | -10.8 |  |
 | J000911.19+360858.4 | 8.177 | 6.028 | 430 | -25.9 |  |
 | J212406.00+661218.6 | 8.197 | 5.679 | 460 | 11.3 |  |
+| J053423.42+190533.5 | 8.22 | 6.751 | 530 | -7.4 |  |

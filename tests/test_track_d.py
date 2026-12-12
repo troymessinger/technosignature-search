@@ -73,6 +73,6 @@ def test_followup_season_and_aperture():
     img = np.zeros((21, 21)); img[10, 10] = 5.0
     flux, err, fl = f.aperture(img, np.ones_like(img), np.zeros((21, 21), int), 10.0, 10.0)
     assert abs(flux - 5.0) < 1e-9 and fl == 0
-    b = f.bin_spectrum([{"lam_um": 3.3, "flux_mJy_raw": 1.0, "err_mJy_raw": 0.5, "ap_flags": 0},
+    b = f.bin_spectrum([{"lam_um": 3.3, "flux_mJy_raw": 1.0, "err_mJy_raw": 0.5, "ap_flags": 1 << 21},
                         {"lam_um": 3.31, "flux_mJy_raw": 3.0, "err_mJy_raw": 0.5, "ap_flags": 0}])
     assert b[0]["flux_mJy_raw"] == 2.0

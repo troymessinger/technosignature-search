@@ -420,9 +420,16 @@ def check_spherex(ra, dec, max_images=400):
     return out
 
 
+SOURCE_BIT = 1 << 21  # SPHEREx FLAGS bit set on pixels at catalogued sources; informational, not a defect
+
+
+def clean(p):
+    return p["ap_flags"] >= 0 and (p["ap_flags"] & ~SOURCE_BIT) == 0
+
+
 def bin_spectrum(pts, edges=None):
     """Inverse-variance weighted fluxes in wavelength bins, using clean apertures only."""
-    good = [p for p in pts if p["ap_flags"] == 0 and p["err_mJy_raw"] == p["err_mJy_raw"] and p["err_mJy_raw"] > 0]
+    good = [p for p in pts if clean(p) and p["err_mJy_raw"] == p["err_mJy_raw"] and p["err_mJy_raw"] > 0]
     edges = edges or [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 2.95, 3.15, 3.25, 3.35, 3.45, 3.7, 3.95, 4.15,
                       4.25, 4.35, 4.6, 4.8, 5.0]
     out = []
@@ -475,13 +482,26 @@ CHECKS = {"dust": check_dust, "spherex_control": check_spherex_control, "allwise
           "vizier_all": check_vizier_all, "spherex": check_spherex}
 
 
+def write_spectrum(desig):
+    """Offline: binned SPHEREx spectrum (CSV) from a finished follow-up JSON."""
+    r = json.loads((OUT / f"{desig}.json").read_text())
+    b = pd.DataFrame(bin_spectrum(r["checks"]["spherex"]["points"]))
+    b["snr"] = (b.flux_mJy_raw / b.err_mJy_raw).round(1)
+    b.to_csv(OUT / f"{desig}_spherex_binned.csv", index=False)
+    return b
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("designation")
     ap.add_argument("--ra", type=float, required=True)
     ap.add_argument("--dec", type=float, required=True)
     ap.add_argument("--only", default="")
+    ap.add_argument("--spectrum-only", action="store_true", help="rewrite the binned SPHEREx CSV, no queries")
     a = ap.parse_args(argv)
+    if a.spectrum_only:
+        print(write_spectrum(a.designation).to_string())
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{a.designation}.json"
     res = json.loads(path.read_text()) if path.exists() else {}

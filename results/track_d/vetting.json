@@ -294,10 +294,10 @@
   "reason": "Legacy Survey DR10 PSF source within 2\" (g=23.42, r=21.70, z=20.74); a fully enclosed star has no optical light"
  },
  "J093730.45+754515.7": {
-  "status": "unvetted",
-  "checked_by": "pipeline.track_d.optical",
-  "date": "2026-12-11",
-  "reason": "no Legacy Survey DR10 source within 2\" (deep-optical dropout; check images)"
+  "status": "rejected",
+  "checked_by": "pipeline.track_d.followup (SPHEREx DR1/QR3, NEOWISE, CatWISE, PS1, NED, SIMBAD, VizieR)",
+  "date": "2026-12-12",
+  "reason": "Probable dust-obscured AGN, not a cool thermal shell: the SPHEREx spectrum (316 clean images, results/track_d/followup/) shows an emission line at 3.11 um (2.0x the local continuum, ~10 sigma; absent in two nearby control stars) on a steep red continuum detected down to ~1.6 um, which a 200-600 K blackbody cannot produce. Line is H-alpha at z~3.74 or Pa-alpha at z~0.66. Also: Assef+2018 R90 WISE AGN candidate; no proper motion (CatWISE |pm| < 15 mas/yr, not a brown dwarf); W1/W2 steady to ~0.05 mag over 2014-2024 (not a dusty AGB star); no ice absorption and E(B-V)=0.03 (not an embedded YSO). See docs/track_d_J093730.md."
  },
  "J093925.29-054813.2": {
   "status": "rejected",
