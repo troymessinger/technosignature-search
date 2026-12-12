@@ -456,7 +456,20 @@ def check_dust(ra, dec):
     return out
 
 
-CHECKS = {"dust": check_dust, "allwise": check_allwise, "catwise_pm": check_catwise_pm, "neowise": check_neowise,
+def check_spherex_control(ra, dec):
+    """Same SPHEREx photometry on nearby 2MASS stars, to show whether a spectral feature is instrumental."""
+    tm = cone("fp_psc", ra, dec, 600, cols="ra, dec, j_m, k_m, ph_qual", top=500)
+    tm = tm[(tm.k_m > 10.5) & (tm.k_m < 12.5)].copy()
+    tm["sep"] = sep_arcsec(ra, dec, tm.ra, tm.dec)
+    out = {}
+    for _, s in tm.sort_values("sep").head(2).iterrows():
+        sp = check_spherex(float(s.ra), float(s.dec), max_images=400)
+        out[f"{s.ra:.5f}{s.dec:+.5f}"] = {"k_m": float(s.k_m), "j_m": float(s.j_m), "sep_arcsec": float(s.sep),
+                                          "n_points": sp["n_points"], "points": sp["points"]}
+    return out
+
+
+CHECKS = {"dust": check_dust, "spherex_control": check_spherex_control, "allwise": check_allwise, "catwise_pm": check_catwise_pm, "neowise": check_neowise,
           "twomass_gaia": check_2mass_gaia, "irsa_far_ir": check_irsa_far_ir, "legacy_dr10": check_legacy,
           "panstarrs": check_panstarrs, "simbad": check_simbad, "ned": check_ned, "vizier": check_vizier,
           "vizier_all": check_vizier_all, "spherex": check_spherex}
