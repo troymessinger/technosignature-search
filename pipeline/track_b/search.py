@@ -347,6 +347,8 @@ def analyse(t, f, e, pl, exp_days):
     valid = [r for r in m["scan"] if r["valid"]]
     best = max(valid, key=lambda r: r["snr"])
     flag = "shoulder_candidate" if best["snr"] >= FLAG_SNR else "none"
+    if abs(par["dt"]) >= 0.049 or par["b"] >= 0.99:    # time offset or impact parameter on its bound
+        flag, reliable = ("fit_at_bound" if flag != "none" else flag), False
     return {"status": "ok", "flag": flag, "max_snr": best["snr"], "max_snr_r_planet_radii": best["r_planet_radii"],
             "best_limit_km2": min(r["S_up95_km2"] for r in valid), "limits_reliable": reliable, **m,
             "injection": inj}
