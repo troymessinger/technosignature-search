@@ -156,7 +156,7 @@ def check_legacy(ra, dec):
             break
         time.sleep(60)
     else:
-        raise RuntimeError(f"Data Lab HTTP {r.status_code}: {r.text[-300:]}")
+        return legacy_viewer(ra, dec, f"Data Lab failed: {r.text[-150:]}")
     df = _csv(r.text)
     df["sep"] = sep_arcsec(ra, dec, df.ra, df.dec)
     df = df.sort_values("sep")
@@ -166,6 +166,26 @@ def check_legacy(ra, dec):
         if len(v):
             depth[b] = round(float(22.5 - 2.5 * np.log10(5 / np.sqrt(v.median()))), 2)
     return {"n_within_30": len(df), "nearest": rows(df, 12), "psf_depth_5sigma_AB": depth}
+
+
+def legacy_viewer(ra, dec, why):
+    """Fallback: the Legacy Survey viewer's DR10 catalogue for a 60-arcsec box."""
+    d = 30 / 3600
+    dra = d / math.cos(math.radians(dec))
+    u = (f"https://www.legacysurvey.org/viewer/ls-dr10/cat.json?ralo={ra - dra}&rahi={ra + dra}"
+         f"&declo={dec - d}&dechi={dec + d}")
+    r = requests.get(u, timeout=120, headers=UA)
+    r.raise_for_status()
+    j = r.json()
+    df = pd.DataFrame(j["rd"], columns=["ra", "dec"]) if "rd" in j else pd.DataFrame()
+    for k in ("type", "fluxes", "sourceid"):
+        if k in j and len(j[k]) == len(df):
+            df[k] = [json.dumps(x) if isinstance(x, (dict, list)) else x for x in j[k]]
+    if len(df):
+        df["sep"] = sep_arcsec(ra, dec, df.ra, df.dec)
+        df = df.sort_values("sep")
+    return {"via": "legacysurvey.org viewer cat.json", "why": why, "n_in_60arcsec_box": len(df),
+            "keys": list(j.keys()), "nearest": rows(df, 12)}
 
 
 def check_panstarrs(ra, dec):
@@ -232,7 +252,7 @@ def vizier_cone(cat, ra, dec, r_arcsec):
                              "-c.rs": r_arcsec, "-out.max": 50, "-out.add": "_r", "-out.all": "",
                              "-sort": "_r"}, timeout=90, headers=UA)
             r.raise_for_status()
-            bad = [ln for ln in r.text.splitlines() if ln.startswith("#") and ("rror" in ln or "not found" in ln.lower())]
+            bad = [ln for ln in r.text.splitlines() if ln.startswith("#INFO") and "Error" in ln]
             if bad:
                 raise RuntimeError("; ".join(bad)[:300])
             lines = [ln for ln in r.text.splitlines() if ln and not ln.startswith("#")]
@@ -260,9 +280,10 @@ def check_vizier_all(ra, dec):
     from astroquery.vizier import Vizier
     from astropy.coordinates import SkyCoord
     import astropy.units as u
+    last = None
     for m in VIZIER_MIRRORS:
         try:
-            v = Vizier(row_limit=5, columns=["*", "_r"], timeout=180)
+            v = Vizier(row_limit=5, columns=["*", "_r"], timeout=600)
             v.VIZIER_SERVER = m.replace("https://", "")
             res = v.query_region(SkyCoord(ra, dec, unit="deg"), radius=5 * u.arcsec)
             return {"mirror": m, "tables": {k: {"n": len(t), "min_r": float(np.min(t["_r"])) if "_r" in t.colnames else None}
@@ -328,9 +349,23 @@ def aperture(img, var, flags, x, y, r_ap=2.0, r_in=4.0, r_out=7.0):
     return s, e, fl
 
 
+def datalink_this(url):
+    """Resolve an IRSA DataLink URL to the primary file (semantics #this)."""
+    from astropy.io.votable import parse_single_table
+    r = requests.get(url, timeout=120, headers=UA)
+    r.raise_for_status()
+    t = parse_single_table(io.BytesIO(r.content)).to_table()
+    for row in t:
+        if str(row["semantics"]).strip() == "#this" and str(row["access_url"]).startswith("http"):
+            return str(row["access_url"])
+    raise RuntimeError("no #this link")
+
+
 def spherex_one(url, ra, dec):
     from astropy.io import fits
     from astropy.wcs import WCS
+    if "datalink" in url:
+        url = datalink_this(url)
     r = requests.get(url + ("&" if "?" in url else "?") + f"center={ra},{dec}&size=0.03", timeout=180, headers=UA)
     r.raise_for_status()
     with fits.open(io.BytesIO(r.content)) as h:
