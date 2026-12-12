@@ -240,6 +240,23 @@ def belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub, init):
     return out
 
 
+def coarse_offset(d, period, init, half, mask, exp_days, nsub):
+    """Offset (days) of the folded transit from the archive ephemeris, by a template grid search over
+    +-min(mask, 0.5 d).  Returns 0 unless it improves chi^2 by more than 25 and exceeds 30 minutes."""
+    width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
+    x, y, _ = fold_bin(d["tau"], d["flux"], width, 3 * mask, 1.0)
+    u1, u2 = _ld(init.get("q1", 0.36), init.get("q2", 0.3))
+    oot = np.abs(x) > mask
+    sig = np.std(y[oot]) if oot.sum() > 5 else np.std(y)
+    span = min(mask, 0.5)
+    shifts = np.arange(-span, span + width / 2, width / 2)
+    chi = [np.sum((M.transit_model(x - s, period, init["p"], init["a_r"], init["b"], u1, u2, exp_days=exp_days,
+                                   nsub=nsub) - y) ** 2) / sig ** 2 for s in shifts]
+    j = int(np.argmin(chi))
+    c0 = chi[int(np.argmin(np.abs(shifts)))]
+    return float(shifts[j]) if c0 - chi[j] > 25 and abs(shifts[j]) > 30 / 1440 else 0.0
+
+
 def measure(t, f, e, pl, grid, exp_days, init):
     """Full measurement (steps 2-5) on one light curve.  Returns dict or None."""
     period = pl["period"]
@@ -251,6 +268,13 @@ def measure(t, f, e, pl, grid, exp_days, init):
     d = prepare(t, f, e, period, pl["t0"], mask, window, pl.get("others"))
     if d is None or len(np.unique(d["epoch"])) < 2:
         return None
+    t0 = pl["t0"]
+    off = coarse_offset(d, period, init, half, mask, exp_days, nsub)
+    if off:                                   # archive ephemeris is off: recentre the windows
+        t0 = pl["t0"] + off
+        d = prepare(t, f, e, period, t0, mask, window, pl.get("others"))
+        if d is None or len(np.unique(d["epoch"])) < 2:
+            return None
     width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
     oot = np.abs(d["tau"]) > mask
     sigma_pt = 1.4826 * np.median(np.abs(d["flux"][oot] - np.median(d["flux"][oot])))
@@ -265,7 +289,8 @@ def measure(t, f, e, pl, grid, exp_days, init):
     return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
             "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
             "window_days": float(window), "mask_days": float(mask), "bin_days": float(width),
-            "epoch_shift": {int(k): float(v) for k, v in d.get("shift", {}).items()}}
+            "epoch_shift": {int(k): float(v) + (t0 - pl["t0"]) for k, v in d.get("shift", {}).items()},
+            "t0_offset_days": float(t0 - pl["t0"])}
 
 
 def inject(t, f, pl, m, r, s, exp_days):
@@ -274,7 +299,7 @@ def inject(t, f, pl, m, r, s, exp_days):
     par, period = m["planet_fit"], pl["period"]
     n = np.round((t - pl["t0"]) / period)
     shift = m.get("epoch_shift", {})
-    tau = t - pl["t0"] - n * period - np.array([shift.get(int(k), 0.0) for k in n]) - par["dt"]
+    tau = t - pl["t0"] - n * period - np.array([shift.get(int(k), m.get("t0_offset_days", 0.0)) for k in n]) - par["dt"]
     near = np.abs(tau) < 3
     out = f.copy()
     nsub = 7 if exp_days > 0.01 else 1

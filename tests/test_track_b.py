@@ -166,3 +166,13 @@ def test_errors_never_collapse(null_result):
     assert rows and all(r["sigma"] > 0 for r in rows)
     sig = np.array([r["sigma"] for r in rows])
     assert np.all(sig[1:] / sig[:-1] < 5) and np.all(sig[1:] / sig[:-1] > 0.2)   # smooth across radius
+
+
+def test_archive_ephemeris_off_by_hours():
+    pl = _system()
+    t, f, e, exp = _lightcurve(pl, seed=4)
+    pl["t0"] += 3 / 24                                        # archive mid-transit time 3 hours late
+    res = S.analyse(t, f, e, pl, exp)
+    assert res["status"] == "ok" and res["flag"] == "none"
+    assert res["t0_offset_days"] == pytest.approx(-3 / 24, abs=0.02)
+    assert res["planet_fit"]["p"] == pytest.approx(0.08, rel=0.05)
