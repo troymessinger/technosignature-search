@@ -2,7 +2,7 @@
  "designation": "J093730.45+754515.7",
  "ra": 144.376889,
  "dec": 75.754386,
- "run_utc": "2026-12-12T01:27:24+00:00",
+ "run_utc": "2026-12-12T01:43:45+00:00",
  "checks": {
   "allwise": {
    "ok": true,
@@ -1490,17 +1490,13 @@
    ],
    "n_images": 369,
    "n_points": 0,
-   "n_errors": 369,
+   "n_errors": 368,
    "first_errors": [
-    "'semantics'",
-    "'semantics'",
-    "'semantics'",
-    "'semantics'",
-    "'semantics'"
+    "type numpy.ndarray doesn't define __round__ method"
    ],
    "points": [],
    "binned": [],
-   "seconds": 51.5
+   "seconds": 291.3
   },
   "dust": {
    "ok": true,
