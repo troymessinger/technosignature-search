@@ -6,3 +6,7 @@ updates:
     schedule: {interval: monthly}
     groups:
       actions: {patterns: ["*"]}
+  # Base image of the volunteer release (release/Dockerfile, pinned by digest).
+  - package-ecosystem: docker
+    directory: /release
+    schedule: {interval: monthly}
