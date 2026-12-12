@@ -2,7 +2,7 @@
  "designation": "J093730.45+754515.7",
  "ra": 144.376889,
  "dec": 75.754386,
- "run_utc": "2026-12-12T00:07:47+00:00",
+ "run_utc": "2026-12-12T00:47:58+00:00",
  "checks": {
   "allwise": {
    "ok": true,
@@ -310,7 +310,7 @@
      "sep": 0.0043467058
     }
    ],
-   "seconds": 9.0
+   "seconds": 13.0
   },
   "catwise_pm": {
    "ok": true,
@@ -708,7 +708,7 @@
      "w1w2": 3.915
     }
    ],
-   "seconds": 52.7
+   "seconds": 20.3
   },
   "neowise": {
    "ok": true,
@@ -893,54 +893,17 @@
      "w2_err": 0.01
     }
    ],
-   "seconds": 177.5
+   "seconds": 29.7
   },
   "twomass_gaia": {
    "ok": true,
    "twomass_within_10": [],
    "gaia_within_10": [],
-   "seconds": 47.5
+   "seconds": 52.1
   },
   "irsa_far_ir": {
    "ok": true,
    "tables_found": [
-    "spitzer.swire_images",
-    "spherex.obscore",
-    "spherex.observation",
-    "spherex.plane",
-    "spherex.artifact",
-    "spherex.provenance_input",
-    "herschel.acmc_images",
-    "herschel.coldcores_images",
-    "herschel.digit_pacs_cube",
-    "herschel.digit_spire_adv_cube",
-    "herschel.digit_spire_data",
-    "herschel.digit_pacs_adv_cube",
-    "herschel.digit_pacs_data",
-    "herschel.digit_spire_adv",
-    "herschel.digit_spire_fits",
-    "herschel.digit_pacs_adv",
-    "herschel.digit_pacs_fits",
-    "herschel.digit_spire_cube",
-    "herschel.dunes_images",
-    "herschel.dunes_mosaic",
-    "herschel.dunes_scan",
-    "herschel.dunes_chopnod",
-    "herschel.dunes_singleext",
-    "herschel.hgoods_images",
-    "herschel.hatlas_images",
-    "herschel.helga_images",
-    "herschel.hexos_spectra",
-    "herschel.kingfish_images",
-    "herschel.got_cplus_spectra",
-    "herschel.got_cplus_otf",
-    "herschel.heritage_images",
-    "herschel.hermes_images",
-    "herschel.herm33es_images",
-    "herschel.hifistars_spectra",
-    "herschel.hop_spectra",
-    "herschel.hops_pacs",
-    "herschel.hops_spitzer",
     "hppsc2_bs",
     "hppsc2_bl",
     "hppsc2_r",
@@ -952,36 +915,12 @@
     "spsc500",
     "spscxid",
     "unwise_2019",
-    "slphotdr4",
     "swire_lhisod",
     "swire_lhisos",
-    "iras.issa_images",
-    "iras.iga_images",
-    "iras.eiga_images",
-    "iras.iris_images",
-    "iras.miga_images",
-    "akari.akari_images",
-    "herschel.goals_images",
-    "bolocam.planck_bolocam",
-    "irts.irts_mirspsc",
-    "iso.sws_allspsc",
-    "planck_toi_030",
-    "planck_toi_044",
-    "planck_toi_070",
-    "planck_toi_100",
-    "planck_toi_143",
-    "planck_toi_217",
-    "planck_toi_353",
-    "planck_toi_545",
-    "planck_toi_857",
+    "slphotdr4",
+    "planckphz",
     "mipsgala",
     "mipsgalc",
-    "unwise.unwise_neo3_images",
-    "spitzer.seip_images",
-    "spitzer.seip_science",
-    "spitzer.seip_ancillary",
-    "spitzer.mipsgal_images",
-    "planckphz",
     "irasfsc",
     "iraspsc",
     "irasgal",
@@ -997,39 +936,7 @@
     "akari_irc",
     "akariastflux",
     "akarinepw",
-    "irts_nirspsc",
-    "herschel.hops_irs_spectra",
-    "herschel.hops_model_fits",
-    "herschel.hops_images",
-    "herschel.hpdp_images",
-    "herschel.hpdp_spectra",
-    "herschel.hpdp_cubes",
-    "herschel.hpdp_spectral_scans",
-    "herschel.pep_images",
-    "herschel.phpdp_multi",
-    "herschel.phpdp_single",
-    "herschel.phpdp_unimap",
-    "herschel.phpdp_single_plus_unimap",
-    "herschel.phpdp_images",
-    "herschel.ppdisks_spectral",
-    "herschel.shpdp_spectra",
-    "herschel.shpdp_cubes",
-    "herschel.vngs_images",
-    "herschel.vngs_spectra",
-    "herschel.vngs_cubes",
-    "herschel.hhli_pacs_photo",
-    "herschel.hhli_pacs_par",
-    "herschel.hhli_spire_photo",
-    "herschel.hhli_spire_par",
-    "herschel.hhli_images",
-    "herschel.prismas",
-    "herschel.hevics_multi",
-    "herschel.hevics_single",
-    "herschel.hgbs_images",
-    "herschel.magcloudscplus_spectra",
-    "herschel.v838mon_images",
-    "herschel.v838mon_spectra",
-    "herschel.localgroup"
+    "irts_nirspsc"
    ],
    "matches": {
     "unwise_2019": [
@@ -1257,539 +1164,20 @@
       "z": 0.9692585069,
       "htm20": 15713461077644
      }
-    ],
-    "planck_toi_030": [
-     {
-      "ra": 144.3652408505,
-      "dec": 75.7545128108,
-      "psi": 231.925201,
-      "mjd": 55280.4747407407,
-      "signal": -0.0003695516,
-      "glon": 136.0905146776,
-      "glat": 35.951228646,
-      "sso": 0,
-      "detector": "27M"
-     },
-     {
-      "ra": 144.3561387363,
-      "dec": 75.7567010637,
-      "psi": 59.543335,
-      "mjd": 55838.5208805051,
-      "signal": -0.0046065515,
-      "glon": 136.089859045,
-      "glat": 35.9481427442,
-      "sso": 0,
-      "detector": "27M"
-     },
-     {
-      "ra": 144.3256192638,
-      "dec": 75.7564432916,
-      "psi": 231.907715,
-      "mjd": 55645.4406323415,
-      "signal": -0.000201773,
-      "glon": 136.0953822211,
-      "glat": 35.9421046327,
-      "sso": 0,
-      "detector": "27M"
-     },
-     {
-      "ra": 144.3431497876,
-      "dec": 75.7559482158,
-      "psi": 256.89624,
-      "mjd": 56399.13746875,
-      "signal": -0.0019779273,
-      "glon": 136.0928644966,
-      "glat": 35.9459380891,
-      "sso": 0,
-      "detector": "27M"
-     },
-     {
-      "ra": 144.3333165567,
-      "dec": 75.7578085625,
-      "psi": 231.910385,
-      "mjd": 55645.4482712227,
-      "signal": -0.0006258828,
-      "glon": 136.0926668237,
-      "glat": 35.942890389,
-      "sso": 0,
-      "detector": "27M"
-     }
-    ],
-    "planck_toi_044": [
-     {
-      "ra": 144.3730582377,
-      "dec": 75.7548220576,
-      "psi": 279.873474,
-      "mjd": 56399.6664969412,
-      "signal": 0.0068864957,
-      "glon": 136.0888513178,
-      "glat": 35.9526368421,
-      "sso": 0,
-      "detector": "24M"
-     },
-     {
-      "ra": 144.3375858596,
-      "dec": 75.7599800523,
-      "psi": 254.889175,
-      "mjd": 55645.7441048611,
-      "signal": -0.0019625945,
-      "glon": 136.0897220131,
-      "glat": 35.942523875,
-      "sso": 0,
-      "detector": "24M"
-     },
-     {
-      "ra": 144.3434779264,
-      "dec": 75.7591319894,
-      "psi": 279.853882,
-      "mjd": 56034.3758259259,
-      "signal": 0.0041865995,
-      "glon": 136.0895692277,
-      "glat": 35.9441985894,
-      "sso": 0,
-      "detector": "24M"
-     },
-     {
-      "ra": 144.3602022436,
-      "dec": 75.7587423249,
-      "psi": 254.905197,
-      "mjd": 55280.7649724537,
-      "signal": -0.0016508592,
-      "glon": 136.0870821112,
-      "glat": 35.9478075303,
-      "sso": 0,
-      "detector": "24M"
-     },
-     {
-      "ra": 144.3566645393,
-      "dec": 75.7589514717,
-      "psi": 254.904663,
-      "mjd": 55280.7684446759,
-      "signal": -0.0009298741,
-      "glon": 136.0874794561,
-      "glat": 35.9469722637,
-      "sso": 0,
-      "detector": "24M"
-     }
-    ],
-    "planck_toi_070": [
-     {
-      "ra": 144.3738075485,
-      "dec": 75.7539744612,
-      "psi": 106.001274,
-      "mjd": 56206.5980994213,
-      "signal": -0.0039787204,
-      "glon": 136.0895840008,
-      "glat": 35.9532698064,
-      "sso": 0,
-      "detector": "18M"
-     },
-     {
-      "ra": 144.3655503728,
-      "dec": 75.7547902459,
-      "psi": 273.444061,
-      "mjd": 55642.480237037,
-      "signal": 0.0069523496,
-      "glon": 136.090179108,
-      "glat": 35.951133894,
-      "sso": 0,
-      "detector": "18M"
-     },
-     {
-      "ra": 144.3555325777,
-      "dec": 75.7561885214,
-      "psi": 298.322693,
-      "mjd": 56394.0360184707,
-      "signal": 0.0002878351,
-      "glon": 136.0904849079,
-      "glat": 35.9483107694,
-      "sso": 0,
-      "detector": "18M"
-     },
-     {
-      "ra": 144.3615373788,
-      "dec": 75.7561607679,
-      "psi": 298.32431,
-      "mjd": 56394.0165739583,
-      "signal": -0.0067629139,
-      "glon": 136.0894774612,
-      "glat": 35.9495430631,
-      "sso": 0,
-      "detector": "18M"
-     },
-     {
-      "ra": 144.3626460178,
-      "dec": 75.7552530461,
-      "psi": 298.324005,
-      "mjd": 56394.0068517361,
-      "signal": -0.0014217426,
-      "glon": 136.090209452,
-      "glat": 35.950282816,
-      "sso": 0,
-      "detector": "18M"
-     }
-    ],
-    "planck_toi_100": [
-     {
-      "ra": 144.3205806033,
-      "dec": 75.7561568338,
-      "psi": 182.902679,
-      "mjd": 55276.2030256757,
-      "signal": 0.0031715427,
-      "glon": 136.0965418071,
-      "glat": 35.9412457681,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.332433521,
-      "dec": 75.7590682716,
-      "psi": 182.905167,
-      "mjd": 55276.1995514073,
-      "signal": 0.0003568048,
-      "glon": 136.0915374237,
-      "glat": 35.9419970886,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3353969535,
-      "dec": 75.7573958212,
-      "psi": 182.905319,
-      "mjd": 55276.2058050777,
-      "signal": 0.0052914349,
-      "glon": 136.0927281975,
-      "glat": 35.9435460226,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3459960085,
-      "dec": 75.758915619,
-      "psi": 182.905838,
-      "mjd": 55276.2085844796,
-      "signal": 0.0003850614,
-      "glon": 136.0893552713,
-      "glat": 35.9448314641,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.340466476,
-      "dec": 75.7588032242,
-      "psi": 182.90744,
-      "mjd": 55276.2141432835,
-      "signal": 0.0028243111,
-      "glon": 136.090422718,
-      "glat": 35.9437749713,
-      "sso": 0,
-      "detector": "1a"
-     }
-    ],
-    "planck_toi_143": [
-     {
-      "ra": 144.3650216849,
-      "dec": 75.7573098476,
-      "psi": 42.5460739,
-      "mjd": 55847.391309126,
-      "signal": -0.0001688604,
-      "glon": 136.0877077652,
-      "glat": 35.9495967372,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3644194134,
-      "dec": 75.7577873217,
-      "psi": 42.5445328,
-      "mjd": 55847.4225550936,
-      "signal": 0.0005861468,
-      "glon": 136.0873260474,
-      "glat": 35.9492037394,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3585680281,
-      "dec": 75.757083991,
-      "psi": 200.139633,
-      "mjd": 55270.3739279141,
-      "signal": 0.0007186756,
-      "glon": 136.0890506058,
-      "glat": 35.9484175931,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3646205435,
-      "dec": 75.7570330481,
-      "psi": 42.545311,
-      "mjd": 55847.4024188448,
-      "signal": 2.74854e-05,
-      "glon": 136.0880584748,
-      "glat": 35.9496725849,
-      "sso": 0,
-      "detector": "1a"
-     },
-     {
-      "ra": 144.3633243576,
-      "dec": 75.7571621555,
-      "psi": 42.5431976,
-      "mjd": 55847.4218607403,
-      "signal": 0.0009173853,
-      "glon": 136.0881507497,
-      "glat": 35.9493367443,
-      "sso": 0,
-      "detector": "1a"
-     }
-    ],
-    "planck_toi_217": [
-     {
-      "ra": 144.3471268448,
-      "dec": 75.7550484162,
-      "psi": 257.253082,
-      "mjd": 55640.3099400564,
-      "signal": -0.001167943,
-      "glon": 136.0930941336,
-      "glat": 35.9472544204,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3557333802,
-      "dec": 75.7561992631,
-      "psi": 257.254547,
-      "mjd": 55640.3175781361,
-      "signal": 0.0005451087,
-      "glon": 136.0904393518,
-      "glat": 35.9483453574,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3529525054,
-      "dec": 75.7560412984,
-      "psi": 108.214554,
-      "mjd": 55122.9943260956,
-      "signal": 0.000239077,
-      "glon": 136.0910795989,
-      "glat": 35.9478715624,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3581862849,
-      "dec": 75.7563691491,
-      "psi": 257.254547,
-      "mjd": 55640.307856932,
-      "signal": -0.0014065802,
-      "glon": 136.0898435149,
-      "glat": 35.9487459092,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3574563112,
-      "dec": 75.7603780228,
-      "psi": 93.2711487,
-      "mjd": 55843.4045712088,
-      "signal": -0.0012051869,
-      "glon": 136.0858920169,
-      "glat": 35.9463230993,
-      "sso": 0,
-      "detector": 1
-     }
-    ],
-    "planck_toi_353": [
-     {
-      "ra": 144.3619747582,
-      "dec": 75.7571372829,
-      "psi": 259.93454,
-      "mjd": 55273.1127356298,
-      "signal": 0.0043923072,
-      "glon": 136.0884088326,
-      "glat": 35.9490774727,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3645097863,
-      "dec": 75.7569469625,
-      "psi": 259.935913,
-      "mjd": 55273.12731987,
-      "signal": -0.0003719851,
-      "glon": 136.0881651324,
-      "glat": 35.9496990087,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3563848709,
-      "dec": 75.7549197685,
-      "psi": 259.93396,
-      "mjd": 55273.1266253885,
-      "signal": 0.0037275506,
-      "glon": 136.0916284262,
-      "glat": 35.949203375,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3537324878,
-      "dec": 75.7555185337,
-      "psi": 259.936035,
-      "mjd": 55273.1384316384,
-      "signal": -0.0010723025,
-      "glon": 136.0914768318,
-      "glat": 35.9483262078,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3629504004,
-      "dec": 75.7561006613,
-      "psi": 259.934357,
-      "mjd": 55273.1189860277,
-      "signal": 0.0006640106,
-      "glon": 136.0892948564,
-      "glat": 35.949863434,
-      "sso": 0,
-      "detector": 1
-     }
-    ],
-    "planck_toi_545": [
-     {
-      "ra": 144.3707067794,
-      "dec": 75.755401234,
-      "psi": 284.949371,
-      "mjd": 55271.9572076386,
-      "signal": 0.129072189,
-      "glon": 136.0886680553,
-      "glat": 35.9518317127,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3671717628,
-      "dec": 75.7551001866,
-      "psi": 284.947906,
-      "mjd": 55271.939149446,
-      "signal": -0.880986691,
-      "glon": 136.0895841486,
-      "glat": 35.9512864616,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3683836199,
-      "dec": 75.7545045622,
-      "psi": 284.948792,
-      "mjd": 55271.9579021844,
-      "signal": 0.251226425,
-      "glon": 136.0899808311,
-      "glat": 35.9518700507,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3600418907,
-      "dec": 75.7545239288,
-      "psi": 284.949097,
-      "mjd": 55271.959291276,
-      "signal": 1.95886469,
-      "glon": 136.0914002574,
-      "glat": 35.9501689748,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3612374923,
-      "dec": 75.7545618756,
-      "psi": 284.946411,
-      "mjd": 55271.9384549001,
-      "signal": 0.749953508,
-      "glon": 136.0911554169,
-      "glat": 35.9503896871,
-      "sso": 0,
-      "detector": 1
-     }
-    ],
-    "planck_toi_857": [
-     {
-      "ra": 144.3669415417,
-      "dec": 75.7541637053,
-      "psi": 313.255341,
-      "mjd": 55636.8989799167,
-      "signal": 1.35712337,
-      "glon": 136.0905763148,
-      "glat": 35.9517713542,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3703357723,
-      "dec": 75.7546238929,
-      "psi": 313.256256,
-      "mjd": 55636.8982851141,
-      "signal": 1.33348179,
-      "glon": 136.0895226314,
-      "glat": 35.9521978061,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3622721999,
-      "dec": 75.7578208957,
-      "psi": 168.601959,
-      "mjd": 55124.9456483601,
-      "signal": 1.87986541,
-      "glon": 136.0876622571,
-      "glat": 35.9487497496,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3595720971,
-      "dec": 75.7550839027,
-      "psi": 168.60144,
-      "mjd": 55124.9588352313,
-      "signal": 0.13602829,
-      "glon": 136.0909117339,
-      "glat": 35.9497560161,
-      "sso": 0,
-      "detector": 1
-     },
-     {
-      "ra": 144.3630455859,
-      "dec": 75.7552743496,
-      "psi": 168.600708,
-      "mjd": 55124.9491185861,
-      "signal": 1.82483172,
-      "glon": 136.0901188566,
-      "glat": 35.9503516774,
-      "sso": 0,
-      "detector": 1
-     }
     ]
    },
    "errors": {
-    "spherex.obscore": " IVOA Table Access Protocol (async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\"> column &quot;ra&quot; does not exist</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "spherex.observation": " IVOA Table Access Protocol (async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\"> column &quot;ra&quot; does not exist</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "spherex.plane": " IVOA Table Access Protocol (async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\"> column &quot;ra&quot; does not exist</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "spherex.artifact": " IVOA Table Access Protocol (async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\"> column &quot;ra&quot; does not exist</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "spherex.provenance_input": " IVOA Table Access Protocol (async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\"> column &quot;ra&quot; does not exist</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
     "spscxid": "(async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">ORA-00904: &quot;SPSCXID&quot;.&quot;Z&quot;: invalid identifier\n</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
     "iraspscw": "async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">ORA-00904: &quot;IRASPSCW&quot;.&quot;Z&quot;: invalid identifier\n</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "iraspsch": "async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">ORA-00904: &quot;IRASPSCH&quot;.&quot;Z&quot;: invalid identifier\n</INFO>\n  </RESOURCE>\n</VOTABLE>\n",
-    "herschel.localgroup": "O name=\"QUERY_STATUS\" value=\"ERROR\">Invalid or unsupported ADQL query string. See TAP documentation here: https://irsa.ipac.caltech.edu/docs/program_interface/TAP.html</INFO>\n  </RESOURCE>\n</VOTABLE>\n"
+    "iraspsch": "async) Service</DESCRIPTION>\n  <RESOURCE type=\"results\">\n    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">ORA-00904: &quot;IRASPSCH&quot;.&quot;Z&quot;: invalid identifier\n</INFO>\n  </RESOURCE>\n</VOTABLE>\n"
    },
-   "seconds": 1667.7
+   "seconds": 346.9
   },
   "legacy_dr10": {
    "ok": false,
    "error": "RuntimeError: Data Lab HTTP 200: n is org.apache.tomcat.dbcp.dbcp.SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>\r\n  </RESOURCE>\r\n</VOTABLE>\r\n",
-   "trace": "last):\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 408, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 154, in check_legacy\n    raise RuntimeError(f\"Data Lab HTTP {r.status_code}: {r.text[-300:]}\")\nRuntimeError: Data Lab HTTP 200: n is org.apache.tomcat.dbcp.dbcp.SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>\r\n  </RESOURCE>\r\n</VOTABLE>\r\n\n",
-   "seconds": 25.2
+   "trace": "last):\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 424, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 159, in check_legacy\n    raise RuntimeError(f\"Data Lab HTTP {r.status_code}: {r.text[-300:]}\")\nRuntimeError: Data Lab HTTP 200: n is org.apache.tomcat.dbcp.dbcp.SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>\r\n  </RESOURCE>\r\n</VOTABLE>\r\n\n",
+   "seconds": 425.6
   },
   "panstarrs": {
    "ok": true,
@@ -1801,35 +1189,84 @@
     "n_within_5": 0,
     "rows": []
    },
-   "seconds": 1.4
+   "seconds": 1.1
   },
   "simbad": {
    "ok": false,
-   "error": "RuntimeError: {\"https://simbad.cds.unistra.fr/simbad/sim-tap/sync\": \"HTTP 404: <!doctype html>\\n<html lang=\\\"en\\\">\\n<head>\\n  <meta charset=\\\"utf-8\\\">\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n  <meta name=\\\"robots\\\" content=\\\"noindex, nofollow\\\">\\n  <meta name=\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)\"}",
-   "trace": "/pipeline/track_d/followup.py\", line 408, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 196, in check_simbad\n    raise RuntimeError(json.dumps(errs))\nRuntimeError: {\"https://simbad.cds.unistra.fr/simbad/sim-tap/sync\": \"HTTP 404: <!doctype html>\\n<html lang=\\\"en\\\">\\n<head>\\n  <meta charset=\\\"utf-8\\\">\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n  <meta name=\\\"robots\\\" content=\\\"noindex, nofollow\\\">\\n  <meta name=\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)\"}\n",
+   "error": "RuntimeError: {\"https://simbad.cds.unistra.fr/simbad/sim-tap/sync\": \"HTTP 404: ight=\\\"260\\\">\\n    </div>\\n  </main>\\n  <footer>Centre de Donn\\u00c3\\u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "(a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 201, in check_simbad\n    raise RuntimeError(json.dumps(errs))\nRuntimeError: {\"https://simbad.cds.unistra.fr/simbad/sim-tap/sync\": \"HTTP 404: ight=\\\"260\\\">\\n    </div>\\n  </main>\\n  <footer>Centre de Donn\\u00c3\\u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n",
    "seconds": 61.8
   },
   "ned": {
-   "ok": false,
-   "error": "RuntimeError: NED HTTP 400: <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">\n<RESOURCE type=\"results\">\n<INFO name=\"QUERY",
-   "trace": "t recent call last):\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 408, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 205, in check_ned\n    raise RuntimeError(f\"NED HTTP {r.status_code}: {r.text[:300]}\")\nRuntimeError: NED HTTP 400: <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">\n<RESOURCE type=\"results\">\n<INFO name=\"QUERY\n",
-   "seconds": 0.2
+   "ok": true,
+   "via": "astroquery",
+   "tap_error": [
+    "Incorrect ADQL query: 2 unresolved identifiers: pretype [l.1 c.18 - l.1 c.25], n_crossref [l.1 c.39 - l.1 c.49]!\n  - Unknown column \"pretype\" !\n  - Unknown column \"n_crossref\" !"
+   ],
+   "n_within_30": 2,
+   "rows": [
+    {
+     "No.": 1,
+     "Object Name": "WISEA J093730.45+754515.7",
+     "RA-s": "09h37m30.4534s",
+     "Dec-s": "+75d45m15.791s",
+     "RA": 144.3768893,
+     "Dec": 75.7543865,
+     "Redshift (z)": null,
+     "cz": null,
+     "z flag": "",
+     "Phys Type": "",
+     "EM Region": "IR",
+     "Separation": 0.0003585849,
+     "Reference": 1,
+     "Note": 0,
+     "Photometry": 12,
+     "Position": 1,
+     "Redshift": 0,
+     "Diameter": 0,
+     "Distances": 0,
+     "Classification": 0,
+     "Images": 0,
+     "Spectra": 0
+    },
+    {
+     "No.": 2,
+     "Object Name": "WISEA J093735.81+754501.7",
+     "RA-s": "09h37m35.8111s",
+     "Dec-s": "+75d45m01.715s",
+     "RA": 144.3992132,
+     "Dec": 75.7504764,
+     "Redshift (z)": null,
+     "cz": null,
+     "z flag": "",
+     "Phys Type": "",
+     "EM Region": "IR",
+     "Separation": 0.4044810521,
+     "Reference": 1,
+     "Note": 0,
+     "Photometry": 12,
+     "Position": 1,
+     "Redshift": 0,
+     "Diameter": 0,
+     "Distances": 0,
+     "Classification": 0,
+     "Images": 0,
+     "Spectra": 0
+    }
+   ],
+   "seconds": 2.2
   },
   "vizier": {
    "ok": true,
    "VIII/65/nvss": {
     "what": "NVSS 1.4 GHz radio",
     "radius_arcsec": 30,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "#Column\te_RAJ2000\t(F5.2)\tMean error on RA\t[ucd=stat.error;pos.eq.ra]; #Column\te_DEJ2000\t(F4.1)\tMean error on Dec\t[ucd=stat.error;pos.eq.dec]; #Column\te_S1.4\t(F7.1)\tMean error on S1.4\t[ucd=stat.error]; #Column\tl_MajAxis\t(A1)\tLimit flag on MajAxis\t[ucd=meta.code.error;phys.angSize]; #Column\tl_MinAxis\t"
    },
    "J/ApJS/255/30/comp": {
     "what": "VLASS epoch 1 3 GHz radio",
     "radius_arcsec": 10,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\te_Ftot\t(F7.3)\t1-sigma uncertainty in total flux (E_Total_f) (3)\t[ucd=stat.error]; #Column\te_Fpeak\t(F6.3)\t1-sigma uncertainty in peak flux (E_Peak_fl) (3)\t[ucd=stat.error]"
    },
    "VIII/62/wenss": {
     "what": "WENSS 325 MHz radio",
@@ -1841,16 +1278,12 @@
    "J/A+A/598/A78/table3": {
     "what": "TGSS 150 MHz radio",
     "radius_arcsec": 25,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "#Column\te_RAJ2000\t(F4.1)\tUncertainty on right ascension (1 sigma)\t[ucd=stat.error;pos.eq.ra]; #Column\te_DEJ2000\t(F4.1)\tUncertainty on declination (1 sigma)\t[ucd=stat.error;pos.eq.dec]; #Column\te_Stotal\t(F8.1)\tUncertainty on Stotal (1 sigma)\t[ucd=stat.error]; #Column\te_Speak\t(F8.1)\tUncertainty on Spe"
    },
    "J/A+A/659/A1/catalog": {
     "what": "LoTSS DR2 144 MHz radio",
     "radius_arcsec": 10,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\tIslrms\t(F6.3)\tThe average background rms value of the island (Isl_rms)\t[ucd=stat.error]"
    },
    "VII/294/catalog": {
     "what": "Milliquas QSO/AGN",
@@ -1862,23 +1295,17 @@
    "II/349/ps1": {
     "what": "Pan-STARRS1 DR1",
     "radius_arcsec": 3,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "#Column\te_RAJ2000\t(F12.4)\t? Right ascension standard deviation from single epoch detections (raMeanErr)\t[ucd=stat.error;pos.eq.ra]; #Column\te_DEJ2000\t(F12.4)\t? Declination standard deviation from single epoch detections (decMeanErr)\t[ucd=stat.error;pos.eq.dec]; #Column\te_gmag\t(F7.4)\t[0/0.5]? Error i"
    },
    "II/297/irc": {
     "what": "AKARI IRC 9/18 um",
     "radius_arcsec": 15,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\te_S09\t(E9.2)\t? Flux error in S9W\t[ucd=stat.error]; #Column\te_S18\t(E9.2)\t? Flux error in L18W\t[ucd=stat.error]"
    },
    "II/298/fis": {
     "what": "AKARI FIS 65-160 um",
     "radius_arcsec": 40,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\te_S65\t(E9.2)\t? uncertainty in N60\t[ucd=stat.error]; #Column\te_S90\t(E9.2)\t? uncertainty in WIDE-S\t[ucd=stat.error]; #Column\te_S140\t(E9.2)\t? uncertainty in WIDE-L\t[ucd=stat.error]; #Column\te_S160\t(E9.2)\t? uncertainty in N160\t[ucd=stat.error]"
    },
    "II/125/main": {
     "what": "IRAS PSC",
@@ -1897,97 +1324,146 @@
    "J/A+A/588/A103/cat2rxs": {
     "what": "ROSAT 2RXS X-ray",
     "radius_arcsec": 30,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\te_Cts\t(F10.6)\tError of the source counts (CERR)\t[ucd=stat.error]; #Column\te_HR1\t(F8.3)\t? Error of HR1 (HR_1_err)\t[ucd=stat.error]; #Column\te_HR2\t(F9.3)\t? Error of HR2 (HR_2_err)\t[ucd=stat.error]"
    },
    "J/MNRAS/458/3479/clasyso": {
     "what": "Marton+2016 WISE YSO candidates",
     "radius_arcsec": 5,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #INFO\tError=Table 'clasyso' does not exist in catalog: J/MNRAS/458/3479\t"
    },
    "J/ApJS/234/23/r90cat": {
     "what": "Assef+2018 WISE AGN R90",
     "radius_arcsec": 5,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 1,
-    "rows": [
-     {
-      "_r": "0.002",
-      "WISEA": "J093730.45+754515.7",
-      "RAJ2000": "144.3768893",
-      "DEJ2000": "+75.7543865",
-      "W1mag": "14.804",
-      "e_W1mag": " 0.030",
-      "W2mag": "12.387",
-      "e_W2mag": " 0.023",
-      "W3mag": " 8.098",
-      "e_W3mag": " 0.019",
-      "W4mag": " 6.014",
-      "e_W4mag": " 0.048",
-      "MS": "0",
-      "SigPix": " 105"
-     }
-    ]
+    "error": "#Column\te_W1mag\t(F6.3)\t[0.01/0.6]? W1mag uncertainty\t[ucd=stat.error;phot.mag]; #Column\te_W2mag\t(F6.3)\t[0.008/0.3] W2mag uncertainty\t[ucd=stat.error;phot.mag]; #Column\te_W3mag\t(F6.3)\t[0.006/0.6]? W3mag uncertainty\t[ucd=stat.error;phot.mag]; #Column\te_W4mag\t(F6.3)\t[0.003/0.6]? W4mag uncertainty\t[ucd="
    },
    "J/ApJS/253/7/table4": {
     "what": "Kirkpatrick+2021 nearby brown dwarfs (1 deg)",
     "radius_arcsec": 3600,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\te_RA_ICRS\t(F6.3)\t[0.01/2.5] Positional uncertainty in RA\t[ucd=stat.error;pos.eq.ra]; #Column\te_DE_ICRS\t(F6.3)\t[0.01/2.5] Positional uncertainty in DE\t[ucd=stat.error;pos.eq.dec]"
    },
    "II/365/catwise": {
     "what": "CatWISE2020",
     "radius_arcsec": 5,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "#Column\te_RA_ICRS\t(F7.4)\t[0/74.3] Uncertainty in ra (sigra)\t[ucd=stat.error;pos.eq.ra]; #Column\te_DE_ICRS\t(F7.4)\t[0/83.3] Uncertainty in dec (sigdec)\t[ucd=stat.error;pos.eq.dec]; #Column\te_RAPMdeg\t(F7.4)\t[1e-4/99.94]? Uncertainty in ra_pm (sigra_pm)\t[ucd=stat.error]; #Column\te_DEPMdeg\t(F7.4)\t[0/99.8"
    },
    "VIII/100/gleamegc": {
     "what": "GLEAM radio",
     "radius_arcsec": 120,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #Column\teabsFpct\t(I2)\tPercent error in absolute flux scale - all frequencies (err_abs_flux_pct)\t[ucd=stat.error]; #Column\tefitFpct\t(I1)\tPercent error on internal flux scale - all frequencies (err_fit_flux_pct)\t[ucd=stat.error]"
    },
    "J/A+A/657/A138/pccs2": {
     "what": "Planck",
     "radius_arcsec": 300,
-    "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "error": "https://vizier.cfa.harvard.edu: #INFO\tError=Table 'pccs2' does not exist in catalog: J/A+A/657/A138\t"
    },
-   "seconds": 30.0
+   "seconds": 22.5
   },
   "vizier_all": {
    "ok": false,
-   "error": "RuntimeError: https://vizier.iucaa.in: HTTPSConnectionPool(host='vizier.iucaa.in', port=443): Max retries exceeded with url: /viz-bin/votable (Caused by ConnectTimeoutError(<HTTPSConnection(host='vizier.iucaa.in', port=443) at 0x7a0b24f863f0>, 'Connection to vizier.iucaa.in timed out. (connect timeout=180)'))",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 408, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 254, in check_vizier_all\n    raise RuntimeError(last)\nRuntimeError: https://vizier.iucaa.in: HTTPSConnectionPool(host='vizier.iucaa.in', port=443): Max retries exceeded with url: /viz-bin/votable (Caused by ConnectTimeoutError(<HTTPSConnection(host='vizier.iucaa.in', port=443) at 0x7a0b24f863f0>, 'Connection to vizier.iucaa.in timed out. (connect timeout=180)'))\n",
-   "seconds": 197.4
+   "error": "RuntimeError: https://vizier.cfa.harvard.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 424, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 272, in check_vizier_all\n    raise RuntimeError(last)\nRuntimeError: https://vizier.cfa.harvard.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable\n",
+   "seconds": 60.7
   },
   "spherex": {
    "ok": true,
-   "collections": {
-    "spherex_dr1": 0,
-    "spherex_qr3": 0,
-    "spherex_dr1_deep": 0,
-    "spherex_qr3_deep": 0
+   "n_obscore_rows": 369,
+   "columns": [
+    "obs_id",
+    "obs_collection",
+    "s_ra",
+    "s_dec",
+    "energy_bandpassname",
+    "em_min",
+    "em_max",
+    "t_min",
+    "t_max",
+    "t_exptime",
+    "access_url",
+    "access_format",
+    "dataproduct_type",
+    "calib_level",
+    "target_name",
+    "obs_title",
+    "facility_name",
+    "instrument_name",
+    "obs_creation_date",
+    "obs_creator_name",
+    "obs_release_date",
+    "obs_publisher_did",
+    "publisher_id",
+    "bib_reference",
+    "data_rights",
+    "s_fov",
+    "s_region",
+    "s_resolution",
+    "s_xel1",
+    "s_xel2",
+    "s_ucd",
+    "s_unit",
+    "s_resolution_min",
+    "s_resolution_max",
+    "s_calib_status",
+    "s_pixel_scale",
+    "t_xel",
+    "t_resolution",
+    "em_xel",
+    "em_calib_status",
+    "em_res_power",
+    "pol_xel",
+    "proposal_id",
+    "energy_emband",
+    "position_timedependent",
+    "obs_intent",
+    "algorithm_name",
+    "facility_keywords",
+    "instrument_keywords",
+    "environment_photometric",
+    "proposal_project",
+    "target_type",
+    "target_standard",
+    "target_moving",
+    "target_keywords",
+    "proposal_pi",
+    "access_estsize",
+    "o_ucd",
+    "ipac_gid",
+    "ipac_pub_date",
+    "pt",
+    "poly"
+   ],
+   "counts_obs_collection": {
+    "spherex_dr1": 239,
+    "spherex_qr3": 130
    },
-   "n_images": 0,
+   "counts_obs_intent": {
+    "science": 369
+   },
+   "counts_dataproduct_type": {
+    "image": 369
+   },
+   "example_urls": [
+    "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W39_2A_0599_1/D1",
+    "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W39_2A_0599_1/D4",
+    "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W39_2A_0599_2/D1"
+   ],
+   "n_images": 369,
    "n_points": 0,
-   "n_errors": 0,
-   "first_errors": [],
+   "n_errors": 369,
+   "first_errors": [
+    "No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True",
+    "No SIMPLE card found, this file does not appear to be a valid FITS file. If this is really a FITS file, try with ignore_missing_simple=True"
+   ],
    "points": [],
    "binned": [],
-   "seconds": 1.8
+   "seconds": 45.4
   }
  },
  "images": {
   "ls-dr10": "J093730.45+754515.7_ls-dr10.jpg",
   "unwise-neo7": "J093730.45+754515.7_unwise-neo7.jpg",
-  "wise-w4": "J093730.45+754515.7_wise-w4.jpg"
+  "ls-dr10-wide": "J093730.45+754515.7_ls-dr10-wide.jpg"
  }
 }
