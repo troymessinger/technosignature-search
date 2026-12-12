@@ -376,7 +376,7 @@ def spherex_one(url, ra, dec):
         img = h["IMAGE"].data.astype(float)
         var = h["VARIANCE"].data.astype(float) if "VARIANCE" in h else None
         flg = h["FLAGS"].data if "FLAGS" in h else None
-        x, y = WCS(h["IMAGE"].header).world_to_pixel_values(ra, dec)
+        x, y = (float(np.ravel(v)[0]) for v in WCS(h["IMAGE"].header).world_to_pixel_values(ra, dec))
         if not (2 <= x < img.shape[1] - 2 and 2 <= y < img.shape[0] - 2):
             return None
         lam, bw, how = wave_at(h, float(x), float(y))
@@ -412,7 +412,7 @@ def check_spherex(ra, dec, max_images=400):
                 if p:
                     pts.append(p)
             except Exception as e:
-                errs.append(str(e)[-150:])
+                errs.append(f"{type(e).__name__}: {str(e)[-150:]} @ {traceback.extract_tb(e.__traceback__)[-1].lineno}")
     out.update(n_images=len(urls), n_points=len(pts), n_errors=len(errs), first_errors=list(dict.fromkeys(errs))[:5])
     pts.sort(key=lambda p: p["lam_um"])
     out["points"] = pts
