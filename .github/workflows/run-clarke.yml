@@ -49,7 +49,7 @@ jobs:
             u=$(printf "B-%04d" "$i"); python -m pipeline.track_b.run --is-current "$u" && continue
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
             mkdir -p shard-out
-            python -m pipeline.track_b.run "$u" --contributor github-actions && cp "results/clarke/$u.json" shard-out/ || echo "FAILED $u"
+            timeout 900 python -m pipeline.track_b.run "$u" --contributor github-actions && cp "results/clarke/$u.json" shard-out/ || echo "FAILED $u"
             rm -rf data/mast
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
