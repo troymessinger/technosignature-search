@@ -46,24 +46,30 @@ self-hosted runners on pull-request workflows" on every push.
 Most work already runs on GitHub-hosted runners, free for public repositories. Nothing touches a
 volunteer's computer.
 
-### B. Your own computer, in a container (planned)
+### B. Your own computer, in a container (signed release image)
 
-Run a released image, not the repository. Planned command once the release workflow exists:
+Run a released image, not the repository. Step-by-step commands for Windows, macOS and Linux are in
+[volunteer.md](volunteer.md). In short:
 
-```bash
-gh attestation verify oci://ghcr.io/troymessinger/technosignature-search:v1.0.0 --owner troymessinger
-docker run --rm --read-only --tmpfs /tmp:rw,size=2g \
-  --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 \
-  --pids-limit 256 --memory 4g --cpus 2 \
-  -v "$PWD/out:/out" \
-  ghcr.io/troymessinger/technosignature-search:v1.0.0 --next 3 --out /out
-```
+- `.github/workflows/release.yml` runs only for a `vX.Y.Z` tag on a commit already on `main` whose
+  `pipeline.__version__` matches. It runs the tests, builds `release/Dockerfile` (base image pinned by
+  digest, Python packages pinned with hashes in `release/requirements.lock`), checks the image with
+  `release/test_image.sh`, pushes it to `ghcr.io/troymessinger/technosignature-search`, signs it with
+  Sigstore keyless signing (cosign) and adds a SLSA build-provenance attestation.
+- Volunteers check the signature with `gh attestation verify` or `cosign verify`, then run the image
+  **by digest**.
+- The image holds the pipeline and the unit list only (no tests, results, `.git`, `CLAUDE.md` or
+  `.claude/`), runs as user 65534, and has no `pip`. Its entry point, `pipeline.volunteer`, uses the
+  network only for the Gaia Archive query and to read which units are done; those names can only
+  remove units from the list shipped in the image. It writes only `A-NNNN.json` files to `/out`.
+- The recommended run (`release/volunteer-compose.yml`) puts the runner on an internal Docker network
+  whose only exit is `release/egress_proxy.py`, which allows HTTPS to `gea.esac.esa.int` and
+  `api.github.com` and nothing else. Both containers run read-only, unprivileged, with all
+  capabilities dropped and no secrets.
+- `image-check.yml` builds and checks the image on every pull request that touches the pipeline or
+  the release files, without publishing anything.
 
-The container gets no environment secrets, no home directory, and one writable folder (`out/`).
-The volunteer then submits `out/*.json` as a results PR (or the agent does it, see below), and
-`verify-results` re-runs them. To limit network to the archives, run it on a Docker network whose
-only exit is an allowlisting proxy (gea.esac.esa.int, mast.stsci.edu, irsa.ipac.caltech.edu,
-data.cds.unistra.fr, Breakthrough Listen's open-data host).
+The volunteer then submits `out/*.json` as a results PR, and `verify-results` re-runs them.
 
 ### C. A self-hosted GitHub runner (only with all of these)
 
@@ -114,7 +120,7 @@ A volunteer donating Claude Code usage runs `/search-unit` in their own clone. R
 | No `${{ }}` inside `run:` scripts | Done (checked by tests) |
 | `verify-results` uses base pipeline for fork PRs; data-only fork PRs | Done |
 | Volunteer Claude Code permission file | Done (`docs/volunteer-claude-settings.json`) |
-| Release workflow: container image on GHCR + provenance attestation | To build |
+| Release workflow: signed container image on GHCR + SLSA provenance attestation | Done (`release.yml`, [volunteer.md](volunteer.md)) |
 | Weekly re-run of a 5% sample of merged units | To build |
 | Repository settings below | Troy to change |
 
@@ -133,5 +139,8 @@ A volunteer donating Claude Code usage runs `/search-unit` in their own clone. R
 5. **Settings → Rules → "main rules":** keep blocking force pushes and deletion. Requiring PRs on
    `main` would stop the search workflows that commit results, so leave that off; releases (rule 3)
    are the trust boundary instead.
-6. **Settings → Code security:** turn on Dependabot alerts and security updates, and Private
+6. **After the first release:** on the package page
+   (github.com/users/troymessinger/packages/container/technosignature-search/settings) set visibility
+   to **Public** so volunteers can pull it, and check that only this repository has write access.
+7. **Settings → Code security:** turn on Dependabot alerts and security updates, and Private
    vulnerability reporting.
