@@ -34,4 +34,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/track_d/followup
           git diff --cached --quiet || git commit -m "Track D follow-up: ${{ inputs.designation || 'J093730.45+754515.7' }}"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
