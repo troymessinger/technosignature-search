@@ -10,7 +10,7 @@ Units 112/112, 41253 deg² (100.0 % of sky).
 | rejected (optical/near-IR counterpart, or not a cool blackbody) | 139500 |
 | flagged (passes, but in a mimic-dominated regime) | 24098 |
 | clean (passes every automatic check) | 39698 |
-| rejected by vetting | 99 |
+| rejected by vetting | 98 |
 
 ## Flag counts (a source can carry several)
 
@@ -37,12 +37,12 @@ Flat means extragalactic-dominated; a rise towards the plane would point to a Ga
 | 5-10 | 2413 | 0.6763 |
 | 10-20 | 5899 | 0.8493 |
 | 20-30 | 6909 | 1.0601 |
-| 30-60 | 18017 | 1.1932 |
+| 30-60 | 18018 | 1.1933 |
 | 60-90 | 6361 | 1.1509 |
 
 ## 95 % upper limits on the fraction of stars that are fully enclosed
 
-Conservative: all 63697 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
+Conservative: all 63698 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
 
 | class | L (L☉) | T (K) | reach (pc) | stars searched | f < |
 |---|---|---|---|---|---|
