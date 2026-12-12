@@ -15,7 +15,13 @@ UNITS = ROOT / "work_units" / "track_b_units.csv"
 
 
 def main():
-    rows = [json.loads(p.read_text()) for p in sorted(DIR.glob("B-*.json"))]
+    rows, bad = [], []
+    for p in sorted(DIR.glob("B-*.json")):
+        try:
+            rows.append(json.loads(p.read_text()))
+        except ValueError as e:              # keep going; the unit will be re-run (run.is_current fails)
+            bad.append(p.name)
+            print(f"unreadable {p.name}: {e}")
     total = sum(1 for _ in csv.DictReader(UNITS.open())) if UNITS.exists() else None
     status = collections.Counter(r["status"] for r in rows)
     ok = [r for r in rows if r["status"] == "ok"]
@@ -27,7 +33,7 @@ def main():
                      "injection_recovered_fraction": (round(r["injection"]["recovered_fraction"], 2)
                                                       if r.get("injection") else None)} for r in ok),
                    key=lambda x: x["best_limit_km2"])
-    summary = {"units_total": total, "units_done": len(rows), "status": dict(status),
+    summary = {"units_total": total, "units_done": len(rows), "unreadable": bad, "status": dict(status),
                "flagged": [x for x in table if x["unit"] in {r["unit"] for r in flagged}], "planets": table}
     (DIR / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     md = ["# Track B: Clarke-belt shoulders (summary)", "",
