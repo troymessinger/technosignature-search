@@ -1,0 +1,8 @@
+# Keeps the SHA-pinned actions current (docs/security.md). Each bump is a normal PR to review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      actions: {patterns: ["*"]}
