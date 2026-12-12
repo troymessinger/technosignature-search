@@ -1,0 +1,66 @@
+{
+ "unit": "B-0793",
+ "track": "B",
+ "planet": "Kepler-47 d",
+ "host": "Kepler-47",
+ "inputs": {
+  "unit": "B-0793",
+  "pl_name": "Kepler-47 d",
+  "hostname": "Kepler-47",
+  "kic": "",
+  "tic_id": "271548206",
+  "ra": 295.2978883,
+  "dec": 46.9204303,
+  "period": 187.366,
+  "t0": 2455045.428,
+  "t14": null,
+  "p": 0.06873,
+  "a_r": 160.6308581675715,
+  "b": 0.3,
+  "rp_m": 44851840.0,
+  "mp_kg": 1.1358744000000001e+26,
+  "mass_source": "archive",
+  "rstar_m": 651175200.0,
+  "mstar_kg": 1.9034729999999997e+30,
+  "a_m": 104598831193.44,
+  "t_lock_yr": 754178697297.3108,
+  "mag": 15.178,
+  "others": [
+   [
+    49.4643,
+    2454968.6427,
+    0.25
+   ],
+   [
+    303.227,
+    2454944.362,
+    0.25
+   ]
+  ]
+ },
+ "status": "insufficient_data",
+ "note": "fewer than 2 usable transits",
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_b_version": "b0.1.0",
+  "git_commit": "62a13ff4082ddb775c00635bfdff1fc8bd4d6188",
+  "mission": "TESS",
+  "files": [
+   "tess2019198215352-s0014-0000000271548206-0150-s_lc.fits",
+   "tess2019226182529-s0015-0000000271548206-0151-s_lc.fits",
+   "tess2021175071901-s0040-0000000271548206-0211-s_lc.fits",
+   "tess2021204101404-s0041-0000000271548206-0212-s_lc.fits",
+   "tess2022190063128-s0054-0000000271548206-0227-s_lc.fits",
+   "tess2022217014003-s0055-0000000271548206-0242-s_lc.fits",
+   "tess2024003055635-s0074-0000000271548206-0269-s_lc.fits",
+   "tess2024030031500-s0075-0000000271548206-0270-s_lc.fits",
+   "tess2024196212429-s0081-0000000271548206-0276-s_lc.fits",
+   "tess2024223182411-s0082-0000000271548206-0278-s_lc.fits"
+  ],
+  "input_sha256": "f8cfcb5970cd41320aded6d2fc717f9f7a294c739e9d08bbbc87ad7d5a8a13ee",
+  "input_points": 176776,
+  "exposure_days": 0.001388888888888889,
+  "run_utc": "2026-12-12T00:11:48+00:00",
+  "contributor": "github-actions"
+ }
+}
