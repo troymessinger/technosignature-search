@@ -7,9 +7,6 @@ on:
       ra: {description: "RA (deg)", default: "144.376889"}
       dec: {description: "Dec (deg)", default: "75.754386"}
       only: {description: "Comma-separated checks to (re)run; empty = all", default: ""}
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/track_d/followup.py", ".github/workflows/track-d-followup.yml"]
 concurrency: {group: "track-d-followup-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: write
@@ -18,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - env:
@@ -29,9 +26,10 @@ jobs:
           ONLY: "${{ inputs.only || '' }}"
         run: python -m pipeline.track_d.followup "$DESIG" --ra "$RA" --dec "$DEC" --only "$ONLY"
       - if: always()
+        env: {DESIG: "${{ inputs.designation || 'J093730.45+754515.7' }}"}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/track_d/followup
-          git diff --cached --quiet || git commit -m "Track D follow-up: ${{ inputs.designation || 'J093730.45+754515.7' }}"
+          git diff --cached --quiet || git commit -m "Track D follow-up: $DESIG"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
