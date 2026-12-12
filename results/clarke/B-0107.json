@@ -7,6 +7,7 @@
   "unit": "B-0107",
   "pl_name": "BD+20 594 b",
   "hostname": "BD+20 594",
+  "kic": "",
   "tic_id": "26123781",
   "ra": 53.6511231,
   "dec": 20.5990205,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021232031932-s0042-0000000026123781-0213-s_lc.fits",
@@ -43,7 +44,7 @@
   "input_sha256": "1e8d83b102f0c66031cf7c4ed27b7cc2219f10d9a0f216a2cdbdcf80085781f1",
   "input_points": 73969,
   "exposure_days": 0.001388888888888889,
-  "run_utc": "2026-12-11T17:47:42+00:00",
+  "run_utc": "2026-12-12T04:45:03+00:00",
   "contributor": "github-actions"
  }
 }

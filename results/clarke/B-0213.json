@@ -7,6 +7,7 @@
   "unit": "B-0213",
   "pl_name": "K2-341 b",
   "hostname": "K2-341",
+  "kic": "",
   "tic_id": "175290685",
   "ra": 130.4971951,
   "dec": 19.9166357,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021284114741-s0044-0000000175290685-0215-s_lc.fits",
@@ -42,7 +43,7 @@
   "input_sha256": "352ebfea2ecbcd560136f6fc585aa48fc6c8f197b6b29afcade49c5013a616c9",
   "input_points": 62033,
   "exposure_days": 0.001388888888888889,
-  "run_utc": "2026-12-11T17:59:29+00:00",
+  "run_utc": "2026-12-12T04:51:38+00:00",
   "contributor": "github-actions"
  }
 }

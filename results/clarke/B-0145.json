@@ -7,6 +7,7 @@
   "unit": "B-0145",
   "pl_name": "TOI-5893 b",
   "hostname": "TOI-5893",
+  "kic": "",
   "tic_id": "321790238",
   "ra": 317.9264681,
   "dec": 8.9806732,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2024223182411-s0082-0000000321790238-0278-s_lc.fits"
@@ -39,7 +40,7 @@
   "input_sha256": "85643ad9ae27675aff3c2d42ec917a326b0dbded12f0b0c9300bc3822fe13585",
   "input_points": 17173,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T18:03:25+00:00",
+  "run_utc": "2026-12-12T04:46:39+00:00",
   "contributor": "github-actions"
  }
 }

@@ -7,6 +7,7 @@
   "unit": "B-0274",
   "pl_name": "CoRoT-9 b",
   "hostname": "CoRoT-9",
+  "kic": "",
   "tic_id": "130162252",
   "ra": 280.7866461,
   "dec": 6.2040783,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2024170053053-s0080-0000000130162252-0275-s_lc.fits"
@@ -39,7 +40,7 @@
   "input_sha256": "fb47aab27f6b7b6c93651a7df1579c6eb16735eefb89a034b563c933ac862346",
   "input_points": 11954,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T18:41:47+00:00",
+  "run_utc": "2026-12-12T04:58:12+00:00",
   "contributor": "github-actions"
  }
 }

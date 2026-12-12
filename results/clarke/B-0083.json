@@ -7,6 +7,7 @@
   "unit": "B-0083",
   "pl_name": "K2-263 b",
   "hostname": "K2-263",
+  "kic": "",
   "tic_id": "21276520",
   "ra": 129.6821253,
   "dec": 15.6806039,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021284114741-s0044-0000000021276520-0215-s_lc.fits",
@@ -42,7 +43,7 @@
   "input_sha256": "ba8b62f85703d01df985cee3c5354e33275b1fd7bf1779a04195630429731d6c",
   "input_points": 62597,
   "exposure_days": 0.001388888888888889,
-  "run_utc": "2026-12-11T17:39:12+00:00",
+  "run_utc": "2026-12-12T04:43:28+00:00",
   "contributor": "github-actions"
  }
 }

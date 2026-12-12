@@ -7,6 +7,7 @@
   "unit": "B-0118",
   "pl_name": "TOI-7510 d",
   "hostname": "TOI-7510",
+  "kic": "",
   "tic_id": "118798035",
   "ra": 273.728188,
   "dec": -54.4340547,
@@ -41,8 +42,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2026111101500-s0103-0000000118798035-0305-s_lc.fits",
@@ -51,7 +52,7 @@
   "input_sha256": "16932e922f532a24d8784cf8ddd9ac32cceb19e6f279ada0885bd0fa28cda049",
   "input_points": 31381,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T17:48:59+00:00",
+  "run_utc": "2026-12-12T04:44:40+00:00",
   "contributor": "github-actions"
  }
 }

@@ -7,6 +7,7 @@
   "unit": "B-0258",
   "pl_name": "EPIC 249893012 d",
   "hostname": "EPIC 249893012",
+  "kic": "",
   "tic_id": "432254760",
   "ra": 228.2482353,
   "dec": -16.7246474,
@@ -41,8 +42,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2025099153000-s0091-0000000432254760-0288-s_lc.fits"
@@ -50,7 +51,7 @@
   "input_sha256": "3015fde421e4dbbc663f677a94d81d0549f4c3fdcf8a55d9b40ac361263662f4",
   "input_points": 12488,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T18:37:42+00:00",
+  "run_utc": "2026-12-12T04:56:59+00:00",
   "contributor": "github-actions"
  }
 }

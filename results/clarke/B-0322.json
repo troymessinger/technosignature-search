@@ -7,6 +7,7 @@
   "unit": "B-0322",
   "pl_name": "TIC 147027702 b",
   "hostname": "TIC 147027702",
+  "kic": "",
   "tic_id": "147027702",
   "ra": 161.7728559,
   "dec": -43.9317971,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2026005125623-s0099-0000000147027702-0300-s_lc.fits",
@@ -40,7 +41,7 @@
   "input_sha256": "c4ab20ac0c14e4d46f3526066c90377ad02a615be4e385d6333c9ee8a679bc70",
   "input_points": 29341,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T19:00:17+00:00",
+  "run_utc": "2026-12-12T05:01:11+00:00",
   "contributor": "github-actions"
  }
 }

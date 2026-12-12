@@ -7,6 +7,7 @@
   "unit": "B-0333",
   "pl_name": "NGTS-38 b",
   "hostname": "NGTS-38",
+  "kic": "",
   "tic_id": "65910228",
   "ra": 108.7147541,
   "dec": -29.4306223,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2024353092137-s0087-0000000065910228-0284-s_lc.fits",
@@ -42,7 +43,7 @@
   "input_sha256": "178fa77c74d4dc3218b62d38ffb68a53e85aee397dfe8e6273c55d64a3a3fe32",
   "input_points": 60305,
   "exposure_days": 0.00138888888894445,
-  "run_utc": "2026-12-11T18:36:12+00:00",
+  "run_utc": "2026-12-12T05:05:26+00:00",
   "contributor": "github-actions"
  }
 }

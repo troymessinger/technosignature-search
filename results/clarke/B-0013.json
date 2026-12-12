@@ -7,6 +7,7 @@
   "unit": "B-0013",
   "pl_name": "TOI-2134 c",
   "hostname": "TOI-2134",
+  "kic": "",
   "tic_id": "75878355",
   "ra": 271.9355015,
   "dec": 39.0729269,
@@ -36,8 +37,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2020160202036-s0026-0000000075878355-0188-s_lc.fits",
@@ -52,7 +53,7 @@
   "input_sha256": "f8ee350c28bfac10c82f76d99894c0080b048a22a4a9433a1f7fbc652482c2df",
   "input_points": 142812,
   "exposure_days": 0.001388888888888889,
-  "run_utc": "2026-12-11T16:30:10+00:00",
+  "run_utc": "2026-12-12T04:38:31+00:00",
   "contributor": "github-actions"
  }
 }

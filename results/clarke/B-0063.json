@@ -7,6 +7,7 @@
   "unit": "B-0063",
   "pl_name": "HD 224018 c",
   "hostname": "HD 224018",
+  "kic": "",
   "tic_id": "248608315",
   "ra": 358.6390056,
   "dec": -4.7233362,
@@ -41,8 +42,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021232031932-s0042-0000000248608315-0213-s_lc.fits",
@@ -51,7 +52,7 @@
   "input_sha256": "dac6b932dba9e4da610379450b56aa0347f335f398f52589b8a888fdde94e5f3",
   "input_points": 27108,
   "exposure_days": 0.0013888888888888944,
-  "run_utc": "2026-12-11T16:41:38+00:00",
+  "run_utc": "2026-12-12T04:41:19+00:00",
   "contributor": "github-actions"
  }
 }

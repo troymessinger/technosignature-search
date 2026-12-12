@@ -37,8 +37,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "62a13ff4082ddb775c00635bfdff1fc8bd4d6188",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2019198215352-s0014-0000000159051209-0150-s_lc.fits",
@@ -52,7 +52,7 @@
   "input_sha256": "a08deb1b3c7bad74c5b3901b9165b4eff3453b38b4d47551f701a334743b9392",
   "input_points": 111566,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-12T00:08:23+00:00",
+  "run_utc": "2026-12-12T05:26:21+00:00",
   "contributor": "github-actions"
  }
 }

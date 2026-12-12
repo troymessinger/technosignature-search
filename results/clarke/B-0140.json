@@ -7,6 +7,7 @@
   "unit": "B-0140",
   "pl_name": "K2-356 b",
   "hostname": "K2-356",
+  "kic": "",
   "tic_id": "20536788",
   "ra": 128.3219134,
   "dec": 13.6613758,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2023315124025-s0072-0000000020536788-0267-s_lc.fits"
@@ -39,7 +40,7 @@
   "input_sha256": "f18f3b78bd4440f2df3637df13b938c1ef22f1a9d776eacb62d90bd3980b1bc1",
   "input_points": 14653,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T17:48:50+00:00",
+  "run_utc": "2026-12-12T04:46:29+00:00",
   "contributor": "github-actions"
  }
 }

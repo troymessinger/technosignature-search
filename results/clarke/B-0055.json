@@ -7,6 +7,7 @@
   "unit": "B-0055",
   "pl_name": "HD 80606 b",
   "hostname": "HD 80606",
+  "kic": "",
   "tic_id": "457134360",
   "ra": 140.6569501,
   "dec": 50.6037764,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2020020091053-s0021-0000000457134360-0167-s_lc.fits",
@@ -40,7 +41,7 @@
   "input_sha256": "7d92f6c8289d86962beaca33a73ae061c213ba040981afa4a5fd58ab58cfe6ef",
   "input_points": 35159,
   "exposure_days": 0.001388888888888889,
-  "run_utc": "2026-12-11T16:41:29+00:00",
+  "run_utc": "2026-12-12T04:40:46+00:00",
   "contributor": "github-actions"
  }
 }

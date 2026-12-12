@@ -7,6 +7,7 @@
   "unit": "B-0146",
   "pl_name": "TIC 4672985 b",
   "hostname": "TIC 4672985",
+  "kic": "",
   "tic_id": "4672985",
   "ra": 38.4706782,
   "dec": -10.6573827,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2020294194027-s0031-0000000004672985-0198-s_lc.fits",
@@ -41,7 +42,7 @@
   "input_sha256": "f3506b08f025e950259f2ab23ed9ac5db2c47e3ba8312858074495f53dc1beba",
   "input_points": 41566,
   "exposure_days": 0.001388888889,
-  "run_utc": "2026-12-11T18:03:17+00:00",
+  "run_utc": "2026-12-12T04:47:24+00:00",
   "contributor": "github-actions"
  }
 }

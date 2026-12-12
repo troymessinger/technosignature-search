@@ -7,6 +7,7 @@
   "unit": "B-0044",
   "pl_name": "TOI-7176 b",
   "hostname": "TOI-7176",
+  "kic": "",
   "tic_id": "44161614",
   "ra": 345.3498327,
   "dec": 32.9496906,
@@ -27,17 +28,17 @@
   "others": []
  },
  "status": "no_light_curve",
- "note": "no Kepler LLC or TESS SPOC 2-min light curve at MAST",
+ "note": "no KIC/TIC id, or no Kepler LLC / TESS SPOC 2-min light curve at MAST",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": null,
   "files": null,
   "input_sha256": null,
   "input_points": null,
   "exposure_days": null,
-  "run_utc": "2026-12-11T16:38:18+00:00",
+  "run_utc": "2026-12-12T04:39:55+00:00",
   "contributor": "github-actions"
  }
 }

@@ -7,6 +7,7 @@
   "unit": "B-0078",
   "pl_name": "K2-152 b",
   "hostname": "K2-152",
+  "kic": "",
   "tic_id": "56754291",
   "ra": 181.6324078,
   "dec": -5.8274311,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021336043614-s0046-0000000056754291-0217-s_lc.fits",
@@ -40,7 +41,7 @@
   "input_sha256": "5e0d575873c05cdb6dc7e3aa014a32ace237099ee67c27541391da7809b4cf2f",
   "input_points": 25691,
   "exposure_days": 0.0013888888888888944,
-  "run_utc": "2026-12-11T17:41:02+00:00",
+  "run_utc": "2026-12-12T04:42:23+00:00",
   "contributor": "github-actions"
  }
 }

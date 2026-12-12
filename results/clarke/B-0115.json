@@ -7,6 +7,7 @@
   "unit": "B-0115",
   "pl_name": "HD 148797 c",
   "hostname": "HD 148797",
+  "kic": "",
   "tic_id": "221567884",
   "ra": 248.4127554,
   "dec": -56.6992779,
@@ -36,8 +37,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2026086090000-s0102-0000000221567884-0304-s_lc.fits",
@@ -46,7 +47,7 @@
   "input_sha256": "9b77c3741f7634c4afb139b61f810283a6df2e81fb7f595e394f8d937c74a3f4",
   "input_points": 31964,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T17:47:53+00:00",
+  "run_utc": "2026-12-12T04:45:21+00:00",
   "contributor": "github-actions"
  }
 }

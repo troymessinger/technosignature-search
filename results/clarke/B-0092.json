@@ -7,6 +7,7 @@
   "unit": "B-0092",
   "pl_name": "TOI-2449 b",
   "hostname": "TOI-2449",
+  "kic": "",
   "tic_id": "170729775",
   "ra": 67.984371,
   "dec": -34.4555327,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2018292075959-s0004-0000000170729775-0124-s_lc.fits",
@@ -44,7 +45,7 @@
   "input_sha256": "0d98b3e49d26c48eb8ab12b73c9d81ace86416a619f90b87ea59e9a03f1af3ac",
   "input_points": 101076,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T16:40:26+00:00",
+  "run_utc": "2026-12-12T04:42:55+00:00",
   "contributor": "github-actions"
  }
 }

@@ -7,6 +7,7 @@
   "unit": "B-0315",
   "pl_name": "K2-196 b",
   "hostname": "K2-196",
+  "kic": "",
   "tic_id": "178954837",
   "ra": 200.4562487,
   "dec": -8.4717104,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2021336043614-s0046-0000000178954837-0217-s_lc.fits",
@@ -40,7 +41,7 @@
   "input_sha256": "8548162779725fd53c7e5e022578ef714f5de0c794599b4f06543636076ab464",
   "input_points": 26917,
   "exposure_days": 0.0013888888888888944,
-  "run_utc": "2026-12-11T18:31:22+00:00",
+  "run_utc": "2026-12-12T05:00:05+00:00",
   "contributor": "github-actions"
  }
 }

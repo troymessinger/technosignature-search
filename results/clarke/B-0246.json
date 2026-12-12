@@ -7,6 +7,7 @@
   "unit": "B-0246",
   "pl_name": "NGTS-20 b",
   "hostname": "NGTS-20",
+  "kic": "",
   "tic_id": "257527578",
   "ra": 46.2926368,
   "dec": -21.9336472,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2020294194027-s0031-0000000257527578-0198-s_lc.fits",
@@ -42,7 +43,7 @@
   "input_sha256": "72091314685487be3208fc32dd0355beb2057fba9860fb291839151b2cb9a8f5",
   "input_points": 58402,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T18:18:03+00:00",
+  "run_utc": "2026-12-12T04:56:49+00:00",
   "contributor": "github-actions"
  }
 }

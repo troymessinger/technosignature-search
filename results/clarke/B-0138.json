@@ -7,6 +7,7 @@
   "unit": "B-0138",
   "pl_name": "K2-6 b",
   "hostname": "K2-6",
+  "kic": "",
   "tic_id": "446672575",
   "ra": 178.1921152,
   "dec": -1.1984418,
@@ -30,8 +31,8 @@
  "note": "fewer than 2 usable transits",
  "provenance": {
   "pipeline_version": "0.2.0",
-  "track_b_version": "b0.1.0",
-  "git_commit": "e1ce515580ccff6ab3fa4322704c20de11f46089",
+  "track_b_version": "b0.2.0",
+  "git_commit": "d0c012b5ba52711ca6f269781eb1f4f7b2412dd8",
   "mission": "TESS",
   "files": [
    "tess2023315124025-s0072-0000000446672575-0267-s_lc.fits"
@@ -39,7 +40,7 @@
   "input_sha256": "509f978b400a2145d6df679603b47e4f492e0365f0def2c04fe42ed0962d568b",
   "input_points": 14222,
   "exposure_days": 0.0013888888888889,
-  "run_utc": "2026-12-11T18:03:10+00:00",
+  "run_utc": "2026-12-12T04:47:03+00:00",
   "contributor": "github-actions"
  }
 }
