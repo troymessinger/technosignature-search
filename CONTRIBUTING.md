@@ -10,7 +10,7 @@ The sky is split into 768 units. Each takes a few minutes of computer time.
 
 ```bash
 gh repo fork troymessinger/technosignature-search --clone && cd technosignature-search
-claude "/search-unit 3"      # processes 3 free units and opens a pull request
+claude --settings docs/volunteer-claude-settings.json "/search-unit 3"   # 3 units, then a PR
 ```
 
 Processing a unit costs few Claude tokens, because Python does the work. Start with one unit, check
@@ -19,7 +19,9 @@ your plan's usage page to see what it cost, and pick a number that fits the shar
 **Without Claude:** `python -m pipeline.next_unit`, open an issue `claim: A-xxxx`,
 `python -m pipeline.run_unit A-xxxx --contributor <you>`, then open a pull request with the JSON file.
 
-Every pull request is re-run independently by GitHub Actions and is merged only if the results match.
+Every pull request is re-run independently by GitHub Actions, using the project's own pipeline, and is
+merged only if the results match. A results pull request may contain result files only; code changes go
+in a separate pull request. See [docs/security.md](docs/security.md) for how volunteer machines are kept safe.
 
 ## 2. Review candidates
 

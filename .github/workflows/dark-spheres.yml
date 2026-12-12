@@ -17,12 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python -m pipeline.track_d.run D-111 --contributor github-actions
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: {name: "track-d-smoke", path: results/track_d/units/*.json}
   run:
     needs: smoke
@@ -33,8 +33,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - env: {SHARD: "${{ matrix.shard }}", REDO: "${{ inputs.redo || 'false' }}"}
@@ -48,23 +48,24 @@ jobs:
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
             python -m pipeline.track_d.run "$u" --contributor github-actions || echo "FAILED $u"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: {name: "track-d-${{ matrix.shard }}", path: results/track_d/units/*.json, if-no-files-found: ignore}
   commit:
     needs: [smoke, run]
     if: always() && needs.smoke.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: {pattern: "track-d-*", path: incoming, merge-multiple: true}
-      - run: |
+      - env: {OPTICAL_MAX: "${{ inputs.optical_max || '400' }}"}
+        run: |
           mkdir -p results/track_d/units
           cp incoming/*.json results/track_d/units/ 2>/dev/null || true
-          python -m pipeline.track_d.optical --max "${{ inputs.optical_max || '400' }}" || echo "optical check failed"
+          python -m pipeline.track_d.optical --max "$OPTICAL_MAX" || echo "optical check failed"
           python -m pipeline.track_d.aggregate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

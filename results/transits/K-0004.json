@@ -5,19 +5,18 @@
  "sector": null,
  "id_type": "KIC",
  "n_targets": 250,
- "n_analysed": 247,
+ "n_analysed": 250,
  "labels": {
-  "quiet": 135,
-  "mostly_near_gaps": 40,
-  "periodic_variable_depth": 5,
-  "aperiodic_deep_dips": 18,
-  "download_failed": 3,
-  "periodic_asymmetric": 4,
-  "few_dips": 30,
-  "strong_stellar_variability": 4,
-  "single_deep_dip": 5,
-  "periodic_regular": 2,
-  "odd_even_mismatch_eb_like": 4
+  "quiet": 137,
+  "mostly_near_gaps": 41,
+  "few_dips": 41,
+  "strong_stellar_variability": 13,
+  "single_deep_dip": 7,
+  "aperiodic_deep_dips": 2,
+  "periodic_variable_depth": 1,
+  "periodic_regular": 3,
+  "odd_even_mismatch_eb_like": 4,
+  "periodic_asymmetric": 1
  },
  "common_mode_times": [
   183.743,
@@ -29,77 +28,9 @@
  ],
  "top": [
   {
-   "id": 1872885,
-   "score": 5.862,
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
-   "id": 1995732,
-   "score": 5.704,
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "id": 1870480,
-   "score": 5.232,
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
-   "id": 1866985,
-   "score": 4.437,
-   "flags": [
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
-   "id": 1867521,
-   "score": 4.222,
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
-   "id": 1867210,
-   "score": 3.558,
-   "flags": [
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
-   "id": 1995526,
-   "score": 3.452,
-   "flags": [
-    "odd_even_mismatch_eb_like",
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "known": null
-  },
-  {
    "id": 1867740,
-   "score": 3.382,
+   "score": 2.489,
    "flags": [
-    "periodic_asymmetric",
     "aperiodic_deep_dips",
     "multi_day_dips",
     "strong_stellar_variability"
@@ -107,20 +38,88 @@
    "known": null
   },
   {
-   "id": 1871176,
-   "score": 3.354,
+   "id": 1867645,
+   "score": 2.426,
    "flags": [
     "aperiodic_deep_dips",
+    "multi_day_dips",
+    "strong_stellar_variability"
+   ],
+   "known": null
+  },
+  {
+   "id": 1869783,
+   "score": 2.081,
+   "flags": [
+    "periodic_variable_depth",
+    "aperiodic_deep_dips",
+    "multi_day_dips",
+    "mostly_near_gaps"
+   ],
+   "known": null
+  },
+  {
+   "id": 1867210,
+   "score": 1.0,
+   "flags": [
+    "single_deep_dip",
     "multi_day_dips"
    ],
    "known": null
   },
   {
    "id": 1867462,
-   "score": 3.133,
+   "score": 1.0,
    "flags": [
-    "aperiodic_deep_dips",
+    "single_deep_dip",
     "multi_day_dips"
+   ],
+   "known": null
+  },
+  {
+   "id": 1870480,
+   "score": 1.0,
+   "flags": [
+    "single_deep_dip",
+    "multi_day_dips"
+   ],
+   "known": null
+  },
+  {
+   "id": 1873513,
+   "score": 0.815,
+   "flags": [
+    "periodic_asymmetric"
+   ],
+   "known": "CONFIRMED"
+  },
+  {
+   "id": 1870952,
+   "score": 0.5,
+   "flags": [
+    "single_deep_dip",
+    "multi_day_dips",
+    "mostly_near_gaps"
+   ],
+   "known": null
+  },
+  {
+   "id": 1872802,
+   "score": 0.5,
+   "flags": [
+    "single_deep_dip",
+    "multi_day_dips",
+    "mostly_near_gaps"
+   ],
+   "known": null
+  },
+  {
+   "id": 1995443,
+   "score": 0.5,
+   "flags": [
+    "single_deep_dip",
+    "multi_day_dips",
+    "strong_stellar_variability"
    ],
    "known": null
   }
@@ -510,13 +509,9 @@
   },
   {
    "id": 1866985,
-   "label": "periodic_variable_depth",
-   "flags": [
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 4.437,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 59947,
    "baseline_d": 1459.49,
    "sigma_ppm": 483,
@@ -524,8 +519,9 @@
    "n_events": 19,
    "n_events_near_gap": 7,
    "n_common_mode_events_removed": 2,
-   "n_aperiodic": 7,
-   "aperiodic_max_depth": 0.016782,
+   "n_other_periodic_groups": 1,
+   "n_aperiodic": 4,
+   "aperiodic_max_depth": 0.015512,
    "periodic": {
     "period_d": 385.41915,
     "t0": 867.316,
@@ -533,223 +529,12 @@
     "duration_d": 6.9072,
     "depth_median": 0.007811,
     "depth_cv": 0.356,
-    "depth_scatter_over_noise": 7.95,
+    "depth_scatter_over_noise": 2.16,
     "odd_even_ratio": 0.836,
-    "folded_asymmetry_chi2": 0.83,
+    "folded_asymmetry_chi2": 0.06,
     "folded_asymmetry_frac": 0.013
    },
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 866.468,
-     "t_start": 863.4028,
-     "duration_d": 7.8473,
-     "depth": 0.01613,
-     "snr": 94.9,
-     "n_points": 358,
-     "asymmetry": -0.043,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 869.3697,
-     "t_start": 863.4028,
-     "duration_d": 7.8473,
-     "depth": 0.007811,
-     "snr": 8.5,
-     "n_points": 358,
-     "asymmetry": -0.043,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 879.6074,
-     "t_start": 876.481,
-     "duration_d": 7.3977,
-     "depth": 0.013988,
-     "snr": 89.4,
-     "n_points": 330,
-     "asymmetry": -0.019,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1099.4693,
-     "t_start": 1099.4284,
-     "duration_d": 1.4715,
-     "depth": 0.00912,
-     "snr": 16.4,
-     "n_points": 71,
-     "asymmetry": -0.113,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1175.9524,
-     "t_start": 1173.9703,
-     "duration_d": 2.4933,
-     "depth": 0.010188,
-     "snr": 38.2,
-     "n_points": 120,
-     "asymmetry": 0.101,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1188.5604,
-     "t_start": 1187.9473,
-     "duration_d": 3.4334,
-     "depth": 0.014018,
-     "snr": 71.1,
-     "n_points": 154,
-     "asymmetry": -0.097,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1201.5363,
-     "t_start": 1199.1659,
-     "duration_d": 4.7207,
-     "depth": 0.011569,
-     "snr": 57.4,
-     "n_points": 215,
-     "asymmetry": 0.009,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1215.8405,
-     "t_start": 1215.7179,
-     "duration_d": 1.1038,
-     "depth": 0.007873,
-     "snr": 10.9,
-     "n_points": 52,
-     "asymmetry": -0.081,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1227.57,
-     "t_start": 1224.893,
-     "duration_d": 5.2929,
-     "depth": 0.015422,
-     "snr": 76.8,
-     "n_points": 241,
-     "asymmetry": 0.018,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1240.0964,
-     "t_start": 1236.7043,
-     "duration_d": 6.8255,
-     "depth": 0.015512,
-     "snr": 91.4,
-     "n_points": 308,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1250.9268,
-     "t_start": 1249.292,
-     "duration_d": 6.9072,
-     "depth": 0.007713,
-     "snr": 8.3,
-     "n_points": 314,
-     "asymmetry": 0.022,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1253.2359,
-     "t_start": 1249.292,
-     "duration_d": 6.9072,
-     "depth": 0.014815,
-     "snr": 85.6,
-     "n_points": 314,
-     "asymmetry": 0.022,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1255.075,
-     "t_start": 1249.292,
-     "duration_d": 6.9072,
-     "depth": 0.007502,
-     "snr": 9.0,
-     "n_points": 314,
-     "asymmetry": 0.022,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1279.9641,
-     "t_start": 1276.715,
-     "duration_d": 5.4563,
-     "depth": 0.012912,
-     "snr": 58.5,
-     "n_points": 209,
-     "asymmetry": 0.042,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1302.8707,
-     "t_start": 1301.8695,
-     "duration_d": 3.1472,
-     "depth": 0.007416,
-     "snr": 8.1,
-     "n_points": 146,
-     "asymmetry": 0.123,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1304.6894,
-     "t_start": 1301.8695,
-     "duration_d": 3.1472,
-     "depth": 0.015003,
-     "snr": 65.4,
-     "n_points": 146,
-     "asymmetry": 0.123,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1306.9167,
-     "t_start": 1306.181,
-     "duration_d": 2.6976,
-     "depth": 0.00971,
-     "snr": 36.1,
-     "n_points": 127,
-     "asymmetry": -0.09,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1317.2766,
-     "t_start": 1314.4976,
-     "duration_d": 6.9887,
-     "depth": 0.016782,
-     "snr": 96.5,
-     "n_points": 335,
-     "asymmetry": -0.027,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1319.8717,
-     "t_start": 1314.4976,
-     "duration_d": 6.9887,
-     "depth": 0.007736,
-     "snr": 9.6,
-     "n_points": 335,
-     "asymmetry": -0.027,
-     "near_gap": false,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1866986,
@@ -892,13 +677,11 @@
   },
   {
    "id": 1867078,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 1.749,
+   "anomaly_score": 0.0,
    "n_points": 56991,
    "baseline_d": 1470.46,
    "sigma_ppm": 181,
@@ -1329,13 +1112,12 @@
   },
   {
    "id": 1867210,
-   "label": "periodic_variable_depth",
+   "label": "single_deep_dip",
    "flags": [
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
+    "single_deep_dip",
     "multi_day_dips"
    ],
-   "anomaly_score": 3.558,
+   "anomaly_score": 1.0,
    "n_points": 53596,
    "baseline_d": 1459.49,
    "sigma_ppm": 292,
@@ -1343,6 +1125,7 @@
    "n_events": 13,
    "n_events_near_gap": 4,
    "n_common_mode_events_removed": 1,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 3,
    "aperiodic_max_depth": 0.012622,
    "periodic": {
@@ -1352,9 +1135,9 @@
     "duration_d": 10.0539,
     "depth_median": 0.005838,
     "depth_cv": 0.319,
-    "depth_scatter_over_noise": 6.39,
+    "depth_scatter_over_noise": 2.14,
     "odd_even_ratio": 0.951,
-    "folded_asymmetry_chi2": 1.01,
+    "folded_asymmetry_chi2": 0.11,
     "folded_asymmetry_frac": 0.005
    },
    "n_quarters": 17,
@@ -1535,12 +1318,12 @@
   },
   {
    "id": 1867462,
-   "label": "aperiodic_deep_dips",
+   "label": "single_deep_dip",
    "flags": [
-    "aperiodic_deep_dips",
+    "single_deep_dip",
     "multi_day_dips"
    ],
-   "anomaly_score": 3.133,
+   "anomaly_score": 1.0,
    "n_points": 60559,
    "baseline_d": 1459.49,
    "sigma_ppm": 339,
@@ -1699,17 +1482,24 @@
   },
   {
    "id": 1867489,
-   "label": "download_failed",
-   "error": "https://archive.stsci.edu/missions/kepler/lightcurves/0018/001867489/kplr001867489-2011271113734_llc.fits: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+   "label": "quiet",
+   "flags": [],
+   "anomaly_score": 0.0,
+   "n_points": 58035,
+   "baseline_d": 1470.46,
+   "sigma_ppm": 116,
+   "rms_long_ppm": 126,
+   "n_events": 0,
+   "n_events_near_gap": 0,
+   "n_aperiodic": 0,
+   "aperiodic_max_depth": 0.0,
+   "n_quarters": 18
   },
   {
    "id": 1867521,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 4.222,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 59908,
    "baseline_d": 1459.49,
    "sigma_ppm": 519,
@@ -1719,90 +1509,23 @@
    "n_common_mode_events_removed": 1,
    "n_aperiodic": 5,
    "aperiodic_max_depth": 0.019438,
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 865.7732,
-     "t_start": 862.6671,
-     "duration_d": 5.6608,
-     "depth": 0.013322,
-     "snr": 63.5,
-     "n_points": 264,
-     "asymmetry": -0.002,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 882.407,
-     "t_start": 879.1579,
-     "duration_d": 6.2738,
-     "depth": 0.017024,
-     "snr": 84.0,
-     "n_points": 293,
-     "asymmetry": 0.001,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 898.6319,
-     "t_start": 896.4659,
-     "duration_d": 5.4563,
-     "depth": 0.014298,
-     "snr": 70.3,
-     "n_points": 250,
-     "asymmetry": -0.017,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 915.6333,
-     "t_start": 914.9385,
-     "duration_d": 4.4141,
-     "depth": 0.022129,
-     "snr": 103.4,
-     "n_points": 201,
-     "asymmetry": -0.131,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 930.0802,
-     "t_start": 929.2628,
-     "duration_d": 6.4984,
-     "depth": 0.009464,
-     "snr": 9.9,
-     "n_points": 285,
-     "asymmetry": -0.011,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 931.9192,
-     "t_start": 929.2628,
-     "duration_d": 6.4984,
-     "depth": 0.019438,
-     "snr": 97.8,
-     "n_points": 285,
-     "asymmetry": -0.011,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1337.3015,
-     "t_start": 1337.1993,
-     "duration_d": 0.7155,
-     "depth": 0.00588,
-     "snr": 39.7,
-     "n_points": 33,
-     "asymmetry": -0.07,
-     "near_gap": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1867553,
-   "label": "download_failed",
-   "error": "https://archive.stsci.edu/missions/kepler/lightcurves/0018/001867553/kplr001867553-2011177032512_llc.fits: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+   "label": "quiet",
+   "flags": [],
+   "anomaly_score": 0.0,
+   "n_points": 57099,
+   "baseline_d": 1470.46,
+   "sigma_ppm": 153,
+   "rms_long_ppm": 171,
+   "n_events": 0,
+   "n_events_near_gap": 0,
+   "n_common_mode_events_removed": 1,
+   "n_aperiodic": 0,
+   "aperiodic_max_depth": 0.0,
+   "n_quarters": 18
   },
   {
    "id": 1867630,
@@ -1827,7 +1550,7 @@
     "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 2.557,
+   "anomaly_score": 2.426,
    "n_points": 59732,
    "baseline_d": 1459.49,
    "sigma_ppm": 475,
@@ -2006,8 +1729,19 @@
   },
   {
    "id": 1867684,
-   "label": "download_failed",
-   "error": "https://archive.stsci.edu/missions/kepler/lightcurves/0018/001867684/kplr001867684-2009350155506_llc.fits: 503 Server Error: Service Temporarily Unavailable for url: https://archive.stsci.edu/missions"
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
+   "n_points": 57032,
+   "baseline_d": 1459.49,
+   "sigma_ppm": 140,
+   "rms_long_ppm": 219,
+   "n_events": 4,
+   "n_events_near_gap": 0,
+   "n_common_mode_events_removed": 0,
+   "n_aperiodic": 4,
+   "aperiodic_max_depth": 0.001527,
+   "n_quarters": 17
   },
   {
    "id": 1867702,
@@ -2089,14 +1823,13 @@
   },
   {
    "id": 1867740,
-   "label": "periodic_asymmetric",
+   "label": "aperiodic_deep_dips",
    "flags": [
-    "periodic_asymmetric",
     "aperiodic_deep_dips",
     "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 3.382,
+   "anomaly_score": 2.489,
    "n_points": 58750,
    "baseline_d": 1459.49,
    "sigma_ppm": 239,
@@ -2104,6 +1837,7 @@
    "n_events": 35,
    "n_events_near_gap": 14,
    "n_common_mode_events_removed": 1,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 18,
    "aperiodic_max_depth": 0.039074,
    "periodic": {
@@ -2113,9 +1847,9 @@
     "duration_d": 1.0221,
     "depth_median": 0.001611,
     "depth_cv": 0.03,
-    "depth_scatter_over_noise": 0.2,
+    "depth_scatter_over_noise": 0.01,
     "odd_even_ratio": 1.026,
-    "folded_asymmetry_chi2": 16.66,
+    "folded_asymmetry_chi2": 0.07,
     "folded_asymmetry_frac": 0.59
    },
    "n_quarters": 17,
@@ -2536,8 +2270,9 @@
    "n_events": 38,
    "n_events_near_gap": 4,
    "n_common_mode_events_removed": 0,
-   "n_aperiodic": 20,
-   "aperiodic_max_depth": 0.00173,
+   "n_other_periodic_groups": 2,
+   "n_aperiodic": 6,
+   "aperiodic_max_depth": 0.001532,
    "periodic": {
     "period_d": 139.51851,
     "t0": 205.7173,
@@ -2545,9 +2280,9 @@
     "duration_d": 2.8815,
     "depth_median": 0.001422,
     "depth_cv": 0.115,
-    "depth_scatter_over_noise": 1.03,
+    "depth_scatter_over_noise": 0.63,
     "odd_even_ratio": 0.934,
-    "folded_asymmetry_chi2": 1.8,
+    "folded_asymmetry_chi2": 0.66,
     "folded_asymmetry_frac": 0.045
    },
    "n_quarters": 18
@@ -3233,13 +2968,11 @@
   },
   {
    "id": 1869469,
-   "label": "single_deep_dip",
+   "label": "strong_stellar_variability",
    "flags": [
-    "single_deep_dip",
-    "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 0.5,
+   "anomaly_score": 0.0,
    "n_points": 3149,
    "baseline_d": 96.34,
    "sigma_ppm": 408,
@@ -3380,7 +3113,7 @@
     "multi_day_dips",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 2.143,
+   "anomaly_score": 2.081,
    "n_points": 54745,
    "baseline_d": 1459.49,
    "sigma_ppm": 410,
@@ -3388,6 +3121,7 @@
    "n_events": 20,
    "n_events_near_gap": 14,
    "n_common_mode_events_removed": 2,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 3,
    "aperiodic_max_depth": 0.017614,
    "periodic": {
@@ -3397,9 +3131,9 @@
     "duration_d": 12.097,
     "depth_median": 0.017177,
     "depth_cv": 0.423,
-    "depth_scatter_over_noise": 14.04,
+    "depth_scatter_over_noise": 4.71,
     "odd_even_ratio": 1.455,
-    "folded_asymmetry_chi2": 21.01,
+    "folded_asymmetry_chi2": 2.37,
     "folded_asymmetry_frac": 0.029
    },
    "n_quarters": 17,
@@ -3626,11 +3360,9 @@
   },
   {
    "id": 1869817,
-   "label": "periodic_variable_depth",
-   "flags": [
-    "periodic_variable_depth"
-   ],
-   "anomaly_score": 0.303,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 55472,
    "baseline_d": 1470.46,
    "sigma_ppm": 90,
@@ -3638,6 +3370,7 @@
    "n_events": 11,
    "n_events_near_gap": 5,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 1,
    "aperiodic_max_depth": 0.001219,
    "periodic": {
@@ -3647,135 +3380,12 @@
     "duration_d": 7.2138,
     "depth_median": 0.000728,
     "depth_cv": 0.303,
-    "depth_scatter_over_noise": 3.06,
+    "depth_scatter_over_noise": 2.17,
     "odd_even_ratio": 1.198,
-    "folded_asymmetry_chi2": 0.24,
+    "folded_asymmetry_chi2": 0.12,
     "folded_asymmetry_frac": 0.012
    },
-   "n_quarters": 18,
-   "events": [
-    {
-     "t_min": 825.0878,
-     "t_start": 823.3509,
-     "duration_d": 7.2138,
-     "depth": 0.000725,
-     "snr": 20.0,
-     "n_points": 282,
-     "asymmetry": 0.054,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 827.5809,
-     "t_start": 823.3509,
-     "duration_d": 7.2138,
-     "depth": 0.001077,
-     "snr": 80.6,
-     "n_points": 282,
-     "asymmetry": 0.054,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 829.9308,
-     "t_start": 823.3509,
-     "duration_d": 7.2138,
-     "depth": 0.000728,
-     "snr": 10.8,
-     "n_points": 282,
-     "asymmetry": 0.054,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1085.8407,
-     "t_start": 1083.2866,
-     "duration_d": 7.5401,
-     "depth": 0.001374,
-     "snr": 107.5,
-     "n_points": 319,
-     "asymmetry": -0.04,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1089.6412,
-     "t_start": 1083.2866,
-     "duration_d": 7.5401,
-     "depth": 0.000647,
-     "snr": 8.3,
-     "n_points": 319,
-     "asymmetry": -0.04,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1405.3839,
-     "t_start": 1405.3022,
-     "duration_d": 1.7984,
-     "depth": 0.000783,
-     "snr": 26.5,
-     "n_points": 78,
-     "asymmetry": -0.084,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1406.0991,
-     "t_start": 1405.3022,
-     "duration_d": 1.7984,
-     "depth": 0.000714,
-     "snr": 9.5,
-     "n_points": 78,
-     "asymmetry": -0.084,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1406.2625,
-     "t_start": 1405.3022,
-     "duration_d": 1.7984,
-     "depth": 0.000662,
-     "snr": 10.8,
-     "n_points": 78,
-     "asymmetry": -0.084,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1577.3307,
-     "t_start": 1573.1416,
-     "duration_d": 6.9686,
-     "depth": 0.001219,
-     "snr": 108.8,
-     "n_points": 322,
-     "asymmetry": 0.015,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1586.8736,
-     "t_start": 1586.8328,
-     "duration_d": 1.6147,
-     "depth": 0.000931,
-     "snr": 30.7,
-     "n_points": 70,
-     "asymmetry": -0.098,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1587.6502,
-     "t_start": 1586.8328,
-     "duration_d": 1.6147,
-     "depth": 0.000576,
-     "snr": 9.3,
-     "n_points": 70,
-     "asymmetry": -0.098,
-     "near_gap": true,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 18
   },
   {
    "id": 1869922,
@@ -3794,14 +3404,12 @@
   },
   {
    "id": 1869933,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 1.244,
+   "anomaly_score": 0.0,
    "n_points": 59767,
    "baseline_d": 1459.49,
    "sigma_ppm": 385,
@@ -3939,6 +3547,7 @@
    "n_events": 10,
    "n_events_near_gap": 1,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 0,
    "aperiodic_max_depth": 0.0,
    "periodic": {
@@ -3948,9 +3557,9 @@
     "duration_d": 2.9224,
     "depth_median": 0.001832,
     "depth_cv": 0.136,
-    "depth_scatter_over_noise": 1.15,
+    "depth_scatter_over_noise": 0.78,
     "odd_even_ratio": 1.193,
-    "folded_asymmetry_chi2": 1.21,
+    "folded_asymmetry_chi2": 0.56,
     "folded_asymmetry_frac": 0.04
    },
    "n_quarters": 17
@@ -4108,12 +3717,10 @@
    "label": "odd_even_mismatch_eb_like",
    "flags": [
     "odd_even_mismatch_eb_like",
-    "periodic_variable_depth",
-    "periodic_asymmetric",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 0.505,
+   "anomaly_score": 0.0,
    "n_points": 57863,
    "baseline_d": 1470.46,
    "sigma_ppm": 128,
@@ -4121,7 +3728,8 @@
    "n_events": 63,
    "n_events_near_gap": 40,
    "n_common_mode_events_removed": 2,
-   "n_aperiodic": 20,
+   "n_other_periodic_groups": 1,
+   "n_aperiodic": 17,
    "aperiodic_max_depth": 0.003457,
    "periodic": {
     "period_d": 305.27843,
@@ -4130,9 +3738,9 @@
     "duration_d": 0.7973,
     "depth_median": 0.001365,
     "depth_cv": 0.349,
-    "depth_scatter_over_noise": 4.11,
+    "depth_scatter_over_noise": 0.16,
     "odd_even_ratio": 0.527,
-    "folded_asymmetry_chi2": 46.92,
+    "folded_asymmetry_chi2": 0.07,
     "folded_asymmetry_frac": 0.365
    },
    "n_quarters": 18,
@@ -4629,12 +4237,12 @@
   },
   {
    "id": 1870480,
-   "label": "aperiodic_deep_dips",
+   "label": "single_deep_dip",
    "flags": [
-    "aperiodic_deep_dips",
+    "single_deep_dip",
     "multi_day_dips"
    ],
-   "anomaly_score": 5.232,
+   "anomaly_score": 1.0,
    "n_points": 49952,
    "baseline_d": 1238.6,
    "sigma_ppm": 866,
@@ -5189,13 +4797,11 @@
   },
   {
    "id": 1871091,
-   "label": "aperiodic_deep_dips",
+   "label": "mostly_near_gaps",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 1.615,
+   "anomaly_score": 0.0,
    "n_points": 49649,
    "baseline_d": 1238.54,
    "sigma_ppm": 508,
@@ -5576,12 +5182,9 @@
   },
   {
    "id": 1871176,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 3.354,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 58735,
    "baseline_d": 1459.49,
    "sigma_ppm": 733,
@@ -5591,259 +5194,7 @@
    "n_common_mode_events_removed": 0,
    "n_aperiodic": 19,
    "aperiodic_max_depth": 0.008536,
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 258.4475,
-     "t_start": 257.998,
-     "duration_d": 0.4908,
-     "depth": 0.006596,
-     "snr": 23.0,
-     "n_points": 23,
-     "asymmetry": 0.139,
-     "near_gap": true
-    },
-    {
-     "t_min": 336.1731,
-     "t_start": 335.7848,
-     "duration_d": 1.3489,
-     "depth": 0.008053,
-     "snr": 41.6,
-     "n_points": 54,
-     "asymmetry": -0.039,
-     "near_gap": false
-    },
-    {
-     "t_min": 336.7656,
-     "t_start": 335.7848,
-     "duration_d": 1.3489,
-     "depth": 0.004133,
-     "snr": 18.3,
-     "n_points": 54,
-     "asymmetry": -0.039,
-     "near_gap": false
-    },
-    {
-     "t_min": 439.5052,
-     "t_start": 439.0148,
-     "duration_d": 1.3695,
-     "depth": 0.008536,
-     "snr": 44.0,
-     "n_points": 56,
-     "asymmetry": -0.028,
-     "near_gap": false
-    },
-    {
-     "t_min": 475.0,
-     "t_start": 474.7752,
-     "duration_d": 0.2456,
-     "depth": 0.005806,
-     "snr": 16.7,
-     "n_points": 11,
-     "asymmetry": 0.153,
-     "near_gap": true
-    },
-    {
-     "t_min": 504.6098,
-     "t_start": 504.6098,
-     "duration_d": 0.2864,
-     "depth": 0.007541,
-     "snr": 22.7,
-     "n_points": 14,
-     "asymmetry": -0.15,
-     "near_gap": true
-    },
-    {
-     "t_min": 509.8615,
-     "t_start": 509.3098,
-     "duration_d": 0.9404,
-     "depth": 0.00851,
-     "snr": 37.1,
-     "n_points": 44,
-     "asymmetry": 0.106,
-     "near_gap": false
-    },
-    {
-     "t_min": 511.6597,
-     "t_start": 511.2919,
-     "duration_d": 0.736,
-     "depth": 0.008472,
-     "snr": 36.3,
-     "n_points": 35,
-     "asymmetry": 0.04,
-     "near_gap": false
-    },
-    {
-     "t_min": 513.4375,
-     "t_start": 513.0289,
-     "duration_d": 0.7769,
-     "depth": 0.00842,
-     "snr": 36.5,
-     "n_points": 36,
-     "asymmetry": 0.052,
-     "near_gap": false
-    },
-    {
-     "t_min": 515.2358,
-     "t_start": 514.868,
-     "duration_d": 0.7156,
-     "depth": 0.008271,
-     "snr": 36.4,
-     "n_points": 35,
-     "asymmetry": 0.034,
-     "near_gap": false
-    },
-    {
-     "t_min": 517.0545,
-     "t_start": 516.6253,
-     "duration_d": 0.7564,
-     "depth": 0.007732,
-     "snr": 34.9,
-     "n_points": 35,
-     "asymmetry": 0.037,
-     "near_gap": false
-    },
-    {
-     "t_min": 518.8323,
-     "t_start": 518.4644,
-     "duration_d": 0.6747,
-     "depth": 0.007862,
-     "snr": 31.6,
-     "n_points": 29,
-     "asymmetry": 0.035,
-     "near_gap": false
-    },
-    {
-     "t_min": 520.6101,
-     "t_start": 520.2218,
-     "duration_d": 0.7156,
-     "depth": 0.007435,
-     "snr": 33.7,
-     "n_points": 30,
-     "asymmetry": -0.018,
-     "near_gap": false
-    },
-    {
-     "t_min": 522.3879,
-     "t_start": 521.9996,
-     "duration_d": 0.6951,
-     "depth": 0.006436,
-     "snr": 31.6,
-     "n_points": 34,
-     "asymmetry": 0.029,
-     "near_gap": false
-    },
-    {
-     "t_min": 524.1861,
-     "t_start": 523.8591,
-     "duration_d": 0.593,
-     "depth": 0.006118,
-     "snr": 28.1,
-     "n_points": 26,
-     "asymmetry": -0.02,
-     "near_gap": false
-    },
-    {
-     "t_min": 525.9843,
-     "t_start": 525.5961,
-     "duration_d": 0.6338,
-     "depth": 0.006274,
-     "snr": 27.1,
-     "n_points": 27,
-     "asymmetry": 0.011,
-     "near_gap": false
-    },
-    {
-     "t_min": 527.7417,
-     "t_start": 527.4147,
-     "duration_d": 0.593,
-     "depth": 0.005758,
-     "snr": 25.1,
-     "n_points": 26,
-     "asymmetry": 0.026,
-     "near_gap": false
-    },
-    {
-     "t_min": 529.5195,
-     "t_start": 529.1925,
-     "duration_d": 0.6134,
-     "depth": 0.006365,
-     "snr": 29.2,
-     "n_points": 30,
-     "asymmetry": 0.016,
-     "near_gap": false
-    },
-    {
-     "t_min": 531.3381,
-     "t_start": 530.9907,
-     "duration_d": 0.593,
-     "depth": 0.006082,
-     "snr": 28.9,
-     "n_points": 27,
-     "asymmetry": -0.004,
-     "near_gap": false
-    },
-    {
-     "t_min": 536.6102,
-     "t_start": 536.3445,
-     "duration_d": 0.6338,
-     "depth": 0.004882,
-     "snr": 23.9,
-     "n_points": 29,
-     "asymmetry": 0.017,
-     "near_gap": false
-    },
-    {
-     "t_min": 808.5359,
-     "t_start": 808.5359,
-     "duration_d": 0.6134,
-     "depth": 0.00783,
-     "snr": 37.7,
-     "n_points": 28,
-     "asymmetry": -0.136,
-     "near_gap": true
-    },
-    {
-     "t_min": 1020.8038,
-     "t_start": 1020.4769,
-     "duration_d": 1.2876,
-     "depth": 0.00362,
-     "snr": 17.1,
-     "n_points": 42,
-     "asymmetry": -0.078,
-     "near_gap": false
-    },
-    {
-     "t_min": 1021.5394,
-     "t_start": 1020.4769,
-     "duration_d": 1.2876,
-     "depth": 0.003395,
-     "snr": 9.9,
-     "n_points": 42,
-     "asymmetry": -0.078,
-     "near_gap": false
-    },
-    {
-     "t_min": 1125.869,
-     "t_start": 1125.5216,
-     "duration_d": 0.3886,
-     "depth": 0.007629,
-     "snr": 29.5,
-     "n_points": 19,
-     "asymmetry": 0.119,
-     "near_gap": true
-    },
-    {
-     "t_min": 1268.7252,
-     "t_start": 1268.5208,
-     "duration_d": 0.2251,
-     "depth": 0.005011,
-     "snr": 12.7,
-     "n_points": 11,
-     "asymmetry": 0.123,
-     "near_gap": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1871290,
@@ -6263,11 +5614,9 @@
   },
   {
    "id": 1872084,
-   "label": "periodic_variable_depth",
-   "flags": [
-    "periodic_variable_depth"
-   ],
-   "anomaly_score": 0.326,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 57044,
    "baseline_d": 1470.46,
    "sigma_ppm": 126,
@@ -6275,6 +5624,7 @@
    "n_events": 17,
    "n_events_near_gap": 8,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 4,
    "aperiodic_max_depth": 0.001973,
    "periodic": {
@@ -6284,201 +5634,12 @@
     "duration_d": 9.2161,
     "depth_median": 0.001312,
     "depth_cv": 0.326,
-    "depth_scatter_over_noise": 4.4,
+    "depth_scatter_over_noise": 2.32,
     "odd_even_ratio": 1.04,
-    "folded_asymmetry_chi2": 1.1,
+    "folded_asymmetry_chi2": 0.31,
     "folded_asymmetry_frac": 0.024
    },
-   "n_quarters": 18,
-   "events": [
-    {
-     "t_min": 789.6752,
-     "t_start": 786.8144,
-     "duration_d": 7.6631,
-     "depth": 0.002101,
-     "snr": 96.3,
-     "n_points": 319,
-     "asymmetry": -0.019,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 793.435,
-     "t_start": 786.8144,
-     "duration_d": 7.6631,
-     "depth": 0.001229,
-     "snr": 9.7,
-     "n_points": 319,
-     "asymmetry": -0.019,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 873.5383,
-     "t_start": 871.6583,
-     "duration_d": 2.473,
-     "depth": 0.001603,
-     "snr": 41.8,
-     "n_points": 110,
-     "asymmetry": 0.075,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 905.8657,
-     "t_start": 905.1913,
-     "duration_d": 0.7564,
-     "depth": 0.001148,
-     "snr": 10.9,
-     "n_points": 37,
-     "asymmetry": 0.045,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1274.3242,
-     "t_start": 1274.1811,
-     "duration_d": 1.4921,
-     "depth": 0.00143,
-     "snr": 16.2,
-     "n_points": 64,
-     "asymmetry": -0.067,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1304.7098,
-     "t_start": 1302.3599,
-     "duration_d": 2.6568,
-     "depth": 0.002433,
-     "snr": 64.3,
-     "n_points": 114,
-     "asymmetry": 0.153,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1412.1472,
-     "t_start": 1409.7565,
-     "duration_d": 3.0652,
-     "depth": 0.001847,
-     "snr": 51.0,
-     "n_points": 128,
-     "asymmetry": 0.091,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1472.1782,
-     "t_start": 1472.1169,
-     "duration_d": 2.0028,
-     "depth": 0.00228,
-     "snr": 41.7,
-     "n_points": 72,
-     "asymmetry": -0.167,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1473.1589,
-     "t_start": 1472.1169,
-     "duration_d": 2.0028,
-     "depth": 0.001284,
-     "snr": 13.3,
-     "n_points": 72,
-     "asymmetry": -0.167,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1508.9171,
-     "t_start": 1507.7524,
-     "duration_d": 6.2939,
-     "depth": 0.001199,
-     "snr": 11.3,
-     "n_points": 251,
-     "asymmetry": 0.013,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1511.1444,
-     "t_start": 1507.7524,
-     "duration_d": 6.2939,
-     "depth": 0.001973,
-     "snr": 73.6,
-     "n_points": 251,
-     "asymmetry": 0.013,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1526.2654,
-     "t_start": 1526.1632,
-     "duration_d": 0.6134,
-     "depth": 0.001363,
-     "snr": 16.0,
-     "n_points": 26,
-     "asymmetry": -0.113,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1531.0878,
-     "t_start": 1529.9639,
-     "duration_d": 9.2161,
-     "depth": 0.001272,
-     "snr": 12.4,
-     "n_points": 390,
-     "asymmetry": 0.012,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1531.4352,
-     "t_start": 1529.9639,
-     "duration_d": 9.2161,
-     "depth": 0.001312,
-     "snr": 16.8,
-     "n_points": 390,
-     "asymmetry": 0.012,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1535.4811,
-     "t_start": 1529.9639,
-     "duration_d": 9.2161,
-     "depth": 0.002611,
-     "snr": 119.0,
-     "n_points": 390,
-     "asymmetry": 0.012,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1545.1465,
-     "t_start": 1543.6343,
-     "duration_d": 5.252,
-     "depth": 0.001737,
-     "snr": 56.9,
-     "n_points": 232,
-     "asymmetry": -0.038,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1547.3125,
-     "t_start": 1543.6343,
-     "duration_d": 5.252,
-     "depth": 0.001322,
-     "snr": 15.1,
-     "n_points": 232,
-     "asymmetry": -0.038,
-     "near_gap": false,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 18
   },
   {
    "id": 1872154,
@@ -6704,6 +5865,7 @@
    "n_events": 14,
    "n_events_near_gap": 7,
    "n_common_mode_events_removed": 2,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 3,
    "aperiodic_max_depth": 0.000344,
    "periodic": {
@@ -6713,22 +5875,20 @@
     "duration_d": 0.6951,
     "depth_median": 0.00022,
     "depth_cv": 0.164,
-    "depth_scatter_over_noise": 1.29,
+    "depth_scatter_over_noise": 0.85,
     "odd_even_ratio": 0.736,
-    "folded_asymmetry_chi2": 2.5,
+    "folded_asymmetry_chi2": 1.09,
     "folded_asymmetry_frac": 0.149
    },
    "n_quarters": 18
   },
   {
    "id": 1872340,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 2.579,
+   "anomaly_score": 0.0,
    "n_points": 56268,
    "baseline_d": 1470.46,
    "sigma_ppm": 483,
@@ -7159,12 +6319,9 @@
   },
   {
    "id": 1872349,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 2.526,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 58581,
    "baseline_d": 1459.49,
    "sigma_ppm": 463,
@@ -7174,184 +6331,7 @@
    "n_common_mode_events_removed": 1,
    "n_aperiodic": 14,
    "aperiodic_max_depth": 0.005491,
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 875.7044,
-     "t_start": 874.7848,
-     "duration_d": 3.9442,
-     "depth": 0.005719,
-     "snr": 61.7,
-     "n_points": 182,
-     "asymmetry": -0.097,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 877.4209,
-     "t_start": 874.7848,
-     "duration_d": 3.9442,
-     "depth": 0.003744,
-     "snr": 11.5,
-     "n_points": 182,
-     "asymmetry": -0.097,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 1306.5897,
-     "t_start": 1306.508,
-     "duration_d": 0.1434,
-     "depth": 0.003279,
-     "snr": 9.6,
-     "n_points": 7,
-     "asymmetry": -0.034,
-     "near_gap": false
-    },
-    {
-     "t_min": 1328.0656,
-     "t_start": 1326.9213,
-     "duration_d": 5.2314,
-     "depth": 0.004242,
-     "snr": 11.2,
-     "n_points": 248,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1328.4743,
-     "t_start": 1326.9213,
-     "duration_d": 5.2314,
-     "depth": 0.005491,
-     "snr": 27.8,
-     "n_points": 248,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1328.9647,
-     "t_start": 1326.9213,
-     "duration_d": 5.2314,
-     "depth": 0.005336,
-     "snr": 33.7,
-     "n_points": 248,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1330.1703,
-     "t_start": 1326.9213,
-     "duration_d": 5.2314,
-     "depth": 0.004619,
-     "snr": 27.6,
-     "n_points": 248,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1330.9672,
-     "t_start": 1326.9213,
-     "duration_d": 5.2314,
-     "depth": 0.004256,
-     "snr": 11.6,
-     "n_points": 248,
-     "asymmetry": 0.006,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1344.3102,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.003952,
-     "snr": 9.1,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1344.5349,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.003742,
-     "snr": 10.3,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1344.8619,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.004755,
-     "snr": 28.5,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1345.4953,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.004053,
-     "snr": 9.2,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1345.7814,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.003785,
-     "snr": 9.5,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1345.9244,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.004338,
-     "snr": 13.8,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1346.2105,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.003614,
-     "snr": 10.9,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1346.4965,
-     "t_start": 1343.595,
-     "duration_d": 4.8635,
-     "depth": 0.003642,
-     "snr": 9.1,
-     "n_points": 227,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1872368,
@@ -7522,14 +6502,12 @@
   },
   {
    "id": 1872530,
-   "label": "single_deep_dip",
+   "label": "strong_stellar_variability",
    "flags": [
-    "single_deep_dip",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 0.25,
+   "anomaly_score": 0.0,
    "n_points": 58549,
    "baseline_d": 1459.49,
    "sigma_ppm": 326,
@@ -7702,12 +6680,9 @@
   },
   {
    "id": 1872547,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 2.886,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 56137,
    "baseline_d": 1470.46,
    "sigma_ppm": 196,
@@ -7717,107 +6692,7 @@
    "n_common_mode_events_removed": 0,
    "n_aperiodic": 8,
    "aperiodic_max_depth": 0.006083,
-   "n_quarters": 18,
-   "events": [
-    {
-     "t_min": 783.9537,
-     "t_start": 783.0954,
-     "duration_d": 5.5175,
-     "depth": 0.003582,
-     "snr": 8.2,
-     "n_points": 242,
-     "asymmetry": -0.019,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 785.4249,
-     "t_start": 783.0954,
-     "duration_d": 5.5175,
-     "depth": 0.006083,
-     "snr": 70.0,
-     "n_points": 242,
-     "asymmetry": -0.019,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 814.4414,
-     "t_start": 812.0506,
-     "duration_d": 5.0477,
-     "depth": 0.005178,
-     "snr": 51.6,
-     "n_points": 223,
-     "asymmetry": -0.011,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 815.7697,
-     "t_start": 812.0506,
-     "duration_d": 5.0477,
-     "depth": 0.003783,
-     "snr": 10.2,
-     "n_points": 223,
-     "asymmetry": -0.011,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 823.7596,
-     "t_start": 822.4313,
-     "duration_d": 3.5355,
-     "depth": 0.003556,
-     "snr": 9.0,
-     "n_points": 154,
-     "asymmetry": -0.035,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 833.1799,
-     "t_start": 831.0547,
-     "duration_d": 5.0068,
-     "depth": 0.005444,
-     "snr": 53.6,
-     "n_points": 222,
-     "asymmetry": 0.003,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 846.0128,
-     "t_start": 845.7063,
-     "duration_d": 0.5317,
-     "depth": 0.001309,
-     "snr": 20.5,
-     "n_points": 23,
-     "asymmetry": -0.002,
-     "near_gap": true
-    },
-    {
-     "t_min": 852.1432,
-     "t_start": 850.1202,
-     "duration_d": 5.3951,
-     "depth": 0.005547,
-     "snr": 63.7,
-     "n_points": 234,
-     "asymmetry": -0.024,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 976.6892,
-     "t_start": 974.8298,
-     "duration_d": 4.2505,
-     "depth": 0.005023,
-     "snr": 43.5,
-     "n_points": 189,
-     "asymmetry": -0.021,
-     "near_gap": false,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 18
   },
   {
    "id": 1872561,
@@ -8587,12 +7462,9 @@
   },
   {
    "id": 1872885,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 5.862,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 57888,
    "baseline_d": 1421.24,
    "sigma_ppm": 5865,
@@ -8602,409 +7474,7 @@
    "n_common_mode_events_removed": 2,
    "n_aperiodic": 41,
    "aperiodic_max_depth": 0.072455,
-   "n_quarters": 16,
-   "events": [
-    {
-     "t_min": 181.4747,
-     "t_start": 181.0456,
-     "duration_d": 0.4704,
-     "depth": 0.076118,
-     "snr": 38.6,
-     "n_points": 23,
-     "asymmetry": 0.152,
-     "near_gap": true
-    },
-    {
-     "t_min": 190.67,
-     "t_start": 190.4861,
-     "duration_d": 0.2047,
-     "depth": 0.039376,
-     "snr": 13.6,
-     "n_points": 10,
-     "asymmetry": 0.107,
-     "near_gap": false
-    },
-    {
-     "t_min": 190.9561,
-     "t_start": 190.7926,
-     "duration_d": 1.1038,
-     "depth": 0.071367,
-     "snr": 48.1,
-     "n_points": 45,
-     "asymmetry": -0.062,
-     "near_gap": false
-    },
-    {
-     "t_min": 194.675,
-     "t_start": 194.2255,
-     "duration_d": 1.2877,
-     "depth": 0.070301,
-     "snr": 47.1,
-     "n_points": 59,
-     "asymmetry": -0.041,
-     "near_gap": false
-    },
-    {
-     "t_min": 195.2472,
-     "t_start": 194.2255,
-     "duration_d": 1.2877,
-     "depth": 0.041265,
-     "snr": 22.4,
-     "n_points": 59,
-     "asymmetry": -0.041,
-     "near_gap": false
-    },
-    {
-     "t_min": 250.7443,
-     "t_start": 250.3152,
-     "duration_d": 0.4703,
-     "depth": 0.053352,
-     "snr": 25.4,
-     "n_points": 21,
-     "asymmetry": 0.143,
-     "near_gap": true
-    },
-    {
-     "t_min": 751.1985,
-     "t_start": 750.9125,
-     "duration_d": 0.6951,
-     "depth": 0.050407,
-     "snr": 27.6,
-     "n_points": 30,
-     "asymmetry": 0.012,
-     "near_gap": false
-    },
-    {
-     "t_min": 756.8382,
-     "t_start": 756.5521,
-     "duration_d": 0.5929,
-     "depth": 0.044706,
-     "snr": 19.4,
-     "n_points": 25,
-     "asymmetry": -0.031,
-     "near_gap": false
-    },
-    {
-     "t_min": 760.4957,
-     "t_start": 760.2914,
-     "duration_d": 0.2251,
-     "depth": 0.034425,
-     "snr": 8.6,
-     "n_points": 5,
-     "asymmetry": 0.144,
-     "near_gap": false
-    },
-    {
-     "t_min": 887.5973,
-     "t_start": 887.5973,
-     "duration_d": 0.5112,
-     "depth": 0.049334,
-     "snr": 18.2,
-     "n_points": 18,
-     "asymmetry": -0.134,
-     "near_gap": true
-    },
-    {
-     "t_min": 905.927,
-     "t_start": 905.5387,
-     "duration_d": 0.4091,
-     "depth": 0.046334,
-     "snr": 17.2,
-     "n_points": 20,
-     "asymmetry": 0.161,
-     "near_gap": true
-    },
-    {
-     "t_min": 913.4672,
-     "t_start": 912.9564,
-     "duration_d": 0.5317,
-     "depth": 0.048325,
-     "snr": 22.8,
-     "n_points": 26,
-     "asymmetry": 0.157,
-     "near_gap": true
-    },
-    {
-     "t_min": 936.0877,
-     "t_start": 935.4339,
-     "duration_d": 1.2877,
-     "depth": 0.063414,
-     "snr": 43.8,
-     "n_points": 54,
-     "asymmetry": 0.02,
-     "near_gap": true
-    },
-    {
-     "t_min": 939.6228,
-     "t_start": 939.2754,
-     "duration_d": 1.0221,
-     "depth": 0.0501,
-     "snr": 27.9,
-     "n_points": 45,
-     "asymmetry": -0.075,
-     "near_gap": false
-    },
-    {
-     "t_min": 939.9293,
-     "t_start": 939.2754,
-     "duration_d": 1.0221,
-     "depth": 0.029603,
-     "snr": 11.5,
-     "n_points": 45,
-     "asymmetry": -0.075,
-     "near_gap": false
-    },
-    {
-     "t_min": 949.0428,
-     "t_start": 948.5319,
-     "duration_d": 1.2264,
-     "depth": 0.058484,
-     "snr": 43.0,
-     "n_points": 58,
-     "asymmetry": -0.039,
-     "near_gap": false
-    },
-    {
-     "t_min": 962.1203,
-     "t_start": 961.8546,
-     "duration_d": 1.022,
-     "depth": 0.054215,
-     "snr": 41.5,
-     "n_points": 49,
-     "asymmetry": -0.091,
-     "near_gap": false
-    },
-    {
-     "t_min": 963.898,
-     "t_start": 963.4484,
-     "duration_d": 1.2468,
-     "depth": 0.055458,
-     "snr": 41.7,
-     "n_points": 56,
-     "asymmetry": -0.031,
-     "near_gap": false
-    },
-    {
-     "t_min": 965.8596,
-     "t_start": 965.3487,
-     "duration_d": 1.1651,
-     "depth": 0.057463,
-     "snr": 41.8,
-     "n_points": 53,
-     "asymmetry": -0.014,
-     "near_gap": false
-    },
-    {
-     "t_min": 975.2793,
-     "t_start": 974.7072,
-     "duration_d": 1.0016,
-     "depth": 0.058735,
-     "snr": 43.7,
-     "n_points": 45,
-     "asymmetry": 0.023,
-     "near_gap": false
-    },
-    {
-     "t_min": 977.0366,
-     "t_start": 976.6075,
-     "duration_d": 1.1446,
-     "depth": 0.054874,
-     "snr": 40.8,
-     "n_points": 54,
-     "asymmetry": -0.052,
-     "near_gap": false
-    },
-    {
-     "t_min": 986.3745,
-     "t_start": 985.9454,
-     "duration_d": 1.1855,
-     "depth": 0.05655,
-     "snr": 42.3,
-     "n_points": 55,
-     "asymmetry": -0.078,
-     "near_gap": false
-    },
-    {
-     "t_min": 991.8097,
-     "t_start": 991.5237,
-     "duration_d": 0.4908,
-     "depth": 0.046164,
-     "snr": 17.9,
-     "n_points": 23,
-     "asymmetry": 0.051,
-     "near_gap": false
-    },
-    {
-     "t_min": 992.2388,
-     "t_start": 992.1162,
-     "duration_d": 0.3682,
-     "depth": 0.030551,
-     "snr": 10.6,
-     "n_points": 18,
-     "asymmetry": -0.041,
-     "near_gap": false
-    },
-    {
-     "t_min": 993.8122,
-     "t_start": 993.4239,
-     "duration_d": 1.0833,
-     "depth": 0.060186,
-     "snr": 39.6,
-     "n_points": 48,
-     "asymmetry": -0.075,
-     "near_gap": false
-    },
-    {
-     "t_min": 995.692,
-     "t_start": 995.2425,
-     "duration_d": 1.3285,
-     "depth": 0.053453,
-     "snr": 36.9,
-     "n_points": 50,
-     "asymmetry": -0.067,
-     "near_gap": false
-    },
-    {
-     "t_min": 1014.4493,
-     "t_start": 1013.9998,
-     "duration_d": 1.1037,
-     "depth": 0.061488,
-     "snr": 43.1,
-     "n_points": 49,
-     "asymmetry": -0.031,
-     "near_gap": false
-    },
-    {
-     "t_min": 1018.168,
-     "t_start": 1017.6776,
-     "duration_d": 1.1446,
-     "depth": 0.066041,
-     "snr": 45.3,
-     "n_points": 48,
-     "asymmetry": -0.017,
-     "near_gap": false
-    },
-    {
-     "t_min": 1029.3651,
-     "t_start": 1028.9156,
-     "duration_d": 1.0833,
-     "depth": 0.060574,
-     "snr": 42.0,
-     "n_points": 50,
-     "asymmetry": -0.042,
-     "near_gap": false
-    },
-    {
-     "t_min": 1098.3251,
-     "t_start": 1098.0799,
-     "duration_d": 0.266,
-     "depth": 0.051375,
-     "snr": 18.6,
-     "n_points": 13,
-     "asymmetry": 0.136,
-     "near_gap": true
-    },
-    {
-     "t_min": 1353.0556,
-     "t_start": 1352.7695,
-     "duration_d": 0.5929,
-     "depth": 0.04587,
-     "snr": 21.2,
-     "n_points": 26,
-     "asymmetry": -0.055,
-     "near_gap": false
-    },
-    {
-     "t_min": 1364.1712,
-     "t_start": 1363.7625,
-     "duration_d": 0.8381,
-     "depth": 0.052849,
-     "snr": 31.6,
-     "n_points": 39,
-     "asymmetry": 0.027,
-     "near_gap": false
-    },
-    {
-     "t_min": 1373.5499,
-     "t_start": 1373.5499,
-     "duration_d": 0.4295,
-     "depth": 0.060986,
-     "snr": 29.6,
-     "n_points": 21,
-     "asymmetry": -0.135,
-     "near_gap": true
-    },
-    {
-     "t_min": 1384.7266,
-     "t_start": 1384.2975,
-     "duration_d": 0.879,
-     "depth": 0.055318,
-     "snr": 35.4,
-     "n_points": 40,
-     "asymmetry": 0.048,
-     "near_gap": false
-    },
-    {
-     "t_min": 1392.2254,
-     "t_start": 1391.3468,
-     "duration_d": 1.2876,
-     "depth": 0.058982,
-     "snr": 38.6,
-     "n_points": 56,
-     "asymmetry": 0.118,
-     "near_gap": false
-    },
-    {
-     "t_min": 1395.9237,
-     "t_start": 1395.4742,
-     "duration_d": 0.8994,
-     "depth": 0.065458,
-     "snr": 35.8,
-     "n_points": 39,
-     "asymmetry": 0.022,
-     "near_gap": false
-    },
-    {
-     "t_min": 1399.6833,
-     "t_start": 1398.9273,
-     "duration_d": 1.2059,
-     "depth": 0.062845,
-     "snr": 42.0,
-     "n_points": 58,
-     "asymmetry": 0.095,
-     "near_gap": false
-    },
-    {
-     "t_min": 1403.4429,
-     "t_start": 1402.8708,
-     "duration_d": 1.022,
-     "depth": 0.070479,
-     "snr": 43.8,
-     "n_points": 45,
-     "asymmetry": 0.063,
-     "near_gap": false
-    },
-    {
-     "t_min": 1405.3023,
-     "t_start": 1405.3023,
-     "duration_d": 0.409,
-     "depth": 0.07388,
-     "snr": 36.3,
-     "n_points": 20,
-     "asymmetry": -0.127,
-     "near_gap": true
-    },
-    {
-     "t_min": 1407.2229,
-     "t_start": 1406.3852,
-     "duration_d": 1.2468,
-     "depth": 0.069645,
-     "snr": 43.7,
-     "n_points": 55,
-     "asymmetry": 0.108,
-     "near_gap": false
-    }
-   ]
+   "n_quarters": 16
   },
   {
    "id": 1872909,
@@ -9057,13 +7527,10 @@
    "label": "odd_even_mismatch_eb_like",
    "flags": [
     "odd_even_mismatch_eb_like",
-    "periodic_asymmetric",
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 1.918,
+   "anomaly_score": 0.0,
    "n_points": 58934,
    "baseline_d": 1459.49,
    "sigma_ppm": 345,
@@ -9071,6 +7538,7 @@
    "n_events": 44,
    "n_events_near_gap": 25,
    "n_common_mode_events_removed": 1,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 16,
    "aperiodic_max_depth": 0.042228,
    "periodic": {
@@ -9080,9 +7548,9 @@
     "duration_d": 0.7768,
     "depth_median": 0.003219,
     "depth_cv": 0.268,
-    "depth_scatter_over_noise": 2.84,
+    "depth_scatter_over_noise": 0.17,
     "odd_even_ratio": 0.594,
-    "folded_asymmetry_chi2": 106.39,
+    "folded_asymmetry_chi2": 0.37,
     "folded_asymmetry_frac": 1.087
    },
    "n_quarters": 17,
@@ -9687,7 +8155,7 @@
    "flags": [
     "periodic_asymmetric"
    ],
-   "anomaly_score": 0.967,
+   "anomaly_score": 0.815,
    "n_points": 12616,
    "baseline_d": 316.84,
    "sigma_ppm": 785,
@@ -9695,6 +8163,7 @@
    "n_events": 83,
    "n_events_near_gap": 3,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 0,
    "aperiodic_max_depth": 0.0,
    "periodic": {
@@ -9704,9 +8173,9 @@
     "duration_d": 0.0821,
     "depth_median": 0.013647,
     "depth_cv": 0.076,
-    "depth_scatter_over_noise": 1.31,
+    "depth_scatter_over_noise": 1.1,
     "odd_even_ratio": 0.992,
-    "folded_asymmetry_chi2": 9.27,
+    "folded_asymmetry_chi2": 6.53,
     "folded_asymmetry_frac": 0.12
    },
    "n_quarters": 4,
@@ -10512,14 +8981,12 @@
   },
   {
    "id": 1873656,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 1.016,
+   "anomaly_score": 0.0,
    "n_points": 57224,
    "baseline_d": 1459.49,
    "sigma_ppm": 230,
@@ -11149,12 +9616,9 @@
   },
   {
    "id": 1874384,
-   "label": "single_deep_dip",
-   "flags": [
-    "single_deep_dip",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 1.0,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 59865,
    "baseline_d": 1459.49,
    "sigma_ppm": 574,
@@ -11162,6 +9626,7 @@
    "n_events": 7,
    "n_events_near_gap": 1,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 2,
    "aperiodic_max_depth": 0.007056,
    "periodic": {
@@ -11171,91 +9636,12 @@
     "duration_d": 3.188,
     "depth_median": 0.005544,
     "depth_cv": 0.164,
-    "depth_scatter_over_noise": 1.56,
+    "depth_scatter_over_noise": 0.94,
     "odd_even_ratio": 0.796,
-    "folded_asymmetry_chi2": 0.45,
+    "folded_asymmetry_chi2": 0.16,
     "folded_asymmetry_frac": 0.038
    },
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 586.8777,
-     "t_start": 585.0591,
-     "duration_d": 3.5558,
-     "depth": 0.006452,
-     "snr": 44.4,
-     "n_points": 169,
-     "asymmetry": 0.02,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1345.8836,
-     "t_start": 1344.7597,
-     "duration_d": 3.188,
-     "depth": 0.006221,
-     "snr": 36.1,
-     "n_points": 151,
-     "asymmetry": -0.024,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1346.7622,
-     "t_start": 1344.7597,
-     "duration_d": 3.188,
-     "depth": 0.004319,
-     "snr": 9.6,
-     "n_points": 151,
-     "asymmetry": -0.024,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1346.9665,
-     "t_start": 1344.7597,
-     "duration_d": 3.188,
-     "depth": 0.004867,
-     "snr": 9.2,
-     "n_points": 151,
-     "asymmetry": -0.024,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1357.6531,
-     "t_start": 1357.0605,
-     "duration_d": 3.2288,
-     "depth": 0.004979,
-     "snr": 9.2,
-     "n_points": 153,
-     "asymmetry": 0.02,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1359.3286,
-     "t_start": 1357.0605,
-     "duration_d": 3.2288,
-     "depth": 0.007056,
-     "snr": 52.7,
-     "n_points": 153,
-     "asymmetry": 0.02,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 1371.2614,
-     "t_start": 1370.0763,
-     "duration_d": 1.2672,
-     "depth": 0.006202,
-     "snr": 26.7,
-     "n_points": 59,
-     "asymmetry": 0.078,
-     "near_gap": true,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1874623,
@@ -11662,6 +10048,7 @@
    "n_events": 5,
    "n_events_near_gap": 0,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 0,
    "aperiodic_max_depth": 0.0,
    "periodic": {
@@ -11671,9 +10058,9 @@
     "duration_d": 4.7203,
     "depth_median": 0.000852,
     "depth_cv": 0.237,
-    "depth_scatter_over_noise": 1.71,
+    "depth_scatter_over_noise": 1.33,
     "odd_even_ratio": 0.903,
-    "folded_asymmetry_chi2": 0.12,
+    "folded_asymmetry_chi2": 0.08,
     "folded_asymmetry_frac": 0.016
    },
    "n_quarters": 18
@@ -11740,12 +10127,9 @@
   },
   {
    "id": 1995340,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 3.013,
+   "label": "few_dips",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 56117,
    "baseline_d": 1459.49,
    "sigma_ppm": 319,
@@ -11753,6 +10137,7 @@
    "n_events": 8,
    "n_events_near_gap": 1,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 4,
    "aperiodic_max_depth": 0.008141,
    "periodic": {
@@ -11762,112 +10147,20 @@
     "duration_d": 2.534,
     "depth_median": 0.00469,
     "depth_cv": 0.05,
-    "depth_scatter_over_noise": 0.73,
+    "depth_scatter_over_noise": 0.23,
     "odd_even_ratio": 0.91,
-    "folded_asymmetry_chi2": 2.32,
+    "folded_asymmetry_chi2": 0.23,
     "folded_asymmetry_frac": 0.039
    },
-   "n_quarters": 17,
-   "events": [
-    {
-     "t_min": 622.5332,
-     "t_start": 621.4502,
-     "duration_d": 2.534,
-     "depth": 0.004953,
-     "snr": 19.4,
-     "n_points": 98,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 623.0236,
-     "t_start": 621.4502,
-     "duration_d": 2.534,
-     "depth": 0.00469,
-     "snr": 13.0,
-     "n_points": 98,
-     "asymmetry": -0.029,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 643.1907,
-     "t_start": 641.0248,
-     "duration_d": 3.9234,
-     "depth": 0.006335,
-     "snr": 51.7,
-     "n_points": 169,
-     "asymmetry": -0.008,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 652.8962,
-     "t_start": 651.0164,
-     "duration_d": 3.8417,
-     "depth": 0.008141,
-     "snr": 63.8,
-     "n_points": 171,
-     "asymmetry": 0.008,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 662.7651,
-     "t_start": 661.0692,
-     "duration_d": 4.0256,
-     "depth": 0.008384,
-     "snr": 68.7,
-     "n_points": 180,
-     "asymmetry": -0.019,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 672.9405,
-     "t_start": 670.8973,
-     "duration_d": 3.6987,
-     "depth": 0.007767,
-     "snr": 60.7,
-     "n_points": 169,
-     "asymmetry": 0.009,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 682.5643,
-     "t_start": 681.1749,
-     "duration_d": 2.8814,
-     "depth": 0.005047,
-     "snr": 31.8,
-     "n_points": 133,
-     "asymmetry": -0.012,
-     "near_gap": false,
-     "long_window": true
-    },
-    {
-     "t_min": 979.5291,
-     "t_start": 978.5688,
-     "duration_d": 1.9824,
-     "depth": 0.004386,
-     "snr": 9.5,
-     "n_points": 76,
-     "asymmetry": -0.011,
-     "near_gap": false,
-     "long_window": true
-    }
-   ]
+   "n_quarters": 17
   },
   {
    "id": 1995351,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 2.839,
+   "anomaly_score": 0.0,
    "n_points": 56495,
    "baseline_d": 1470.46,
    "sigma_ppm": 553,
@@ -12345,13 +10638,13 @@
   },
   {
    "id": 1995443,
-   "label": "aperiodic_deep_dips",
+   "label": "single_deep_dip",
    "flags": [
-    "aperiodic_deep_dips",
+    "single_deep_dip",
     "multi_day_dips",
     "strong_stellar_variability"
    ],
-   "anomaly_score": 1.832,
+   "anomaly_score": 0.5,
    "n_points": 58376,
    "baseline_d": 1459.49,
    "sigma_ppm": 188,
@@ -12626,11 +10919,9 @@
    "label": "odd_even_mismatch_eb_like",
    "flags": [
     "odd_even_mismatch_eb_like",
-    "periodic_variable_depth",
-    "aperiodic_deep_dips",
-    "multi_day_dips"
+    "periodic_variable_depth"
    ],
-   "anomaly_score": 3.452,
+   "anomaly_score": 0.412,
    "n_points": 58716,
    "baseline_d": 1459.49,
    "sigma_ppm": 254,
@@ -12638,6 +10929,7 @@
    "n_events": 14,
    "n_events_near_gap": 5,
    "n_common_mode_events_removed": 1,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 3,
    "aperiodic_max_depth": 0.009376,
    "periodic": {
@@ -12647,7 +10939,7 @@
     "duration_d": 8.215,
     "depth_median": 0.006873,
     "depth_cv": 0.412,
-    "depth_scatter_over_noise": 12.03,
+    "depth_scatter_over_noise": 3.12,
     "odd_even_ratio": 1.539,
     "folded_asymmetry_chi2": NaN,
     "folded_asymmetry_frac": NaN
@@ -12917,12 +11209,9 @@
   },
   {
    "id": 1995732,
-   "label": "aperiodic_deep_dips",
-   "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips"
-   ],
-   "anomaly_score": 5.704,
+   "label": "periodic_regular",
+   "flags": [],
+   "anomaly_score": 0.0,
    "n_points": 56325,
    "baseline_d": 1421.24,
    "sigma_ppm": 675,
@@ -12930,8 +11219,9 @@
    "n_events": 42,
    "n_events_near_gap": 9,
    "n_common_mode_events_removed": 2,
-   "n_aperiodic": 15,
-   "aperiodic_max_depth": 0.072258,
+   "n_other_periodic_groups": 1,
+   "n_aperiodic": 0,
+   "aperiodic_max_depth": 0.0,
    "periodic": {
     "period_d": 77.36207,
     "t0": 680.6352,
@@ -12939,422 +11229,13 @@
     "duration_d": 0.4908,
     "depth_median": 0.097281,
     "depth_cv": 0.023,
-    "depth_scatter_over_noise": 3.32,
+    "depth_scatter_over_noise": 2.86,
     "odd_even_ratio": 0.999,
-    "folded_asymmetry_chi2": 4.08,
+    "folded_asymmetry_chi2": 3.02,
     "folded_asymmetry_frac": 0.007
    },
    "n_quarters": 16,
-   "known": "FALSE POSITIVE",
-   "events": [
-    {
-     "t_min": 171.3191,
-     "t_start": 171.0534,
-     "duration_d": 0.5725,
-     "depth": 0.070151,
-     "snr": 318.4,
-     "n_points": 28,
-     "asymmetry": -0.005,
-     "near_gap": false
-    },
-    {
-     "t_min": 216.4572,
-     "t_start": 216.212,
-     "duration_d": 0.5521,
-     "depth": 0.098335,
-     "snr": 400.2,
-     "n_points": 26,
-     "asymmetry": -0.037,
-     "near_gap": false
-    },
-    {
-     "t_min": 248.7006,
-     "t_start": 248.435,
-     "duration_d": 0.5725,
-     "depth": 0.0688,
-     "snr": 302.0,
-     "n_points": 26,
-     "asymmetry": -0.046,
-     "near_gap": false
-    },
-    {
-     "t_min": 293.8159,
-     "t_start": 293.5912,
-     "duration_d": 0.4907,
-     "depth": 0.097568,
-     "snr": 405.7,
-     "n_points": 23,
-     "asymmetry": -0.016,
-     "near_gap": false
-    },
-    {
-     "t_min": 326.0381,
-     "t_start": 325.7316,
-     "duration_d": 0.5929,
-     "depth": 0.071376,
-     "snr": 287.9,
-     "n_points": 26,
-     "asymmetry": 0.051,
-     "near_gap": false
-    },
-    {
-     "t_min": 371.195,
-     "t_start": 370.9294,
-     "duration_d": 0.5112,
-     "depth": 0.093184,
-     "snr": 362.5,
-     "n_points": 24,
-     "asymmetry": 0.003,
-     "near_gap": false
-    },
-    {
-     "t_min": 384.4972,
-     "t_start": 384.3133,
-     "duration_d": 1.0629,
-     "depth": 0.004376,
-     "snr": 13.6,
-     "n_points": 45,
-     "asymmetry": -0.054,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 384.6811,
-     "t_start": 384.3133,
-     "duration_d": 1.0629,
-     "depth": 0.004747,
-     "snr": 13.0,
-     "n_points": 45,
-     "asymmetry": -0.054,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 403.3984,
-     "t_start": 403.1328,
-     "duration_d": 0.5725,
-     "depth": 0.072258,
-     "snr": 297.3,
-     "n_points": 27,
-     "asymmetry": 0.0,
-     "near_gap": false
-    },
-    {
-     "t_min": 448.5582,
-     "t_start": 448.2925,
-     "duration_d": 0.5112,
-     "depth": 0.097947,
-     "snr": 320.4,
-     "n_points": 20,
-     "asymmetry": 0.008,
-     "near_gap": false
-    },
-    {
-     "t_min": 480.7835,
-     "t_start": 480.4974,
-     "duration_d": 0.5521,
-     "depth": 0.070262,
-     "snr": 265.5,
-     "n_points": 21,
-     "asymmetry": -0.039,
-     "near_gap": false
-    },
-    {
-     "t_min": 525.9029,
-     "t_start": 525.6781,
-     "duration_d": 0.4908,
-     "depth": 0.096651,
-     "snr": 387.5,
-     "n_points": 23,
-     "asymmetry": 0.001,
-     "near_gap": false
-    },
-    {
-     "t_min": 558.107,
-     "t_start": 557.8413,
-     "duration_d": 0.5521,
-     "depth": 0.069908,
-     "snr": 310.7,
-     "n_points": 27,
-     "asymmetry": 0.032,
-     "near_gap": false
-    },
-    {
-     "t_min": 599.5052,
-     "t_start": 599.2191,
-     "duration_d": 1.4307,
-     "depth": 0.005072,
-     "snr": 26.3,
-     "n_points": 67,
-     "asymmetry": -0.045,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 599.9343,
-     "t_start": 599.2191,
-     "duration_d": 1.4307,
-     "depth": 0.004341,
-     "snr": 12.1,
-     "n_points": 67,
-     "asymmetry": -0.045,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 600.3021,
-     "t_start": 599.2191,
-     "duration_d": 1.4307,
-     "depth": 0.004291,
-     "snr": 10.2,
-     "n_points": 67,
-     "asymmetry": -0.045,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 603.2649,
-     "t_start": 603.0197,
-     "duration_d": 0.5112,
-     "depth": 0.100778,
-     "snr": 394.7,
-     "n_points": 21,
-     "asymmetry": 0.007,
-     "near_gap": false
-    },
-    {
-     "t_min": 630.2364,
-     "t_start": 630.1955,
-     "duration_d": 0.9198,
-     "depth": 0.005493,
-     "snr": 22.4,
-     "n_points": 43,
-     "asymmetry": -0.085,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 635.4876,
-     "t_start": 635.2424,
-     "duration_d": 0.5316,
-     "depth": 0.068245,
-     "snr": 296.6,
-     "n_points": 25,
-     "asymmetry": -0.028,
-     "near_gap": true
-    },
-    {
-     "t_min": 680.6232,
-     "t_start": 680.3984,
-     "duration_d": 0.4907,
-     "depth": 0.097613,
-     "snr": 393.7,
-     "n_points": 23,
-     "asymmetry": -0.01,
-     "near_gap": false
-    },
-    {
-     "t_min": 712.8455,
-     "t_start": 712.5799,
-     "duration_d": 0.5521,
-     "depth": 0.070062,
-     "snr": 309.7,
-     "n_points": 27,
-     "asymmetry": 0.003,
-     "near_gap": false
-    },
-    {
-     "t_min": 758.003,
-     "t_start": 757.7578,
-     "duration_d": 0.4908,
-     "depth": 0.096915,
-     "snr": 378.6,
-     "n_points": 21,
-     "asymmetry": -0.008,
-     "near_gap": false
-    },
-    {
-     "t_min": 790.2068,
-     "t_start": 789.9003,
-     "duration_d": 0.593,
-     "depth": 0.0692,
-     "snr": 298.0,
-     "n_points": 26,
-     "asymmetry": 0.037,
-     "near_gap": false
-    },
-    {
-     "t_min": 835.3669,
-     "t_start": 835.1421,
-     "duration_d": 0.4908,
-     "depth": 0.096897,
-     "snr": 393.3,
-     "n_points": 19,
-     "asymmetry": -0.037,
-     "near_gap": false
-    },
-    {
-     "t_min": 867.5514,
-     "t_start": 867.2858,
-     "duration_d": 0.5725,
-     "depth": 0.069189,
-     "snr": 230.6,
-     "n_points": 19,
-     "asymmetry": -0.01,
-     "near_gap": false
-    },
-    {
-     "t_min": 907.5619,
-     "t_start": 906.8672,
-     "duration_d": 1.0221,
-     "depth": 0.003737,
-     "snr": 9.4,
-     "n_points": 49,
-     "asymmetry": -0.076,
-     "near_gap": true,
-     "long_window": true
-    },
-    {
-     "t_min": 912.7318,
-     "t_start": 912.4457,
-     "duration_d": 0.5317,
-     "depth": 0.098653,
-     "snr": 389.9,
-     "n_points": 21,
-     "asymmetry": 0.014,
-     "near_gap": false
-    },
-    {
-     "t_min": 944.9559,
-     "t_start": 944.6699,
-     "duration_d": 0.5521,
-     "depth": 0.068258,
-     "snr": 253.4,
-     "n_points": 21,
-     "asymmetry": -0.016,
-     "near_gap": false
-    },
-    {
-     "t_min": 990.093,
-     "t_start": 989.9091,
-     "duration_d": 0.4295,
-     "depth": 0.098508,
-     "snr": 428.6,
-     "n_points": 21,
-     "asymmetry": -0.061,
-     "near_gap": false
-    },
-    {
-     "t_min": 1022.2745,
-     "t_start": 1022.0293,
-     "duration_d": 0.552,
-     "depth": 0.070793,
-     "snr": 297.2,
-     "n_points": 25,
-     "asymmetry": -0.016,
-     "near_gap": false
-    },
-    {
-     "t_min": 1067.4509,
-     "t_start": 1067.2057,
-     "duration_d": 0.4908,
-     "depth": 0.09752,
-     "snr": 401.1,
-     "n_points": 24,
-     "asymmetry": 0.01,
-     "near_gap": false
-    },
-    {
-     "t_min": 1099.6735,
-     "t_start": 1099.4283,
-     "duration_d": 0.4908,
-     "depth": 0.061328,
-     "snr": 243.4,
-     "n_points": 21,
-     "asymmetry": -0.035,
-     "near_gap": true
-    },
-    {
-     "t_min": 1144.8111,
-     "t_start": 1144.5863,
-     "duration_d": 0.4908,
-     "depth": 0.097042,
-     "snr": 396.5,
-     "n_points": 22,
-     "asymmetry": -0.043,
-     "near_gap": false
-    },
-    {
-     "t_min": 1222.1756,
-     "t_start": 1221.9509,
-     "duration_d": 0.4704,
-     "depth": 0.096866,
-     "snr": 379.6,
-     "n_points": 22,
-     "asymmetry": -0.007,
-     "near_gap": false
-    },
-    {
-     "t_min": 1254.3805,
-     "t_start": 1254.1149,
-     "duration_d": 0.5521,
-     "depth": 0.069664,
-     "snr": 303.5,
-     "n_points": 27,
-     "asymmetry": -0.009,
-     "near_gap": false
-    },
-    {
-     "t_min": 1299.5196,
-     "t_start": 1299.2949,
-     "duration_d": 0.4908,
-     "depth": 0.097607,
-     "snr": 372.9,
-     "n_points": 22,
-     "asymmetry": -0.014,
-     "near_gap": false
-    },
-    {
-     "t_min": 1331.723,
-     "t_start": 1331.4574,
-     "duration_d": 0.5725,
-     "depth": 0.072157,
-     "snr": 310.3,
-     "n_points": 27,
-     "asymmetry": -0.003,
-     "near_gap": false
-    },
-    {
-     "t_min": 1376.9004,
-     "t_start": 1376.6143,
-     "duration_d": 0.5316,
-     "depth": 0.095493,
-     "snr": 383.2,
-     "n_points": 26,
-     "asymmetry": 0.044,
-     "near_gap": false
-    },
-    {
-     "t_min": 1409.1022,
-     "t_start": 1408.8162,
-     "duration_d": 0.5725,
-     "depth": 0.069669,
-     "snr": 265.5,
-     "n_points": 25,
-     "asymmetry": 0.008,
-     "near_gap": false
-    },
-    {
-     "t_min": 1454.2379,
-     "t_start": 1454.0131,
-     "duration_d": 0.4908,
-     "depth": 0.096587,
-     "snr": 399.9,
-     "n_points": 24,
-     "asymmetry": 0.016,
-     "near_gap": false
-    }
-   ]
+   "known": "FALSE POSITIVE"
   },
   {
    "id": 1995787,
@@ -13419,15 +11300,14 @@
   },
   {
    "id": 1995840,
-   "label": "periodic_asymmetric",
+   "label": "single_deep_dip",
    "flags": [
-    "periodic_asymmetric",
     "single_deep_dip",
     "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 0.559,
+   "anomaly_score": 0.25,
    "n_points": 55277,
    "baseline_d": 1470.46,
    "sigma_ppm": 176,
@@ -13435,6 +11315,7 @@
    "n_events": 22,
    "n_events_near_gap": 15,
    "n_common_mode_events_removed": 2,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 4,
    "aperiodic_max_depth": 0.023267,
    "periodic": {
@@ -13444,9 +11325,9 @@
     "duration_d": 0.7156,
     "depth_median": 0.002262,
     "depth_cv": 0.105,
-    "depth_scatter_over_noise": 1.35,
+    "depth_scatter_over_noise": 0.11,
     "odd_even_ratio": 0.817,
-    "folded_asymmetry_chi2": 17.19,
+    "folded_asymmetry_chi2": 0.12,
     "folded_asymmetry_frac": 0.276
    },
    "n_quarters": 18,
@@ -13680,10 +11561,9 @@
    "label": "odd_even_mismatch_eb_like",
    "flags": [
     "odd_even_mismatch_eb_like",
-    "periodic_variable_depth",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 0.138,
+   "anomaly_score": 0.0,
    "n_points": 57620,
    "baseline_d": 1459.49,
    "sigma_ppm": 398,
@@ -13691,6 +11571,7 @@
    "n_events": 8,
    "n_events_near_gap": 5,
    "n_common_mode_events_removed": 0,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 0,
    "aperiodic_max_depth": 0.0,
    "periodic": {
@@ -13700,9 +11581,9 @@
     "duration_d": 6.4986,
     "depth_median": 0.007041,
     "depth_cv": 0.275,
-    "depth_scatter_over_noise": 4.58,
+    "depth_scatter_over_noise": 1.96,
     "odd_even_ratio": 0.652,
-    "folded_asymmetry_chi2": 0.89,
+    "folded_asymmetry_chi2": 0.16,
     "folded_asymmetry_frac": 0.013
    },
    "n_quarters": 17,
@@ -14065,14 +11946,12 @@
   },
   {
    "id": 1996162,
-   "label": "aperiodic_deep_dips",
+   "label": "strong_stellar_variability",
    "flags": [
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 0.69,
+   "anomaly_score": 0.0,
    "n_points": 57800,
    "baseline_d": 1459.49,
    "sigma_ppm": 255,
@@ -14458,15 +12337,12 @@
   },
   {
    "id": 1996169,
-   "label": "periodic_asymmetric",
+   "label": "strong_stellar_variability",
    "flags": [
-    "periodic_asymmetric",
-    "aperiodic_deep_dips",
-    "multi_day_dips",
     "strong_stellar_variability",
     "mostly_near_gaps"
    ],
-   "anomaly_score": 1.011,
+   "anomaly_score": 0.0,
    "n_points": 57880,
    "baseline_d": 1459.49,
    "sigma_ppm": 212,
@@ -14474,6 +12350,7 @@
    "n_events": 17,
    "n_events_near_gap": 10,
    "n_common_mode_events_removed": 2,
+   "n_other_periodic_groups": 0,
    "n_aperiodic": 4,
    "aperiodic_max_depth": 0.012205,
    "periodic": {
@@ -14483,9 +12360,9 @@
     "duration_d": 0.7973,
     "depth_median": 0.001206,
     "depth_cv": 0.131,
-    "depth_scatter_over_noise": 0.76,
+    "depth_scatter_over_noise": 0.07,
     "odd_even_ratio": 0.786,
-    "folded_asymmetry_chi2": 5.28,
+    "folded_asymmetry_chi2": 0.05,
     "folded_asymmetry_frac": 0.259
    },
    "n_quarters": 17,
@@ -14747,9 +12624,10 @@
  ],
  "provenance": {
   "pipeline_version": "0.2.0",
-  "git_commit": "3a75cff8f326af429fcd60276618eb70c988f653",
+  "git_commit": "de19eec09c9d81b541c401afc34d2a29242e229c",
   "first_id": "1866732",
   "last_id": "1996260",
+  "shapes_version": 2,
   "criteria": {
    "bin_days": 0.0208,
    "thresh_sigma": 4.0,
@@ -14759,8 +12637,8 @@
     10.0
    ]
   },
-  "run_seconds": 2833,
-  "run_utc": "2026-12-11T16:45:11+00:00",
+  "run_seconds": 1493,
+  "run_utc": "2026-12-11T21:32:27+00:00",
   "contributor": "github-actions"
  }
 }
