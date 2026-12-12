@@ -158,3 +158,11 @@ def test_sibling_transits_masked():
     row = {k: "1" for k in ("ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m", "mp_kg", "rstar_m",
                             "mstar_kg", "a_m", "t_lock_yr", "mag")}
     assert target({**row, "others": "5.0:1.0:0.2;7.5:2.0:0.1"})["others"] == [(5.0, 1.0, 0.2), (7.5, 2.0, 0.1)]
+
+
+def test_errors_never_collapse(null_result):
+    # every valid radius has a positive error at least the white-noise floor
+    rows = [r for r in null_result[1]["scan"] if r["valid"]]
+    assert rows and all(r["sigma"] > 0 for r in rows)
+    sig = np.array([r["sigma"] for r in rows])
+    assert np.all(sig[1:] / sig[:-1] < 5) and np.all(sig[1:] / sig[:-1] > 0.2)   # smooth across radius
