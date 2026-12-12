@@ -354,11 +354,15 @@ def datalink_this(url):
     from astropy.io.votable import parse_single_table
     r = requests.get(url, timeout=120, headers=UA)
     r.raise_for_status()
-    t = parse_single_table(io.BytesIO(r.content)).to_table()
+    t = parse_single_table(io.BytesIO(r.content)).to_table(use_names_over_ids=True)
+    cols = {c.lower(): c for c in t.colnames}
+    sem, acc = cols.get("semantics"), cols.get("access_url")
+    if not sem or not acc:
+        raise RuntimeError(f"datalink columns {t.colnames}")
     for row in t:
-        if str(row["semantics"]).strip() == "#this" and str(row["access_url"]).startswith("http"):
-            return str(row["access_url"])
-    raise RuntimeError("no #this link")
+        if str(row[sem]).strip() == "#this" and str(row[acc]).startswith("http"):
+            return str(row[acc])
+    raise RuntimeError(f"no #this link among {[str(x) for x in t[sem]]}")
 
 
 def spherex_one(url, ra, dec):
@@ -409,7 +413,7 @@ def check_spherex(ra, dec, max_images=400):
                     pts.append(p)
             except Exception as e:
                 errs.append(str(e)[-150:])
-    out.update(n_images=len(urls), n_points=len(pts), n_errors=len(errs), first_errors=errs[:5])
+    out.update(n_images=len(urls), n_points=len(pts), n_errors=len(errs), first_errors=list(dict.fromkeys(errs))[:5])
     pts.sort(key=lambda p: p["lam_um"])
     out["points"] = pts
     out["binned"] = bin_spectrum(pts)
@@ -433,7 +437,26 @@ def bin_spectrum(pts, edges=None):
     return out
 
 
-CHECKS = {"allwise": check_allwise, "catwise_pm": check_catwise_pm, "neowise": check_neowise,
+def check_dust(ra, dec):
+    """Foreground dust column (IRSA Galactic Dust Reddening service: SFD and Schlafly & Finkbeiner 2011)."""
+    import re
+    r = requests.get("https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust",
+                     params={"locstr": f"{ra:.6f} {dec:+.6f} equ j2000", "regSize": 5.0}, timeout=120, headers=UA)
+    r.raise_for_status()
+    out = {}
+    for tag in ("refPixelValueSFD", "meanValueSFD", "maxValueSFD", "refPixelValueSandF", "meanValueSandF", "maxValueSandF"):
+        m = re.findall(rf"<{tag}>\s*([^<]+)</{tag}>", r.text)
+        if m:
+            out[tag] = " ".join(m[0].split())
+    m = re.findall(r"<ext>.*?<desc>([^<]*)</desc>.*?<refPixelValue>([^<]*)</refPixelValue>.*?<meanValue>([^<]*)</meanValue>"
+                   r".*?<maxValue>([^<]*)</maxValue>", r.text, re.S)
+    out["sections"] = [[" ".join(x.split()) for x in t] for t in m]
+    if not out["sections"] and len(out) == 1:
+        out["raw"] = r.text[:1500]
+    return out
+
+
+CHECKS = {"dust": check_dust, "allwise": check_allwise, "catwise_pm": check_catwise_pm, "neowise": check_neowise,
           "twomass_gaia": check_2mass_gaia, "irsa_far_ir": check_irsa_far_ir, "legacy_dr10": check_legacy,
           "panstarrs": check_panstarrs, "simbad": check_simbad, "ned": check_ned, "vizier": check_vizier,
           "vizier_all": check_vizier_all, "spherex": check_spherex}
