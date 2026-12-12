@@ -183,7 +183,7 @@ def apply_timing(d, period, par, exp_days, nsub):
 
 
 # ------------------------------------------------------------------------------------- belt test
-def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init):
+def belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub, init):
     """Belt amplitude, error and limit at each radius (see module docstring, step 4)."""
     scale = np.sqrt(max(par["chi2r"], 1.0))
     tau_all = d["tau"] - par["dt"]
@@ -202,7 +202,20 @@ def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init):
             s0 = float(np.sum(w * col * (y - mod)) / max(np.sum(w * col * col), 1e-30))
             starts += [{**st, "s": float(np.clip(s0, -0.19, 0.19))}, {**st, "s": 0.0}]
         jp, _ = fit_best(x, y, err, period, starts, exp_days, nsub, r=r)
-        s, sig = jp["s"], jp["sigma_s"]
+        s = jp["s"]
+        # error: the largest of (a) the joint-fit covariance, (b) the linearised error with all planet
+        # parameters marginalised at the planet-only optimum, (c) the white-noise error with the planet
+        # fixed.  (a) alone can collapse when a parameter sits on a bound (seen in the first full run).
+        c0 = M.belt_column(x - par["dt"], period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
+                           exp_days=exp_days, nsub=nsub) / err
+        info = float(np.sum(c0 * c0))
+        if not info > 0:
+            out.append({"r_star": float(r), "s": None, "sigma": None, "snr": 0.0, "s_up95": None,
+                        "red_noise_factor": None, "valid": False})
+            continue
+        X = np.column_stack([c0, res.jac])
+        sig_lin = float(np.sqrt(max(np.linalg.pinv(X.T @ X)[0, 0], 0)))
+        sig = max(jp["sigma_s"], sig_lin, 1 / np.sqrt(info))
         # red noise: scatter of single-transit estimates around their mean, in units of their errors
         colu = M.belt_column(tau_all, period, par["p"], par["a_r"], par["b"], par["u1"], par["u2"], r,
                              exp_days=exp_days, nsub=nsub)
@@ -223,8 +236,25 @@ def belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init):
             red = 1.0
         sig *= max(scale, red, 1.0)
         out.append({"r_star": float(r), "s": s, "sigma": sig, "snr": s / sig if sig > 0 else 0.0,
-                    "s_up95": max(s, 0.0) + Z95 * sig, "red_noise_factor": float(red)})
+                    "s_up95": max(s, 0.0) + Z95 * sig, "red_noise_factor": float(red), "valid": True})
     return out
+
+
+def coarse_offset(d, period, init, half, mask, exp_days, nsub):
+    """Offset (days) of the folded transit from the archive ephemeris, by a template grid search over
+    +-min(mask, 0.5 d).  Returns 0 unless it improves chi^2 by more than 25 and exceeds 30 minutes."""
+    width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
+    x, y, _ = fold_bin(d["tau"], d["flux"], width, 3 * mask, 1.0)
+    u1, u2 = _ld(init.get("q1", 0.36), init.get("q2", 0.3))
+    oot = np.abs(x) > mask
+    sig = np.std(y[oot]) if oot.sum() > 5 else np.std(y)
+    span = min(mask, 0.5)
+    shifts = np.arange(-span, span + width / 2, width / 2)
+    chi = [np.sum((M.transit_model(x - s, period, init["p"], init["a_r"], init["b"], u1, u2, exp_days=exp_days,
+                                   nsub=nsub) - y) ** 2) / sig ** 2 for s in shifts]
+    j = int(np.argmin(chi))
+    c0 = chi[int(np.argmin(np.abs(shifts)))]
+    return float(shifts[j]) if c0 - chi[j] > 25 and abs(shifts[j]) > 30 / 1440 else 0.0
 
 
 def measure(t, f, e, pl, grid, exp_days, init):
@@ -238,6 +268,13 @@ def measure(t, f, e, pl, grid, exp_days, init):
     d = prepare(t, f, e, period, pl["t0"], mask, window, pl.get("others"))
     if d is None or len(np.unique(d["epoch"])) < 2:
         return None
+    t0 = pl["t0"]
+    off = coarse_offset(d, period, init, half, mask, exp_days, nsub)
+    if off:                                   # archive ephemeris is off: recentre the windows
+        t0 = pl["t0"] + off
+        d = prepare(t, f, e, period, t0, mask, window, pl.get("others"))
+        if d is None or len(np.unique(d["epoch"])) < 2:
+            return None
     width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)
     oot = np.abs(d["tau"]) > mask
     sigma_pt = 1.4826 * np.median(np.abs(d["flux"][oot] - np.median(d["flux"][oot])))
@@ -248,11 +285,12 @@ def measure(t, f, e, pl, grid, exp_days, init):
     if timing["mode"] != "fixed":
         x, y, err = fold_bin(d["tau"], d["flux"], width, window, sigma_pt)
         par, res = fit_best(x, y, err, period, [par, *starts], exp_days, nsub)
-    scan = belt_scan(d, x, y, err, period, par, grid, exp_days, nsub, init)
+    scan = belt_scan(d, x, y, err, period, par, res, grid, exp_days, nsub, init)
     return {"planet_fit": {k: float(v) for k, v in par.items()}, "timing": timing, "scan": scan,
             "n_transits": int(len(np.unique(d["epoch"]))), "n_points": int(len(d["tau"])),
             "window_days": float(window), "mask_days": float(mask), "bin_days": float(width),
-            "epoch_shift": {int(k): float(v) for k, v in d.get("shift", {}).items()}}
+            "epoch_shift": {int(k): float(v) + (t0 - pl["t0"]) for k, v in d.get("shift", {}).items()},
+            "t0_offset_days": float(t0 - pl["t0"])}
 
 
 def inject(t, f, pl, m, r, s, exp_days):
@@ -261,7 +299,7 @@ def inject(t, f, pl, m, r, s, exp_days):
     par, period = m["planet_fit"], pl["period"]
     n = np.round((t - pl["t0"]) / period)
     shift = m.get("epoch_shift", {})
-    tau = t - pl["t0"] - n * period - np.array([shift.get(int(k), 0.0) for k in n]) - par["dt"]
+    tau = t - pl["t0"] - n * period - np.array([shift.get(int(k), m.get("t0_offset_days", 0.0)) for k in n]) - par["dt"]
     near = np.abs(tau) < 3
     out = f.copy()
     nsub = 7 if exp_days > 0.01 else 1
@@ -283,18 +321,22 @@ def analyse(t, f, e, pl, exp_days):
     v = 2 * np.pi * par["a_r"] / pl["period"]
     for row in m["scan"]:
         r_m = row["r_star"] * pl["rstar_m"]
+        if not row["valid"]:
+            continue
         row.update({"r_planet_radii": r_m / pl["rp_m"], "r_km": r_m / 1e3,
                     "p_rot_hours": float(M.rotation_period(pl["mp_kg"], r_m) / 3600),
                     "shoulder_hours": float(row["r_star"] / v * 24),
                     "S_up95_km2": row["s_up95"] * np.pi * (pl["rstar_m"] / 1e3) ** 2})
         row["n_sat_10m2_up95"] = row["S_up95_km2"] / 1e-5
-    # injection-recovery at the middle radius
-    k = len(grid) // 2
+    if not any(r["valid"] for r in m["scan"]):
+        return {"status": "insufficient_data", "note": "belt template never overlaps the data"}
+    # injection-recovery at the valid radius nearest the middle of the grid
+    k = min((i for i, r in enumerate(m["scan"]) if r["valid"]), key=lambda i: abs(i - len(grid) // 2))
     s_inj = 5 * m["scan"][k]["sigma"]
     f_inj = inject(t, f, pl, m, grid[k], s_inj, exp_days)
     mi = measure(t, f_inj, e, pl, grid, exp_days, {k: par[k] for k in ("p", "a_r", "b", "q1", "q2")})
     inj = None
-    if mi is not None:
+    if mi is not None and mi["scan"][k]["valid"]:
         rec = mi["scan"][k]
         got = rec["s"] - m["scan"][k]["s"]                   # relative to the same data without injection
         inj = {"r_star": float(grid[k]), "s_injected": float(s_inj), "s_recovered": got, "sigma": rec["sigma"],
@@ -302,8 +344,11 @@ def analyse(t, f, e, pl, exp_days):
                "recovered_snr": got / rec["sigma"] if rec["sigma"] > 0 else 0.0}
     # limits count as reliable only if the injection test recovers the injected belt (50-150 %)
     reliable = bool(inj and inj["recovered_fraction"] is not None and 0.5 <= inj["recovered_fraction"] <= 1.5)
-    best = max(m["scan"], key=lambda r: r["snr"])
+    valid = [r for r in m["scan"] if r["valid"]]
+    best = max(valid, key=lambda r: r["snr"])
     flag = "shoulder_candidate" if best["snr"] >= FLAG_SNR else "none"
+    if abs(par["dt"]) >= 0.049 or par["b"] >= 0.99:    # time offset or impact parameter on its bound
+        flag, reliable = ("fit_at_bound" if flag != "none" else flag), False
     return {"status": "ok", "flag": flag, "max_snr": best["snr"], "max_snr_r_planet_radii": best["r_planet_radii"],
-            "best_limit_km2": min(r["S_up95_km2"] for r in m["scan"]), "limits_reliable": reliable, **m,
+            "best_limit_km2": min(r["S_up95_km2"] for r in valid), "limits_reliable": reliable, **m,
             "injection": inj}

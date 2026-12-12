@@ -46,7 +46,7 @@ jobs:
           [ "$LAST" -gt "$n" ] && LAST=$n
           for i in $(seq "$FIRST" "$LAST"); do
             [ $(( i % 8 )) -ne "$SHARD" ] && continue
-            u=$(printf "B-%04d" "$i"); [ -f "results/clarke/$u.json" ] && continue
+            u=$(printf "B-%04d" "$i"); python -m pipeline.track_b.run --is-current "$u" && continue
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
             python -m pipeline.track_b.run "$u" --contributor github-actions || echo "FAILED $u"
             rm -rf data/mast
@@ -67,7 +67,7 @@ jobs:
         with: {pattern: "clarke-*", path: incoming, merge-multiple: true}
       - run: |
           mkdir -p results/clarke
-          cp -n incoming/*.json results/clarke/ 2>/dev/null || true
+          cp incoming/*.json results/clarke/ 2>/dev/null || true   # newer version replaces older
           python -m pipeline.track_b.summarize
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

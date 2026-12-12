@@ -20,9 +20,17 @@ from . import fetch, search
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UNITS = ROOT / "work_units" / "track_b_units.csv"
 OUT = ROOT / "results" / "clarke"
-TRACK_B_VERSION = "b0.1.0"
+TRACK_B_VERSION = "b0.2.0"
 NUM = ["ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m", "mp_kg", "rstar_m", "mstar_kg", "a_m",
        "t_lock_yr", "mag"]
+
+
+def is_current(path):
+    """True if a unit result was made by this Track B version (older ones are re-run)."""
+    try:
+        return json.loads(path.read_text())["provenance"].get("track_b_version") == TRACK_B_VERSION
+    except (OSError, ValueError, KeyError):
+        return False
 
 
 def units():
@@ -78,10 +86,13 @@ def main():
     ap.add_argument("unit", nargs="?")
     ap.add_argument("--contributor")
     ap.add_argument("--next", type=int)
+    ap.add_argument("--is-current", help="exit 0 if this unit's result is from the current version")
     a = ap.parse_args()
+    if a.is_current:
+        raise SystemExit(0 if is_current(OUT / f"{a.is_current}.json") else 1)
     if a.next:
         from ..next_unit import claimed
-        done = {p.stem for p in OUT.glob("B-*.json")}
+        done = {p.stem for p in OUT.glob("B-*.json") if is_current(p)}
         free = [u for u in units() if u not in done]
         taken = claimed() if free else set()
         free = [u for u in free if u not in taken][: a.next]

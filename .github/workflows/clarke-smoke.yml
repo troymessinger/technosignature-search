@@ -24,7 +24,7 @@ jobs:
           elif ! head -1 work_units/track_b_units.csv | grep -q ',kic,'; then python -m pipeline.track_b.targets --add-kic; fi
       - env: {UNITS: "${{ inputs.units }}"}
         run: |
-          [ -z "$UNITS" ] && UNITS="B-0036 B-0082 B-0093 B-0125 B-0000"
+          [ -z "$UNITS" ] && UNITS="B-0402 B-0085 B-0848 B-0036 B-0000"
           for u in $UNITS; do python -m pipeline.track_b.run "$u" --contributor github-actions || echo "FAILED $u"; done
           python -m pipeline.track_b.summarize
           cat results/clarke/SUMMARY.md

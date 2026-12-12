@@ -19,7 +19,7 @@ def main():
     total = sum(1 for _ in csv.DictReader(UNITS.open())) if UNITS.exists() else None
     status = collections.Counter(r["status"] for r in rows)
     ok = [r for r in rows if r["status"] == "ok"]
-    flagged = [r for r in ok if r["flag"] != "none"]
+    flagged = [r for r in ok if r["flag"] == "shoulder_candidate"]
     table = sorted(({"unit": r["unit"], "planet": r["planet"], "mission": r["provenance"]["mission"],
                      "n_transits": r["n_transits"], "max_snr": round(r["max_snr"], 2),
                      "best_limit_km2": float(f"{r['best_limit_km2']:.3g}"),
@@ -28,13 +28,14 @@ def main():
                                                       if r.get("injection") else None)} for r in ok),
                    key=lambda x: x["best_limit_km2"])
     summary = {"units_total": total, "units_done": len(rows), "status": dict(status),
-               "flagged": [x for x in table if x["max_snr"] >= 5], "planets": table}
+               "flagged": [x for x in table if x["unit"] in {r["unit"] for r in flagged}], "planets": table}
     (DIR / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     md = ["# Track B: Clarke-belt shoulders (summary)", "",
           "Nothing here is a detection. A flag means a shoulder-shaped signal worth checking; rings, moons,",
           "spots, limb darkening and detrending can all make one. See docs/clarke.md.", "",
           f"Units done: {len(rows)} of {total}. Status: " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())),
-          f"Flagged (s/sigma >= 5): {len(flagged)}",
+          f"Flagged (s/sigma >= 5 with a sound planet fit): {len(flagged)}; "
+          f"fits on a parameter bound (not flagged): {sum(1 for r in ok if r['flag'] == 'fit_at_bound')}",
           f"Limits passing the injection test: {sum(1 for x in table if x['limits_reliable'])} of {len(table)}", "",
           "Tightest limits that pass the injection test (95 % upper limit on the belt's total cross-section, best radius):", "",
           "| unit | planet | mission | transits | max s/sigma | limit (km^2) | injection recovered |",

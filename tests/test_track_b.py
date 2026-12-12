@@ -158,3 +158,21 @@ def test_sibling_transits_masked():
     row = {k: "1" for k in ("ra", "dec", "period", "t0", "t14", "p", "a_r", "b", "rp_m", "mp_kg", "rstar_m",
                             "mstar_kg", "a_m", "t_lock_yr", "mag")}
     assert target({**row, "others": "5.0:1.0:0.2;7.5:2.0:0.1"})["others"] == [(5.0, 1.0, 0.2), (7.5, 2.0, 0.1)]
+
+
+def test_errors_never_collapse(null_result):
+    # every valid radius has a positive error at least the white-noise floor
+    rows = [r for r in null_result[1]["scan"] if r["valid"]]
+    assert rows and all(r["sigma"] > 0 for r in rows)
+    sig = np.array([r["sigma"] for r in rows])
+    assert np.all(sig[1:] / sig[:-1] < 5) and np.all(sig[1:] / sig[:-1] > 0.2)   # smooth across radius
+
+
+def test_archive_ephemeris_off_by_hours():
+    pl = _system()
+    t, f, e, exp = _lightcurve(pl, seed=4)
+    pl["t0"] += 3 / 24                                        # archive mid-transit time 3 hours late
+    res = S.analyse(t, f, e, pl, exp)
+    assert res["status"] == "ok" and res["flag"] == "none"
+    assert res["t0_offset_days"] == pytest.approx(-3 / 24, abs=0.02)
+    assert res["planet_fit"]["p"] == pytest.approx(0.08, rel=0.05)
