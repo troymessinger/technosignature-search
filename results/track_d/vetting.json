@@ -569,6 +569,12 @@
   "date": "2026-12-11",
   "reason": "Legacy Survey DR10 REX source within 2\" (g=24.20, r=23.74, z=21.84); a fully enclosed star has no optical light"
  },
+ "J183821.26+652746.7": {
+  "status": "rejected",
+  "checked_by": "pipeline.track_d.optical",
+  "date": "2026-12-12",
+  "reason": "Legacy Survey DR10 PSF source within 2\" (g=23.16, r=22.18, z=21.78); a fully enclosed star has no optical light"
+ },
  "J184720.38+485310.6": {
   "status": "rejected",
   "checked_by": "pipeline.track_d.optical",
