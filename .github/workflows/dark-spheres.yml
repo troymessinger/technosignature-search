@@ -8,7 +8,7 @@ on:
       optical_max: {description: "Clean sources to check against Legacy Survey", default: "400"}
   push:
     branches: ["claude/**"]
-    paths: ["pipeline/track_d/**", ".github/workflows/dark-spheres.yml"]
+    paths: ["pipeline/track_d/**", "!pipeline/track_d/followup.py", ".github/workflows/dark-spheres.yml"]
 concurrency: {group: "dark-spheres-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: write

@@ -28,7 +28,7 @@ OUT = ROOT / "results" / "track_d" / "followup"
 UA = {"User-Agent": "technosignature-search/track-d-followup"}
 DATALAB = "https://datalab.noirlab.edu/tap/sync"
 SIMBAD_TAPS = ["https://simbad.cds.unistra.fr/simbad/sim-tap/sync", "https://simbad.harvard.edu/simbad/sim-tap/sync"]
-VIZIER_MIRRORS = ["https://vizier.cds.unistra.fr", "https://vizier.cfa.harvard.edu", "https://vizier.iucaa.in"]
+VIZIER_MIRRORS = ["https://vizier.cds.unistra.fr", "https://vizier.cfa.harvard.edu"]
 NED_TAP = "https://ned.ipac.caltech.edu/tap/sync"
 PIX_SR = (6.15 / 206264.806) ** 2  # one SPHEREx pixel
 
@@ -132,7 +132,8 @@ def check_irsa_far_ir(ra, dec):
     sch = irsa("SELECT table_name FROM TAP_SCHEMA.tables")
     names = [t for t in sch.table_name.astype(str)
              if any(k in t.lower() for k in ("akari", "iras", "herschel", "hppsc", "spsc", "seip", "slphot", "planck",
-                                             "spherex", "mipsgal", "swire", "unwise", "unwise"))]
+                                             "spherex", "mipsgal", "swire", "unwise"))
+             and "planck_toi" not in t.lower() and "." not in t]  # skip Planck time-ordered data and image tables
     out = {"tables_found": names, "matches": {}, "errors": {}}
     for t in names:
         r = 60 if "iras" in t.lower() or "planck" in t.lower() else 20
@@ -149,8 +150,12 @@ def check_legacy(ra, dec):
     q = ("SELECT ra, dec, type, mag_g, mag_r, mag_i, mag_z, mag_w1, mag_w2, mag_w3, mag_w4, psfdepth_g, psfdepth_r, "
          "psfdepth_i, psfdepth_z, nobs_g, nobs_r, nobs_i, nobs_z, maskbits, fitbits, brick_primary FROM ls_dr10.tractor "
          f"WHERE 't' = q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, {30 / 3600:.6f})")
-    r = requests.post(DATALAB, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=120)
-    if not r.ok or r.text.lstrip().startswith("<"):
+    for attempt in range(5):
+        r = requests.post(DATALAB, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=180)
+        if r.ok and not r.text.lstrip().startswith("<") and "Exception" not in r.text[:300]:
+            break
+        time.sleep(60)
+    else:
         raise RuntimeError(f"Data Lab HTTP {r.status_code}: {r.text[-300:]}")
     df = _csv(r.text)
     df["sep"] = sep_arcsec(ra, dec, df.ra, df.dec)
@@ -186,9 +191,9 @@ def check_simbad(ra, dec):
     for u in SIMBAD_TAPS:
         try:
             r = requests.post(u, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
-                              timeout=60, headers=UA)
+                              timeout=240, headers=UA)
             if not r.ok or r.text.lstrip().startswith("<"):
-                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[-200:]}")
             df = _csv(r.text)
             return {"server": u, "n_within_60": len(df), "rows": rows(df, 20)}
         except Exception as e:
@@ -202,7 +207,17 @@ def check_ned(ra, dec):
     r = requests.post(NED_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
                       timeout=120, headers=UA)
     if not r.ok or r.text.lstrip().startswith("<"):
-        raise RuntimeError(f"NED HTTP {r.status_code}: {r.text[:300]}")
+        import re
+        msg = re.findall(r"QUERY_STATUS\" value=\"ERROR\">([^<]*)", r.text)
+        try:
+            from astroquery.ipac.ned import Ned
+            from astropy.coordinates import SkyCoord
+            import astropy.units as u
+            t = Ned.query_region(SkyCoord(ra, dec, unit="deg"), radius=30 * u.arcsec).to_pandas()
+            return {"via": "astroquery", "tap_error": msg[:1], "n_within_30": len(t),
+                    "rows": rows(t.sort_values("Separation") if "Separation" in t else t, 20)}
+        except Exception as e:
+            raise RuntimeError(f"NED TAP HTTP {r.status_code}: {msg[:1]}; astroquery: {e}")
     df = _csv(r.text)
     if len(df):
         df["sep"] = sep_arcsec(ra, dec, df.ra, df.dec)
@@ -217,6 +232,9 @@ def vizier_cone(cat, ra, dec, r_arcsec):
                              "-c.rs": r_arcsec, "-out.max": 50, "-out.add": "_r", "-out.all": "",
                              "-sort": "_r"}, timeout=90, headers=UA)
             r.raise_for_status()
+            bad = [ln for ln in r.text.splitlines() if ln.startswith("#") and ("rror" in ln or "not found" in ln.lower())]
+            if bad:
+                raise RuntimeError("; ".join(bad)[:300])
             lines = [ln for ln in r.text.splitlines() if ln and not ln.startswith("#")]
             if not lines:
                 return {"mirror": m, "n": 0, "rows": []}
@@ -257,7 +275,7 @@ def check_vizier_all(ra, dec):
 def check_images(ra, dec, desig):
     OUT.mkdir(parents=True, exist_ok=True)
     got = {}
-    for name, layer, pix in (("ls-dr10", "ls-dr10", 0.262), ("unwise-neo7", "unwise-neo7", 2.75), ("wise-w4", "allwise-w4", 2.75)):
+    for name, layer, pix in (("ls-dr10", "ls-dr10", 0.262), ("unwise-neo7", "unwise-neo7", 2.75), ("ls-dr10-wide", "ls-dr10", 1.0)):
         u = f"https://www.legacysurvey.org/viewer/cutout.jpg?ra={ra}&dec={dec}&layer={layer}&pixscale={pix}&size=256"
         try:
             r = requests.get(u, timeout=120, headers=UA)
@@ -331,23 +349,21 @@ def spherex_one(url, ra, dec):
 
 
 def check_spherex(ra, dec, max_images=400):
-    out = {"collections": {}}
-    urls = []
-    for coll in ("spherex_dr1", "spherex_qr3", "spherex_dr1_deep", "spherex_qr3_deep"):
-        try:
-            r = requests.get("https://irsa.ipac.caltech.edu/SIA", params={"COLLECTION": coll, "POS": f"circle {ra} {dec} 0.002",
-                             "RESPONSEFORMAT": "CSV"}, timeout=300, headers=UA)
-            r.raise_for_status()
-            df = _csv(r.text) if r.text.strip() else pd.DataFrame()
-            if "dataproduct_subtype" in df:
-                df = df[df.dataproduct_subtype.astype(str).str.contains("spectral_image", na=False)]
-            out["collections"][coll] = len(df)
-            if "access_url" in df:
-                urls += list(df.access_url.dropna().astype(str))
-            if len(df) and "columns" not in out:
-                out["columns"] = list(df.columns)
-        except Exception as e:
-            out["collections"][coll] = f"error: {str(e)[-200:]}"
+    """SPHEREx L2 spectral images covering the position (IRSA TAP spherex.obscore), aperture photometry on cutouts."""
+    out = {}
+    df = irsa("SELECT * FROM spherex.obscore WHERE CONTAINS(POINT('ICRS', "
+              f"{ra:.6f}, {dec:.6f}), s_region) = 1")
+    out["n_obscore_rows"] = len(df)
+    out["columns"] = list(df.columns)
+    for c in ("obs_collection", "dataproduct_subtype", "obs_intent", "dataproduct_type"):
+        if c in df:
+            out[f"counts_{c}"] = {str(k): int(v) for k, v in df[c].value_counts().items()}
+    if "obs_intent" in df:
+        df = df[df.obs_intent.astype(str).str.lower().isin(["science", "nan"])]
+    if "dataproduct_subtype" in df and df.dataproduct_subtype.astype(str).str.contains("spectral_image").any():
+        df = df[df.dataproduct_subtype.astype(str).str.contains("spectral_image", na=False)]
+    urls = [u for u in df.access_url.dropna().astype(str)] if "access_url" in df else []
+    out["example_urls"] = urls[:3]
     urls = list(dict.fromkeys(urls))[:max_images]
     pts, errs = [], []
     with cf.ThreadPoolExecutor(6) as ex:
