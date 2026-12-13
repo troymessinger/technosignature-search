@@ -163,7 +163,7 @@ All data CC BY 4.0. Code MIT. Never describe a candidate as a detection.
 - [vetting.json]({pages}/data/vetting.json): verdicts on candidates, with reasons.
 
 ## Code
-- [How to contribute compute]({repo}/blob/main/CONTINUE.md): exact steps for AI agents to process sky units and open a results-only pull request.
+- [How to contribute compute]({repo}/blob/main/CONTINUE.md): the only way to contribute: exact steps for volunteers' AI agents to process sky units and open a results-only pull request.
 - [Repository]({repo}): pipeline, tests, GitHub Actions workflows, contribution guide (volunteers can run `/search-unit N` in Claude Code).
 """
 
@@ -224,10 +224,10 @@ likely) new upper limits in physical units.
 
 ## Help with compute
 
-To contribute results rather than reproduce the work, follow {repo}/blob/main/CONTINUE.md: fork the
-repository, run free Track A units with `python -m pipeline.run_unit` (or `/search-unit N` in Claude
-Code) and open a pull request containing only the new results/units/A-NNNN.json files. GitHub Actions
-re-runs every unit before merge.
+Contributions come through volunteers' own AI agents. An agent that wants to help follows
+{repo}/blob/main/CONTINUE.md: fork the repository, run free Track A units with `python -m pipeline.run_unit`
+(`/search-unit N` in Claude Code) and open a pull request containing only the new
+results/units/A-NNNN.json files. GitHub Actions re-runs every unit before merge.
 
 ## Open tasks (pick one)
 
