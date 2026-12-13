@@ -151,7 +151,8 @@ def test_ir_motion_no_catwise_source():
 def test_vet_ir_motion_check_with_fake_archives():
     from pipeline import vet
 
-    def fake_tap(url, q):
+    def fake_tap(url, q=None):
+        q = url if q is None else q
         if "gaiadr3" in q:
             return pd.DataFrame([{k: _G[k] for k in ("ra", "dec", "pmra", "pmdec", "pmra_error", "pmdec_error")}])
         if "catwise_2020" in q:
@@ -159,7 +160,7 @@ def test_vet_ir_motion_check_with_fake_archives():
         return pd.DataFrame([{"designation": "J155337.86+402844.9", "w3rchi2": 1.1, "w4rchi2": 0.9}])
 
     r = vet.ir_motion_check({"ra": _G["ra"], "dec": _G["dec"], "source_id": 1382999264817481088, "chi_W2": 8.0},
-                            tap_fn=fake_tap)
+                            tap_fn=fake_tap, irsa_fn=fake_tap)
     assert r["verdict"] == "comoving" and r["catwise_source"].startswith("J1553")
     assert r["allwise_profile"][0]["w3rchi2"] == 1.1
 

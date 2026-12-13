@@ -26,11 +26,11 @@ import pandas as pd
 import requests
 
 from pipeline.track_a import ir_motion
+from pipeline.track_d import tap as irsa_tap
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GAIA = "https://gea.esac.esa.int/tap-server/tap/sync"
 SIMBAD = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
-IRSA = "https://irsa.ipac.caltech.edu/TAP/sync"
 REJECT_OTYPES = ("G", "QSO", "AGN", "Sy1", "Sy2", "BLL", "YSO", "TT*", "Ae*", "Or*", "HH", "PN", "C*", "OH*",
                  "pA*", "IR", "s*r")
 CUTOUTS = {
@@ -84,7 +84,12 @@ def check(c):
     return auto
 
 
-def ir_motion_check(c, tap_fn=tap):
+def irsa(q):
+    # IRSA async TAP, as Track D uses it. The first re-check with the sync endpoint stalled for 60 min (2026-12-13).
+    return irsa_tap.query(q, timeout_s=300)
+
+
+def ir_motion_check(c, tap_fn=tap, irsa_fn=irsa):
     ra, dec, sid = c["ra"], c["dec"], c["source_id"]
     try:
         g = tap_fn(GAIA, f"SELECT ra, dec, pmra, pmdec, pmra_error, pmdec_error FROM gaiadr3.gaia_source WHERE source_id = {sid}")
@@ -95,7 +100,7 @@ def ir_motion_check(c, tap_fn=tap):
         return {"verdict": f"error: {e}"}
     cw_row = None
     try:
-        cw = tap_fn(IRSA, ir_motion.catwise_query(ra, dec))
+        cw = irsa_fn(ir_motion.catwise_query(ra, dec))
         if len(cw):
             cw["sep"] = ((cw.ra - ra) ** 2 * np.cos(np.radians(dec)) ** 2 + (cw.dec - dec) ** 2) ** 0.5 * 3600
             cw_row = cw.sort_values("sep").iloc[0].to_dict()
@@ -106,7 +111,7 @@ def ir_motion_check(c, tap_fn=tap):
         out["catwise_source"] = str(cw_row.get("source_name"))
         out["catwise_n_within_5arcsec"] = int(len(cw))
     try:
-        aw = tap_fn(IRSA, ir_motion.allwise_profile_query(ra, dec))
+        aw = irsa_fn(ir_motion.allwise_profile_query(ra, dec))
         out["allwise_profile"] = aw.round(3).to_dict("records")
     except Exception as e:
         out["allwise_profile"] = f"unavailable: {e}"
@@ -135,7 +140,7 @@ def main(argv=None):
         auto = check(c)
         if auto and str(c["source_id"]) not in vetting:
             vetting[str(c["source_id"])] = auto
-        print(c["source_id"], auto["status"] if auto else "needs review")
+        print(c["source_id"], auto["status"] if auto else "needs review", flush=True)
     vpath.write_text(json.dumps(vetting, indent=1) + "\n")
 
 
