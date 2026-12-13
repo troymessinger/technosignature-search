@@ -60,3 +60,19 @@ def test_limits_reach_and_scaling():
     assert abs(limits.poisson_upper_95(0) - 3.0) < 0.01
     n = limits.stars_within(10.0, 0.1)
     assert abs(n - 0.1 * 4 / 3 * np.pi * 1000) / n < 0.1   # nearly uniform inside 10 pc
+
+
+def test_followup_season_and_aperture():
+    import numpy as np
+    import pandas as pd
+    from pipeline.track_d import followup as f
+    df = pd.DataFrame({"mjd": [0, 1, 2, 200, 201], "w1mpro": [15, 15.1, 14.9, 14.0, 14.0],
+                       "w2mpro": [12, 12, 12, 12, 12]})
+    s = f.season_stats(df)
+    assert [r["n"] for r in s] == [3, 2] and s[1]["w1"] == 14.0
+    img = np.zeros((21, 21)); img[10, 10] = 5.0
+    flux, err, fl = f.aperture(img, np.ones_like(img), np.zeros((21, 21), int), 10.0, 10.0)
+    assert abs(flux - 5.0) < 1e-9 and fl == 0
+    b = f.bin_spectrum([{"lam_um": 3.3, "flux_mJy_raw": 1.0, "err_mJy_raw": 0.5, "ap_flags": 1 << 21},
+                        {"lam_um": 3.31, "flux_mJy_raw": 3.0, "err_mJy_raw": 0.5, "ap_flags": 0}])
+    assert b[0]["flux_mJy_raw"] == 2.0

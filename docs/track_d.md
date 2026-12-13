@@ -42,3 +42,14 @@ Suazo et al. 2022, 2024) need a Gaia star and so cannot find complete spheres.
 * Layers colder than ~200 K are not detected in W3 and need AKARI FIS or IRAS 60–100 µm (not done yet).
 * Mid-IR extinction and source confusion in the inner Galactic plane are ignored in the reach estimate.
 * Stellar densities are rounded local values; the limits are order-of-magnitude.
+
+## Follow-up of single sources
+
+`python -m pipeline.track_d.followup <designation> --ra <deg> --dec <deg>` (workflow `track-d-followup`)
+queries AllWISE, CatWISE, NEOWISE, 2MASS, Gaia, Pan-STARRS, Legacy Survey, AKARI/IRAS/Herschel/Planck,
+SIMBAD, NED, VizieR (radio, X-ray, AGN and YSO catalogues), the dust map, and measures a SPHEREx
+spectrum from every DR1/QR3 image, with two nearby 2MASS stars as instrumental controls.
+
+* **J093730.45+754515.7** (the brightest high-latitude optical dropout): rejected as a probable
+  dust-obscured AGN. SPHEREx shows a 3.11 µm emission line and a hot continuum. See
+  [track_d_J093730.md](track_d_J093730.md).
