@@ -13,7 +13,8 @@ data handling can make the same shoulder.  For the unit's own light curve:
  3. per transit belt amplitude from each transit alone, and from the pre-ingress and post-egress halves
                 (a belt is symmetric and the same in every transit; spots, systematics and TTVs are not).
  4. detrending  linear and cubic instead of quadratic, and a 1.5x wider window.
- 5. SAP flux    the same measurement on simple-aperture flux (PDC systematics corrections removed).
+ 5. SAP flux    the same measurement on simple-aperture flux (PDC systematics corrections removed), and on
+                PDCSAP with the quality flags applied (Kepler's SAP_QUALITY column is not applied by fetch.py).
  6. data        flagged-cadence share and the longest gap inside each transit window, file (sector or
                 quarter) of each transit, and the CROWDSAP / FLFRCSAP contamination keywords.
  7. residuals   the folded planet-only residuals, binned to 30 min, for a person to plot and inspect.
@@ -129,7 +130,7 @@ def data_checks(pl, m, files):
     _, t0, mask, window = _setup(pl, m)
     P = pl["period"]
     paths = {p.name: p for p in fetch.CACHE.rglob("*.fits")}
-    per_file, sap = [], []
+    per_file, sap, pdc = [], [], []
     for name in files:
         p = paths.get(name)
         if p is None:
@@ -137,14 +138,20 @@ def data_checks(pl, m, files):
         with fits.open(p, memmap=False) as h:
             d, hdr, h0 = h[1].data, h[1].header, h[0].header
             tt = np.asarray(d["TIME"], float) + hdr.get("BJDREFI", 0) + hdr.get("BJDREFF", 0.0)
-            q = np.asarray(d["QUALITY"])
+            cols = set(d.columns.names)
+            q = np.asarray(d["QUALITY"] if "QUALITY" in cols else d["SAP_QUALITY"])
             fs, es = np.asarray(d["SAP_FLUX"], float), np.asarray(d["SAP_FLUX_ERR"], float)
+            fp, ep_ = np.asarray(d["PDCSAP_FLUX"], float), np.asarray(d["PDCSAP_FLUX_ERR"], float)
             row = {"file": name, "sector": h0.get("SECTOR"), "quarter": h0.get("QUARTER"),
                    "crowdsap": hdr.get("CROWDSAP"), "flfrcsap": hdr.get("FLFRCSAP"), "cdpp_ppm": hdr.get("CDPP1_0")}
         ok = np.isfinite(tt) & np.isfinite(fs) & np.isfinite(es) & (q == 0) & (es > 0)
         if ok.sum() > 50:
             med = np.median(fs[ok])
             sap.append((tt[ok], fs[ok] / med, es[ok] / med))
+        okp = np.isfinite(tt) & np.isfinite(fp) & np.isfinite(ep_) & (q == 0) & (ep_ > 0)
+        if okp.sum() > 50:
+            med = np.median(fp[okp])
+            pdc.append((tt[okp], fp[okp] / med, ep_[okp] / med))
         n = np.round((tt - t0) / P)
         tau = tt - t0 - n * P
         for ep in np.unique(n[np.isfinite(tau) & (np.abs(tau) < window)]):
@@ -159,12 +166,13 @@ def data_checks(pl, m, files):
                 "longest_gap_days": float(np.max(np.diff(edges))),
                 "flag_bits_in_mask": int(np.bitwise_or.reduce(q[near])) if near.any() else 0}
         per_file.append(row)
-    lc = None
-    if sap:
-        tt = np.concatenate([s[0] for s in sap]); o = np.argsort(tt)
-        lc = (tt[o], np.concatenate([s[1] for s in sap])[o], np.concatenate([s[2] for s in sap])[o])
+    def join(parts):
+        if not parts:
+            return None
+        tt = np.concatenate([s[0] for s in parts]); o = np.argsort(tt)
+        return tt[o], np.concatenate([s[1] for s in parts])[o], np.concatenate([s[2] for s in parts])[o]
     return [r for r in per_file if "transits" in r] + [{"file": r["file"], "crowdsap": r["crowdsap"], "flfrcsap": r["flfrcsap"]}
-                                                       for r in per_file if "transits" not in r], lc
+                                                       for r in per_file if "transits" not in r], join(sap), join(pdc)
 
 
 def vet(unit, trials=50, budget_s=2400):
@@ -187,10 +195,15 @@ def vet(unit, trials=50, budget_s=2400):
     for name, kw in (("linear", {"order": 1}), ("cubic", {"order": 3}), ("wide_window", {"window_factor": 4.5})):
         mm = S.measure(t, f, e, pl, grid, x, init, **kw)
         out["detrending"][name] = {"max_snr": _max_snr(mm), "scan": _rows(mm)}
-    files, sap = data_checks(pl, m, lc["files"])
+    files, sap, pdc = data_checks(pl, m, lc["files"])
     out["data"] = files
     ms = S.measure(*sap, pl, grid, x, init) if sap else None
     out["sap_flux"] = {"max_snr": _max_snr(ms), "scan": _rows(ms)}
+    # Kepler files name the flag column SAP_QUALITY; fetch.py only knows QUALITY (TESS), so its Kepler light
+    # curves keep flagged cadences.  Re-measure PDCSAP with the flags applied.
+    mq = S.measure(*pdc, pl, grid, x, init) if pdc else None
+    out["pdcsap_quality_filtered"] = {"max_snr": _max_snr(mq), "n_points": int(len(pdc[0])) if pdc else None,
+                                      "n_points_pipeline": int(len(t)), "scan": _rows(mq)}
     sl = time_slides(t, f, e, pl, m, grid, x, trials, budget_s)
     obs = out["baseline"]["max_snr"]
     mx = np.array([s["max_snr"] for s in sl if s["max_snr"] is not None])
@@ -209,7 +222,8 @@ def vet(unit, trials=50, budget_s=2400):
     ts = out["time_slides"]
     print(f"{unit}: baseline {obs:.2f}; slides n={ts['n']} >=obs {ts['n_at_least_observed']} >=5 {ts['n_at_least_5']} "
           f"median {ts['max_snr_median']}; linear {out['detrending']['linear']['max_snr']} cubic "
-          f"{out['detrending']['cubic']['max_snr']} wide {out['detrending']['wide_window']['max_snr']} sap {out['sap_flux']['max_snr']}")
+          f"{out['detrending']['cubic']['max_snr']} wide {out['detrending']['wide_window']['max_snr']} sap {out['sap_flux']['max_snr']} "
+          f"pdc-q {out['pdcsap_quality_filtered']['max_snr']}")
     return out
 
 
