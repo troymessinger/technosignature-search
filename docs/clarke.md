@@ -45,6 +45,27 @@ Planetary rings (inside about 2.5 planet radii, so they overlap the smallest rad
 moon systems, Trojan dust, spot crossings, gravity darkening, wrong limb darkening, transit-timing
 variations, detrending errors, and contaminating eclipsing binaries in the aperture.
 
+## Vetting flags (`pipeline/track_b/vet.py`)
+
+`python -m pipeline.track_b.vet B-0085` (or the `clarke-vet` workflow) writes `results/clarke/vet/<unit>.json`
+with: time slides (the fitted planet, no belt, multiplied into the light curve at up to 60 fake times away
+from the real transits and measured the standard way; the share reaching the real significance is an
+empirical false-alarm probability that includes red noise), belt estimates per transit and per half
+(pre-ingress / post-egress), linear / cubic / wider-window detrending, SAP flux, PDCSAP with quality flags
+applied, quality-flag and gap counts per transit window, and CROWDSAP / FLFRCSAP. Verdicts go in
+`results/vetting.json` under the unit id.
+
+First vetting (b0.2.0, 2026-12-13): all three flags rejected, see `results/vetting.json`. It showed two
+pipeline weaknesses, not yet fixed:
+
+* **Significances from fewer than 6 transits are too high.** The red-noise factor needs 6 transits, so
+  those units use white noise only. In time slides the spread of s/sigma at the flagged radius was 3-9x
+  the white-noise value (TOI-2010 b 8.8, Kepler-511 b 3.8, TOI-791 c 3.0), and 10-20 % of fake transits
+  passed 5 sigma. All 3 flags came from the 93 units with < 6 transits; none from the 686 with more.
+  Limits for those units are correspondingly too tight.
+* **Kepler quality flags are not applied.** Kepler files call the column `SAP_QUALITY`; `fetch.py` reads
+  only `QUALITY` (TESS) and otherwise keeps every cadence.
+
 ## Running
 
 ```bash
