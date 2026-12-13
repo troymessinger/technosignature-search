@@ -49,9 +49,15 @@ def main():
     for x in [x for x in table if x["limits_reliable"]][:30]:
         md.append(f"| {x['unit']} | {x['planet']} | {x['mission']} | {x['n_transits']} | {x['max_snr']} | "
                   f"{x['best_limit_km2']:.3g} | {x['injection_recovered_fraction']} |")
+    vp = ROOT / "results" / "vetting.json"
+    vetting = json.loads(vp.read_text()) if vp.exists() else {}
+    for x in summary["flagged"]:
+        x["vetting"] = vetting.get(x["unit"], {}).get("status", "unvetted")
+    (DIR / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     if flagged:
-        md += ["", "## Flagged for vetting", ""] + [f"- {r['unit']} {r['planet']}: s/sigma = {r['max_snr']:.1f} at "
-                                                     f"{r['max_snr_r_planet_radii']:.1f} planet radii" for r in flagged]
+        md += ["", "## Flagged for vetting", "", "Verdicts and reasons are in results/vetting.json, checks in results/clarke/vet/.",
+               ""] + [f"- {r['unit']} {r['planet']}: s/sigma = {r['max_snr']:.1f} at {r['max_snr_r_planet_radii']:.1f} "
+                      f"planet radii; vetting: {vetting.get(r['unit'], {}).get('status', 'unvetted')}" for r in flagged]
     (DIR / "SUMMARY.md").write_text("\n".join(md) + "\n")
     print(f"{len(rows)} units, {len(flagged)} flagged")
 

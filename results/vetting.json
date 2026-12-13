@@ -184,5 +184,23 @@
   "reason": "Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest.",
   "checked_by": "Claude (review of top 30)",
   "date": "2026-12-11"
+ },
+ "B-0085": {
+  "status": "rejected",
+  "reason": "TOI-2010 b shoulder (8.6 sigma) is noise and systematics, not a belt. (1) Time slides: 5 of 28 fake transits of the same planet placed elsewhere in the TESS light curve reached >= 8.6 sigma and 6 reached 5 sigma (false-alarm probability about 0.2); with only 3 transits the pipeline cannot measure the correlated noise. (2) The signal comes from one transit: per-transit belt estimates are -9, +3 and +24 (white-noise sigma) for the sector 15, 56 and 82 transits, while a belt would be the same in all three. (3) It changes with detrending (cubic 4.2, wider window 14.4 sigma). The sector 14/15 transit window also has a 2.5-day data gap. Checks in results/clarke/vet/B-0085.json (pipeline/track_b/vet.py, clarke-vet workflow run 49050974138).",
+  "checked_by": "Claude (Track B vetting)",
+  "date": "2026-12-13"
+ },
+ "B-0679": {
+  "status": "rejected",
+  "reason": "Kepler-511 b shoulder (5.4 sigma) is a data artifact plus noise, not a belt. (1) It drops to 2.9 sigma once Kepler's SAP_QUALITY flags are applied (fetch.py only reads the TESS QUALITY column, so Kepler units keep flagged cadences; 11% of the points here). (2) Linear detrending gives 0.7 sigma, a wider window 3.8. (3) It is one-sided and from one transit: the pre-ingress half gives 12 sigma and the post-egress half 0.7, almost all from the quarter 4 transit, whose window has a 1.4-day gap; a belt is symmetric. (4) Time slides: 8 of 60 fake transits reached >= 5.4 sigma (false-alarm probability about 0.15). Checks in results/clarke/vet/B-0679.json (pipeline/track_b/vet.py, clarke-vet workflow run 49050974138).",
+  "checked_by": "Claude (Track B vetting)",
+  "date": "2026-12-13"
+ },
+ "B-0390": {
+  "status": "rejected",
+  "reason": "TOI-791 c shoulder (5.3 sigma) is noise and stellar variability, not a belt. (1) Time slides: 5 of 60 fake transits reached >= 5.3 sigma (false-alarm probability about 0.1). (2) The two transits disagree: per-transit belt estimates are -3.8 (sector 33) and +9.4 (sector 67). (3) It vanishes with a linear detrend (-1.4 sigma) or a wider window (0.2 sigma). (4) The host is a spotted 1.8-day rotator (about 100 ppm, ASTEP paper arXiv:2606.30016) and the planet has TTVs over 35 min that the pipeline could not correct with two transits; both make shoulder-like residuals. Checks in results/clarke/vet/B-0390.json (pipeline/track_b/vet.py, clarke-vet workflow run 49050974138).",
+  "checked_by": "Claude (Track B vetting)",
+  "date": "2026-12-13"
  }
 }
