@@ -21,7 +21,8 @@ from pipeline.transits import fetch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CACHE = ROOT / "results" / "transits" / "known_ebs.json"
-VILLANOVA = "https://keplerebs.villanova.edu/results/?format=csv&perpage=all"
+VILLANOVA = ["https://keplerebs.villanova.edu/results/?q={%22sort%22:%22kic%22,%22incat1%22:true}&format=csv&perpage=all",
+             "http://keplerebs.villanova.edu/results/?format=csv&perpage=all"]
 TAPVIZIER = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
 
 
@@ -31,7 +32,15 @@ def _ids(text, minimum=50):
 
 
 def villanova():
-    return _ids(fetch.get(VILLANOVA, timeout=300).text, 1000)
+    err = None
+    for url in VILLANOVA:
+        try:
+            ids = _ids(fetch.get(url, timeout=300, tries=2).text, 1000)
+            if ids:
+                return ids
+        except Exception as e:
+            err = e
+    raise RuntimeError(err or "no KIC ids in the response")
 
 
 def vizier():
