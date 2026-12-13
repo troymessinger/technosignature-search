@@ -26,7 +26,7 @@ from pipeline.transits import fetch, shapes, units
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "transits"
 KEEP = ("label", "flags", "anomaly_score", "n_points", "baseline_d", "sigma_ppm", "rms_long_ppm", "n_events",
-        "n_events_near_gap", "n_common_mode_events_removed", "n_other_periodic_groups", "n_aperiodic", "aperiodic_max_depth", "periodic",
+        "n_events_near_gap", "n_events_pdc_only", "n_common_mode_events_removed", "n_other_periodic_groups", "n_aperiodic", "aperiodic_max_depth", "periodic",
         "n_quarters")
 
 
@@ -46,10 +46,10 @@ def targets(row) -> list[tuple[int, object]]:
 
 def load_lc(mission, ref):
     if mission == "Kepler":
-        t, f, e, nq = fetch.kepler_lightcurve(ref)
-        return t, f, nq
-    t, f, e = fetch.tess_lightcurve(ref)
-    return t, f, 1
+        t, f, e, raw, nq = fetch.kepler_lightcurve(ref)
+        return t, f, raw, nq
+    t, f, e, raw = fetch.tess_lightcurve(ref)
+    return t, f, raw, 1
 
 
 def main(argv=None):
@@ -77,8 +77,8 @@ def main(argv=None):
     def work(item):
         tid, ref = item
         try:
-            t, f, nq = load_lc(row["mission"], ref)
-            return tid, (t, f), dict(shapes.analyse(t, f), n_quarters=nq)
+            t, f, raw, nq = load_lc(row["mission"], ref)
+            return tid, (t, f, raw), dict(shapes.analyse(t, f, f_raw=raw), n_quarters=nq)
         except Exception as e:
             return tid, None, {"label": "download_failed", "error": str(e)[:200]}
 
@@ -88,7 +88,7 @@ def main(argv=None):
     stars = []
     for tid, lc, res in done:
         if bad and lc is not None and res.get("n_events"):
-            res = dict(shapes.analyse(*lc, exclude_times=bad), n_quarters=res.get("n_quarters"))
+            res = dict(shapes.analyse(lc[0], lc[1], exclude_times=bad, f_raw=lc[2]), n_quarters=res.get("n_quarters"))
         s = {"id": tid, **{k: res[k] for k in KEEP if k in res}}
         if tid in known:
             s["known"] = known[tid]
