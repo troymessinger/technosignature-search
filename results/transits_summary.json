@@ -2,127 +2,55 @@
  "units_done": 16,
  "units_total": 7843,
  "targets": 4000,
- "analysed": 3997,
+ "analysed": 3921,
  "labels": {
-  "mostly_near_gaps": 625,
-  "quiet": 2229,
-  "few_dips": 640,
-  "periodic_regular": 37,
-  "strong_stellar_variability": 210,
-  "single_deep_dip": 69,
-  "odd_even_mismatch_eb_like": 97,
-  "aperiodic_deep_dips": 69,
-  "periodic_variable_depth": 14,
+  "mostly_near_gaps": 636,
+  "quiet": 2189,
+  "few_dips": 623,
+  "periodic_regular": 32,
+  "strong_stellar_variability": 194,
+  "single_deep_dip": 66,
+  "odd_even_mismatch_eb_like": 105,
+  "aperiodic_deep_dips": 57,
+  "periodic_variable_depth": 13,
   "insufficient_data": 3,
-  "periodic_asymmetric": 7
+  "periodic_asymmetric": 6,
+  "download_failed": 76
  },
- "n_flagged": 183,
+ "n_flagged": 143,
+ "set_aside": {
+  "known_eclipsing_binary": 18
+ },
+ "known_eb_list_size": 2199,
  "flag_counts": {
-  "aperiodic_deep_dips": 85,
-  "multi_day_dips": 152,
-  "odd_even_mismatch_eb_like": 24,
-  "periodic_variable_depth": 30,
-  "periodic_asymmetric": 10,
-  "strong_stellar_variability": 38,
-  "mostly_near_gaps": 68,
-  "single_deep_dip": 73
+  "periodic_variable_depth": 24,
+  "aperiodic_deep_dips": 60,
+  "multi_day_dips": 126,
+  "odd_even_mismatch_eb_like": 16,
+  "periodic_asymmetric": 6,
+  "mostly_near_gaps": 72,
+  "strong_stellar_variability": 33,
+  "single_deep_dip": 70
  },
  "top20": [
   {
    "mission": "Kepler",
-   "id": "KIC 2437296",
-   "score": 7.457,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "id": "KIC 2439144",
+   "score": 6.074,
+   "flags": "periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
    "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1572114",
-   "score": 7.41,
-   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2445134",
-   "score": 6.983,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2570131",
-   "score": 6.561,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2309585",
-   "score": 6.38,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2162994",
-   "score": 6.351,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2019076",
-   "score": 6.345,
-   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2309587",
-   "score": 6.345,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2308957",
-   "score": 6.278,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
   },
   {
    "mission": "Kepler",
    "id": "KIC 1720673",
-   "score": 6.102,
+   "score": 6.056,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
    "mission": "Kepler",
    "id": "KIC 2442569",
-   "score": 5.977,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1724968",
-   "score": 5.962,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2439144",
-   "score": 5.801,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2018437",
-   "score": 5.755,
+   "score": 5.842,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
@@ -135,36 +63,113 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2437209",
-   "score": 5.614,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2164791",
-   "score": 4.977,
+   "id": "KIC 2425184",
+   "score": 4.762,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2449101",
-   "score": 4.977,
+   "id": "KIC 1572114",
+   "score": 4.704,
    "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": "FALSE POSITIVE"
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 2437149",
-   "score": 4.954,
-   "flags": "aperiodic_deep_dips",
-   "known": "FALSE POSITIVE"
+   "known": ""
   },
   {
    "mission": "Kepler",
    "id": "KIC 2156848",
-   "score": 4.86,
+   "score": 4.694,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1434708",
+   "score": 4.66,
+   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2445329",
+   "score": 4.462,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2304757",
+   "score": 4.13,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1849547",
+   "score": 4.067,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2158543",
+   "score": 3.997,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1577315",
+   "score": 3.988,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2010374",
+   "score": 3.882,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2449047",
+   "score": 3.802,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2015767",
+   "score": 3.792,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2016452",
+   "score": 3.489,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1718985",
+   "score": 3.463,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 1570191",
+   "score": 3.428,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2302787",
+   "score": 3.416,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   }

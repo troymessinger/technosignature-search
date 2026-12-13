@@ -1,184 +1,144 @@
 mission,id_type,id,unit_id,sector,anomaly_score,flags,known,n_events,n_aperiodic,aperiodic_max_depth,period_d,depth_cv,folded_asymmetry_chi2,sigma_ppm
-Kepler,KIC,2437296,K-0012,,7.457,aperiodic_deep_dips;multi_day_dips,,1109,1069,0.050791,,,,1287
-Kepler,KIC,1572114,K-0002,,7.41,odd_even_mismatch_eb_like;periodic_variable_depth;periodic_asymmetric;aperiodic_deep_dips;multi_day_dips,,29,18,0.064353,377.76643,0.592,20.82,766
-Kepler,KIC,2445134,K-0013,,6.983,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,336,303,0.139236,,,,215
-Kepler,KIC,2570131,K-0015,,6.561,aperiodic_deep_dips;multi_day_dips,,221,214,0.040384,,,,1049
-Kepler,KIC,2309585,K-0010,,6.38,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,350,338,0.024326,,,,713
-Kepler,KIC,2162994,K-0007,,6.351,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,603,77,0.379918,2.05076,0.11,nan,988
-Kepler,KIC,2019076,K-0006,,6.345,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips,FALSE POSITIVE,335,107,0.105767,3.5646,0.312,18.01,784
-Kepler,KIC,2309587,K-0010,,6.345,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,863,241,0.158841,1.83852,0.116,nan,6251
-Kepler,KIC,2308957,K-0010,,6.278,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,1095,59,0.332904,1.10983,0.063,nan,15625
-Kepler,KIC,1720673,K-0002,,6.102,aperiodic_deep_dips;multi_day_dips,,143,131,0.100747,,,,1220
-Kepler,KIC,2442569,K-0012,,5.977,aperiodic_deep_dips;multi_day_dips,,79,66,0.054626,,,,1067
-Kepler,KIC,1724968,K-0003,,5.962,aperiodic_deep_dips;multi_day_dips,,317,295,0.081646,,,,4434
-Kepler,KIC,2439144,K-0012,,5.801,aperiodic_deep_dips;multi_day_dips,,83,62,0.074565,,,,799
-Kepler,KIC,2018437,K-0005,,5.755,aperiodic_deep_dips;multi_day_dips,,88,63,0.07728,,,,1273
+Kepler,KIC,2439144,K-0012,,6.074,periodic_variable_depth;aperiodic_deep_dips;multi_day_dips,,82,12,0.061587,87.35832,0.62,0.83,799
+Kepler,KIC,1720673,K-0002,,6.056,aperiodic_deep_dips;multi_day_dips,,143,114,0.100747,,,,1220
+Kepler,KIC,2442569,K-0012,,5.842,aperiodic_deep_dips;multi_day_dips,,78,41,0.030312,,,,1067
 Kepler,KIC,2140389,K-0006,,5.721,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,522,502,0.026532,,,,2034
-Kepler,KIC,2437209,K-0012,,5.614,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,175,148,0.086903,,,,1503
-Kepler,KIC,2164791,K-0007,,4.977,aperiodic_deep_dips;multi_day_dips,,46,40,0.04604,,,,964
-Kepler,KIC,2449101,K-0013,,4.977,aperiodic_deep_dips;multi_day_dips,FALSE POSITIVE,38,21,0.080253,,,,603
-Kepler,KIC,2437149,K-0011,,4.954,aperiodic_deep_dips,FALSE POSITIVE,54,8,0.338454,9.401,0.115,nan,2867
-Kepler,KIC,2156848,K-0006,,4.86,aperiodic_deep_dips;multi_day_dips,,16,11,0.027578,,,,726
 Kepler,KIC,2425184,K-0011,,4.762,aperiodic_deep_dips;multi_day_dips,,21,5,0.027853,616.14265,0.228,0.08,622
-Kepler,KIC,2443676,K-0013,,4.681,aperiodic_deep_dips;multi_day_dips,,146,141,0.016242,,,,986
-Kepler,KIC,2010577,K-0005,,4.479,aperiodic_deep_dips;multi_day_dips,,87,82,0.020247,,,,978
+Kepler,KIC,1572114,K-0002,,4.704,aperiodic_deep_dips;multi_day_dips,,29,15,0.023589,,,,766
+Kepler,KIC,2156848,K-0006,,4.694,aperiodic_deep_dips;multi_day_dips,,17,10,0.027171,,,,726
+Kepler,KIC,1434708,K-0001,,4.66,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips,,32,16,0.016344,881.17335,0.827,0.23,194
 Kepler,KIC,2445329,K-0013,,4.462,aperiodic_deep_dips;multi_day_dips,,27,10,0.021843,133.14829,0.291,0.1,418
-Kepler,KIC,2158543,K-0007,,4.314,periodic_variable_depth;aperiodic_deep_dips;multi_day_dips,,18,8,0.017187,635.86895,0.396,0.04,287
-Kepler,KIC,2437781,K-0012,,4.236,aperiodic_deep_dips;multi_day_dips,,137,133,0.012176,,,,601
 Kepler,KIC,2304757,K-0009,,4.13,aperiodic_deep_dips;multi_day_dips,,8,4,0.021533,,,,606
 Kepler,KIC,1849547,K-0003,,4.067,aperiodic_deep_dips;multi_day_dips,,15,6,0.018678,1026.57985,0.216,0.05,475
+Kepler,KIC,2158543,K-0007,,3.997,aperiodic_deep_dips;multi_day_dips,,18,9,0.017187,,,,287
 Kepler,KIC,1577315,K-0002,,3.988,aperiodic_deep_dips;multi_day_dips,,11,3,0.020104,295.42525,0.318,0.22,542
 Kepler,KIC,2010374,K-0005,,3.882,aperiodic_deep_dips;multi_day_dips,,13,2,0.019053,389.90415,0.194,0.16,722
 Kepler,KIC,2449047,K-0013,,3.802,aperiodic_deep_dips;multi_day_dips,,12,5,0.018253,155.58637,0.345,0.12,599
 Kepler,KIC,2015767,K-0005,,3.792,aperiodic_deep_dips;multi_day_dips,,12,8,0.018149,,,,852
-Kepler,KIC,1027016,K-0000,,3.75,aperiodic_deep_dips;multi_day_dips,,89,83,0.011711,,,,588
-Kepler,KIC,2451706,K-0014,,3.737,aperiodic_deep_dips;multi_day_dips,,78,68,0.016345,,,,463
-Kepler,KIC,1434708,K-0001,,3.736,aperiodic_deep_dips;multi_day_dips,,32,16,0.016344,439.81953,0.097,0.31,194
-Kepler,KIC,2011440,K-0005,,3.732,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips,,12,7,0.016303,360.55585,0.511,0.16,356
-Kepler,KIC,2016452,K-0005,,3.614,aperiodic_deep_dips;multi_day_dips,,14,5,0.015122,848.9908,0.399,0.18,347
+Kepler,KIC,2016452,K-0005,,3.489,aperiodic_deep_dips;multi_day_dips,,14,4,0.015122,848.9908,0.399,0.18,347
 Kepler,KIC,1718985,K-0002,,3.463,aperiodic_deep_dips;multi_day_dips,,19,6,0.014858,184.84791,0.319,0.05,352
-Kepler,KIC,2164834,K-0007,,3.456,aperiodic_deep_dips;multi_day_dips,,102,98,0.008417,,,,575
-Kepler,KIC,1570191,K-0002,,3.428,aperiodic_deep_dips;multi_day_dips,,31,5,0.013259,164.81908,0.328,0.28,350
+Kepler,KIC,1570191,K-0002,,3.428,aperiodic_deep_dips;multi_day_dips,,31,5,0.013259,186.52049,0.343,0.11,350
 Kepler,KIC,2302787,K-0009,,3.416,aperiodic_deep_dips;multi_day_dips,,19,3,0.013143,289.73179,0.276,0.08,291
-Kepler,KIC,2141179,K-0006,,3.165,aperiodic_deep_dips;multi_day_dips,,9,5,0.009657,,,,358
+Kepler,KIC,1027016,K-0000,,3.273,aperiodic_deep_dips;multi_day_dips,,89,50,0.011711,,,,588
+Kepler,KIC,2017224,K-0005,,3.132,periodic_asymmetric;aperiodic_deep_dips;multi_day_dips,,66,8,0.005129,1292.5225,0.217,4.39,363
 Kepler,KIC,2570881,K-0015,,3.103,aperiodic_deep_dips;multi_day_dips,,17,13,0.009036,,,,148
-Kepler,KIC,1435448,K-0001,,3.068,aperiodic_deep_dips;multi_day_dips,,136,118,0.006651,,,,343
+Kepler,KIC,2141179,K-0006,,3.068,aperiodic_deep_dips;multi_day_dips,,9,4,0.009657,,,,358
 Kepler,KIC,2423836,K-0011,,2.974,aperiodic_deep_dips;multi_day_dips,,17,5,0.007748,323.98665,0.417,0.11,268
-Kepler,KIC,2142730,K-0006,,2.874,aperiodic_deep_dips;multi_day_dips,,70,67,0.007723,,,,506
-Kepler,KIC,2553816,K-0014,,2.811,aperiodic_deep_dips;multi_day_dips,,14,5,0.008341,341.65135,0.314,0.14,233
-Kepler,KIC,2017224,K-0005,,2.615,aperiodic_deep_dips;multi_day_dips,,66,58,0.005134,,,,363
-Kepler,KIC,2013503,K-0005,,2.599,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,22,14,0.036044,,,,200
+Kepler,KIC,1435448,K-0001,,2.906,aperiodic_deep_dips;multi_day_dips,,136,47,0.006282,,,,343
+Kepler,KIC,2142730,K-0006,,2.749,aperiodic_deep_dips;multi_day_dips,,70,58,0.007723,,,,506
+Kepler,KIC,2018437,K-0005,,2.639,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,88,9,0.060559,80.0399,0.386,0.81,1273
+Kepler,KIC,2013503,K-0005,,2.599,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,22,13,0.036044,,,,200
 Kepler,KIC,2155012,K-0006,,2.564,aperiodic_deep_dips;multi_day_dips,,23,12,0.005865,703.46545,0.408,0.46,183
-Kepler,KIC,1026957,K-0000,,2.521,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,CONFIRMED,107,19,0.029402,21.76044,0.206,0.03,130
-Kepler,KIC,1867740,K-0004,,2.489,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,35,18,0.039074,700.2481,0.03,0.07,239
-Kepler,KIC,2018701,K-0006,,2.489,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,58,40,0.037443,,,,272
-Kepler,KIC,1867645,K-0004,,2.426,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,15,10,0.025731,,,,475
+Kepler,KIC,1867740,K-0004,,2.489,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,35,13,0.039074,700.2481,0.03,0.07,239
 Kepler,KIC,2020185,K-0006,,2.412,periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,21,4,0.02426,646.0723,0.42,0.09,492
-Kepler,KIC,2158781,K-0007,,2.221,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,65,48,0.02464,,,,180
-Kepler,KIC,2141150,K-0006,,2.153,periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,29,4,0.017764,169.70595,0.552,0.04,553
-Kepler,KIC,2448311,K-0013,,2.148,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,22,2,0.018774,1059.91865,0.442,0.08,571
+Kepler,KIC,1867645,K-0004,,2.386,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,15,9,0.025731,,,,475
 Kepler,KIC,2302997,K-0009,,2.132,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,CANDIDATE,17,8,0.020649,,,,346
-Kepler,KIC,1432745,K-0001,,2.119,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,58,36,0.021357,,,,158
+Kepler,KIC,2448311,K-0013,,2.095,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,22,3,0.020884,,,,571
 Kepler,KIC,1869783,K-0004,,2.081,periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,20,3,0.017614,402.0919,0.423,2.37,410
 Kepler,KIC,2282652,K-0008,,2.076,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,19,5,0.021751,266.95935,0.361,0.04,430
-Kepler,KIC,2437317,K-0012,,2.038,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,43,5,0.020985,101.4845,0.41,8.52,362
+Kepler,KIC,2437317,K-0012,,2.038,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,42,5,0.020985,101.4845,0.41,8.52,362
 Kepler,KIC,2300253,K-0009,,2.019,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,10,4,0.020603,,,,691
-Kepler,KIC,2441989,K-0012,,1.966,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,22,5,0.019545,,,,916
+Kepler,KIC,2441989,K-0012,,1.966,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,21,5,0.019545,,,,916
 Kepler,KIC,2309478,K-0010,,1.96,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,10,3,0.019422,,,,335
-Kepler,KIC,2303102,K-0009,,1.931,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,67,38,0.016624,,,,133
-Kepler,KIC,1295195,K-0001,,1.853,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,26,11,0.016032,315.07191,0.244,0.12,219
+Kepler,KIC,2141150,K-0006,,1.877,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,28,6,0.017764,,,,553
 Kepler,KIC,2010607,K-0005,,1.85,periodic_asymmetric,FALSE POSITIVE,88,0,0.0,18.63333,0.226,70.84,80
-Kepler,KIC,2157184,K-0006,,1.804,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,21,5,0.014098,525.7248,0.389,0.08,218
 Kepler,KIC,2558016,K-0015,,1.792,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,15,2,0.01606,548.93485,0.346,0.03,346
 Kepler,KIC,2437996,K-0012,,1.785,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,26,11,0.015926,559.80625,0.312,0.67,217
+Kepler,KIC,2164522,K-0007,,1.779,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,19,2,0.01116,675.7889,0.464,0.09,268
 Kepler,KIC,2445598,K-0013,,1.774,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,11,2,0.015714,,,,792
-Kepler,KIC,2449818,K-0014,,1.733,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,35,4,0.014883,387.54694,0.328,0.03,344
-Kepler,KIC,2437060,K-0011,,1.726,periodic_asymmetric,FALSE POSITIVE,166,2,0.076345,3.18818,0.114,53.21,8894
+Kepler,KIC,2157184,K-0006,,1.724,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,22,4,0.013466,525.7248,0.31,0.03,218
 Kepler,KIC,1571364,K-0002,,1.658,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,7,3,0.013396,,,,311
-Kepler,KIC,2141812,K-0006,,1.556,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability,,18,5,0.010108,381.60874,0.343,0.2,169
 Kepler,KIC,1432469,K-0001,,1.555,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,27,5,0.005654,236.36004,0.442,0.19,121
-Kepler,KIC,2164522,K-0007,,1.547,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,20,2,0.01116,675.7889,0.393,0.09,268
 Kepler,KIC,1722276,K-0003,,1.509,periodic_variable_depth;periodic_asymmetric,FALSE POSITIVE,3,0,0.0,569.93345,0.422,12.22,364
 Kepler,KIC,2425537,K-0011,,1.506,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,12,3,0.010346,,,,155
 Kepler,KIC,2156807,K-0006,,1.479,periodic_variable_depth;single_deep_dip;multi_day_dips,,23,3,0.015699,297.65812,0.479,0.1,258
-Kepler,KIC,2438151,K-0012,,1.429,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,52,4,0.052856,260.65627,0.737,0.54,684
+Kepler,KIC,1865174,K-0003,,1.471,periodic_variable_depth;single_deep_dip;multi_day_dips,,25,3,0.010524,131.8726,0.471,0.15,357
+Kepler,KIC,2438151,K-0012,,1.429,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,47,4,0.052856,260.65627,0.737,0.54,684
 Kepler,KIC,2283092,K-0008,,1.408,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,19,4,0.007142,,,,212
-Kepler,KIC,2156061,K-0006,,1.29,aperiodic_deep_dips;multi_day_dips;mostly_near_gaps,,16,6,0.006034,,,,172
-Kepler,KIC,2014065,K-0005,,1.286,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,30,7,0.018109,519.2797,1.133,0.05,155
-Kepler,KIC,2424793,K-0011,,1.276,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,34,15,0.035636,,,,226
-Kepler,KIC,1865698,K-0003,,1.191,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,47,13,0.025643,223.99519,0.875,0.09,222
-Kepler,KIC,892834,K-0000,,1.0,single_deep_dip;multi_day_dips,,13,3,0.025905,541.2551,0.301,0.04,533
+Kepler,KIC,2011440,K-0005,,1.406,periodic_variable_depth;single_deep_dip;multi_day_dips,,12,5,0.013672,277.34595,0.406,0.05,356
+Kepler,KIC,1432745,K-0001,,1.329,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,58,6,0.021357,245.77182,1.078,0.41,158
+Kepler,KIC,2014065,K-0005,,1.286,odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,30,9,0.018109,519.2797,1.133,0.05,155
+Kepler,KIC,2424793,K-0011,,1.276,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,34,13,0.035636,,,,226
+Kepler,KIC,1865698,K-0003,,1.211,odd_even_mismatch_eb_like;aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,47,11,0.025643,223.99519,0.875,0.09,222
+Kepler,KIC,2158781,K-0007,,1.077,odd_even_mismatch_eb_like;periodic_variable_depth;single_deep_dip;multi_day_dips;strong_stellar_variability,,65,20,0.02464,404.39055,1.154,0.05,180
+Kepler,KIC,892834,K-0000,,1.0,single_deep_dip;multi_day_dips,,13,6,0.025905,,,,533
 Kepler,KIC,1717717,K-0002,,1.0,single_deep_dip;multi_day_dips,,3,3,0.027177,,,,610
 Kepler,KIC,1717722,K-0002,,1.0,single_deep_dip;multi_day_dips,CANDIDATE;CONFIRMED,1,1,0.021226,,,,792
-Kepler,KIC,1865174,K-0003,,1.0,single_deep_dip;multi_day_dips,,25,3,0.010524,150.23556,0.414,0.1,357
 Kepler,KIC,1865206,K-0003,,1.0,odd_even_mismatch_eb_like;single_deep_dip;multi_day_dips,,23,1,0.016239,291.43635,0.35,0.14,363
 Kepler,KIC,1867210,K-0004,,1.0,single_deep_dip;multi_day_dips,,13,3,0.012622,156.87958,0.319,0.11,292
-Kepler,KIC,1867462,K-0004,,1.0,single_deep_dip;multi_day_dips,,13,11,0.008548,,,,339
+Kepler,KIC,1867462,K-0004,,1.0,single_deep_dip;multi_day_dips,,13,8,0.008548,,,,339
 Kepler,KIC,1870480,K-0004,,1.0,single_deep_dip;multi_day_dips,,15,13,0.025861,,,,866
-Kepler,KIC,1996728,K-0005,,1.0,single_deep_dip;multi_day_dips,,62,41,0.016974,,,,1045
-Kepler,KIC,2010191,K-0005,,1.0,single_deep_dip;multi_day_dips,FALSE POSITIVE,90,84,0.008659,,,,506
-Kepler,KIC,2015703,K-0005,,1.0,single_deep_dip;multi_day_dips,,9,2,0.018675,224.50845,0.282,0.04,494
+Kepler,KIC,2010191,K-0005,,1.0,single_deep_dip;multi_day_dips,FALSE POSITIVE,90,41,0.008659,,,,506
+Kepler,KIC,2015703,K-0005,,1.0,single_deep_dip;multi_day_dips,,9,1,0.018675,224.50845,0.282,0.04,494
 Kepler,KIC,2016657,K-0005,,1.0,single_deep_dip;multi_day_dips,,11,5,0.013072,1223.1961,0.241,0.15,348
 Kepler,KIC,2167151,K-0008,,1.0,single_deep_dip;multi_day_dips,,9,5,0.007709,,,,157
-Kepler,KIC,2299543,K-0009,,1.0,single_deep_dip;multi_day_dips,,110,70,0.006811,,,,290
-Kepler,KIC,2304199,K-0009,,1.0,single_deep_dip;multi_day_dips,,60,52,0.005446,,,,410
 Kepler,KIC,2305167,K-0009,,1.0,single_deep_dip;multi_day_dips,,17,5,0.00932,974.0078,0.309,0.12,344
-Kepler,KIC,2310129,K-0010,,1.0,single_deep_dip;multi_day_dips,,7,4,0.006182,,,,335
-Kepler,KIC,2436954,K-0011,,1.0,single_deep_dip;multi_day_dips,,36,31,0.027045,,,,1683
-Kepler,KIC,2438264,K-0012,,1.0,single_deep_dip;multi_day_dips,CONFIRMED,21,9,0.005332,254.50991,0.137,0.46,257
 Kepler,KIC,2443309,K-0013,,1.0,single_deep_dip;multi_day_dips,,19,11,0.005581,262.85325,0.266,0.38,135
 Kepler,KIC,2448299,K-0013,,1.0,single_deep_dip;multi_day_dips,,3,2,0.009399,,,,505
 Kepler,KIC,2449245,K-0013,,1.0,single_deep_dip;multi_day_dips,CANDIDATE,2,2,0.007324,,,,535
 Kepler,KIC,2451734,K-0014,,1.0,single_deep_dip;multi_day_dips,,7,5,0.014646,,,,843
+Kepler,KIC,2553816,K-0014,,1.0,single_deep_dip;multi_day_dips,,14,5,0.008208,,,,233
 Kepler,KIC,2448874,K-0013,,0.978,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,18,8,0.017141,,,,126
+Kepler,KIC,2303102,K-0009,,0.965,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,67,24,0.016624,,,,133
+Kepler,KIC,1295195,K-0001,,0.926,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,26,8,0.016032,,,,219
 Kepler,KIC,1873513,K-0004,,0.815,periodic_asymmetric,CONFIRMED,83,0,0.0,3.29029,0.076,6.53,785
-Kepler,KIC,2436450,K-0011,,0.812,odd_even_mismatch_eb_like;periodic_asymmetric,,28,18,0.976498,152.39518,0.21,6.49,91981
 Kepler,KIC,2442118,K-0012,,0.763,periodic_asymmetric,,23,7,0.00033,905.48815,0.124,5.79,30
+Kepler,KIC,2141812,K-0006,,0.719,aperiodic_deep_dips;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,18,4,0.008991,381.60874,0.343,0.2,169
 Kepler,KIC,2141193,K-0006,,0.704,odd_even_mismatch_eb_like;periodic_variable_depth;single_deep_dip;multi_day_dips;mostly_near_gaps,,15,3,0.023352,877.17885,0.408,0.04,597
 Kepler,KIC,2555004,K-0014,,0.695,periodic_variable_depth;single_deep_dip;multi_day_dips;mostly_near_gaps,,9,1,0.006736,1373.91995,0.39,0.03,216
-Kepler,KIC,2305819,K-0009,,0.682,periodic_asymmetric,FALSE POSITIVE,10,4,0.000589,1190.4616,0.09,4.81,69
-Kepler,KIC,2438863,K-0012,,0.648,periodic_asymmetric,,23,8,0.002446,211.36317,0.242,4.45,156
-Kepler,KIC,2449090,K-0013,,0.552,odd_even_mismatch_eb_like;periodic_variable_depth,FALSE POSITIVE,241,0,0.0,2.47201,0.552,8.27,2571
-Kepler,KIC,1724096,K-0003,,0.514,periodic_variable_depth,,24,3,0.003813,135.57561,0.514,0.21,76
-Kepler,KIC,892882,K-0000,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,12,2,0.01017,,,,411
+Kepler,KIC,2305819,K-0009,,0.682,periodic_asymmetric,FALSE POSITIVE,10,2,0.00044,1190.4616,0.09,4.81,69
+Kepler,KIC,1724096,K-0003,,0.527,periodic_variable_depth,,24,2,0.003813,134.70795,0.527,0.18,76
+Kepler,KIC,892882,K-0000,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,12,1,0.01017,,,,411
 Kepler,KIC,893383,K-0000,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,11,3,0.006929,,,,299
-Kepler,KIC,1164356,K-0000,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,59,40,0.036768,,,,363
-Kepler,KIC,1293835,K-0000,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,67,36,0.035144,,,,150
+Kepler,KIC,1026957,K-0000,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,CONFIRMED,107,11,0.027828,21.76019,0.192,0.03,130
+Kepler,KIC,1027740,K-0000,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,10,2,0.007171,,,,198
 Kepler,KIC,1293907,K-0000,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,13,2,0.005589,371.0946,0.292,0.07,217
 Kepler,KIC,1297058,K-0001,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,18,4,0.010318,,,,318
 Kepler,KIC,1570711,K-0002,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,10,1,0.006067,,,,228
-Kepler,KIC,1576108,K-0002,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,13,2,0.00508,,,,232
+Kepler,KIC,1576108,K-0002,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,13,1,0.00508,,,,232
 Kepler,KIC,1723908,K-0003,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,7,1,0.007309,,,,155
-Kepler,KIC,1725193,K-0003,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,FALSE POSITIVE,252,6,0.032722,2.96398,0.159,2.95,511
-Kepler,KIC,1864258,K-0003,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,174,121,0.022182,,,,139
-Kepler,KIC,1864305,K-0003,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,9,5,0.028972,,,,349
-Kepler,KIC,1865925,K-0003,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,6,1,0.018506,,,,683
+Kepler,KIC,1864258,K-0003,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,174,60,0.022182,,,,139
 Kepler,KIC,1866058,K-0003,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,7,3,0.02043,,,,704
-Kepler,KIC,1866366,K-0003,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,116,73,0.037763,,,,109
 Kepler,KIC,1870952,K-0004,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,9,2,0.011461,,,,590
 Kepler,KIC,1872802,K-0004,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,9,1,0.020554,,,,902
-Kepler,KIC,1995443,K-0004,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,17,9,0.013197,,,,188
+Kepler,KIC,1995443,K-0004,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,17,8,0.013197,,,,188
 Kepler,KIC,2012640,K-0005,,0.5,single_deep_dip,,1,1,0.005892,,,,176
 Kepler,KIC,2015302,K-0005,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,14,2,0.015021,,,,574
 Kepler,KIC,2017962,K-0005,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,13,1,0.014067,,,,233
 Kepler,KIC,2018492,K-0005,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,9,2,0.013873,,,,274
 Kepler,KIC,2141003,K-0006,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,6,1,0.00643,,,,248
 Kepler,KIC,2154965,K-0006,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,21,12,0.030211,,,,457
+Kepler,KIC,2156061,K-0006,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,17,3,0.00552,,,,172
 Kepler,KIC,2156718,K-0006,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,17,7,0.009121,,,,456
 Kepler,KIC,2157676,K-0007,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,9,2,0.009063,,,,425
 Kepler,KIC,2163634,K-0007,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,7,2,0.009209,,,,342
 Kepler,KIC,2164604,K-0007,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,3,1,0.00864,,,,316
+Kepler,KIC,2164834,K-0007,,0.5,single_deep_dip,,102,4,0.006621,,,,575
 Kepler,KIC,2298664,K-0009,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,13,4,0.025438,,,,640
 Kepler,KIC,2302281,K-0009,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,21,1,0.011392,743.09845,0.239,0.21,471
 Kepler,KIC,2305311,K-0009,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,FALSE POSITIVE,11,5,0.009566,,,,449
-Kepler,KIC,2305562,K-0009,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,7,1,0.006437,,,,192
 Kepler,KIC,2305871,K-0010,,0.5,single_deep_dip,,1,1,0.005328,,,,220
-Kepler,KIC,2306740,K-0010,,0.5,single_deep_dip,FALSE POSITIVE,262,1,0.057904,5.15347,0.089,nan,2151
-Kepler,KIC,2448426,K-0013,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,27,8,0.005248,492.61112,0.13,0.05,59
-Kepler,KIC,2558370,K-0015,,0.5,single_deep_dip,FALSE POSITIVE,361,349,0.220272,,,,19318
-Kepler,KIC,2166200,K-0007,,0.488,periodic_variable_depth,FALSE POSITIVE,74,0,0.0,8.09687,0.488,4.24,2813
+Kepler,KIC,2437781,K-0012,,0.5,single_deep_dip,,137,6,0.009866,,,,601
+Kepler,KIC,2448426,K-0013,,0.5,single_deep_dip;multi_day_dips;strong_stellar_variability,,27,7,0.005248,492.61112,0.13,0.05,59
+Kepler,KIC,2449818,K-0014,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,35,2,0.014883,387.54694,0.328,0.03,344
+Kepler,KIC,2572490,K-0015,,0.5,single_deep_dip;multi_day_dips;mostly_near_gaps,,21,4,0.014434,245.32199,0.321,0.02,332
 Kepler,KIC,2304422,K-0009,,0.461,odd_even_mismatch_eb_like;periodic_variable_depth,,6,0,0.0,1165.67525,0.461,0.29,460
-Kepler,KIC,1995526,K-0004,,0.412,odd_even_mismatch_eb_like;periodic_variable_depth,,14,3,0.009376,135.88868,0.412,nan,254
-Kepler,KIC,2437452,K-0012,,0.406,odd_even_mismatch_eb_like;periodic_variable_depth,FALSE POSITIVE,191,5,0.011822,7.23494,0.406,22.28,1538
-Kepler,KIC,1996721,K-0005,,0.396,periodic_variable_depth,,22,4,0.004308,188.34694,0.396,0.13,85
-Kepler,KIC,2437783,K-0012,,0.335,periodic_variable_depth,FALSE POSITIVE,45,1,0.024171,7.45311,0.335,0.89,3731
-Kepler,KIC,2422998,K-0011,,0.334,odd_even_mismatch_eb_like;periodic_variable_depth;mostly_near_gaps,,27,2,0.003446,762.27445,0.667,0.1,84
-Kepler,KIC,2437505,K-0012,,0.318,periodic_variable_depth,CANDIDATE;FALSE POSITIVE,39,4,0.232311,21.4763,0.318,3.2,22685
-Kepler,KIC,2438502,K-0012,,0.318,periodic_asymmetric;strong_stellar_variability,FALSE POSITIVE,159,13,0.038917,8.36073,0.088,4.33,1221
-Kepler,KIC,1296779,K-0001,,0.281,odd_even_mismatch_eb_like;periodic_variable_depth;mostly_near_gaps,,41,2,0.003545,68.02124,0.562,nan,136
+Kepler,KIC,1995526,K-0004,,0.412,odd_even_mismatch_eb_like;periodic_variable_depth,,14,2,0.008288,135.88868,0.412,nan,254
+Kepler,KIC,1996721,K-0005,,0.396,periodic_variable_depth,,22,3,0.004308,188.34694,0.396,0.13,85
 Kepler,KIC,2010152,K-0005,,0.257,periodic_variable_depth;mostly_near_gaps,FALSE POSITIVE,17,1,0.003866,667.9821,0.514,0.16,165
 Kepler,KIC,1292666,K-0000,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,17,8,0.010382,,,,167
+Kepler,KIC,1293835,K-0000,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,67,17,0.035144,318.15409,0.274,1.97,150
 Kepler,KIC,1575580,K-0002,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,14,5,0.006887,,,,78
-Kepler,KIC,1701679,K-0002,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,122,57,0.028856,,,,116
+Kepler,KIC,1701679,K-0002,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,122,46,0.028856,,,,116
 Kepler,KIC,1723157,K-0003,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,16,5,0.015192,,,,181
-Kepler,KIC,1995840,K-0004,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,22,4,0.023267,352.15181,0.105,0.12,176
-Kepler,KIC,2018541,K-0005,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,49,11,0.039225,350.19707,0.328,0.08,143
+Kepler,KIC,1864305,K-0003,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,9,3,0.028972,,,,349
+Kepler,KIC,1866366,K-0003,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,116,37,0.037763,,,,109
+Kepler,KIC,1995840,K-0004,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,22,2,0.023267,352.15181,0.105,0.12,176
+Kepler,KIC,2018541,K-0005,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,49,10,0.039225,350.19707,0.328,0.08,143
 Kepler,KIC,2298305,K-0008,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,11,3,0.030177,,,,359
-Kepler,KIC,2302288,K-0009,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,10,2,0.006061,,,,102
-Kepler,KIC,2310370,K-0010,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,75,31,0.029024,295.94115,0.207,1.42,138
-Kepler,KIC,2422296,K-0011,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,15,4,0.017212,,,,256
-Kepler,KIC,2437359,K-0012,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,11,1,0.019026,,,,320
-Kepler,KIC,2439094,K-0012,,0.239,odd_even_mismatch_eb_like;periodic_variable_depth;strong_stellar_variability;mostly_near_gaps,,33,9,0.022,294.82265,0.958,0.26,193
-Kepler,KIC,1433104,K-0001,,0.23,periodic_variable_depth;mostly_near_gaps,,14,1,0.003374,491.1263,0.459,0.12,575
+Kepler,KIC,2302288,K-0009,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,10,1,0.006061,,,,102
+Kepler,KIC,2422296,K-0011,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,15,3,0.017212,,,,256
+Kepler,KIC,2437359,K-0012,,0.25,single_deep_dip;multi_day_dips;strong_stellar_variability;mostly_near_gaps,,10,1,0.019026,,,,320
+Kepler,KIC,2439094,K-0012,,0.239,odd_even_mismatch_eb_like;periodic_variable_depth;strong_stellar_variability;mostly_near_gaps,,32,7,0.022,294.82265,0.958,0.26,193
+Kepler,KIC,1433104,K-0001,,0.23,periodic_variable_depth;mostly_near_gaps,,14,0,0.0,491.1263,0.459,0.12,575
 Kepler,KIC,2020086,K-0006,,0.225,odd_even_mismatch_eb_like;periodic_variable_depth;mostly_near_gaps,,11,0,0.0,669.2173,0.45,0.29,184
-Kepler,KIC,1027740,K-0000,,0.208,odd_even_mismatch_eb_like;periodic_variable_depth;mostly_near_gaps,,10,1,0.001498,1091.87985,0.416,0.48,198
