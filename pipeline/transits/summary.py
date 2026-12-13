@@ -11,7 +11,7 @@ import json
 import pathlib
 from collections import Counter
 
-from pipeline.transits import shapes, units
+from pipeline.transits import known, shapes, units
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "transits"
@@ -40,6 +40,7 @@ def main(argv=None):
             print(u)
         return
     labels, flagged, n_t, n_a = Counter(), [], 0, 0
+    ebs, set_aside = known.load(), Counter()
     files = [p for p in sorted(RES.glob("[KT]*-*.json")) if current(p)]
     for p in files:
         d = json.loads(p.read_text())
@@ -47,6 +48,13 @@ def main(argv=None):
         n_t += d["n_targets"]
         n_a += d["n_analysed"]
         for s in d["stars"]:
+            if s.get("anomaly_score", 0) > 0 and d["mission"] == "Kepler" and s["id"] in ebs:
+                set_aside["known_eclipsing_binary"] += 1
+                continue
+            if s.get("anomaly_score", 0) > 0 and "FALSE POSITIVE" in (s.get("known") or "") and \
+                    "odd_even_mismatch_eb_like" in s["flags"]:
+                set_aside["koi_false_positive_eb_like"] += 1
+                continue
             if s.get("anomaly_score", 0) > 0:
                 per = s.get("periodic") or {}
                 flagged.append([d["mission"], d["id_type"], s["id"], d["unit_id"], d.get("sector") or "",
@@ -63,13 +71,14 @@ def main(argv=None):
         w.writerows(flagged)
     total_units = len(units.load()) if units.UNITS.exists() else None
     summ = {"units_done": len(files), "units_total": total_units, "targets": n_t, "analysed": n_a,
-            "labels": dict(labels), "n_flagged": len(flagged),
+            "labels": dict(labels), "n_flagged": len(flagged), "set_aside": dict(set_aside),
+            "known_eb_list_size": len(ebs),
             "flag_counts": dict(Counter(fl for r in flagged for fl in r[6].split(";") if fl)),
             "top20": [{"mission": r[0], "id": f"{r[1]} {r[2]}", "score": r[5], "flags": r[6], "known": r[7]}
                       for r in flagged[:20]],
             "note": "Ranked for follow-up only. None of these is a detection; see docs/transits.md."}
     (ROOT / "results" / "transits_summary.json").write_text(json.dumps(summ, indent=1) + "\n")
-    print(json.dumps({k: summ[k] for k in ("units_done", "units_total", "analysed", "n_flagged", "flag_counts")}))
+    print(json.dumps({k: summ[k] for k in ("units_done", "units_total", "analysed", "n_flagged", "set_aside", "flag_counts")}))
 
 
 if __name__ == "__main__":

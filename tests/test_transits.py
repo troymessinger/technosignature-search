@@ -106,3 +106,15 @@ def test_variable_star_wiggles_are_not_deep_dips():
         f = f + 0.005 * rng.normal() * np.exp(-0.5 * ((t - rng.uniform(0, 80)) / rng.uniform(0.3, 1.0)) ** 2)
     res = shapes.analyse(t, f)
     assert "aperiodic_deep_dips" not in res["flags"]
+
+
+def test_dips_missing_from_raw_flux_are_set_aside():
+    t, f = base()
+    raw = f.copy()
+    for tc, d, w in [(12.3, 0.15, 0.8), (31.7, 0.04, 1.5), (58.2, 0.08, 0.6)]:
+        f = f - d * np.exp(-0.5 * ((t - tc) / (w / 2.5)) ** 2)     # dips only in the corrected flux
+    res = shapes.analyse(t, f, f_raw=raw)
+    assert res["n_events_pdc_only"] >= 3
+    assert "aperiodic_deep_dips" not in res["flags"]
+    both = shapes.analyse(t, f, f_raw=f * (1 + 0.002 * np.sin(t / 5)))   # real dips survive a raw-flux trend
+    assert "aperiodic_deep_dips" in both["flags"]

@@ -5,8 +5,8 @@ Target lists:
   * Kepler: every target in the DR25 stellar table (NASA Exoplanet Archive), long cadence, all quarters
 Known objects (flags only, never used to drop a star): Kepler KOIs and TESS TOIs.
 
-Every reader returns (time_days, relative_flux, flux_err): PDCSAP flux, quality == 0, each quarter or
-sector divided by its own median.
+Every reader returns (time_days, relative_flux, flux_err, raw_flux): PDCSAP flux, quality == 0, each quarter
+or sector divided by its own median; raw_flux is SAP flux on the same cadences, normalised the same way.
 """
 from __future__ import annotations
 
@@ -102,13 +102,13 @@ def _read_fits(content: bytes):
     with fits.open(io.BytesIO(content), memmap=False) as h:
         d = h[1].data
         q = d["QUALITY"] if "QUALITY" in d.names else d["SAP_QUALITY"]
-        t, f, e = (np.asarray(d[c], float) for c in ("TIME", "PDCSAP_FLUX", "PDCSAP_FLUX_ERR"))
-    ok = (np.asarray(q) == 0) & np.isfinite(t) & np.isfinite(f) & (f > 0)
-    t, f, e = t[ok], f[ok], e[ok]
+        t, f, e, s = (np.asarray(d[c], float) for c in ("TIME", "PDCSAP_FLUX", "PDCSAP_FLUX_ERR", "SAP_FLUX"))
+    ok = (np.asarray(q) == 0) & np.isfinite(t) & np.isfinite(f) & (f > 0) & np.isfinite(s) & (s > 0)
+    t, f, e, s = t[ok], f[ok], e[ok], s[ok]
     if len(f) == 0:
-        return t, f, e
+        return t, f, e, s
     med = np.median(f)
-    return t, f / med, e / med
+    return t, f / med, e / med, s / np.median(s)
 
 
 def tess_lightcurve(url: str):
@@ -116,19 +116,19 @@ def tess_lightcurve(url: str):
 
 
 def kepler_lightcurve(kepid: int):
-    """All long-cadence quarters, stitched. Returns (t, f, e, n_quarters)."""
+    """All long-cadence quarters, stitched. Returns (t, f, e, raw, n_quarters)."""
     k = f"{kepid:09d}"
     r = get(KEPLER_DIR.format(a=k[:4], b=k))
     if r.status_code == 404:
-        return np.array([]), np.array([]), np.array([]), 0
+        return np.array([]), np.array([]), np.array([]), np.array([]), 0
     files = sorted(set(re.findall(r"kplr\d{9}-\d{13}_llc\.fits", r.text)))
     parts = [_read_fits(get(KEPLER_DIR.format(a=k[:4], b=k) + fn, timeout=300).content) for fn in files]
     parts = [p for p in parts if len(p[0])]
     if not parts:
-        return np.array([]), np.array([]), np.array([]), 0
-    t, f, e = (np.concatenate(x) for x in zip(*parts))
+        return np.array([]), np.array([]), np.array([]), np.array([]), 0
+    t, f, e, s = (np.concatenate(x) for x in zip(*parts))
     o = np.argsort(t)
-    return t[o], f[o], e[o], len(parts)
+    return t[o], f[o], e[o], s[o], len(parts)
 
 
 def lightcurves_near(ra: float, dec: float, radius_arcsec: float = 8.0) -> list[dict]:
