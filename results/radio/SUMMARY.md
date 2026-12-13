@@ -5,14 +5,14 @@ Narrowband search of Breakthrough Listen Green Bank cadences. **No event here is
 | | |
 |---|---|
 | units_total | 231 |
-| units_done | 164 |
-| coarse_channels | 1640 |
-| hits | 34186 |
-| events | 6075 |
+| units_done | 231 |
+| coarse_channels | 2310 |
+| hits | 46988 |
+| events | 7484 |
 | events_continuous | 0 |
-| events_partial | 13 |
-| events_intermittent | 6062 |
-| bytes_read | 1016047537474 |
+| events_partial | 16 |
+| events_intermittent | 7468 |
+| bytes_read | 1494374871423 |
 
 ## Events to review (cadence-consistent first, then by anomaly score)
 
@@ -26,13 +26,17 @@ Narrowband search of Breakthrough Listen Green Bank cadences. **No event here is
 | R-0034 | HIP19832 | partial | 1415.988725 | -0.3442 | 22.93 | 2.72 | 0.062 | 0.566 |
 | R-0045 | HIP21556 | partial | 1400.005854 | 0.0315 | 11.0 | 3.4 | 0.438 | 0.413 |
 | R-0000 | GJ166 | partial | 1424.381950 | 0.4745 | 10.7 | 4.84 | 0.5 | 0.327 |
+| R-0159 | HIP61941 | partial | 1399.580082 | -0.021 | 12.49 | 2.0 | 0.375 | 0.272 |
 | R-0121 | HIP40910 | partial | 1406.304927 | -1.1298 | 354.59 | 3.21 | 0.062 | 0.26 |
 | R-0004 | HIP105769 | partial | 1426.612906 | 0.3337 | 519.28 | 3.1 | 0.25 | 0.0 |
 | R-0017 | HIP12444 | partial | 1426.558086 | 0.021 | 12.81 | 3.42 | 0.438 | 0.0 |
 | R-0017 | HIP12444 | partial | 1423.433111 | 0.0105 | 15.84 | 2.21 | 0.562 | 0.0 |
 | R-0072 | HIP24819 | partial | 1403.994603 | -0.0 | 12.32 | 3.0 | 0.312 | 0.0 |
+| R-0187 | HIP74995 | partial | 1406.250034 | -0.0263 | 122.6 | 2.51 | 0.188 | 0.0 |
+| R-0215 | HIP87108 | partial | 1406.249989 | -0.0 | 10.69 | 2.0 | 0.125 | 0.0 |
 | R-0142 | HIP53767 | intermittent | 1399.102900 | -387.4372 | 11.17 | 3.33 | 0.625 | 26.735 |
 | R-0092 | HIP29525 | intermittent | 1410.614492 | 407.5172 | 28.22 | None | 0.062 | 25.898 |
+| R-0223 | HIP916 | intermittent | 1407.770013 | -349.7697 | 10.97 | None | 0.438 | 22.256 |
 | R-0139 | HIP518 | intermittent | 1407.751140 | -365.1058 | 18.23 | None | 0.375 | 19.136 |
 | R-0092 | HIP29525 | intermittent | 1416.483880 | 266.4535 | 12.02 | None | 0.062 | 18.09 |
 | R-0139 | HIP518 | intermittent | 1422.419902 | -274.4347 | 4.88 | None | 0.125 | 17.434 |
@@ -42,9 +46,5 @@ Narrowband search of Breakthrough Listen Green Bank cadences. **No event here is
 | R-0064 | HIP23512 | intermittent | 1399.983113 | -0.2023 | 37.13 | 3.36 | 0.062 | 13.559 |
 | R-0066 | HIP23786 | intermittent | 1409.808520 | 0.301 | 3.41 | 2.26 | 0.125 | 13.517 |
 | R-0068 | HIP23932 | intermittent | 1399.998355 | -0.0289 | 6.58 | 2.19 | 0.125 | 13.109 |
+| R-0223 | HIP916 | intermittent | 1410.612594 | 204.4808 | 8.58 | None | 0.375 | 12.984 |
 | R-0066 | HIP23786 | intermittent | 1409.995360 | -0.0689 | 14.65 | 3.04 | 0.312 | 12.874 |
-| R-0068 | HIP23932 | intermittent | 1424.986606 | -0.1839 | 6.66 | 3.08 | 0.125 | 12.775 |
-| R-0069 | HIP24284 | intermittent | 1409.994744 | 0.2781 | 5.1 | 2.76 | 0.062 | 12.748 |
-| R-0042 | HIP21421 | intermittent | 1412.497644 | 0.0638 | 6.23 | 2.57 | 0.125 | 12.631 |
-| R-0070 | HIP24454 | intermittent | 1399.998356 | 0.0736 | 10.09 | 2.01 | 0.125 | 12.582 |
-| R-0060 | HIP23179 | intermittent | 1409.995451 | -0.1837 | 9.56 | 2.59 | 0.188 | 12.359 |

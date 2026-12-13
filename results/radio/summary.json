@@ -1,14 +1,14 @@
 {
  "totals": {
   "units_total": 231,
-  "units_done": 164,
-  "coarse_channels": 1640,
-  "hits": 34186,
-  "events": 6075,
+  "units_done": 231,
+  "coarse_channels": 2310,
+  "hits": 46988,
+  "events": 7484,
   "events_continuous": 0,
-  "events_partial": 13,
-  "events_intermittent": 6062,
-  "bytes_read": 1016047537474
+  "events_partial": 16,
+  "events_intermittent": 7468,
+  "bytes_read": 1494374871423
  },
  "top_events": [
   {
@@ -108,6 +108,18 @@
    "anomaly": 0.327
   },
   {
+   "unit": "R-0159",
+   "target": "HIP61941",
+   "class": "partial",
+   "f_mhz": 1399.5800822,
+   "drift_hz_s": -0.021,
+   "max_on_snr": 12.49,
+   "max_on_top2": 8.34,
+   "off_max_snr": 2.0,
+   "duty": 0.375,
+   "anomaly": 0.272
+  },
+  {
    "unit": "R-0121",
    "target": "HIP40910",
    "class": "partial",
@@ -168,6 +180,30 @@
    "anomaly": 0.0
   },
   {
+   "unit": "R-0187",
+   "target": "HIP74995",
+   "class": "partial",
+   "f_mhz": 1406.2500342,
+   "drift_hz_s": -0.0263,
+   "max_on_snr": 122.6,
+   "max_on_top2": 204.16,
+   "off_max_snr": 2.51,
+   "duty": 0.188,
+   "anomaly": 0.0
+  },
+  {
+   "unit": "R-0215",
+   "target": "HIP87108",
+   "class": "partial",
+   "f_mhz": 1406.2499887,
+   "drift_hz_s": -0.0,
+   "max_on_snr": 10.69,
+   "max_on_top2": 15.76,
+   "off_max_snr": 2.0,
+   "duty": 0.125,
+   "anomaly": 0.0
+  },
+  {
    "unit": "R-0142",
    "target": "HIP53767",
    "class": "intermittent",
@@ -190,6 +226,18 @@
    "off_max_snr": null,
    "duty": 0.062,
    "anomaly": 25.898
+  },
+  {
+   "unit": "R-0223",
+   "target": "HIP916",
+   "class": "intermittent",
+   "f_mhz": 1407.7700127,
+   "drift_hz_s": -349.7697,
+   "max_on_snr": 10.97,
+   "max_on_top2": 13.4,
+   "off_max_snr": null,
+   "duty": 0.438,
+   "anomaly": 22.256
   },
   {
    "unit": "R-0139",
@@ -298,6 +346,18 @@
    "off_max_snr": 2.19,
    "duty": 0.125,
    "anomaly": 13.109
+  },
+  {
+   "unit": "R-0223",
+   "target": "HIP916",
+   "class": "intermittent",
+   "f_mhz": 1410.6125936,
+   "drift_hz_s": 204.4808,
+   "max_on_snr": 8.58,
+   "max_on_top2": 9.72,
+   "off_max_snr": null,
+   "duty": 0.375,
+   "anomaly": 12.984
   },
   {
    "unit": "R-0066",
@@ -480,6 +540,18 @@
    "anomaly": 11.013
   },
   {
+   "unit": "R-0195",
+   "target": "HIP76832",
+   "class": "intermittent",
+   "f_mhz": 1424.998138,
+   "drift_hz_s": 0.0525,
+   "max_on_snr": 13.2,
+   "max_on_top2": 10.18,
+   "off_max_snr": 4.61,
+   "duty": 0.375,
+   "anomaly": 10.716
+  },
+  {
    "unit": "R-0070",
    "target": "HIP24454",
    "class": "intermittent",
@@ -538,78 +610,6 @@
    "off_max_snr": 3.62,
    "duty": 0.125,
    "anomaly": 10.052
-  },
-  {
-   "unit": "R-0145",
-   "target": "HIP54966",
-   "class": "intermittent",
-   "f_mhz": 1419.6324515,
-   "drift_hz_s": -94.8414,
-   "max_on_snr": 6.57,
-   "max_on_top2": 23.07,
-   "off_max_snr": 4.76,
-   "duty": 0.125,
-   "anomaly": 10.008
-  },
-  {
-   "unit": "R-0145",
-   "target": "HIP54966",
-   "class": "intermittent",
-   "f_mhz": 1419.5415955,
-   "drift_hz_s": -69.6849,
-   "max_on_snr": 6.29,
-   "max_on_top2": 28.15,
-   "off_max_snr": 4.68,
-   "duty": 0.125,
-   "anomaly": 9.904
-  },
-  {
-   "unit": "R-0074",
-   "target": "HIP25220",
-   "class": "intermittent",
-   "f_mhz": 1410.7940658,
-   "drift_hz_s": -435.8669,
-   "max_on_snr": 66.6,
-   "max_on_top2": 52.65,
-   "off_max_snr": 0.3,
-   "duty": 0.5,
-   "anomaly": 9.815
-  },
-  {
-   "unit": "R-0064",
-   "target": "HIP23512",
-   "class": "intermittent",
-   "f_mhz": 1420.0163021,
-   "drift_hz_s": 0.7567,
-   "max_on_snr": 7.42,
-   "max_on_top2": 9.99,
-   "off_max_snr": 3.29,
-   "duty": 0.25,
-   "anomaly": 9.797
-  },
-  {
-   "unit": "R-0068",
-   "target": "HIP23932",
-   "class": "intermittent",
-   "f_mhz": 1399.6717469,
-   "drift_hz_s": -0.9417,
-   "max_on_snr": 5.46,
-   "max_on_top2": 9.62,
-   "off_max_snr": 3.43,
-   "duty": 0.125,
-   "anomaly": 9.568
-  },
-  {
-   "unit": "R-0063",
-   "target": "HIP23497",
-   "class": "intermittent",
-   "f_mhz": 1409.9953598,
-   "drift_hz_s": 0.6123,
-   "max_on_snr": 9.07,
-   "max_on_top2": 10.07,
-   "off_max_snr": 3.04,
-   "duty": 0.312,
-   "anomaly": 9.552
   }
  ]
 }
