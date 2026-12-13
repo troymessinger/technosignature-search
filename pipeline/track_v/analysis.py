@@ -15,6 +15,8 @@ largest false-positive class in VASCO.
 
 Flags on the unmatched sources (any flag => tier "flagged"; none => "candidate"):
   gaia_loose        a Gaia source within LOOSE_R (astrometry error, blend, mis-propagated PM)
+  ps1_loose         a PS1 object within LOOSE_R no more than 2.5 mag fainter than R1 (galaxy centroid offsets,
+                    blends; the magnitude limit keeps the chance rate low)
   gaia_2p_nearby    a Gaia source without proper motion within 30" (could be the same high-PM star)
   bright_star       inside the halo / spike zone of a G < 13 star (radius grows with brightness)
   spike             USNO-B flagged it as a diffraction spike
@@ -135,12 +137,20 @@ def analyse(usno: pd.DataFrame, gaia: pd.DataFrame, ps1: pd.DataFrame,
         tree = cKDTree(_xyz(un.ra, un.dec))
         neigh = np.array([len(x) - 1 for x in tree.query_ball_point(_xyz(un.ra, un.dec), _chord(60.0))])
         ps1_near = nearest(un.ra, un.dec, ps1.ra, ps1.dec)[0] if len(ps1) else np.full(len(un), np.inf)
+        ps1_loose = np.zeros(len(un), bool)
+        if len(ps1) and "r" in ps1:
+            pt = cKDTree(_xyz(ps1.ra, ps1.dec))
+            pr = ps1["r"].to_numpy(float)
+            for k, idx in enumerate(pt.query_ball_point(_xyz(un.ra, un.dec), _chord(LOOSE_R))):
+                ps1_loose[k] = bool(np.any(pr[idx] <= float(un.r1.iloc[k]) + 2.5)) if idx else False
         from pipeline.track_v.units import galactic
         _, glat = galactic(un.ra.to_numpy(), un.dec.to_numpy())
         for k, r in un.iterrows():
             flags = []
             if g_un[k] <= LOOSE_R:
                 flags.append("gaia_loose")
+            if ps1_loose[k]:
+                flags.append("ps1_loose")
             if tw_sep[k] <= 30.0:
                 flags.append("gaia_2p_nearby")
             if halo_hit[k]:

@@ -36,7 +36,8 @@ latitude first (`python -m pipeline.track_v.units --next N`), where crowding and
    PS1 is so dense, about 240,000 objects per deg² at the Galactic pole, that a 6″ circle almost always holds
    something.) Each unit records the chance-coincidence rate for both catalogues. Moving both
    catalogues removes high-proper-motion stars, VASCO's largest false-positive class.
-3. **Flags** on the unmatched sources: `gaia_loose` (Gaia within 12″), `gaia_2p_nearby` (a Gaia source without
+3. **Flags** on the unmatched sources: `gaia_loose` (Gaia within 12″), `ps1_loose` (a PS1 object within 12″ and no more than 2.5 mag fainter than R1: galaxy
+   centroid offsets and blends), `gaia_2p_nearby` (a Gaia source without
    proper motion within 30″, possibly the same moving star), `bright_star` (inside 20″·10^(0.2(12−G)), max
    300″, of a G < 13 star: halos, ghosts, spikes), `spike` (USNO-B diffraction-spike flag), `cluster` (≥ 3 other
    unmatched sources within 60″: trails, flaws, halos), `high_usno_pm` (> 200 mas/yr, often a mislink),

@@ -143,3 +143,12 @@ def test_ps1_cones_cover_padded_box(uid):
     pts = pts[fetch.in_box(pts, u, fetch.PAD_DEG)]
     best = np.min([analysis.nearest(pts.ra, pts.dec, [c[0]], [c[1]])[0] for c in cones], axis=0)
     assert (best <= 0.5 * 3600).all()
+
+
+def test_ps1_loose_needs_a_bright_neighbour():
+    a = 1 / 3600.0
+    us = pd.DataFrame([usno_row(1, RA, DEC, r1=17.0), usno_row(2, RA + 0.2, DEC, r1=17.0)])
+    ps = ps1_field([{"ra": RA, "dec": DEC + 9 * a, "r": 18.0}, {"ra": RA + 0.2, "dec": DEC + 9 * a, "r": 21.5}])
+    rows, _ = analysis.analyse(us, pd.DataFrame([gaia_row(RA + 0.5, DEC)]), ps)
+    by = {r["usno_id"]: r for r in rows}
+    assert by["1175-0000001"]["flags"] == ["ps1_loose"] and by["1175-0000002"]["tier"] == "candidate"
