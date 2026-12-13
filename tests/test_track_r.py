@@ -111,3 +111,16 @@ def test_hdf5_unit_end_to_end(tmp_path):
     assert res["counts"]["coarse_channels"] == 2
     assert [e["coarse"] for e in res["events"]] == [1]
     assert res["events"][0]["class"] == "continuous"
+
+
+def test_wandering_interference_in_off_scans_is_rejected():
+    """R-0004 lesson: a tone whose drift changes between scans must not slip past the OFF test."""
+    raws = cadence(seed=13)
+    tsec = [(t - TSTARTS[0]) * 86400 for t in TSTARTS]
+    rng = np.random.default_rng(3)
+    for i in range(6):                              # same tone in every scan, random drift each scan
+        d = float(rng.choice([-0.2, 0.1, 0.35, -0.1, 0.3, 1.2]))
+        scale = dd.normalise(raws[i], dc_blank=False)[1]
+        injection.add_tone(raws[i], scale, 12000 + 20 * rng.standard_normal(), d / FOFF * TSAMP, 200 / 4)
+    ev, counts = core.process_channel(raws, TSTARTS, ON, FOFF, TSAMP, F0)
+    assert ev == []

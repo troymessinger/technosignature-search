@@ -60,6 +60,13 @@ GitHub Actions: `run-radio` (units=next, count, shards) processes units and comm
 
 ## Vetting
 
+`python -m pipeline.track_r.vet R-xxxx <MHz> <drift> --compare R-yyyy ...` (or the `radio-vet` workflow) plots the
+six scans around an event and measures the same frequency in other cadences, writing
+`results/radio/vetting/`. First use: R-0004 (HIP 105769, 1426.613 MHz) was a wandering interference tone present in
+all OFF scans; the OFF test missed it because it assumed a straight drift. Since r0.2.0 OFF scans are also
+searched over the whole range the signal could have wandered to. Units run with r0.1.0 (see
+`provenance.track_r_version`) used the weaker test, so their events need this check.
+
 Events go to `results/vetting.json` only after a person has looked at them. Before calling any event
 interesting, check: is it in a known interference band (GPS, GLONASS, Iridium, aircraft)? Does the same frequency
 and drift appear in other units' events (other stars, other days)? That is almost always interference. Is the

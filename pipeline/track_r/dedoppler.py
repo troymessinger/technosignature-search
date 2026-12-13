@@ -98,12 +98,15 @@ def _track_shifts(k: int, nt: int) -> np.ndarray:
     return np.rint(k * np.arange(nt) / max(nt - 1, 1)).astype(int)
 
 
-def search_level(ys: np.ndarray, kmin: int, kmax: int):
+def search_level(ys: np.ndarray, kmin: int, kmax: int, ks=None):
     """Shift-and-add over drift trials k in [-kmax, -kmin] U [kmin, kmax] (k=0 included when kmin == 0).
 
     Returns per start channel j: best summed SNR and its k, best top-two statistic and its k.
     """
     nt, nf = ys.shape
+    if ks is not None:
+        ks = [int(k) for k in ks]
+        kmax = max(abs(k) for k in ks)
     pad = kmax + 1
     yp = np.zeros((nt, nf + 2 * pad), dtype=np.float32)
     yp[:, pad: pad + nf] = ys
@@ -111,7 +114,8 @@ def search_level(ys: np.ndarray, kmin: int, kmax: int):
     best_sk = np.zeros(nf, dtype=np.int32)
     best_t = np.full(nf, -np.inf, dtype=np.float32)
     best_tk = np.zeros(nf, dtype=np.int32)
-    ks = [k for k in range(-kmax, kmax + 1) if abs(k) >= kmin]
+    if ks is None:
+        ks = [k for k in range(-kmax, kmax + 1) if abs(k) >= kmin]
     norm = np.float32(1.0 / math.sqrt(nt))
     for k in ks:
         sh = _track_shifts(k, nt)

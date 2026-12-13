@@ -184,5 +184,11 @@
   "reason": "Likely natural: young red dwarf in the Pleiades field (young cluster, 130 pc). Young stars with dusty or edge-on disks show both infrared excess and apparent faintness, mimicking energy balance. Check membership and youth indicators before any further interest.",
   "checked_by": "Claude (review of top 30)",
   "date": "2026-12-11"
+ },
+ "radio:R-0004@1426.6129MHz": {
+  "status": "rejected",
+  "reason": "Track R event toward HIP 105769 (Green Bank, MJD 57458.77, SNR ~520, 'partial'). The vetting plot results/radio/vetting/R-0004_1426.6129.png shows the same tone at 1426.613 MHz in all six scans, including all three OFF pointings (summed SNR 217-1250 in OFF scans, results/radio/vetting/R-0004_1426.6129.json), with a drift that wanders between -0.2 and +1.6 Hz/s from scan to scan: local interference, not from the star's direction. Not seen at that frequency in 5 other cadences of the same and previous day. The pipeline missed the OFF copies because it extrapolated a straight drift; fixed in track_r r0.2.0 (OFF wander-window search).",
+  "checked_by": "Claude (radio-vet workflow + plot review)",
+  "date": "2026-12-13"
  }
 }
