@@ -11,6 +11,44 @@
   }
  ],
  "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "ir_motion": {
+  "chi_W2": null,
+  "catwise_offset_arcsec": 0.105,
+  "catwise_pm_masyr": [
+   -64.5,
+   29.0
+  ],
+  "catwise_pm_err_masyr": [
+   7.6,
+   8.7
+  ],
+  "gaia_pm_masyr": [
+   -46.41,
+   29.38
+  ],
+  "pm_difference_sigma": 1.44,
+  "kappa": 1.276,
+  "stationary_rejected_sigma": 4.31,
+  "verdict": "comoving",
+  "tests_excess": false,
+  "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4.",
+  "catwise_source": "J150344.45+211729.8",
+  "catwise_n_within_5arcsec": 1,
+  "allwise_profile": [
+   {
+    "designation": "J150344.46+211729.7",
+    "ra": 225.935,
+    "dec": 21.292,
+    "w1rchi2": 1.255,
+    "w2rchi2": 0.951,
+    "w3rchi2": 0.91,
+    "w4rchi2": 1.068,
+    "nb": 1,
+    "na": 0,
+    "ext_flg": 0
+   }
+  ]
+ },
  "cutouts": [
   "legacy_dr10.jpg",
   "unwise_neo7.jpg"

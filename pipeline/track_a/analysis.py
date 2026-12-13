@@ -245,7 +245,7 @@ def run(df: pd.DataFrame, unit_id: str, eta=ph.ETA_DEFAULT) -> dict:
         cands.append({
             "source_id": int(row["source_id"]), "ra": float(row["ra"]), "dec": float(row["dec"]),
             "dist_pc": float(1000.0 / row["parallax"]), "bp_rp": float(row["bp_rp"]), "teff_K": float(row["teff_used"]),
-            "chi_W3": float(row["chi_W3"]), "chi_W4": float(row["chi_W4"]),
+            "chi_W2": _r(row.get("chi_W2")), "chi_W3": float(row["chi_W3"]), "chi_W4": float(row["chi_W4"]),
             "swarm_fit": {**{k: float(v) for k, v in p_s.items()}, "chi2": float(chi_s),
                           "compute_TW": float(eta * f / (1 - f) * row["L_star_W"] / 1e12),
                           "mass_kg": float(KG_PER_W_COMPUTE * eta * f / (1 - f) * row["L_star_W"])},
