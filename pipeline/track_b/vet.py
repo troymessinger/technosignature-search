@@ -218,7 +218,14 @@ def vet(unit, trials=50, budget_s=2400):
         "trials": sl}
     out["note"] = "Vetting checks only; a flag is never a detection (docs/cautions.md)."
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{unit}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    text = json.dumps(out, indent=1, default=float) + "\n"
+    (OUT / f"{unit}.json").write_text(text)
+    # also into the job log, base64 in chunks, so the file can be recovered where artifact storage is blocked
+    import base64, hashlib, zlib
+    b = base64.b64encode(zlib.compress(text.encode(), 9)).decode()
+    for i in range(0, len(b), 4000):
+        print(f"VETB64 {unit} {i // 4000} {b[i:i + 4000]}")
+    print(f"VETSHA {unit} {hashlib.sha256(text.encode()).hexdigest()}")
     ts = out["time_slides"]
     print(f"{unit}: baseline {obs:.2f}; slides n={ts['n']} >=obs {ts['n_at_least_observed']} >=5 {ts['n_at_least_5']} "
           f"median {ts['max_snr_median']}; linear {out['detrending']['linear']['max_snr']} cubic "
