@@ -9,7 +9,8 @@ Selection (per USNO-B1.0 entry inside the unit):
 
 Matching (all radii in arcsec): a source counts as present today if a Gaia DR3 source lies within MATCH_R at
 any of three epochs (1954, 2000, 2016, moving both catalogues with their own proper motions), or a PS1 source
-lies within MATCH_R at 2000 or 2011.5.  Moving both catalogues catches high-proper-motion stars, the
+lies within PS1_R at 2000 or 2011.5
+(PS1 objects with >= 3 detections only; the unit file records the chance-coincidence rate for both radii).  Moving both catalogues catches high-proper-motion stars, the
 largest false-positive class in VASCO.
 
 Flags on the unmatched sources (any flag => tier "flagged"; none => "candidate"):
@@ -31,6 +32,7 @@ from scipy.spatial import cKDTree
 
 R1_MAX = 19.0
 MATCH_R = 6.0
+PS1_R = 5.0
 LOOSE_R = 12.0
 EPOCH_POSS1, EPOCH_PS1, EPOCH_GAIA = 1954.0, 2011.5, 2016.0
 INFO_FLAGS = {"poss2_seen"}
@@ -95,15 +97,24 @@ def halo_radius(g):
     return np.minimum(300.0, 20.0 * 10 ** (0.2 * (12.0 - np.asarray(g, float))))
 
 
-def analyse(usno: pd.DataFrame, gaia: pd.DataFrame, ps1: pd.DataFrame) -> tuple[list[dict], dict]:
+def chance(n_ref: int, area_deg2: float, r_arcsec: float) -> float:
+    """Expected number of unrelated reference sources inside a match circle."""
+    return n_ref / area_deg2 * np.pi * (r_arcsec / 3600.0) ** 2 if area_deg2 else float("nan")
+
+
+def analyse(usno: pd.DataFrame, gaia: pd.DataFrame, ps1: pd.DataFrame,
+            ref_area_deg2: float | None = None) -> tuple[list[dict], dict]:
     s = select(usno)
     counts = {"usno_in_unit": int(len(usno)), "selected": int(len(s))}
+    if ref_area_deg2:
+        counts["chance_match_gaia"] = round(chance(len(gaia), ref_area_deg2, MATCH_R), 4)
+        counts["chance_match_ps1"] = round(chance(len(ps1), ref_area_deg2, PS1_R), 4)
     if not len(s):
         return [], {**counts, "matched_gaia": 0, "matched_ps1_only": 0, "unmatched": 0, "flagged": 0, "candidate": 0}
     g_sep = gaia_match(s, gaia)
     p_sep = ps1_match(s, ps1)
     in_gaia = g_sep <= MATCH_R
-    in_ps1 = p_sep <= MATCH_R
+    in_ps1 = p_sep <= PS1_R
     un = s[~in_gaia & ~in_ps1].reset_index(drop=True)
     g_un, p_un = g_sep[~in_gaia & ~in_ps1], p_sep[~in_gaia & ~in_ps1]
     counts.update(matched_gaia=int(in_gaia.sum()), matched_ps1_only=int((~in_gaia & in_ps1).sum()),

@@ -23,7 +23,7 @@ def main():
     area, cands = 0.0, []
     for u in units:
         area += u["area_deg2"]
-        counts.update(u["counts"])
+        counts.update({k: v for k, v in u["counts"].items() if not k.startswith("chance")})
         flags.update(u["flag_counts"])
         for s in u["sources"]:
             if s["tier"] == "candidate":

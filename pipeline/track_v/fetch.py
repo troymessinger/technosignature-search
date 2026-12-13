@@ -135,6 +135,7 @@ def gaia(u: dict) -> tuple[pd.DataFrame, dict]:
     return df, {**src, "rows": int(len(df))}
 
 
+PS1_MIN_DET = 3  # single and double PS1 detections are mostly noise and would match anything
 MAST_PS1 = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
 
 
@@ -159,7 +160,7 @@ def ps1_mast(u: dict) -> pd.DataFrame:
     for ra, dec, r in ps1_cones(u, PAD_DEG):
         for attempt in range(3):
             try:
-                q = requests.get(MAST_PS1, params={"ra": ra, "dec": dec, "radius": r, "nDetections.gte": 1,
+                q = requests.get(MAST_PS1, params={"ra": ra, "dec": dec, "radius": r, "nDetections.gte": PS1_MIN_DET,
                                                    "columns": "[objID,raMean,decMean,nDetections,rMeanPSFMag]",
                                                    "pagesize": 2000000}, timeout=900, headers=UA)
                 q.raise_for_status()
@@ -190,6 +191,8 @@ def ps1(u: dict) -> tuple[pd.DataFrame, dict]:
         errs.append(f"MAST: {str(e)[:200]}")
         raw, m = vizier_box("II/349/ps1", u, PAD_DEG, ["objID", "RAJ2000", "DEJ2000", "Nd", "gmag", "rmag", "imag"])
         df = canon(raw, PS1_COLS, "ps1") if len(raw) else pd.DataFrame(columns=list(PS1_COLS))
+        if "nd" in df:
+            df = df[df["nd"].fillna(0) >= PS1_MIN_DET]
         src = {"catalogue": "VizieR II/349/ps1", "mirror": m, "mast_error": errs[0]}
         if not len(df) and u["dec0"] >= -28:
             raise RuntimeError(f"no PS1 rows from MAST or VizieR: {errs}")

@@ -53,14 +53,19 @@ def main(argv=None):
         us, src["usno"] = fetch.usno(u)
         ga, src["gaia"] = fetch.gaia(u)
         ps, src["ps1"] = fetch.ps1(u)
-    rows, counts = analysis.analyse(us, ga, ps)
+    import math
+    dec_c = (u["dec0"] + u["dec1"]) / 2
+    ref_area = ((u["ra1"] - u["ra0"]) * math.cos(math.radians(dec_c)) + 2 * fetch.PAD_DEG) * (
+        (u["dec1"] - u["dec0"]) + 2 * fetch.PAD_DEG)
+    rows, counts = analysis.analyse(us, ga, ps, ref_area)
     flag_counts = collections.Counter(f for r in rows for f in r["flags"])
     ra_c, dec_c = (u["ra0"] + u["ra1"]) / 2, (u["dec0"] + u["dec1"]) / 2
     res = {
         "unit_id": a.unit, "track": "V", "track_version": VERSION, "box": u,
         "glat_centre": round(float(units.galactic(ra_c, dec_c)[1]), 2), "area_deg2": round(units.area_deg2(u), 3),
         "counts": counts, "flag_counts": dict(sorted(flag_counts.items())),
-        "thresholds": {"R1_max": analysis.R1_MAX, "match_arcsec": analysis.MATCH_R, "loose_arcsec": analysis.LOOSE_R},
+        "thresholds": {"R1_max": analysis.R1_MAX, "gaia_match_arcsec": analysis.MATCH_R, "ps1_match_arcsec": analysis.PS1_R,
+                       "ps1_min_detections": fetch.PS1_MIN_DET, "loose_arcsec": analysis.LOOSE_R},
         "sources": rows,
         "provenance": {"pipeline_version": __version__, "git_commit": _git_commit(), "archives": src,
                        "input_sha256": {"usno": _sha(us, "id"), "gaia": _sha(ga, ["ra", "dec"]),

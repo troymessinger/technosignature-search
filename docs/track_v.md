@@ -14,7 +14,7 @@ automatic cuts aimed at the false positives they and others documented.
 |---|---|---|
 | 1949-1958 | USNO-B1.0 (POSS-I O = B1, E = R1; POSS-II B2/R2/I) | VizieR `I/284/out` |
 | 2016.0 | Gaia DR3 | VizieR `I/355/gaiadr3`, IRSA `gaia_dr3_source` as fallback (the Gaia Archive is often down) |
-| ~2011.5 | Pan-STARRS1 DR1 (r ≈ 23) | VizieR `II/349/ps1` |
+| ~2011.5 | Pan-STARRS1 DR2 mean objects, ≥ 3 detections (r ≈ 23) | MAST catalogs API, VizieR `II/349/ps1` as fallback |
 
 All queries are VizieR box queries (CDS, then the CfA mirror), run from GitHub Actions.
 
@@ -32,7 +32,9 @@ latitude first (`python -m pipeline.track_v.units --next N`), where crowding and
    The cost: VASCO's single-plate "transients" are out of scope here; this track looks for sources that were
    steady then and are absent now. R1 ≤ 19 keeps sources well above the Gaia and far above the PS1 limit.
 2. **Modern counterpart.** Present if a Gaia DR3 source lies within 6″ at 1954, 2000 or 2016 (both catalogues
-   moved with their own proper motions), or a PS1 source lies within 6″ at 2000 or 2011.5. Moving both
+   moved with their own proper motions), or a PS1 object with at least 3 detections lies within 5″ at 2000 or 2011.5. (Without the detection cut,
+   PS1 is so dense, about 240,000 objects per deg² at the Galactic pole, that a 6″ circle almost always holds
+   something.) Each unit records the chance-coincidence rate for both catalogues. Moving both
    catalogues removes high-proper-motion stars, VASCO's largest false-positive class.
 3. **Flags** on the unmatched sources: `gaia_loose` (Gaia within 12″), `gaia_2p_nearby` (a Gaia source without
    proper motion within 30″, possibly the same moving star), `bright_star` (inside 20″·10^(0.2(12−G)), max
