@@ -1,0 +1,46 @@
+# Run the volunteer image with network limited to the astronomy archive (docs/volunteer.md).
+#
+#   docker compose -f volunteer-compose.yml run --rm runner --next 3 --contributor <your-github-handle>
+#   docker compose -f volunteer-compose.yml down
+#
+# "runner" is on an internal network with no route out. Its only exit is "proxy" (the same signed
+# image, running release/egress_proxy.py), which allows HTTPS to the Gaia Archive and api.github.com only.
+# Both containers: read-only, no capabilities, no new privileges, unprivileged user, no secrets.
+# Set TS_IMAGE to the exact image you verified, ideally by digest (ghcr.io/...@sha256:...).
+
+x-sandbox: &sandbox
+  image: ${TS_IMAGE:-ghcr.io/troymessinger/technosignature-search:v0.2.0}
+  read_only: true
+  user: "65534:65534"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,size=2g"]
+  pids_limit: 256
+
+services:
+  proxy:
+    <<: *sandbox
+    entrypoint: ["python", "/app/release/egress_proxy.py"]
+    command: []
+    networks: [sandbox, internet]
+    mem_limit: 256m
+    cpus: 0.5
+
+  runner:
+    <<: *sandbox
+    depends_on: [proxy]
+    # On Linux, set TS_UID/TS_GID to your own ids so the container can write to ./out.
+    user: "${TS_UID:-65534}:${TS_GID:-65534}"
+    networks: [sandbox]
+    environment:
+      HTTPS_PROXY: http://proxy:3128
+      https_proxy: http://proxy:3128
+      NO_PROXY: ""
+    volumes: ["./out:/out"]
+    mem_limit: 4g
+    cpus: 2
+
+networks:
+  sandbox:
+    internal: true
+  internet: {}

@@ -1,0 +1,27 @@
+# Builds the volunteer image from a pull request (without publishing it) and checks it in the sandbox.
+# Runs on GitHub's machines only, with a read-only token and no secrets (docs/security.md).
+name: image-check
+on:
+  pull_request:
+    paths: ["pipeline/**", "release/**", "work_units/track_a_units.csv", ".github/workflows/image-check.yml", ".github/workflows/release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: release/Dockerfile
+          load: true
+          push: false
+          tags: technosignature-search:check
+          build-args: TS_GIT_COMMIT=${{ github.sha }}
+      - name: Check the image in the volunteer sandbox
+        run: release/test_image.sh technosignature-search:check

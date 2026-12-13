@@ -16,6 +16,9 @@ claude --settings docs/volunteer-claude-settings.json "/search-unit 3"   # 3 uni
 Processing a unit costs few Claude tokens, because Python does the work. Start with one unit, check
 your plan's usage page to see what it cost, and pick a number that fits the share you want to give. You can stop at any time. Only use your own account.
 
+**With the signed release image** (no Python or clone needed, runs in a locked-down container on
+Windows, macOS or Linux): follow [docs/volunteer.md](docs/volunteer.md).
+
 **Without Claude:** `python -m pipeline.next_unit`, open an issue `claim: A-xxxx`,
 `python -m pipeline.run_unit A-xxxx --contributor <you>`, then open a pull request with the JSON file.
 

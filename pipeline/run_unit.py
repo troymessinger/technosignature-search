@@ -9,6 +9,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 
@@ -21,6 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def _git_commit() -> str:
+    # Release images have no .git; the release workflow bakes the tagged commit in as TS_GIT_COMMIT.
+    if os.environ.get("TS_GIT_COMMIT"):
+        return os.environ["TS_GIT_COMMIT"]
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     except Exception:
@@ -34,6 +38,7 @@ def main(argv=None):
     ap.add_argument("--save-input", help="also save the fetched table to this CSV path")
     ap.add_argument("--no-injection", action="store_true")
     ap.add_argument("--contributor", default="anonymous", help="GitHub handle to credit")
+    ap.add_argument("--out-dir", help="write the unit JSON here instead of results/units/")
     a = ap.parse_args(argv)
 
     track, num = a.unit.split("-")
@@ -55,10 +60,12 @@ def main(argv=None):
         "query": query.build_query(pixel), "input_rows": int(len(df)), "input_sha256": digest,
         "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "contributor": a.contributor,
     }
-    out = ROOT / "results" / "units" / f"{a.unit}.json"
+    out = (pathlib.Path(a.out_dir) if a.out_dir else ROOT / "results" / "units") / f"{a.unit}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, default=float) + "\n")
-    print(f"{a.unit}: {res['counts']} -> {len(res.get('candidates', []))} candidates; wrote {out.relative_to(ROOT)}")
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"{a.unit}: {res['counts']} -> {len(res.get('candidates', []))} candidates; wrote {shown}")
+    return out
 
 
 if __name__ == "__main__":
