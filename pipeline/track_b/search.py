@@ -61,9 +61,9 @@ def sibling_mask(t, others):
     return bad
 
 
-def prepare(t, f, e, period, t0, mask, window, others=None):
-    """Detrend each transit window, dropping other planets' transits.  Returns dict of per-point arrays
-    (tau, flux, err, epoch)."""
+def prepare(t, f, e, period, t0, mask, window, others=None, order=2):
+    """Detrend each transit window (polynomial of this order, default quadratic), dropping other planets'
+    transits.  Returns dict of per-point arrays (tau, flux, err, epoch)."""
     ok = ~sibling_mask(t, others)
     t, f, e = t[ok], f[ok], e[ok]
     n = np.round((t - t0) / period)
@@ -76,7 +76,7 @@ def prepare(t, f, e, period, t0, mask, window, others=None):
         out = i & (np.abs(tau) > mask)
         if (tau[out] < 0).sum() < 5 or (tau[out] > 0).sum() < 5:
             continue
-        c = np.polyfit(tau[out], f[out], 2, w=1 / e[out])
+        c = np.polyfit(tau[out], f[out], order, w=1 / e[out])
         trend = np.polyval(c, tau[i])
         ff, ee = f[i] / trend, e[i] / trend
         resid = ff[np.abs(tau[i]) > mask] - 1
@@ -257,22 +257,23 @@ def coarse_offset(d, period, init, half, mask, exp_days, nsub):
     return float(shifts[j]) if c0 - chi[j] > 25 and abs(shifts[j]) > 30 / 1440 else 0.0
 
 
-def measure(t, f, e, pl, grid, exp_days, init):
-    """Full measurement (steps 2-5) on one light curve.  Returns dict or None."""
+def measure(t, f, e, pl, grid, exp_days, init, order=2, window_factor=3.0):
+    """Full measurement (steps 2-5) on one light curve.  Returns dict or None.  order and window_factor
+    (detrending polynomial and window half-width in units of the mask) are varied only by vetting."""
     period = pl["period"]
     v = 2 * np.pi * init["a_r"] / period
     half = pl["t14"] / 2 if pl.get("t14") else (1 + init["p"]) / v
     mask = 1.15 * (half + grid[-1] / v) + 0.02
-    window = 3 * mask
+    window = window_factor * mask
     nsub = 7 if exp_days > 0.01 else 1
-    d = prepare(t, f, e, period, pl["t0"], mask, window, pl.get("others"))
+    d = prepare(t, f, e, period, pl["t0"], mask, window, pl.get("others"), order)
     if d is None or len(np.unique(d["epoch"])) < 2:
         return None
     t0 = pl["t0"]
     off = coarse_offset(d, period, init, half, mask, exp_days, nsub)
     if off:                                   # archive ephemeris is off: recentre the windows
         t0 = pl["t0"] + off
-        d = prepare(t, f, e, period, t0, mask, window, pl.get("others"))
+        d = prepare(t, f, e, period, t0, mask, window, pl.get("others"), order)
         if d is None or len(np.unique(d["epoch"])) < 2:
             return None
     width = max(min(2 * half / 15, 15 / 1440), 2 / 1440)

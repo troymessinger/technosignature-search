@@ -176,3 +176,24 @@ def test_archive_ephemeris_off_by_hours():
     assert res["status"] == "ok" and res["flag"] == "none"
     assert res["t0_offset_days"] == pytest.approx(-3 / 24, abs=0.02)
     assert res["planet_fit"]["p"] == pytest.approx(0.08, rel=0.05)
+
+
+def test_vet_time_slides_and_per_transit_on_white_noise():
+    """Vetting helpers on a synthetic light curve with a planet and no belt: fake transits run, and the
+    per-transit belt estimates are consistent with zero."""
+    from pipeline.track_b import vet as V
+    rng = np.random.default_rng(3)
+    P, t0 = 40.0, 5.0
+    pl = {"period": P, "t0": t0, "t14": 0.3, "p": 0.08, "a_r": 60.0, "b": 0.2, "rp_m": 0.08 * 7e8,
+          "rstar_m": 7e8, "mp_kg": 1e26, "mstar_kg": 2e30, "a_m": 60 * 7e8, "others": []}
+    t = np.arange(0, 200, 0.02)
+    tau = (t - t0 + P / 2) % P - P / 2
+    f = M.transit_model(tau, P, 0.08, 60.0, 0.2, 0.4, 0.25) + rng.normal(0, 3e-4, len(t))
+    e = np.full(len(t), 3e-4)
+    grid = S.radius_grid(pl)
+    m = S.measure(t, f, e, pl, grid, 0.0, {"p": 0.08, "a_r": 60.0, "b": 0.2})
+    d = V._prepared(t, f, e, pl, m)
+    pt = V.per_transit(d, pl, m, grid[5], 0.0)
+    assert abs(pt["all"]["snr_white"]) < 4 and len(pt["epochs"]) == m["n_transits"]
+    sl = V.time_slides(t, f, e, pl, m, grid, 0.0, 3, 600)
+    assert len(sl) >= 1 and all(abs(s["max_snr"]) < 6 for s in sl)

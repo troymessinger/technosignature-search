@@ -1,0 +1,27 @@
+# Track B vetting checks for flagged units (pipeline/track_b/vet.py).  Commits nothing; the JSON is uploaded
+# as an artifact and added to results/clarke/vet/ in a reviewed PR.
+name: clarke-vet
+on:
+  workflow_dispatch:
+  push:
+    paths: ["pipeline/track_b/vet.py", ".github/workflows/clarke-vet.yml"]
+permissions:
+  contents: read
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [B-0085, B-0679, B-0390]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {UNIT: "${{ matrix.unit }}"}
+        run: python -m pipeline.track_b.vet "$UNIT" --trials 60 --budget-s 3000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: {name: "clarke-vet-${{ matrix.unit }}", path: results/clarke/vet/, if-no-files-found: ignore}
