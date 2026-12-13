@@ -1,0 +1,1025 @@
+From 660eb752c67d76ee705c696827e191ae78a454b2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 01:33:40 +0000
+Subject: [PATCH] Add two technosignature-search findings (Track D null result,
+ J093730 obscured AGN candidate)
+
+---
+ ...llwise-fully-enclosed-dyson-sphere-null.md | 129 ++++++++++
+ .../ls-dr10.webp                              | Bin 0 -> 17290 bytes
+ .../unwise-neo7.webp                          | Bin 0 -> 5862 bytes
+ .../summary.json                              | 221 ++++++++++++++++++
+ .../spherex_binned.csv                        |  22 ++
+ .../wisea-j093730-obscured-agn-candidate.md   | 141 +++++++++++
+ 6 files changed, 513 insertions(+)
+ create mode 100644 findings/allwise-fully-enclosed-dyson-sphere-null.md
+ create mode 100644 findings/assets/wisea-j093730-obscured-agn-candidate/ls-dr10.webp
+ create mode 100644 findings/assets/wisea-j093730-obscured-agn-candidate/unwise-neo7.webp
+ create mode 100644 findings/code/allwise-fully-enclosed-dyson-sphere-null/summary.json
+ create mode 100644 findings/code/wisea-j093730-obscured-agn-candidate/spherex_binned.csv
+ create mode 100644 findings/wisea-j093730-obscured-agn-candidate.md
+
+diff --git a/findings/allwise-fully-enclosed-dyson-sphere-null.md b/findings/allwise-fully-enclosed-dyson-sphere-null.md
+new file mode 100644
+index 0000000..b4348de
+--- /dev/null
++++ b/findings/allwise-fully-enclosed-dyson-sphere-null.md
+@@ -0,0 +1,129 @@
++---
++id: allwise-fully-enclosed-dyson-sphere-null
++name: All-sky AllWISE limits on fully enclosed Dyson spheres
++batch_count: null
++short_description: All-sky WISE search for stars hidden inside cool shells; at most ~1 in 7,000 Sun-like stars within 5.7 kpc
++claim: 'An all-sky AllWISE search for mid-infrared point sources with 200-600 K blackbody colours and no Gaia DR3 or 2MASS
++  counterpart (the signature of a star fully enclosed by a cool shell, which Gaia-based searches cannot find) leaves 63,696
++  unexplained sources and no surviving candidate after vetting the most promising one; counting every unexplained source as
++  possibly real gives order-of-magnitude 95 % upper limits on the fraction of stars that are fully enclosed of about 1.4e-4
++  for Sun-like stars at 200 K (within ~5.7 kpc) and 1e-3 to 1e-2 for M dwarfs.'
++claim_type: null-result
++kind: technosignature-null-result
++moving: false
++
++discoverer: "Troy (@troymessinger), technosignature-search project"
++github: [troymessinger]
++discovered_date: "2026-12-11"
++
++viewer: data-plot
++
++images:
++  cutout: null
++  cutout_label: null
++  fov_arcsec: null
++  survey: auto
++  blink_surveys: []
++  scale_label: null
++  figure: null
++  figure_caption: null
++
++identifiers: []
++
++summary_rows:
++  - label: sky searched
++    value: "41,253 deg² (112 units, 100 %)"
++  - label: AllWISE pre-selected / clean / unexplained
++    value: "203,296 / 39,698 / 63,696"
++    dim: "unexplained = clean + flagged"
++  - label: 95 % limit, G dwarf, 200 K shell
++    value: "f < 1.4e-4"
++    dim: "reach ~5.7 kpc, ~4.7e8 stars, order of magnitude"
++  - label: 95 % limit, M dwarf, 300 K shell
++    value: "f < 1.9e-3"
++    dim: "reach ~640 pc"
++
++viewer_data:
++  export_pill: "No surviving fully enclosed star candidate, all sky"
++  plot:
++    mode: scatter
++    title: "95 % upper limit on the fraction of stars fully enclosed by a shell at temperature T"
++    x_label: "Shell temperature T (K)"
++    y_label: "Upper limit on enclosed fraction"
++    y_log: true
++    series:
++      - label: "M dwarf (0.02 Lsun)"
++        points: [[200.0, 0.0011], [300.0, 0.0019], [400.0, 0.0036], [600.0, 0.012]]
++      - label: "K dwarf (0.3 Lsun)"
++        points: [[200.0, 0.00024], [300.0, 0.00041], [400.0, 0.00072], [600.0, 0.0019]]
++      - label: "G dwarf (1.0 Lsun)"
++        points: [[200.0, 0.00014], [300.0, 0.00024], [400.0, 0.00045], [600.0, 0.0012]]
++      - label: "F dwarf (3.5 Lsun)"
++        points: [[200.0, 0.00006], [300.0, 0.000093], [400.0, 0.00019], [600.0, 0.00058]]
++      - label: "A star (20 Lsun)"
++        points: [[200.0, 0.00025], [300.0, 0.00026], [400.0, 0.00027], [600.0, 0.00041]]
++
++reproduce:
++  command: "Dispatch the dark-spheres workflow (python -m pipeline.track_d.run per unit, then pipeline.track_d.aggregate)"
++  files:
++    - path: findings/code/allwise-fully-enclosed-dyson-sphere-null/summary.json
++      label: Pipeline summary (counts, flag counts, clean density vs latitude, upper-limit table)
++  repo: "https://github.com/troymessinger/technosignature-search/tree/4325821548b7e9a350defe4b3e0ee1f3b754c77d"
++  data_inputs: "IRSA TAP allwise_p3as_psd (112 RA x Dec boxes) with a Gaia DR3 upload cross-match on IRSA; 2MASS from AllWISE; deep optical check of the 105 brightest clean sources against Legacy Survey DR10 (NOIRLab Data Lab). Method: docs/track_d.md; results: results/track_d/."
++
++credit:
++  observed_by: "WISE (NASA/JPL/IPAC), Gaia (ESA/DPAC), 2MASS, DESI Legacy Imaging Surveys DR10"
++  measured_by: "technosignature-search pipeline (pipeline/track_d/), run in GitHub Actions by AI agents (Claude) for @troymessinger"
++  found_by: "Troy (@troymessinger), technosignature-search Track D"
++
++data:
++  survey: "AllWISE, Gaia DR3, 2MASS, Legacy Survey DR10"
++  release: "AllWISE (allwise_p3as_psd); Gaia DR3; Legacy Survey DR10"
++  usage_rules: "Public archive data."
++
++known_check:
++  date: "2026-12-13"
++  sources:
++    - "Skydex findings: Hephaistos-style searches (hz-hosts-300k-hephaistos-f, spherex-hephaistos, roman-wise-infrared-excess-dimming-null) all start from a Gaia star; no Skydex entry searches for sources with no optical counterpart"
++    - "Literature known to us: Project Hephaistos (Suazo et al. 2022, 2024) needs a Gaia star; Hot DOG selection (Eisenhardt et al. 2012) targets W1 > 17.4"
++  result: "We know of no published all-sky search for fully enclosed (no optical counterpart) Dyson spheres in AllWISE. This was a quick literature check, not a full review."
++
++reported_to: "not yet"
++---
++
++## Evidence
++- **Selection:** AllWISE W3 and W4 S/N ≥ 5, point-like (ext_flg = 0), clean W3/W4 artefact flags, and loose colours around a 200-600 K blackbody (W3-W4 0.6-2.8, W2-W3 > 2, W1-W2 > 1, non-detections kept as upper limits). Any Gaia DR3 source within 3 arcsec, or a 2MASS detection, rejects a source. One and two blackbodies (150-700 K) plus a power law are fitted to J, H, Ks, W1-W4.
++- **Mimic flags** (kept but marked): |b| < 5°, clustering (≥ 2 other selected sources within 10 arcmin), WISE variability, blending, Moon contamination, power law preferred, Hot DOG colours.
++- **Sanity check on the population:** the density of clean sources rises from 0.68 per deg² at |b| = 5-10° to ~1.2 per deg² at |b| > 30°. A Galactic population would do the opposite, so the clean sample is dominated by extragalactic sources, as expected.
++- **Vetting:** the 105 brightest clean sources were checked against Legacy Survey DR10; 85 have an optical host. Of the dropouts, the most interesting (WISEA J093730.45+754515.7, b = 36°) was rejected after SPHEREx showed an emission line (see the Skydex entry `wisea-j093730-obscured-agn-candidate`); two near the LMC are likely dusty AGB stars.
++- **Not done:** no injection of fake shells through the whole pipeline, no known-object recovery test (no real fully enclosed star is known to test against), and no independent second pipeline. The limits are therefore not calibrated for completeness.
++
++## Measured
++- Pre-selected 203,296; rejected 139,500; flagged 24,098; clean 39,698; rejected by vetting 100. Unexplained (clean + flagged, used in the limits): 63,696.
++- Flag counts: Gaia within 3 arcsec 120,537; not a cool blackbody 92,290; power law preferred 91,604; 2MASS detected 51,093; clustered 25,827; blended 24,454; Galactic plane 14,000; Hot DOG colours 3,696; WISE variable 2,103; possible Moon contamination 1,192.
++- Clean sources per deg² by |b|: 0-5° 0 (all flagged), 5-10° 0.68, 10-20° 0.85, 20-30° 1.06, 30-60° 1.19, 60-90° 1.15.
++
++## Inferred
++- **Reach:** for each stellar class and shell temperature, the distance at which a fully enclosed star would still pass the W3 and W4 S/N ≥ 5 cuts, assuming the star's whole luminosity is re-emitted as one blackbody. Typical luminosities: M 0.02, K 0.3, G 1.0, F 3.5, A 20 Lsun.
++- **Stars searched:** the number of disc stars of that class within the reach, from rounded local densities and a simple disc model (order of magnitude).
++- **Limit:** the 95 % Poisson upper limit for 63,696 events divided by the stars searched, treating every unexplained source as possibly real. The real limit is likely lower, since most unexplained sources are galaxies.
++- Assumptions that would weaken the limit: shells colder than ~200 K (not seen in W3), partly enclosed stars leaking enough light for Gaia, and mid-IR extinction and confusion in the inner Galactic plane, which the reach ignores.
++
++## Confidence
++The counts are computed. The limits are order-of-magnitude, because the star counts use rounded densities and there has been no injection test. The statement that no candidate survives covers only the sources vetted so far (the 105 brightest clean sources); the other ~39,600 clean sources are counted as possibly real in the limit rather than vetted.
++
++## Left out
++- Units cover the whole sky, but the Galactic plane (|b| < 5°) is flagged throughout, and limits there are weaker than the table implies.
++- No AKARI or IRAS far-infrared data, so shells colder than ~200 K are not covered.
++
++## Open questions
++- Injection of synthetic enclosed stars through the full pipeline, to measure completeness per class and temperature.
++- A statistical subtraction of the extragalactic population (from the latitude dependence) to tighten the limits.
++- SPHEREx spectra of the remaining clean high-latitude sources: natural dust and AGN show features (silicate, PAH, lines) that a solid-state radiator should not.
++- AKARI FIS / IRAS 60-100 µm for colder layers.
++
++## Reproduce
++Code: github.com/troymessinger/technosignature-search at commit 4325821 (pipeline/track_d/, workflow `dark-spheres.yml`, dispatch only, with inputs `redo` and `optical_max`). Each unit is an RA x Dec box (D-000 to D-111); results are in results/track_d/units/, and the aggregate in results/track_d/summary.json (attached). Archive queries run in GitHub Actions; a re-run queries the archives live.
++
++## Corrections
++None yet.
+diff --git a/findings/assets/wisea-j093730-obscured-agn-candidate/ls-dr10.webp b/findings/assets/wisea-j093730-obscured-agn-candidate/ls-dr10.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a78ea3c181c47f50d7be5451003588dd9ab6262
+GIT binary patch
+literal 17290
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/findings/assets/wisea-j093730-obscured-agn-candidate/unwise-neo7.webp b/findings/assets/wisea-j093730-obscured-agn-candidate/unwise-neo7.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..1edcafe832e66edd5b0d500ecc952b0fa6be5632
+GIT binary patch
+literal 5862
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/findings/code/allwise-fully-enclosed-dyson-sphere-null/summary.json b/findings/code/allwise-fully-enclosed-dyson-sphere-null/summary.json
+new file mode 100644
+index 0000000..14804bb
+--- /dev/null
++++ b/findings/code/allwise-fully-enclosed-dyson-sphere-null/summary.json
+@@ -0,0 +1,221 @@
++{
++ "units_done": 112,
++ "units_total": 112,
++ "area_deg2": 41252.8,
++ "sky_fraction": 1.0,
++ "counts": {
++  "preselected": 203296,
++  "rejected": 139500,
++  "flagged": 24098,
++  "clean": 39698
++ },
++ "flag_counts": {
++  "gaia_within_3arcsec": 120537,
++  "not_cool_blackbody": 92290,
++  "power_law_preferred": 91604,
++  "2mass_detected": 51093,
++  "clustered": 25827,
++  "blended": 24454,
++  "galactic_plane": 14000,
++  "hot_dog_colours": 3696,
++  "wise_variable": 2103,
++  "moon_contamination_possible": 1192
++ },
++ "n_unexplained": 63696,
++ "n_clean": 39598,
++ "clean_density_vs_latitude": [
++  {
++   "abs_b": "0-5",
++   "n_clean": 0,
++   "per_deg2": 0.0
++  },
++  {
++   "abs_b": "5-10",
++   "n_clean": 2413,
++   "per_deg2": 0.6763
++  },
++  {
++   "abs_b": "10-20",
++   "n_clean": 5899,
++   "per_deg2": 0.8493
++  },
++  {
++   "abs_b": "20-30",
++   "n_clean": 6908,
++   "per_deg2": 1.06
++  },
++  {
++   "abs_b": "30-60",
++   "n_clean": 18017,
++   "per_deg2": 1.1932
++  },
++  {
++   "abs_b": "60-90",
++   "n_clean": 6361,
++   "per_deg2": 1.1509
++  }
++ ],
++ "upper_limits": [
++  {
++   "class": "M dwarf",
++   "L_lsun": 0.02,
++   "T_K": 200.0,
++   "reach_pc": 810,
++   "N_stars_searched": 58100000.0,
++   "f_enclosed_95_upper": 0.0011
++  },
++  {
++   "class": "M dwarf",
++   "L_lsun": 0.02,
++   "T_K": 300.0,
++   "reach_pc": 644,
++   "N_stars_searched": 33400000.0,
++   "f_enclosed_95_upper": 0.0019
++  },
++  {
++   "class": "M dwarf",
++   "L_lsun": 0.02,
++   "T_K": 400.0,
++   "reach_pc": 498,
++   "N_stars_searched": 17700000.0,
++   "f_enclosed_95_upper": 0.0036
++  },
++  {
++   "class": "M dwarf",
++   "L_lsun": 0.02,
++   "T_K": 600.0,
++   "reach_pc": 320,
++   "N_stars_searched": 5560000.0,
++   "f_enclosed_95_upper": 0.012
++  },
++  {
++   "class": "K dwarf",
++   "L_lsun": 0.3,
++   "T_K": 200.0,
++   "reach_pc": 3136,
++   "N_stars_searched": 262000000.0,
++   "f_enclosed_95_upper": 0.00024
++  },
++  {
++   "class": "K dwarf",
++   "L_lsun": 0.3,
++   "T_K": 300.0,
++   "reach_pc": 2493,
++   "N_stars_searched": 157000000.0,
++   "f_enclosed_95_upper": 0.00041
++  },
++  {
++   "class": "K dwarf",
++   "L_lsun": 0.3,
++   "T_K": 400.0,
++   "reach_pc": 1929,
++   "N_stars_searched": 89600000.0,
++   "f_enclosed_95_upper": 0.00072
++  },
++  {
++   "class": "K dwarf",
++   "L_lsun": 0.3,
++   "T_K": 600.0,
++   "reach_pc": 1238,
++   "N_stars_searched": 33700000.0,
++   "f_enclosed_95_upper": 0.0019
++  },
++  {
++   "class": "G dwarf",
++   "L_lsun": 1.0,
++   "T_K": 200.0,
++   "reach_pc": 5725,
++   "N_stars_searched": 470000000.0,
++   "f_enclosed_95_upper": 0.00014
++  },
++  {
++   "class": "G dwarf",
++   "L_lsun": 1.0,
++   "T_K": 300.0,
++   "reach_pc": 4551,
++   "N_stars_searched": 262000000.0,
++   "f_enclosed_95_upper": 0.00024
++  },
++  {
++   "class": "G dwarf",
++   "L_lsun": 1.0,
++   "T_K": 400.0,
++   "reach_pc": 3522,
++   "N_stars_searched": 143000000.0,
++   "f_enclosed_95_upper": 0.00045
++  },
++  {
++   "class": "G dwarf",
++   "L_lsun": 1.0,
++   "T_K": 600.0,
++   "reach_pc": 2260,
++   "N_stars_searched": 52800000.0,
++   "f_enclosed_95_upper": 0.0012
++  },
++  {
++   "class": "F dwarf",
++   "L_lsun": 3.5,
++   "T_K": 200.0,
++   "reach_pc": 10710,
++   "N_stars_searched": 1070000000.0,
++   "f_enclosed_95_upper": 6e-05
++  },
++  {
++   "class": "F dwarf",
++   "L_lsun": 3.5,
++   "T_K": 300.0,
++   "reach_pc": 8514,
++   "N_stars_searched": 687000000.0,
++   "f_enclosed_95_upper": 9.3e-05
++  },
++  {
++   "class": "F dwarf",
++   "L_lsun": 3.5,
++   "T_K": 400.0,
++   "reach_pc": 6589,
++   "N_stars_searched": 342000000.0,
++   "f_enclosed_95_upper": 0.00019
++  },
++  {
++   "class": "F dwarf",
++   "L_lsun": 3.5,
++   "T_K": 600.0,
++   "reach_pc": 4228,
++   "N_stars_searched": 110000000.0,
++   "f_enclosed_95_upper": 0.00058
++  },
++  {
++   "class": "A star",
++   "L_lsun": 20.0,
++   "T_K": 200.0,
++   "reach_pc": 25602,
++   "N_stars_searched": 255000000.0,
++   "f_enclosed_95_upper": 0.00025
++  },
++  {
++   "class": "A star",
++   "L_lsun": 20.0,
++   "T_K": 300.0,
++   "reach_pc": 20353,
++   "N_stars_searched": 251000000.0,
++   "f_enclosed_95_upper": 0.00026
++  },
++  {
++   "class": "A star",
++   "L_lsun": 20.0,
++   "T_K": 400.0,
++   "reach_pc": 15752,
++   "N_stars_searched": 237000000.0,
++   "f_enclosed_95_upper": 0.00027
++  },
++  {
++   "class": "A star",
++   "L_lsun": 20.0,
++   "T_K": 600.0,
++   "reach_pc": 10108,
++   "N_stars_searched": 157000000.0,
++   "f_enclosed_95_upper": 0.00041
++  }
++ ],
++ "notes": "Upper limits treat every source not rejected by vetting as possibly real; star counts are order-of-magnitude (see pipeline/track_d/limits.py). Nothing here is a detection."
++}
+diff --git a/findings/code/wisea-j093730-obscured-agn-candidate/spherex_binned.csv b/findings/code/wisea-j093730-obscured-agn-candidate/spherex_binned.csv
+new file mode 100644
+index 0000000..867fb39
+--- /dev/null
++++ b/findings/code/wisea-j093730-obscured-agn-candidate/spherex_binned.csv
+@@ -0,0 +1,22 @@
++lo,hi,n,flux_mJy_raw,err_mJy_raw,snr
++0.75,1.0,32,-0.0139,0.0093,-1.5
++1.0,1.25,35,-0.0085,0.0095,-0.9
++1.25,1.5,28,0.0056,0.0095,0.6
++1.5,1.75,22,0.0223,0.0105,2.1
++1.75,2.0,17,0.0257,0.0108,2.4
++2.0,2.25,13,0.0355,0.012,3.0
++2.25,2.5,10,0.0231,0.0133,1.7
++2.5,2.75,7,0.0613,0.0145,4.2
++2.75,2.95,8,0.1165,0.0132,8.8
++2.95,3.15,7,0.3171,0.015,21.1
++3.15,3.25,3,0.3005,0.021,14.3
++3.25,3.35,3,0.3099,0.0252,12.3
++3.35,3.45,2,0.337,0.0275,12.3
++3.45,3.7,9,0.5008,0.0141,35.5
++3.7,3.95,19,0.7564,0.0199,38.0
++3.95,4.15,21,0.9168,0.0249,36.8
++4.15,4.25,9,1.1745,0.0405,29.0
++4.25,4.35,10,1.3411,0.0423,31.7
++4.35,4.6,22,1.5913,0.0328,48.5
++4.6,4.8,17,2.0065,0.0459,43.7
++4.8,5.0,19,2.2903,0.0515,44.5
+diff --git a/findings/wisea-j093730-obscured-agn-candidate.md b/findings/wisea-j093730-obscured-agn-candidate.md
+new file mode 100644
+index 0000000..1f9abb1
+--- /dev/null
++++ b/findings/wisea-j093730-obscured-agn-candidate.md
+@@ -0,0 +1,141 @@
++---
++id: wisea-j093730-obscured-agn-candidate
++name: WISEA J093730.45+754515.7
++batch_count: null
++short_description: Optically dark infrared source with a 3.11 µm emission line; candidate obscured quasar, not a Dyson sphere
++claim: 'WISEA J093730.45+754515.7, an AllWISE source with no optical or near-infrared counterpart that our all-sky search
++  for fully enclosed (Dyson-sphere-like) stars flagged, shows in SPHEREx DR1/QR3 photometry an unresolved emission line at
++  3.11 µm (~2x the local continuum, ~10 sigma) on a steeply rising hot-dust continuum; we reject it as a technosignature
++  candidate and propose it as a candidate dust-obscured AGN (H-alpha at z ~ 3.74 or Pa-alpha at z ~ 0.66) needing a
++  near-infrared spectrum.'
++claim_type: archival candidate
++kind: dust-obscured AGN candidate (rejected Dyson-sphere candidate)
++moving: false
++
++discoverer: "Troy (@troymessinger), technosignature-search project"
++github: [troymessinger]
++discovered_date: "2026-12-12"
++
++viewer: data-plot
++
++images:
++  cutouts:
++    - src: "findings/assets/wisea-j093730-obscured-agn-candidate/ls-dr10.webp"
++      label: "Legacy Survey DR10 grz (N up, E left)"
++    - src: "findings/assets/wisea-j093730-obscured-agn-candidate/unwise-neo7.webp"
++      label: "unWISE NEO7 W1/W2 (N up, E left)"
++  cutout_label: "Legacy Survey DR10 vs unWISE NEO7, same 256 arcsec field"
++  fov_arcsec: 256
++  survey: auto
++  blink_surveys: []
++  scale_label: '256" field; Legacy 1"/px, unWISE resampled from 2.75"/px'
++  figure: null
++  figure_caption: null
++
++coords:
++  ra_deg: 144.37689
++  dec_deg: 75.75439
++  epoch_mjd: null
++
++identifiers:
++  - "WISEA J093730.45+754515.7"
++
++summary_rows:
++  - label: W1 / W2 / W3 / W4 (Vega)
++    value: "14.80 / 12.39 / 8.10 / 6.01"
++    dim: "±0.03 / 0.02 / 0.02 / 0.05"
++  - label: line
++    value: "3.11 µm, line/continuum ~2.0"
++    dim: "~10 sigma, 3 SPHEREx images"
++  - label: redshift options
++    value: "z ~ 3.74 (H-alpha) or z ~ 0.66 (Pa-alpha)"
++    dim: "not yet measured"
++
++viewer_data:
++  export_pill: "Dark in optical, bright in mid-IR, 3.11 µm line"
++  plot:
++    mode: spectrum
++    title: "SPHEREx DR1/QR3 aperture photometry, binned (316 clean images)"
++    x_label: "Wavelength (µm)"
++    y_label: "Flux density (mJy)"
++    highlight_x: 3.11
++    y_ref: 0.0
++    series:
++      - label: "WISEA J093730.45+754515.7 (r = 12.3 arcsec, local annulus background)"
++        points: [[0.875, -0.0139, 0.0093], [1.125, -0.0085, 0.0095], [1.375, 0.0056, 0.0095], [1.625, 0.0223, 0.0105], [1.875, 0.0257, 0.0108], [2.125, 0.0355, 0.012], [2.375, 0.0231, 0.0133], [2.625, 0.0613, 0.0145], [2.85, 0.1165, 0.0132], [3.05, 0.3171, 0.015], [3.2, 0.3005, 0.021], [3.3, 0.3099, 0.0252], [3.4, 0.337, 0.0275], [3.575, 0.5008, 0.0141], [3.825, 0.7564, 0.0199], [4.05, 0.9168, 0.0249], [4.2, 1.1745, 0.0405], [4.3, 1.3411, 0.0423], [4.475, 1.5913, 0.0328], [4.7, 2.0065, 0.0459], [4.9, 2.2903, 0.0515]]
++
++reproduce:
++  command: "python -m pipeline.track_d.followup J093730.45+754515.7 --ra 144.37689 --dec 75.75439"
++  files:
++    - path: findings/code/wisea-j093730-obscured-agn-candidate/spherex_binned.csv
++      label: Binned SPHEREx photometry (bin edges in µm, flux and error in mJy)
++  repo: "https://github.com/troymessinger/technosignature-search/tree/4325821548b7e9a350defe4b3e0ee1f3b754c77d"
++  data_inputs: "IRSA TAP spherex.obscore + DataLink cutouts (DR1 and QR3), IRSA AllWISE/CatWISE/NEOWISE/2MASS, Gaia DR3, PS1 DR2, Legacy Survey DR10, NED, SIMBAD (Harvard mirror), VizieR. Full write-up: docs/track_d_J093730.md; per-check output: results/track_d/followup/J093730.45+754515.7.json"
++
++credit:
++  observed_by: "WISE/NEOWISE (NASA/JPL/IPAC), SPHEREx (NASA/JPL/Caltech, via IRSA), DESI Legacy Imaging Surveys DR10"
++  measured_by: "technosignature-search pipeline (pipeline/track_d/followup.py), run in GitHub Actions by AI agents (Claude) for @troymessinger"
++  found_by: "technosignature-search Track D all-sky search (Troy, @troymessinger)"
++
++data:
++  survey: "AllWISE, CatWISE2020, NEOWISE, SPHEREx, Legacy Survey, Gaia, 2MASS, Pan-STARRS1"
++  release: "AllWISE; CatWISE2020; NEOWISE-R 2014-2024; SPHEREx DR1 and QR3; Legacy Survey DR10; Gaia DR3; PS1 DR2"
++  usage_rules: "All public archive data; cutouts are Legacy Survey viewer JPEGs (public)."
++
++known_check:
++  date: "2026-12-12"
++  sources:
++    - "SIMBAD (simbad.harvard.edu mirror), 60 arcsec: no object"
++    - "NED: AllWISE entry only"
++    - "VizieR: Assef et al. (2018) R90 WISE AGN candidate catalogue (colour-selected); radio (NVSS, VLASS ep1, WENSS, TGSS, LoTSS DR2, GLEAM) and X-ray (ROSAT 2RXS): none"
++    - "Gaia DR3 and 2MASS within 10 arcsec: none; PS1 DR2 within 5 arcsec: none; Legacy Survey DR10 within 2 arcsec: none"
++    - "Skydex findings (2026-12-13): no entry at this position"
++  result: "Catalogued only as an automatic colour-selected AGN candidate (Assef et al. 2018 R90). We found no spectrum, redshift or targeted study. The SPHEREx line measurement and redshift options are, as far as we know, new."
++
++reported_to: "not yet"
++---
++
++## Evidence
++- **Line is not instrumental:** three independent SPHEREx images at 3.10-3.13 µm give 0.46 ± 0.02 mJy against a continuum of ~0.23 mJy interpolated from 2.85-3.0 and 3.18-3.35 µm. Two 2MASS stars within 5 arcmin, measured in the same images, are flat to 3 % at that wavelength.
++- **Photometry is sane:** SPHEREx aperture fluxes agree with WISE W1 and W2 to ~10 % with no aperture correction. 316 of 369 images have clean apertures.
++- **Optically dark:** no Gaia DR3 or 2MASS source within 10 arcsec, no PS1 DR2 detection within 5 arcsec, no Legacy Survey DR10 source within 2 arcsec (see the cutout pair).
++- **Steady:** NEOWISE 2014-2024 (22 visits) shows W1 and W2 steady (W2 fades ~0.05 mag over the decade), which argues against a Mira or dusty AGB star.
++- **Not a cold brown dwarf:** CatWISE2020 proper motion is consistent with zero, and W2-W3 = 4.3 is far too red.
++- **Not tested yet:** no independent spectrum, and the line was measured with one pipeline only.
++
++## Measured
++- Position (AllWISE, J2000): 09:37:30.45 +75:45:15.7 (144.37689, +75.75439); l = 136.09°, b = +35.95°.
++- AllWISE (Vega): W1 14.80 ± 0.03, W2 12.39 ± 0.02, W3 8.10 ± 0.02, W4 6.01 ± 0.05; ph_qual AAAA, ext_flg 0, cc_flags 0000.
++- CatWISE2020 proper motion: µα* = -6.8 ± 5.0, µδ = -2.8 ± 5.6 mas/yr.
++- SPHEREx continuum: Fν rises roughly as λ^5 from 2 to 5 µm (0.03 mJy at 2 µm, 2.3 mJy at 4.9 µm); ~5σ combined at 1.5-2.5 µm; not detected below 1.25 µm (< ~0.02 mJy).
++- SPHEREx line: 3.11 µm, unresolved at R ≈ 40, line/continuum ≈ 2.0.
++- No ice absorption at 3.0 µm (H2O) or 4.27 µm (CO2).
++- Foreground dust: E(B-V) = 0.03 (SFD).
++- No AKARI, IRAS, Herschel or Planck counterpart (all shallower than the expected fluxes).
++
++## Inferred
++- **Not a 200-600 K thermal shell** (the Dyson-sphere hypothesis): a passive cool emitter produces neither an emission line nor the 1.5-2.5 µm continuum, which needs a ≳ 800 K component.
++- **Redshift, if the line is H-alpha:** z ≈ 3.74, νLν(W4) ≈ 6 × 10^47 erg/s with no lensing correction. That would make it Hot-DOG-like but ~2.5 mag brighter in W1 than Hot DOG selection (Eisenhardt et al. 2012) allows.
++- **Redshift, if the line is Pa-alpha:** z ≈ 0.66, νLν(W4) ≈ 9 × 10^45 erg/s, a typical obscured quasar, but the host would have to be well below L* to escape Legacy Survey (z ≈ 23 AB).
++- Paβ (z ≈ 1.43), Brγ (z ≈ 0.44) and He I (z ≈ 1.87) are not excluded by SPHEREx alone.
++- νLν is observed-frame W4 (22 µm) times 4πD_L², with no K-correction or magnification; a flat ΛCDM cosmology with H0 = 70 km/s/Mpc and Ωm = 0.3 reproduces both values (rechecked 2026-12-13).
++
++## Confidence
++Judgment call, not computed. We are fairly confident it is not a cool thermal shell (the line and hot continuum rule that out). That it is an obscured AGN is likely but unconfirmed, and the redshift is open between at least two line identifications.
++
++## Left out
++- 53 of 369 SPHEREx images were dropped for unclean apertures (edges, masked pixels, neighbours). We ignored SPHEREx FLAGS bit 21, which is set on every source pixel.
++- The two other Track D dropouts (near the LMC, probably dusty AGB stars) are not part of this entry.
++
++## Open questions
++1. A near-infrared spectrum (K ≈ 20 AB expected): for z = 3.74 look for Hβ + [O III] at 2.30-2.37 µm; for z = 0.66 look for Paβ at 2.13 µm and He I 1.083 µm at 1.80 µm.
++2. Deep optical/NIR imaging (r ≲ 26, K ≲ 22) for the host and any lensing structure.
++3. Sub-mm continuum and CO (NOEMA, SMA) if z ≈ 3.7.
++4. Radio deeper than VLASS (< 0.1 mJy).
++5. An independent re-measurement of the SPHEREx line with a different photometry code.
++
++## Reproduce
++Code: github.com/troymessinger/technosignature-search at commit 4325821 (pipeline/track_d/followup.py; workflow `track-d-followup`, dispatch only). Command: `python -m pipeline.track_d.followup J093730.45+754515.7 --ra 144.37689 --dec 75.75439`. Outputs: results/track_d/followup/. The archives are queried live, so a re-run reflects the archives on the day it runs.
++
++## Corrections
++None yet.
+-- 
+2.43.0
+
