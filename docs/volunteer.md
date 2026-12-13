@@ -1,5 +1,8 @@
 # Volunteer quickstart: run the signed release on your own computer
 
+> **Parked.** For now the project takes contributions only through volunteers' own AI agents; see
+> [CONTINUE.md](../CONTINUE.md). This container route is kept for later and is not offered yet.
+
 You can lend your computer to the search by running the project's **release image**: a container
 that holds only code the maintainer reviewed and released. It never runs code from pull requests,
 forks, branches, issues or comments, it has no access to your files apart from one `out` folder, and

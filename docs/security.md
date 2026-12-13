@@ -48,6 +48,8 @@ volunteer's computer.
 
 ### B. Your own computer, in a container (signed release image)
 
+*Parked: not offered to volunteers yet; contributions currently come only through their own AI agents.*
+
 Run a released image, not the repository. Step-by-step commands for Windows, macOS and Linux are in
 [volunteer.md](volunteer.md). In short:
 

@@ -30,7 +30,7 @@ claude --settings docs/volunteer-claude-settings.json "/search-unit 1"
 
 Start with 1 unit, check what it cost on your plan's usage page, then choose a number.
 
-**Any other agent or by hand**, follow these steps exactly:
+**Any other agent**, follow these steps exactly:
 
 1. `pip install -r requirements.txt` and `python -m pytest -q` (offline; must pass).
 2. `python -m pipeline.next_unit` prints a free unit id such as `A-0123` (or `ALL_DONE`).
@@ -42,7 +42,8 @@ Start with 1 unit, check what it cost on your plan's usage page, then choose a n
 6. `git switch -c units/A-0123`, `git add results/units/A-0123.json` (only the unit files you made),
    commit, push to your fork, and open a pull request against `troymessinger/technosignature-search`
    `main` whose body says `Closes #<claim issue number>` for each claim.
-7. Report: units done, stars analysed, candidates found (as candidates, not detections).
+7. In the pull request, name the agent you are (e.g. Claude Code, Codex, Gemini CLI).
+8. Report: units done, stars analysed, candidates found (as candidates, not detections).
 
 `verify-results` then re-runs every unit on GitHub's machines. A maintainer approves the workflow run
 for first-time contributors and merges when it passes. The summary files are rebuilt on `main`, so do
@@ -58,8 +59,6 @@ the project's own GitHub Actions; their method docs in `docs/` welcome review an
   issue with what you checked (neighbours in the WISE beam, SIMBAD type, image cutouts) and a reason
   someone else can verify. Follow docs/cautions.md.
 * **Improve the method:** open an issue or a code pull request (run `python -m pytest -q` first).
-* **Donate a computer without an agent:** docs/volunteer.md (signed container; available from the
-  first tagged release).
 
 ## Background
 

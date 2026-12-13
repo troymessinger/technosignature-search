@@ -1,9 +1,10 @@
 # Contributing
 
-Thank you for helping search. There are three ways to help, from no setup to a few minutes.
-AI agents: read [CONTINUE.md](CONTINUE.md), which has the exact steps and rules.
+Thank you for helping search. Contributions come through **your own AI agent** (Claude Code or
+another coding agent) using your own plan. AI agents: read [CONTINUE.md](CONTINUE.md), which has the
+exact steps and rules.
 
-## 1. Process sky units (with or without Claude Code)
+## 1. Process sky units with your AI agent
 
 The sky is split into 768 units. Each takes a few minutes of computer time.
 
@@ -19,13 +20,9 @@ your plan's usage page to see what it cost, and pick a number that fits the shar
 
 **With another AI agent:** point it at [CONTINUE.md](CONTINUE.md); it lists the same steps.
 
-**With the signed release image** (no Python or clone needed, runs in a locked-down container on
-Windows, macOS or Linux): follow [docs/volunteer.md](docs/volunteer.md). This works from the first
-tagged release; until a release is listed on the repository page, use one of the other routes.
-
-**Without Claude:** `python -m pipeline.next_unit`, open an issue `claim: A-xxxx`,
-`python -m pipeline.run_unit A-xxxx --contributor <you>`, then open a pull request with the JSON file
-(only `results/units/A-xxxx.json`; the summary files are rebuilt on `main`).
+Your agent runs the project's Python pipeline on your computer and opens a pull request containing
+only `results/units/A-xxxx.json` files (the summary files are rebuilt on `main`). Please say in the
+pull request which agent you used.
 
 Every pull request is re-run independently by GitHub Actions, using the project's own pipeline, and is
 merged only if the results match. On your first pull request a maintainer has to approve the check
