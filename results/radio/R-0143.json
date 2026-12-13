@@ -1,0 +1,739 @@
+{
+ "unit": "R-0143",
+ "track": "R",
+ "status": "ok",
+ "target": "HIP53954",
+ "band_mhz": [
+  1400.0,
+  1427.0
+ ],
+ "scans": [
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_17831_HIP53954_0009.gpuspec.0000.h5",
+   "on": true,
+   "source": "HIP53954",
+   "tstart_mjd": 57458.20637731482
+  },
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_18158_HIP53954_OFF_0010.gpuspec.0000.h5",
+   "on": false,
+   "source": "HIP53954_OFF",
+   "tstart_mjd": 57458.21016203704
+  },
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_18486_HIP53954_0011.gpuspec.0000.h5",
+   "on": true,
+   "source": "HIP53954",
+   "tstart_mjd": 57458.213958333334
+  },
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_18814_HIP53954_OFF_0012.gpuspec.0000.h5",
+   "on": false,
+   "source": "HIP53954_OFF",
+   "tstart_mjd": 57458.21775462963
+  },
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_19141_HIP53954_0013.gpuspec.0000.h5",
+   "on": true,
+   "source": "HIP53954",
+   "tstart_mjd": 57458.22153935185
+  },
+  {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_19468_HIP53954_OFF_0014.gpuspec.0000.h5",
+   "on": false,
+   "source": "HIP53954_OFF",
+   "tstart_mjd": 57458.225324074076
+  }
+ ],
+ "header": {
+  "telescope_id": "6",
+  "machine_id": "20",
+  "src_raj": 11.038805000000002,
+  "src_dej": 20.179999722222224,
+  "nbits": "32"
+ },
+ "grid": {
+  "foff_hz": -2.835503418452676,
+  "tsamp_s": 17.986224128,
+  "nfpc": 1033216,
+  "nt": 16
+ },
+ "search": {
+  "snr_min": 10.0,
+  "top2_z_min": 10.0,
+  "max_drift_nhz": 200.0,
+  "off_snr_max": 5.0,
+  "off_top2_max": 6.0
+ },
+ "counts": {
+  "coarse_channels": 10,
+  "hits": 175,
+  "rfi_dense_channels": 0,
+  "events": 3,
+  "events_continuous": 0,
+  "events_partial": 0,
+  "events_intermittent": 3
+ },
+ "coarse": [
+  {
+   "coarse": 153,
+   "f_lo_mhz": 1425.292969,
+   "f_hi_mhz": 1428.222656,
+   "on_hits": 10,
+   "rejected_off": 10,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 10,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 285.35,
+   "events": 0,
+   "seconds": 65.1
+  },
+  {
+   "coarse": 154,
+   "f_lo_mhz": 1422.363281,
+   "f_hi_mhz": 1425.292969,
+   "on_hits": 67,
+   "rejected_off": 67,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 67,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 284.77,
+   "events": 0,
+   "seconds": 41.8
+  },
+  {
+   "coarse": 155,
+   "f_lo_mhz": 1419.433594,
+   "f_hi_mhz": 1422.363281,
+   "on_hits": 13,
+   "rejected_off": 13,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 13,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 284.18,
+   "events": 0,
+   "seconds": 40.5
+  },
+  {
+   "coarse": 156,
+   "f_lo_mhz": 1416.503906,
+   "f_hi_mhz": 1419.433594,
+   "on_hits": 15,
+   "rejected_off": 13,
+   "duplicates": 0,
+   "not_confirmed": 1,
+   "hits": 15,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 283.59,
+   "events": 1,
+   "seconds": 41.9
+  },
+  {
+   "coarse": 157,
+   "f_lo_mhz": 1413.574219,
+   "f_hi_mhz": 1416.503906,
+   "on_hits": 6,
+   "rejected_off": 6,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 6,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 283.01,
+   "events": 0,
+   "seconds": 39.8
+  },
+  {
+   "coarse": 158,
+   "f_lo_mhz": 1410.644531,
+   "f_hi_mhz": 1413.574219,
+   "on_hits": 8,
+   "rejected_off": 6,
+   "duplicates": 1,
+   "not_confirmed": 0,
+   "hits": 8,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 282.42,
+   "events": 1,
+   "seconds": 41.8
+  },
+  {
+   "coarse": 159,
+   "f_lo_mhz": 1407.714844,
+   "f_hi_mhz": 1410.644531,
+   "on_hits": 29,
+   "rejected_off": 28,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 29,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 281.84,
+   "events": 1,
+   "seconds": 43.5
+  },
+  {
+   "coarse": 160,
+   "f_lo_mhz": 1404.785156,
+   "f_hi_mhz": 1407.714844,
+   "on_hits": 4,
+   "rejected_off": 4,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 4,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 281.25,
+   "events": 0,
+   "seconds": 41.6
+  },
+  {
+   "coarse": 161,
+   "f_lo_mhz": 1401.855469,
+   "f_hi_mhz": 1404.785156,
+   "on_hits": 5,
+   "rejected_off": 5,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 5,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 280.66,
+   "events": 0,
+   "seconds": 40.7
+  },
+  {
+   "coarse": 162,
+   "f_lo_mhz": 1398.925781,
+   "f_hi_mhz": 1401.855469,
+   "on_hits": 18,
+   "rejected_off": 18,
+   "duplicates": 0,
+   "not_confirmed": 0,
+   "hits": 18,
+   "overflow": 0,
+   "rfi_dense": false,
+   "max_drift_hz_s": 280.08,
+   "events": 0,
+   "seconds": 45.3
+  }
+ ],
+ "events": [
+  {
+   "f_mhz": 1409.9786186,
+   "drift_hz_s": 1.1183,
+   "drift_nhz": 0.793,
+   "class": "intermittent",
+   "seed_scan": 4,
+   "level": 3,
+   "trigger": "top2",
+   "n_on_sum": 1,
+   "n_on_any": 2,
+   "max_on_snr": 74.66,
+   "max_on_top2": 174.28,
+   "off_max_snr": 4.11,
+   "off_max_top2": 5.08,
+   "duty": 0.125,
+   "profile": [
+    0.9,
+    0.1,
+    2.6,
+    5.4,
+    8.4,
+    0.5,
+    0.9,
+    -0.0,
+    1.5,
+    1.2,
+    -0.3,
+    2.2,
+    1.0,
+    -0.1,
+    0.5,
+    -0.2
+   ],
+   "scans": [
+    {
+     "on": true,
+     "snr": 74.66,
+     "top2": 174.28
+    },
+    {
+     "on": false,
+     "snr": 1.76,
+     "top2": 3.98
+    },
+    {
+     "on": true,
+     "snr": 2.4,
+     "top2": 3.5
+    },
+    {
+     "on": false,
+     "snr": 1.49,
+     "top2": 5.08
+    },
+    {
+     "on": true,
+     "snr": 6.12,
+     "top2": 9.72
+    },
+    {
+     "on": false,
+     "snr": 4.11,
+     "top2": 3.84
+    }
+   ],
+   "anomaly": 0.911,
+   "coarse": 159
+  },
+  {
+   "f_mhz": 1418.9961098,
+   "drift_hz_s": 0.0105,
+   "drift_nhz": 0.007,
+   "class": "intermittent",
+   "seed_scan": 2,
+   "level": 1,
+   "trigger": "top2",
+   "n_on_sum": 0,
+   "n_on_any": 2,
+   "max_on_snr": 7.99,
+   "max_on_top2": 8.11,
+   "off_max_snr": 4.89,
+   "off_max_top2": 5.8,
+   "duty": 0.25,
+   "profile": [
+    1.0,
+    -1.6,
+    3.3,
+    2.5,
+    -0.0,
+    1.1,
+    2.4,
+    2.2,
+    5.0,
+    2.8,
+    0.8,
+    6.4,
+    3.8,
+    1.7,
+    1.6,
+    -0.9
+   ],
+   "scans": [
+    {
+     "on": true,
+     "snr": 4.36,
+     "top2": 6.48
+    },
+    {
+     "on": false,
+     "snr": 2.6,
+     "top2": 4.02
+    },
+    {
+     "on": true,
+     "snr": 7.99,
+     "top2": 8.02
+    },
+    {
+     "on": false,
+     "snr": 4.48,
+     "top2": 4.86
+    },
+    {
+     "on": true,
+     "snr": 5.16,
+     "top2": 8.11
+    },
+    {
+     "on": false,
+     "snr": 4.89,
+     "top2": 5.8
+    }
+   ],
+   "anomaly": 0.0,
+   "coarse": 156
+  },
+  {
+   "f_mhz": 1412.4982742,
+   "drift_hz_s": -0.3258,
+   "drift_nhz": -0.231,
+   "class": "intermittent",
+   "seed_scan": 0,
+   "level": 1,
+   "trigger": "top2",
+   "n_on_sum": 0,
+   "n_on_any": 1,
+   "max_on_snr": 9.78,
+   "max_on_top2": 7.76,
+   "off_max_snr": 2.61,
+   "off_max_top2": 4.17,
+   "duty": 0.438,
+   "profile": [
+    3.2,
+    1.7,
+    3.4,
+    4.5,
+    2.0,
+    4.5,
+    5.4,
+    2.5,
+    4.7,
+    2.8,
+    0.2,
+    -0.2,
+    1.6,
+    1.7,
+    0.4,
+    0.7
+   ],
+   "scans": [
+    {
+     "on": true,
+     "snr": 9.78,
+     "top2": 7.76
+    },
+    {
+     "on": false,
+     "snr": 2.61,
+     "top2": 4.0
+    },
+    {
+     "on": true,
+     "snr": 1.32,
+     "top2": 3.17
+    },
+    {
+     "on": false,
+     "snr": 1.9,
+     "top2": 3.33
+    },
+    {
+     "on": true,
+     "snr": 3.62,
+     "top2": 4.16
+    },
+    {
+     "on": false,
+     "snr": 2.11,
+     "top2": 4.17
+    }
+   ],
+   "anomaly": 0.0,
+   "coarse": 158
+  }
+ ],
+ "injection_recovery": {
+  "recovery": {
+   "continuous_snr10_drift0-1": [
+    0,
+    2
+   ],
+   "continuous_snr10_drift10-100": [
+    0,
+    1
+   ],
+   "continuous_snr10_drift100-1e+09": [
+    0,
+    1
+   ],
+   "continuous_snr15_drift0-1": [
+    1,
+    1
+   ],
+   "continuous_snr15_drift1-10": [
+    1,
+    1
+   ],
+   "continuous_snr15_drift10-100": [
+    2,
+    2
+   ],
+   "continuous_snr25_drift0-1": [
+    1,
+    1
+   ],
+   "continuous_snr25_drift1-10": [
+    1,
+    1
+   ],
+   "continuous_snr25_drift10-100": [
+    2,
+    2
+   ],
+   "continuous_snr50_drift0-1": [
+    1,
+    1
+   ],
+   "continuous_snr50_drift1-10": [
+    1,
+    1
+   ],
+   "continuous_snr50_drift10-100": [
+    2,
+    2
+   ],
+   "intermittent_snr10_drift1-10": [
+    1,
+    1
+   ],
+   "intermittent_snr10_drift10-100": [
+    2,
+    2
+   ],
+   "intermittent_snr10_drift100-1e+09": [
+    0,
+    1
+   ],
+   "intermittent_snr15_drift0-1": [
+    2,
+    2
+   ],
+   "intermittent_snr15_drift1-10": [
+    2,
+    2
+   ],
+   "intermittent_snr25_drift0-1": [
+    1,
+    1
+   ],
+   "intermittent_snr25_drift1-10": [
+    1,
+    1
+   ],
+   "intermittent_snr25_drift100-1e+09": [
+    0,
+    2
+   ],
+   "intermittent_snr50_drift0-1": [
+    2,
+    2
+   ],
+   "intermittent_snr50_drift1-10": [
+    1,
+    1
+   ],
+   "intermittent_snr50_drift10-100": [
+    1,
+    1
+   ]
+  },
+  "cases": [
+   {
+    "kind": "continuous",
+    "snr": 10,
+    "drift_hz_s": 0.516,
+    "recovered": false
+   },
+   {
+    "kind": "continuous",
+    "snr": 10,
+    "drift_hz_s": 0.071,
+    "recovered": false
+   },
+   {
+    "kind": "continuous",
+    "snr": 15,
+    "drift_hz_s": 27.511,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 15,
+    "drift_hz_s": 5.511,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 15,
+    "drift_hz_s": 0.051,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 25,
+    "drift_hz_s": -0.067,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 25,
+    "drift_hz_s": 27.548,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 25,
+    "drift_hz_s": -5.409,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 50,
+    "drift_hz_s": -1.936,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 50,
+    "drift_hz_s": -0.064,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 50,
+    "drift_hz_s": -16.532,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 50,
+    "drift_hz_s": -13.499,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 10,
+    "drift_hz_s": -1.381,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 10,
+    "drift_hz_s": 18.809,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 10,
+    "drift_hz_s": 13.886,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 15,
+    "drift_hz_s": 1.446,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 15,
+    "drift_hz_s": 0.161,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 15,
+    "drift_hz_s": 4.705,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 15,
+    "drift_hz_s": 0.732,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 25,
+    "drift_hz_s": 7.016,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 25,
+    "drift_hz_s": -0.809,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 50,
+    "drift_hz_s": 0.93,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 50,
+    "drift_hz_s": 1.48,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 50,
+    "drift_hz_s": -0.357,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 50,
+    "drift_hz_s": 10.968,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 10,
+    "drift_hz_s": -56.783,
+    "recovered": false
+   },
+   {
+    "kind": "continuous",
+    "snr": 10,
+    "drift_hz_s": -134.264,
+    "recovered": false
+   },
+   {
+    "kind": "continuous",
+    "snr": 15,
+    "drift_hz_s": 58.066,
+    "recovered": true
+   },
+   {
+    "kind": "continuous",
+    "snr": 25,
+    "drift_hz_s": 87.44,
+    "recovered": true
+   },
+   {
+    "kind": "intermittent",
+    "snr": 10,
+    "drift_hz_s": 278.761,
+    "recovered": false
+   },
+   {
+    "kind": "intermittent",
+    "snr": 25,
+    "drift_hz_s": -109.786,
+    "recovered": false
+   },
+   {
+    "kind": "intermittent",
+    "snr": 25,
+    "drift_hz_s": -161.41,
+    "recovered": false
+   }
+  ],
+  "note": "snr: ideal summed SNR of the tone in one ON scan (continuous), or its ideal top-two statistic (intermittent: on in 2 of 16 integrations), after the unavoidable loss from spreading a fast-drifting tone over sqrt(channels crossed per integration). This measures the search's own efficiency; for a fixed transmitter power the sensitivity falls as sqrt(|drift|) above ~0.15 Hz/s. recovery: [found, injected] per drift bin (Hz/s).",
+  "coarse": 153
+ },
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_r_version": "r0.1.0",
+  "git_commit": "1cbcc771abca2a3e8a94476eed7184dff0a01687",
+  "archive": "http://seti.berkeley.edu/opendata/api/query-files",
+  "bytes_read": 7166296731,
+  "http_requests": 2052,
+  "unit_sha256": "063019b4486c06900ce5d9553e7ad4e706e577ca69056cf7f06e15894a294df7",
+  "run_utc": "2026-12-13T05:25:59+00:00",
+  "seconds": 512.5,
+  "contributor": "github-actions"
+ }
+}

@@ -61,6 +61,7 @@ jobs:
           mkdir -p results/transits
           cp incoming/[KT]*.json results/transits/ 2>/dev/null || true
           [ -f incoming/gaia_dippers.json ] && cp incoming/gaia_dippers.json results/transits/
+          python -m pipeline.transits.known || echo "::warning::EB list not refreshed"
           python -m pipeline.transits.summary
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

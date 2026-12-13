@@ -22,13 +22,14 @@ from __future__ import annotations
 
 import numpy as np
 
-VERSION = 2               # bump when results change; older unit files are re-run
+VERSION = 3               # bump when results change; older unit files are re-run
 BIN_DAYS = 0.0208          # 30 min
 GAP_DAYS = 0.5
 SHORT_WINDOW = 1.0         # days; running-median window for transit-length dips
 LONG_WINDOW = 10.0         # days; second pass for multi-day dips
 THRESH = 4.0               # robust sigma per binned point
 MIN_SNR = 8.0              # event SNR = depth_sum / (sigma * sqrt(n))
+RAW_MIN = 0.5              # a dip must keep >= half its depth in raw (SAP) flux
 MAX_EVENTS = 40            # stored per star
 
 
@@ -248,16 +249,30 @@ def folded_asymmetry(t, r, P, t0, dur, sigma, depth):
     return round(best[0], 2), round(best[1] / depth, 3)
 
 
-def analyse(t, f, exclude_times=(), exclude_tol=0.15):
+def raw_depth_ratio(t, r_raw, e):
+    """Depth of an event in the raw (SAP) residual relative to its PDCSAP depth."""
+    w = (t >= e["t_start"]) & (t <= e["t_start"] + e["duration_d"])
+    if w.sum() < 1 or not np.isfinite(r_raw[w]).any():
+        return None
+    return float(-np.nanmin(r_raw[w]) / e["depth"])
+
+
+def analyse(t, f, exclude_times=(), exclude_tol=0.15, f_raw=None):
     """Analyse one normalised light curve. t in days, f relative flux (median ~1). Returns a dict.
 
     exclude_times: times of common-mode (instrumental) dips found across a whole unit; events there are dropped.
+    f_raw: the same cadences in raw (SAP) flux. A dip must also be at least RAW_MIN of its depth in raw flux;
+    dips that exist only after the pipeline's systematics correction are set aside as "pdc_only".
     """
     t, f = np.asarray(t, float), np.asarray(f, float)
-    ok = np.isfinite(t) & np.isfinite(f)
-    t, f = t[ok], f[ok]
+    fr = np.asarray(f_raw, float) if f_raw is not None else np.ones_like(f)
+    ok = np.isfinite(t) & np.isfinite(f) & np.isfinite(fr)
+    t, f, fr = t[ok], f[ok], fr[ok]
     order = np.argsort(t)
-    t, f = _bin(t[order], f[order])
+    t, f, fr = t[order], f[order], fr[order]
+    if f_raw is not None:
+        _, fr = _bin(t, fr)
+    t, f = _bin(t, f)
     out = {"n_points": int(len(t)), "baseline_d": round(float(t[-1] - t[0]), 2) if len(t) else 0.0}
     if len(t) < 100:
         out["label"] = "insufficient_data"
@@ -270,9 +285,16 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15):
         n0 = len(ev)
         ev = [e for e in ev if np.min(np.abs(np.asarray(exclude_times) - e["t_min"])) > exclude_tol]
         out["n_common_mode_events_removed"] = n0 - len(ev)
+    if f_raw is not None and ev:
+        r_raw = detrend(t, fr, SHORT_WINDOW, _event_mask(t, ev))
+        for e in ev:
+            q = raw_depth_ratio(t, r_raw, e)
+            e["raw_depth_ratio"] = None if q is None else round(q, 2)
+            e["pdc_only"] = q is not None and q < RAW_MIN
+        out["n_events_pdc_only"] = sum(e["pdc_only"] for e in ev)
     out["n_events"] = len(ev)
-    clean = [e for e in ev if not e["near_gap"]]
-    out["n_events_near_gap"] = len(ev) - len(clean)
+    clean = [e for e in ev if not e["near_gap"] and not e.get("pdc_only")]
+    out["n_events_near_gap"] = sum(e["near_gap"] for e in ev)
     # stellar variability left after the 10-day detrend raises the bar for every test below
     sigma_eff = max(sigma, sigma_long)
     per = find_period([e["t_min"] for e in clean], [e["duration_d"] for e in clean], t) if len(clean) >= 3 else None

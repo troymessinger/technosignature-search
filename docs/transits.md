@@ -35,10 +35,19 @@ Down-weighting flags: `strong_stellar_variability` and `mostly_near_gaps` halve 
    short-window scatter and the star's 10-day variability.
 6. For periodic events: depth scatter against the noise, odd/even depth ratio, and the folded profile's
    left-vs-mirrored-right χ² after re-centring within ±1 bin.
-7. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
+7. **Raw-flux check:** every dip must keep at least half its depth in SAP (raw) flux. Dips that exist only
+   after the pipeline's systematics correction (PDCSAP) are set aside as `pdc_only`.
+8. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
    time are spacecraft systematics; those events are dropped and the stars re-analysed.
 
 The anomaly score only ranks stars for a person to look at. It is not a probability.
+
+## Known eclipsing binaries
+
+`python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copy,
+and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The summary sets them aside
+(`set_aside` counts), as well as KOI false positives with an odd/even depth mismatch. They stay in the
+unit files.
 
 ## Work units
 

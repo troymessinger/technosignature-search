@@ -1,0 +1,107 @@
+{
+ "unit_id": "V-00325",
+ "track": "V",
+ "track_version": 1,
+ "box": {
+  "id": "V-00325",
+  "ra0": 12.492114,
+  "ra1": 13.62776,
+  "dec0": -29.0,
+  "dec1": -28.0
+ },
+ "glat_centre": -88.62,
+ "area_deg2": 0.998,
+ "counts": {
+  "usno_in_unit": 6274,
+  "selected": 1052,
+  "chance_match_gaia": 0.0244,
+  "chance_match_ps1": 0.1174,
+  "matched_gaia": 955,
+  "matched_ps1_only": 81,
+  "unmatched": 16,
+  "flagged": 11,
+  "candidate": 5
+ },
+ "flag_counts": {
+  "bright_star": 3,
+  "gaia_loose": 1,
+  "high_usno_pm": 6,
+  "nonstellar": 10,
+  "poss2_seen": 9,
+  "ps1_loose": 6
+ },
+ "thresholds": {
+  "R1_max": 19.0,
+  "gaia_match_arcsec": 6.0,
+  "ps1_match_arcsec": 5.0,
+  "ps1_min_detections": 3,
+  "loose_arcsec": 12.0
+ },
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "git_commit": "46d36aa04f084f9349932f26982f04b105be4754",
+  "archives": {
+   "usno": {
+    "catalogue": "VizieR I/284/out",
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "rows": 7106,
+    "columns": [
+     "USNO-B1.0",
+     "RAJ2000",
+     "DEJ2000",
+     "Epoch",
+     "pmRA",
+     "pmDE",
+     "Ndet",
+     "Flags",
+     "B1mag",
+     "B1s/g",
+     "R1mag",
+     "R1s/g",
+     "B2mag",
+     "R2mag",
+     "Imag"
+    ]
+   },
+   "gaia": {
+    "catalogue": "VizieR I/355/gaiadr3",
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "rows": 4019
+   },
+   "ps1": {
+    "catalogue": "MAST PS1 DR2 mean",
+    "rows": 27860
+   }
+  },
+  "input_sha256": {
+   "usno": "2e790a7ce89369d217004c099115b5a94f3a65de49e381c966d58e14d142522b",
+   "gaia": "63ff18bd2c861e7fb30881feacc5f2ba1526ad548eca71ea4ed0a18fbe2696d9",
+   "ps1": "054d7c50f606b165e950a0f998ffdd308841106508c107be8839216e6769ea5e"
+  },
+  "input_rows": {
+   "usno": 6274,
+   "gaia": 4019,
+   "ps1": 27860
+  },
+  "run_utc": "2026-12-13T01:50:30+00:00",
+  "contributor": "github-actions"
+ },
+ "sources": [
+{"usno_id":"0613-0008596","ra":12.49565,"dec":-28.680206,"glat":-88.42,"B1":19.96,"R1":18.93,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["7","8"],"gaia_nearest_arcsec":54.9,"ps1_nearest_arcsec":37.5,"bright_star_arcsec":284.0,"neighbours_60":0,"flags":[],"tier":"candidate"},
+{"usno_id":"0616-0009283","ra":12.636548,"dec":-28.382014,"glat":-88.73,"B1":21.02,"R1":18.54,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["5","7"],"gaia_nearest_arcsec":42.5,"ps1_nearest_arcsec":41.4,"bright_star_arcsec":157.0,"neighbours_60":0,"flags":[],"tier":"candidate"},
+{"usno_id":"0617-0009303","ra":12.826928,"dec":-28.242737,"glat":-88.89,"B1":19.56,"R1":18.67,"B2":21.66,"R2":null,"I2":null,"pmra":-688.0,"pmdec":-32.0,"epoch":1963.5,"usno_flags":"...","sg":["2","5"],"gaia_nearest_arcsec":39.6,"ps1_nearest_arcsec":14.4,"bright_star_arcsec":66.0,"neighbours_60":0,"flags":["nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0618-0009362","ra":12.859962,"dec":-28.118556,"glat":-89.01,"B1":20.52,"R1":16.87,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["2","2"],"gaia_nearest_arcsec":45.2,"ps1_nearest_arcsec":26.6,"bright_star_arcsec":299.0,"neighbours_60":0,"flags":["nonstellar"],"tier":"flagged"},
+{"usno_id":"0611-0009009","ra":12.669495,"dec":-28.859956,"glat":-88.26,"B1":18.53,"R1":18.99,"B2":null,"R2":20.67,"I2":null,"pmra":118.0,"pmdec":118.0,"epoch":1968.4,"usno_flags":"...","sg":["2","2"],"gaia_nearest_arcsec":31.4,"ps1_nearest_arcsec":7.0,"bright_star_arcsec":252.0,"neighbours_60":0,"flags":["ps1_loose","nonstellar","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0610-0008960","ra":13.424345,"dec":-28.960789,"glat":-88.1,"B1":18.92,"R1":18.4,"B2":20.49,"R2":null,"I2":null,"pmra":792.0,"pmdec":-30.0,"epoch":1963.5,"usno_flags":"...","sg":["2","1"],"gaia_nearest_arcsec":13.7,"ps1_nearest_arcsec":14.1,"bright_star_arcsec":51.0,"neighbours_60":1,"flags":["bright_star","nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0610-0008933","ra":13.39882,"dec":-28.961125,"glat":-88.11,"B1":19.16,"R1":18.55,"B2":null,"R2":19.45,"I2":null,"pmra":-294.0,"pmdec":-48.0,"epoch":1968.4,"usno_flags":"...","sg":["3","3"],"gaia_nearest_arcsec":16.8,"ps1_nearest_arcsec":7.5,"bright_star_arcsec":30.0,"neighbours_60":1,"flags":["ps1_loose","bright_star","nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0610-0008941","ra":13.408042,"dec":-28.952784,"glat":-88.11,"B1":18.62,"R1":18.22,"B2":17.61,"R2":19.08,"I2":null,"pmra":-46.0,"pmdec":308.0,"epoch":1971.0,"usno_flags":"...","sg":["2","4"],"gaia_nearest_arcsec":14.1,"ps1_nearest_arcsec":13.9,"bright_star_arcsec":31.0,"neighbours_60":2,"flags":["bright_star","nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0612-0009276","ra":13.41117,"dec":-28.7594,"glat":-88.3,"B1":18.45,"R1":17.03,"B2":21.45,"R2":null,"I2":null,"pmra":-20.0,"pmdec":-632.0,"epoch":1963.5,"usno_flags":"...","sg":["1","2"],"gaia_nearest_arcsec":19.2,"ps1_nearest_arcsec":13.2,"bright_star_arcsec":216.0,"neighbours_60":0,"flags":["nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0614-0009640","ra":13.52957,"dec":-28.50055,"glat":-88.51,"B1":18.58,"R1":18.09,"B2":20.38,"R2":20.76,"I2":null,"pmra":140.0,"pmdec":-262.0,"epoch":1971.0,"usno_flags":"...","sg":["3","3"],"gaia_nearest_arcsec":39.3,"ps1_nearest_arcsec":11.5,"bright_star_arcsec":69.0,"neighbours_60":0,"flags":["ps1_loose","nonstellar","high_usno_pm","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0613-0009004","ra":13.168473,"dec":-28.600245,"glat":-88.5,"B1":18.62,"R1":17.07,"B2":null,"R2":19.57,"I2":null,"pmra":-10.0,"pmdec":-112.0,"epoch":1968.4,"usno_flags":"...","sg":["1","4"],"gaia_nearest_arcsec":31.7,"ps1_nearest_arcsec":6.9,"bright_star_arcsec":438.0,"neighbours_60":1,"flags":["ps1_loose","nonstellar","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0614-0009435","ra":13.168531,"dec":-28.599731,"glat":-88.5,"B1":19.44,"R1":18.59,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["7","7"],"gaia_nearest_arcsec":34.1,"ps1_nearest_arcsec":5.0,"bright_star_arcsec":440.0,"neighbours_60":1,"flags":["ps1_loose"],"tier":"flagged"},
+{"usno_id":"0614-0009122","ra":12.763323,"dec":-28.58817,"glat":-88.54,"B1":20.79,"R1":18.33,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["8","3"],"gaia_nearest_arcsec":40.8,"ps1_nearest_arcsec":17.5,"bright_star_arcsec":331.0,"neighbours_60":0,"flags":[],"tier":"candidate"},
+{"usno_id":"0614-0009335","ra":12.981989,"dec":-28.591117,"glat":-88.53,"B1":20.18,"R1":16.76,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["2","8"],"gaia_nearest_arcsec":14.0,"ps1_nearest_arcsec":14.5,"bright_star_arcsec":239.0,"neighbours_60":0,"flags":[],"tier":"candidate"},
+{"usno_id":"0615-0008667","ra":12.913639,"dec":-28.493637,"glat":-88.63,"B1":20.28,"R1":18.28,"B2":16.81,"R2":null,"I2":18.9,"pmra":0.0,"pmdec":0.0,"epoch":1968.0,"usno_flags":"...","sg":["2","3"],"gaia_nearest_arcsec":11.3,"ps1_nearest_arcsec":11.2,"bright_star_arcsec":210.0,"neighbours_60":0,"flags":["gaia_loose","ps1_loose","nonstellar","poss2_seen"],"tier":"flagged"},
+{"usno_id":"0619-0008957","ra":13.421209,"dec":-28.018064,"glat":-88.98,"B1":20.84,"R1":18.95,"B2":null,"R2":null,"I2":null,"pmra":0.0,"pmdec":0.0,"epoch":1955.9,"usno_flags":"...","sg":["7","10"],"gaia_nearest_arcsec":23.8,"ps1_nearest_arcsec":15.0,"bright_star_arcsec":324.0,"neighbours_60":0,"flags":[],"tier":"candidate"}
+ ]
+}

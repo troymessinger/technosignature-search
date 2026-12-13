@@ -35,6 +35,14 @@ Stars with ≥ 5σ excess in W3 or W4 are fitted with the swarm model (f free on
 with single-temperature dust (60–1500 K). Automatic flags: AGN-like W1−W2 > 0.8, multiple Gaia sources
 in the WISE match, elevated RUWE, WISE variability. Then human/Claude vetting (docs/cautions.md).
 
+`pipeline.vet` also runs an infrared proper-motion check (`pipeline/track_a/ir_motion.py`): the CatWISE2020
+source must sit where the Gaia star was in 2015.4 (within 1″) and share its motion (within 3σ, with a
+10 mas/yr per-axis floor for CatWISE systematics). A stationary background galaxy fails this when the star
+moves fast enough. The check only tests the excess itself when the excess shows in W2 (`chi_W2` ≥ 3); for a
+W3/W4-only excess it confirms the cross-match but cannot rule out a background source in the 6–12″ beams,
+so the AllWISE profile-fit χ² per band is saved as a blend hint. Idea borrowed from the ELG mid-IR study
+(github.com/pharaouk/elg-discoveries). Re-check chosen stars with `python -m pipeline.vet --sources <ids>`.
+
 ## Known limitations
 
 * With only W2–W4, swarm and dust often fit equally well; the template mainly acts as a colour test.

@@ -23,8 +23,8 @@ jobs:
           import json
           from pipeline.transits import fetch, shapes
           for name, kic in [("Boyajian's star", 8462852), ("Kepler-10", 11904151)]:
-              t, f, e, nq = fetch.kepler_lightcurve(kic)
-              r = shapes.analyse(t, f)
+              t, f, e, raw, nq = fetch.kepler_lightcurve(kic)
+              r = shapes.analyse(t, f, f_raw=raw)
               r.pop("events", None)
               print(name, nq, "quarters", json.dumps(r))
               if kic == 8462852:
@@ -32,6 +32,8 @@ jobs:
               else:
                   assert r["anomaly_score"] == 0 and abs(r["periodic"]["period_d"] - 45.29) < 0.1, "Kepler-10c expected"
           PY
+      - name: Known eclipsing binaries (sources reachable?)
+        run: python -m pipeline.transits.known || echo "::warning::no EB source reachable"
       - name: Unit lists (Kepler + TESS sector 1)
         run: python -m pipeline.transits.units --sectors 1-1 && wc -l work_units/transit_units.csv
       - name: Small units

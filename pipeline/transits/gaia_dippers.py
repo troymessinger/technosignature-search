@@ -43,8 +43,8 @@ def main(argv=None):
         res = []
         for p in files[: a.files_per_star]:
             try:
-                t, f, _ = fetch.read_url(p["url"])
-                an = shapes.analyse(t, f)
+                t, f, _, raw = fetch.read_url(p["url"])
+                an = shapes.analyse(t, f, f_raw=raw)
                 res.append({"file": p["file"], **{k: an[k] for k in KEEP if k in an}})
             except Exception as e:
                 res.append({"file": p["file"], "label": "download_failed", "error": str(e)[:120]})

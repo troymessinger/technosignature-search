@@ -1,0 +1,28 @@
+{
+ "units_done": 24,
+ "units_total": 30682,
+ "area_deg2": 24.0,
+ "counts": {
+  "usno_in_unit": 221755,
+  "selected": 34358,
+  "matched_gaia": 27483,
+  "matched_ps1_only": 4447,
+  "unmatched": 2428,
+  "flagged": 2071,
+  "candidate": 357
+ },
+ "flag_counts": {
+  "poss2_seen": 1183,
+  "cluster": 946,
+  "nonstellar": 915,
+  "ps1_loose": 782,
+  "gaia_2p_nearby": 578,
+  "high_usno_pm": 468,
+  "bright_star": 460,
+  "gaia_loose": 418
+ },
+ "candidates": 357,
+ "candidates_not_rejected": 357,
+ "candidates_per_deg2": 14.9042,
+ "notes": "A candidate is a USNO-B1.0 source on both POSS-I plates with no Gaia DR3 or PS1 counterpart and no automatic flag. Most will be catalogue or plate artefacts; each needs a look at the DSS/SuperCOSMOS images. Nothing here is a detection."
+}

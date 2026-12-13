@@ -99,3 +99,74 @@ def test_steep_red_trend_does_not_create_excess():
     res = analysis.run(df, "A-TEST")
     reds = [c for c in res["candidates"] if c["bp_rp"] > 3.0]
     assert len(reds) <= 1
+
+
+# ---- infrared proper-motion check (pipeline/track_a/ir_motion.py)
+from pipeline.track_a import ir_motion  # noqa: E402
+
+# ELG-1 (Gaia DR3/DR4 1382999264817481088): numbers from the public CatWISE2020 and Gaia catalogues
+_G = {"ra": 238.40761531, "dec": 40.47921642, "pmra": -54.80, "pmdec": 40.28, "pmra_error": 0.03, "pmdec_error": 0.03}
+
+
+def _cw(pmra, pmdec, dra_arcsec=0.0, ddec_arcsec=0.0, err=0.0038):
+    dt = ir_motion.CATWISE_EPOCH_YR - ir_motion.GAIA_EPOCH_YR
+    cosd = np.cos(np.radians(_G["dec"]))
+    return {"ra": _G["ra"] + (_G["pmra"] * dt / 3.6e6 + dra_arcsec / 3600) / cosd,
+            "dec": _G["dec"] + _G["pmdec"] * dt / 3.6e6 + ddec_arcsec / 3600,
+            "pmra": pmra, "pmdec": pmdec, "sigpmra": err, "sigpmdec": err}
+
+
+def test_ir_motion_comoving_with_w2_excess_tests_the_excess():
+    r = ir_motion.assess(_G, _cw(-0.07024, 0.04642), chi_w2=8.0)
+    assert r["verdict"] == "comoving" and r["tests_excess"]
+    assert 0.9 < r["kappa"] < 1.4
+
+
+def test_ir_motion_w3_only_excess_is_flagged_uninformative():
+    r = ir_motion.assess(_G, _cw(-0.055, 0.040), chi_w2=0.5)
+    assert r["verdict"] == "comoving" and not r["tests_excess"] and "note" in r
+
+
+def test_ir_motion_stationary_background_is_a_mismatch():
+    r = ir_motion.assess(_G, _cw(0.0, 0.0), chi_w2=8.0)
+    assert r["verdict"] == "mismatch" and abs(r["kappa"]) < 0.1
+
+
+def test_ir_motion_offset_source_is_a_mismatch():
+    r = ir_motion.assess(_G, _cw(-0.055, 0.040, dra_arcsec=1.5), chi_w2=8.0)
+    assert r["verdict"] == "mismatch" and r["catwise_offset_arcsec"] > 1.0
+
+
+def test_ir_motion_slow_star_cannot_be_tested():
+    g = {**_G, "pmra": 3.0, "pmdec": -2.0}
+    cw = _cw(0.0, 0.0)
+    cw["ra"], cw["dec"] = g["ra"], g["dec"]
+    assert ir_motion.assess(g, cw)["verdict"] == "star_too_slow"
+
+
+def test_ir_motion_no_catwise_source():
+    assert ir_motion.assess(_G, None)["verdict"] == "no_catwise_source"
+
+
+def test_vet_ir_motion_check_with_fake_archives():
+    from pipeline import vet
+
+    def fake_tap(url, q=None):
+        q = url if q is None else q
+        if "gaiadr3" in q:
+            return pd.DataFrame([{k: _G[k] for k in ("ra", "dec", "pmra", "pmdec", "pmra_error", "pmdec_error")}])
+        if "catwise_2020" in q:
+            return pd.DataFrame([{**_cw(-0.07024, 0.04642), "source_name": "J155337.84+402845.0"}])
+        return pd.DataFrame([{"designation": "J155337.86+402844.9", "w3rchi2": 1.1, "w4rchi2": 0.9}])
+
+    r = vet.ir_motion_check({"ra": _G["ra"], "dec": _G["dec"], "source_id": 1382999264817481088, "chi_W2": 8.0},
+                            tap_fn=fake_tap, irsa_fn=fake_tap)
+    assert r["verdict"] == "comoving" and r["catwise_source"].startswith("J1553")
+    assert r["allwise_profile"][0]["w3rchi2"] == 1.1
+
+
+def test_candidates_report_chi_w2():
+    df = synthetic()
+    df.loc[0, "w3mpro"] -= 1.5
+    res = analysis.run(df, "A-TEST")
+    assert res["candidates"] and all("chi_W2" in c for c in res["candidates"])

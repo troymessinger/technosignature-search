@@ -44,6 +44,8 @@ Tightest limits that pass the injection test (95 % upper limit on the belt's tot
 
 ## Flagged for vetting
 
-- B-0085 TOI-2010 b: s/sigma = 8.6 at 28.2 planet radii
-- B-0390 TOI-791 c: s/sigma = 5.3 at 19.1 planet radii
-- B-0679 Kepler-511 b: s/sigma = 5.4 at 50.9 planet radii
+Verdicts and reasons are in results/vetting.json, checks in results/clarke/vet/.
+
+- B-0085 TOI-2010 b: s/sigma = 8.6 at 28.2 planet radii; vetting: rejected
+- B-0390 TOI-791 c: s/sigma = 5.3 at 19.1 planet radii; vetting: rejected
+- B-0679 Kepler-511 b: s/sigma = 5.4 at 50.9 planet radii; vetting: rejected
