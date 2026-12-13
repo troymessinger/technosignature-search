@@ -1,0 +1,36 @@
+# Track R: vet one event (waterfalls of its cadence; same frequency in other cadences). Commits the plot
+# and JSON to results/radio/vetting/ on the branch it ran on.
+name: radio-vet
+on:
+  workflow_dispatch:
+    inputs:
+      unit: {description: "Unit id", required: true}
+      f_mhz: {description: "Event frequency (MHz)", required: true}
+      drift: {description: "Event drift (Hz/s)", required: true}
+      compare: {description: "Space-separated unit ids to compare", default: ""}
+  push:
+    branches: [claude/radio-vet-hip105769]
+    paths: ["pipeline/track_r/vet.py", ".github/workflows/radio-vet.yml"]
+permissions:
+  contents: write
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r requirements-radio.txt
+      - env:
+          UNIT: "${{ inputs.unit || 'R-0004' }}"
+          FMHZ: "${{ inputs.f_mhz || '1426.6129059' }}"
+          DRIFT: "${{ inputs.drift || '0.3337' }}"
+          COMPARE: "${{ inputs.compare || 'R-0230 R-0142 R-0143 R-0144 R-0002' }}"
+        run: python -m pipeline.track_r.vet "$UNIT" "$FMHZ" "$DRIFT" --compare $COMPARE
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/radio/vetting/
+          git diff --cached --quiet || git commit -m "Track R vetting plots"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done

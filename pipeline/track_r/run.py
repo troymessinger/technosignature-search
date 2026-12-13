@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 UNITS = ROOT / "work_units" / "track_r_units.json"
 CHECKS = ROOT / "work_units" / "track_r_checks.json"
 OUT = ROOT / "results" / "radio"
-TRACK_R_VERSION = "r0.1.0"
+TRACK_R_VERSION = "r0.2.0"   # r0.2.0: OFF scans also searched over the whole wander window
 MAX_EVENTS_STORED = 100
 CLASS_RANK = {"continuous": 0, "partial": 1, "intermittent": 2}
 
@@ -98,7 +98,7 @@ def run_unit(unit, max_coarse=None, n_inject=4, contributor="anonymous", log=pri
         "grid": {"foff_hz": ref.foff, "tsamp_s": ref.tsamp, "nfpc": ref.nfpc, "nt": int(ref.shape[0])},
         "search": {"snr_min": core.dd.SNR_MIN, "top2_z_min": core.dd.TOP2_Z_MIN,
                    "max_drift_nhz": core.MAX_DRIFT_NHZ, "off_snr_max": core.cadence.OFF_SNR_MAX,
-                   "off_top2_max": core.cadence.OFF_TOP2_MAX},
+                   "off_top2_max": core.cadence.OFF_TOP2_MAX, "off_window_snr_max": core.cadence.OFF_WINDOW_SNR_MAX},
         "counts": {"coarse_channels": len(per_coarse), "hits": sum(p["hits"] for p in per_coarse),
                    "rfi_dense_channels": sum(p["rfi_dense"] for p in per_coarse),
                    "events": len(events), **{f"events_{c}": n for c, n in n_by_class.items()}},
