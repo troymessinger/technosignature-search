@@ -1,0 +1,15 @@
+name: Claim a sky unit
+description: Reserve a Track A unit before you process it (/search-unit does this for you).
+title: "claim: A-"
+labels: [claim]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Put the unit id in the title, e.g. `claim: A-0123` (get a free one with `python -m pipeline.next_unit`).
+        One unit per issue. Your pull request should say `Closes #<this issue>`. If you give up, close the issue.
+  - type: input
+    id: how
+    attributes:
+      label: How are you running it?
+      placeholder: Claude Code /search-unit, release container, by hand...

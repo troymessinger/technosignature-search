@@ -1,0 +1,10 @@
+name: Problem or method idea
+description: The pipeline fails, a result looks wrong, or you have an idea to improve the method.
+labels: [question]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened or what do you suggest?
+      description: Include the command, unit id and error text. Please do not paste tokens or private paths.
+    validations: {required: true}
