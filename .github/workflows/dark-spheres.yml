@@ -1,14 +1,12 @@
 # Track D: all-sky search for fully covered Dyson spheres (IR sources with no optical counterpart).
 # Units already in results/track_d/units are skipped, so a re-run resumes.
+# Manual runs only: a push trigger fired on other branches rebased onto main and committed results to them.
 name: dark-spheres
 on:
   workflow_dispatch:
     inputs:
       redo: {description: "Re-run units that already have results (true/false)", default: "false"}
       optical_max: {description: "Clean sources to check against Legacy Survey", default: "400"}
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/track_d/**", "!pipeline/track_d/followup.py", ".github/workflows/dark-spheres.yml"]
 concurrency: {group: "dark-spheres-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: write
