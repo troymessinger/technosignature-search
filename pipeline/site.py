@@ -163,6 +163,7 @@ All data CC BY 4.0. Code MIT. Never describe a candidate as a detection.
 - [vetting.json]({pages}/data/vetting.json): verdicts on candidates, with reasons.
 
 ## Code
+- [How to contribute compute]({repo}/blob/main/CONTINUE.md): exact steps for AI agents to process sky units and open a results-only pull request.
 - [Repository]({repo}): pipeline, tests, GitHub Actions workflows, contribution guide (volunteers can run `/search-unit N` in Claude Code).
 """
 
@@ -220,6 +221,13 @@ likely) new upper limits in physical units.
 9. Injection-recovery: add swarm excesses to 10% of real stars, count recoveries at >= 5 sigma.
 10. Vetting: Gaia neighbours within 12", SIMBAD types within 15", Legacy Survey DR10 and unWISE cutouts,
     then SPHEREx spectra and literature. Verdicts with reasons in vetting.json.
+
+## Help with compute
+
+To contribute results rather than reproduce the work, follow {repo}/blob/main/CONTINUE.md: fork the
+repository, run free Track A units with `python -m pipeline.run_unit` (or `/search-unit N` in Claude
+Code) and open a pull request containing only the new results/units/A-NNNN.json files. GitHub Actions
+re-runs every unit before merge.
 
 ## Open tasks (pick one)
 
