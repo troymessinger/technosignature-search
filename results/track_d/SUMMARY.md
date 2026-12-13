@@ -10,7 +10,7 @@ Units 112/112, 41253 deg² (100.0 % of sky).
 | rejected (optical/near-IR counterpart, or not a cool blackbody) | 139500 |
 | flagged (passes, but in a mimic-dominated regime) | 24098 |
 | clean (passes every automatic check) | 39698 |
-| rejected by vetting | 100 |
+| rejected by vetting | 105 |
 
 ## Flag counts (a source can carry several)
 
@@ -36,13 +36,13 @@ Flat means extragalactic-dominated; a rise towards the plane would point to a Ga
 | 0-5 | 0 | 0.0 |
 | 5-10 | 2413 | 0.6763 |
 | 10-20 | 5899 | 0.8493 |
-| 20-30 | 6908 | 1.06 |
-| 30-60 | 18017 | 1.1932 |
-| 60-90 | 6361 | 1.1509 |
+| 20-30 | 6906 | 1.0597 |
+| 30-60 | 18015 | 1.1931 |
+| 60-90 | 6360 | 1.1508 |
 
 ## 95 % upper limits on the fraction of stars that are fully enclosed
 
-Conservative: all 63696 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
+Conservative: all 63691 unexplained sources counted as possibly real. Star counts are order-of-magnitude.
 
 | class | L (L☉) | T (K) | reach (pc) | stars searched | f < |
 |---|---|---|---|---|---|
@@ -75,7 +75,6 @@ Conservative: all 63696 unexplained sources counted as possibly real. Star count
 | J191414.57-104125.5 | 6.818 | 4.329 | 340 | -9.9 |  |
 | J090841.33-180428.5 | 7.042 | 4.916 | 370 | 19.6 |  |
 | J053252.46-010122.6 | 7.166 | 4.594 | 380 | -17.9 |  |
-| J165218.77-110151.4 | 7.336 | 4.652 | 440 | 20.3 |  |
 | J085420.22-182719.6 | 7.429 | 5.161 | 440 | 16.7 |  |
 | J074220.31-343141.4 | 7.487 | 4.862 | 400 | -5.6 |  |
 | J161558.30-390907.7 | 7.696 | 4.983 | 490 | 8.3 |  |
@@ -86,7 +85,6 @@ Conservative: all 63696 unexplained sources counted as possibly real. Star count
 | J085740.40-554214.2 | 7.906 | 5.793 | 360 | -6.6 |  |
 | J104752.50-151006.7 | 7.926 | 5.722 | 460 | 38.2 |  |
 | J000008.92-851438.1 | 7.929 | 5.643 | 510 | -31.8 |  |
-| J145948.52+484724.7 | 7.961 | 5.683 | 380 | 57.1 |  |
 | J183034.57+573426.3 | 7.972 | 5.819 | 400 | 25.4 |  |
 | J061702.42+000353.6 | 8.003 | 5.616 | 380 | -7.6 |  |
 | J064642.75-130300.8 | 8.021 | 6.132 | 430 | -6.9 |  |
@@ -101,3 +99,5 @@ Conservative: all 63696 unexplained sources counted as possibly real. Star count
 | J212406.00+661218.6 | 8.197 | 5.679 | 460 | 11.3 |  |
 | J053423.42+190533.5 | 8.22 | 6.751 | 530 | -7.4 |  |
 | J035709.29+622838.0 | 8.228 | 5.589 | 420 | 6.9 |  |
+| J042320.83+625610.9 | 8.235 | 6.266 | 540 | 9.3 |  |
+| J065420.01+260611.3 | 8.244 | 5.614 | 450 | 12.2 |  |

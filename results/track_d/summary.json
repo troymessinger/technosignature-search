@@ -21,8 +21,8 @@
   "wise_variable": 2103,
   "moon_contamination_possible": 1192
  },
- "n_unexplained": 63696,
- "n_clean": 39598,
+ "n_unexplained": 63691,
+ "n_clean": 39593,
  "clean_density_vs_latitude": [
   {
    "abs_b": "0-5",
@@ -41,18 +41,18 @@
   },
   {
    "abs_b": "20-30",
-   "n_clean": 6908,
-   "per_deg2": 1.06
+   "n_clean": 6906,
+   "per_deg2": 1.0597
   },
   {
    "abs_b": "30-60",
-   "n_clean": 18017,
-   "per_deg2": 1.1932
+   "n_clean": 18015,
+   "per_deg2": 1.1931
   },
   {
    "abs_b": "60-90",
-   "n_clean": 6361,
-   "per_deg2": 1.1509
+   "n_clean": 6360,
+   "per_deg2": 1.1508
   }
  ],
  "upper_limits": [
