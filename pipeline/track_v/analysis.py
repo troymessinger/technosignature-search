@@ -18,6 +18,7 @@ Flags on the unmatched sources (any flag => tier "flagged"; none => "candidate")
   bright_star       inside the halo / spike zone of a G < 13 star (radius grows with brightness)
   spike             USNO-B flagged it as a diffraction spike
   cluster           >= 3 other unmatched sources within 60" (halo, satellite trail, plate flaw)
+  nonstellar        USNO-B star/galaxy index < 6 on both POSS-I plates (0 = galaxy, 11 = star)
   high_usno_pm      USNO-B proper motion > 200 mas/yr (often spurious links, check by eye)
   no_ps1            PS1 returned nothing nearby (outside PS1's footprint), so only Gaia was checked
   poss2_seen        still detected on POSS-II plates (vanished after ~1990, not after the 1950s): kept as info
@@ -137,6 +138,10 @@ def analyse(usno: pd.DataFrame, gaia: pd.DataFrame, ps1: pd.DataFrame) -> tuple[
                 flags.append("spike")
             if neigh[k] >= 3:
                 flags.append("cluster")
+            sg = [r.get(c) for c in ("b1sg", "r1sg")]
+            sg = [float(x) for x in sg if x is not None and str(x).strip().lstrip("-").isdigit()]
+            if len(sg) == 2 and max(sg) < 6:
+                flags.append("nonstellar")
             pm = np.hypot(np.nan_to_num(r.get("pmra", 0.0)), np.nan_to_num(r.get("pmdec", 0.0)))
             if pm > 200:
                 flags.append("high_usno_pm")
@@ -152,7 +157,8 @@ def analyse(usno: pd.DataFrame, gaia: pd.DataFrame, ps1: pd.DataFrame) -> tuple[
                          "glat": f(glat[k]), "B1": f(r.get("b1")), "R1": f(r.get("r1")), "B2": f(r.get("b2")),
                          "R2": f(r.get("r2")), "I2": f(r.get("i2")), "pmra": f(r.get("pmra"), 0),
                          "pmdec": f(r.get("pmdec"), 0), "epoch": f(r.get("epoch"), 1),
-                         "usno_flags": str(r.get("flags", "")), "gaia_nearest_arcsec": f(g_un[k], 1),
+                         "usno_flags": str(r.get("flags", "")),
+                         "sg": [str(r.get("b1sg", "")), str(r.get("r1sg", ""))], "gaia_nearest_arcsec": f(g_un[k], 1),
                          "ps1_nearest_arcsec": f(p_un[k], 1), "bright_star_arcsec": f(halo_d[k], 0),
                          "neighbours_60": int(neigh[k]), "flags": flags,
                          "tier": "flagged" if real else "candidate"})

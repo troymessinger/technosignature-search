@@ -123,3 +123,23 @@ def test_run_offline(tmp_path, monkeypatch):
     res = json.loads((tmp_path / "out" / "V-19876.json").read_text())
     assert res["counts"]["candidate"] == 1 and res["track"] == "V"
     assert res["glat_centre"] > 85
+
+
+def test_nonstellar_flag():
+    us = pd.DataFrame([usno_row(1, RA, DEC, b1sg="2", r1sg="3"), usno_row(2, RA + 0.2, DEC, b1sg="11", r1sg="10")])
+    rows, _ = analysis.analyse(us, pd.DataFrame([gaia_row(RA + 0.5, DEC)]), ps1_field())
+    by = {r["usno_id"]: r for r in rows}
+    assert by["1175-0000001"]["flags"] == ["nonstellar"] and by["1175-0000002"]["tier"] == "candidate"
+
+
+@pytest.mark.parametrize("uid", ["V-19876", "V-00642", "V-30000", "V-00000"])
+def test_ps1_cones_cover_padded_box(uid):
+    u = units.unit(uid)
+    cones = fetch.ps1_cones(u, fetch.PAD_DEG)
+    assert all(r <= 0.5 for _, _, r in cones)
+    rng = np.random.default_rng(1)
+    pts = pd.DataFrame({"ra": rng.uniform(u["ra0"] - 1, u["ra1"] + 1, 4000) % 360,
+                        "dec": rng.uniform(u["dec0"] - 0.3, u["dec1"] + 0.3, 4000)})
+    pts = pts[fetch.in_box(pts, u, fetch.PAD_DEG)]
+    best = np.min([analysis.nearest(pts.ra, pts.dec, [c[0]], [c[1]])[0] for c in cones], axis=0)
+    assert (best <= 0.5 * 3600).all()

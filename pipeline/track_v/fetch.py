@@ -5,7 +5,7 @@ Actions.  Gaia DR3 falls back to IRSA TAP because the Gaia Archive itself is oft
 
   USNO-B1.0 (I/284/out)   POSS-I O (B1) and E (R1) plates 1949-1958, POSS-II B2/R2/I, positions at J2000
   Gaia DR3 (I/355/gaiadr3) epoch 2016.0
-  Pan-STARRS1 DR1 (II/349/ps1) mean epoch ~2011.5, depth r ~ 23
+  Pan-STARRS1 DR2 mean objects (MAST catalogs API; VizieR II/349/ps1 as fallback), epoch ~2011.5, r ~ 23
 """
 from __future__ import annotations
 
@@ -104,7 +104,13 @@ def in_box(df: pd.DataFrame, u: dict, pad: float = 0.0) -> pd.Series:
 
 
 def usno(u: dict) -> tuple[pd.DataFrame, dict]:
-    raw, m = vizier_box("I/284/out", u, 0.0, None)  # all columns: names of the flag columns vary
+    want = ["USNO-B1.0", "RAJ2000", "DEJ2000", "Epoch", "pmRA", "pmDE", "Ndet", "Flags", "B1mag", "B1s/g", "R1mag",
+            "R1s/g", "B2mag", "R2mag", "Imag"]
+    try:
+        raw, m = vizier_box("I/284/out", u, 0.0, want)
+        canon(raw, USNO_COLS, "usno")
+    except Exception:  # noqa: BLE001 - a column name not served by this mirror: take the default columns
+        raw, m = vizier_box("I/284/out", u, 0.0, None)
     df = canon(raw, USNO_COLS, "usno") if len(raw) else pd.DataFrame(columns=list(USNO_COLS))
     df = df[in_box(df, u)].reset_index(drop=True) if len(df) else df
     return df, {"catalogue": "VizieR I/284/out", "mirror": m, "rows": int(len(raw)), "columns": list(raw.columns)}
@@ -129,8 +135,63 @@ def gaia(u: dict) -> tuple[pd.DataFrame, dict]:
     return df, {**src, "rows": int(len(df))}
 
 
+MAST_PS1 = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
+
+
+def ps1_cones(u: dict, pad: float) -> list[tuple[float, float, float]]:
+    """Cones (ra, dec, radius deg) covering the padded box; MAST allows radius <= 0.5 deg."""
+    dmax = min(89.0, max(abs(u["dec0"] - pad), abs(u["dec1"] + pad)))
+    cosd = math.cos(math.radians(dmax))
+    w_sky = (u["ra1"] - u["ra0"]) * math.cos(math.radians(min(abs(u["dec0"]), abs(u["dec1"])))) + 2 * pad
+    h = (u["dec1"] - u["dec0"]) + 2 * pad
+    nx, ny = max(1, math.ceil(w_sky / 0.6)), max(1, math.ceil(h / 0.6))
+    out = []
+    for i in range(nx):
+        for j in range(ny):
+            ra = u["ra0"] - pad / cosd + (i + 0.5) * ((u["ra1"] - u["ra0"]) + 2 * pad / cosd) / nx
+            dec = u["dec0"] - pad + (j + 0.5) * h / ny
+            out.append((ra % 360, dec, 0.5))
+    return out
+
+
+def ps1_mast(u: dict) -> pd.DataFrame:
+    parts = []
+    for ra, dec, r in ps1_cones(u, PAD_DEG):
+        for attempt in range(3):
+            try:
+                q = requests.get(MAST_PS1, params={"ra": ra, "dec": dec, "radius": r, "nDetections.gte": 1,
+                                                   "columns": "[objID,raMean,decMean,nDetections,rMeanPSFMag]",
+                                                   "pagesize": 2000000}, timeout=900, headers=UA)
+                q.raise_for_status()
+                parts.append(pd.read_csv(io.StringIO(q.text)) if q.text.strip() else pd.DataFrame())
+                break
+            except Exception:  # noqa: BLE001
+                if attempt == 2:
+                    raise
+                time.sleep(30 * (attempt + 1))
+    df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    if not len(df):
+        return pd.DataFrame(columns=["objid", "ra", "dec", "nd", "r"])
+    df = df.rename(columns={"objID": "objid", "raMean": "ra", "decMean": "dec", "nDetections": "nd", "rMeanPSFMag": "r"})
+    df = df[(df.ra > -900) & (df.dec > -900)].drop_duplicates("objid")
+    df["objid"] = df["objid"].astype(str)
+    return df.reset_index(drop=True)
+
+
 def ps1(u: dict) -> tuple[pd.DataFrame, dict]:
-    raw, m = vizier_box("II/349/ps1", u, PAD_DEG, ["objID", "RAJ2000", "DEJ2000", "Nd", "gmag", "rmag", "imag"])
-    df = canon(raw, PS1_COLS, "ps1") if len(raw) else pd.DataFrame(columns=list(PS1_COLS))
+    """PS1 objects in the padded box.  Zero rows north of dec -28 means a failed query, not an empty sky."""
+    errs = []
+    try:
+        df = ps1_mast(u)
+        src = {"catalogue": "MAST PS1 DR2 mean"}
+        if not len(df) and u["dec0"] >= -28:
+            raise RuntimeError("MAST returned no PS1 rows")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"MAST: {str(e)[:200]}")
+        raw, m = vizier_box("II/349/ps1", u, PAD_DEG, ["objID", "RAJ2000", "DEJ2000", "Nd", "gmag", "rmag", "imag"])
+        df = canon(raw, PS1_COLS, "ps1") if len(raw) else pd.DataFrame(columns=list(PS1_COLS))
+        src = {"catalogue": "VizieR II/349/ps1", "mirror": m, "mast_error": errs[0]}
+        if not len(df) and u["dec0"] >= -28:
+            raise RuntimeError(f"no PS1 rows from MAST or VizieR: {errs}")
     df = df[in_box(df, u, PAD_DEG)].reset_index(drop=True) if len(df) else df
-    return df, {"catalogue": "VizieR II/349/ps1", "mirror": m, "rows": int(len(df))}
+    return df, {**src, "rows": int(len(df))}
