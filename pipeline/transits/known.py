@@ -35,7 +35,7 @@ def villanova():
     err = None
     for url in VILLANOVA:
         try:
-            ids = _ids(fetch.get(url, timeout=300, tries=2).text, 1000)
+            ids = _ids(fetch.get(url, timeout=60, tries=1).text, 1000)
             if ids:
                 return ids
         except Exception as e:
@@ -45,7 +45,7 @@ def villanova():
 
 def vizier():
     q = 'SELECT KIC FROM "J/AJ/151/68/table"'
-    r = fetch.get(TAPVIZIER, params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=300)
+    r = fetch.get(TAPVIZIER, params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=60, tries=1)
     return _ids(r.text, 1000)
 
 
