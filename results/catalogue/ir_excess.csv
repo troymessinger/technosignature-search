@@ -875,7 +875,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 895909806915905536,A-0099,116.171611,37.462402,270.28,1.9905,3807,9.01,2.03,513,0.0154,2.1,0.0138,380.0,500.0,3.74,False,-0.1194,,unvetted,
 897294882330741248,A-0099,110.518565,36.449723,148.1,2.2855,3656,6.44,1.44,225,0.00946,0.58,0.00851,380.0,250.0,0.52,False,0.0174,,unvetted,
 908055699551626368,A-0100,125.30764,37.695457,100.62,2.6201,3430,5.12,0.99,435,0.00741,0.28,0.00779,300.0,500.0,0.24,False,-0.388,,unvetted,
-915114598561845376,A-0101,127.706382,41.682409,226.03,2.5436,3474,7.43,5.47,149,0.0622,0.31,0.0414,300.0,150.0,4.25,False,-0.6297,,unvetted,
+915114598561845376,A-0101,127.706382,41.682409,226.03,2.5436,3474,7.43,5.47,149,0.0622,0.31,0.0414,300.0,150.0,4.25,False,-0.6297,,rejected,"Legacy DR10 cutout shows a red, elongated double source ~5"" east of the star and another star ~5"" north-west, both inside the 12"" W4 beam; unWISE source looks slightly extended. Second source in the beam."
 916773138837599232,A-0101,128.681969,42.8546,250.76,3.1023,3238,5.33,4.18,149,0.386,10.39,0.227,380.0,150.0,2.35,True,-0.142,,needs_followup,"Only candidate so far that fits the swarm template better than dust (W3 5.3σ, W4 4.2σ). Legacy DR10 shows a faint red source about 4"" away, inside the W3/W4 beam, not in Gaia: probably a background galaxy. Needs SPHEREx spectrum or deeper imaging; SIMBAD was down at check time."
 930111902804792960,A-0103,126.030249,46.2394,292.36,1.1127,4941,5.63,nan,435,0.00268,0.03,0.00281,300.0,500.0,0.01,False,0.0497,,unvetted,
 934402536478468352,A-0103,118.829787,50.428544,245.1,2.6943,3397,5.88,2.57,191,0.0542,0.57,0.0633,300.0,150.0,1.45,False,-0.0527,,unvetted,
@@ -991,7 +991,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 1224877947871646336,A-0135,236.511406,29.063387,108.36,2.8801,3305,6.11,nan,472,0.0166,0.08,0.016,300.0,500.0,0.0,False,0.0754,,unvetted,
 1226294496804562048,A-0136,213.456009,11.997622,159.07,1.2439,4587,5.42,-1.17,1500,0.0137,4.95,0.0012,380.0,500.0,8.06,False,-6.0021,wise_variability_w3w4,unvetted,
 1227133699053734528,A-0136,214.100705,13.807845,9.28,4.8704,2649,11.01,nan,993,0.13,0.01,0.0405,380.0,500.0,223.11,False,5.7606,,unvetted,
-1227155036451758208,A-0136,214.148445,13.993017,105.51,1.8612,4171,17.09,3.15,207,0.00914,2.96,0.00723,380.0,250.0,3.72,False,0.2043,,unvetted,
+1227155036451758208,A-0136,214.148445,13.993017,105.51,1.8612,4171,17.09,3.15,207,0.00914,2.96,0.00723,380.0,250.0,3.72,False,0.2043,,needs_followup,"No Gaia source within 12""; unWISE source single and comoving with the star; AllWISE W3/W4 profiles point-like (rchi2 0.94/0.86). Star is saturated in Legacy DR10 (bleed trail, halo), so a close companion within ~5"" can't be excluded. SIMBAD unreachable; needs literature/YSO and SPHEREx check."
 1227422973691600256,A-0136,217.85228,13.328048,163.42,2.6792,3402,5.92,nan,435,0.0305,0.0,0.0299,300.0,500.0,0.35,False,0.6479,,unvetted,
 1228889309886097536,A-0136,215.03518,15.212393,268.97,0.9699,5340,5.12,0.97,369,0.00101,0.28,0.00102,380.0,250.0,0.23,False,0.1946,,unvetted,
 1229689513832919168,A-0136,211.897646,13.355798,211.81,1.5882,4241,11.09,0.7,369,0.00493,0.09,0.00482,380.0,350.0,0.09,False,-0.1228,,unvetted,
@@ -1051,7 +1051,7 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 1381534303012591488,A-0153,243.570401,40.955497,197.7,0.7222,5981,7.27,0.01,1500,0.00605,8.77,0.00048,380.0,500.0,64.7,False,-0.9549,,unvetted,
 1381795230865621760,A-0153,242.525557,41.733253,274.45,2.8114,3371,5.29,nan,116,0.965,0.84,0.0748,300.0,250.0,2.06,False,1.2572,,unvetted,
 1382455929979589248,A-0153,244.7509,43.864016,277.49,2.6714,3424,5.99,nan,472,0.0248,0.0,0.0242,380.0,500.0,0.0,False,-0.3958,,unvetted,
-1382999264817481088,A-0153,238.407645,40.4792,171.65,2.5829,3490,18.28,2.8,605,0.0517,2.37,0.0383,380.0,500.0,46.21,False,-0.3976,wise_variability_w3w4,unvetted,
+1382999264817481088,A-0153,238.407645,40.4792,171.65,2.5829,3490,18.28,2.8,605,0.0517,2.37,0.0383,380.0,500.0,46.21,False,-0.3976,wise_variability_w3w4,needs_followup,"Legacy DR10 and unWISE show a single isolated red star, no Gaia source within 12""; W1/W2 position moves with the star. W3/W4 variability flag set and SIMBAD was unreachable, so YSO/literature check and SPHEREx still needed."
 1384318266453825536,A-0153,239.022679,42.251863,291.05,0.758,5970,5.46,1.65,225,0.000392,0.36,0.000348,300.0,250.0,0.61,False,-0.4251,,unvetted,
 1384376398835564160,A-0153,239.143875,42.576746,242.56,2.5661,3372,7.02,nan,400,0.0484,0.17,0.0423,300.0,500.0,3.29,False,0.7691,,unvetted,
 1384384649468452224,A-0153,238.877325,42.566264,165.5,-0.1144,11796,8.83,29.23,207,7.34e-05,0.07,7.99e-05,340.0,150.0,8.43,False,1.0357,wise_variability_w3w4,unvetted,
@@ -1068,13 +1068,13 @@ source_id,unit_id,ra,dec,dist_pc,bp_rp,teff_K,chi_W3,chi_W4,dust_T_K,dust_Lir_ov
 1690791464655771904,A-0187,185.271546,74.110126,283.3,2.3175,3613,5.81,1.25,244,0.0092,0.24,0.009,380.0,250.0,0.2,False,-0.6249,,unvetted,
 1691356304394578816,A-0187,193.718882,74.175629,101.65,0.7382,5924,8.65,-0.35,1500,0.00843,13.99,0.000663,380.0,500.0,97.71,False,0.5703,wise_variability_w3w4,unvetted,
 1692365552989740928,A-0187,184.707658,75.160579,98.34,0.09,8661,-1.4,8.28,60,0.000777,3.44,4.87e-05,300.0,150.0,7.81,False,1.0024,,unvetted,
-1692783985883621376,A-0187,181.134185,76.551317,132.15,2.3839,3623,5.58,0.57,288,0.00503,0.33,0.00525,300.0,250.0,0.37,False,-0.5649,,unvetted,
+1692783985883621376,A-0187,181.134185,76.551317,132.15,2.3839,3623,5.58,0.57,288,0.00503,0.33,0.00525,300.0,250.0,0.37,False,-0.5649,,needs_followup,"Legacy DR10 shows a single star (saturated core), no Gaia source within 12""; unWISE source isolated and comoving with the star. Weak excess (W3 5.6 sigma). SIMBAD unreachable; needs literature/YSO and SPHEREx check."
 1693246944702925696,A-0187,182.951464,77.440811,217.32,0.0476,9085,-0.75,7.92,60,0.00077,0.83,4.85e-05,300.0,150.0,4.1,False,0.9125,elevated_ruwe_possible_binary;wise_variability_w3w4,unvetted,
 2703967206035208576,A-0300,337.743805,3.332356,244.62,2.5324,3417,5.91,nan,435,0.0192,0.01,0.0195,300.0,500.0,0.25,False,-0.5655,,unvetted,
-4503999166740715136,A-0500,280.766233,11.117038,166.6,1.6027,4548,5.31,0.12,557,0.00371,0.11,0.00301,380.0,500.0,0.56,False,0.0484,wise_variability_w3w4,unvetted,
-4505507559233325824,A-0500,281.543491,13.162358,99.06,3.4751,3003,7.02,nan,400,0.0831,0.14,0.07,300.0,500.0,3.53,False,1.1984,,unvetted,
+4503999166740715136,A-0500,280.766233,11.117038,166.6,1.6027,4548,5.31,0.12,557,0.00371,0.11,0.00301,380.0,500.0,0.56,False,0.0484,wise_variability_w3w4,rejected,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. 12 Gaia sources within 12"", one at 2.0"" (no G mag); WISE W3/W4 variability flag. Excess cannot be assigned to the target."
+4505507559233325824,A-0500,281.543491,13.162358,99.06,3.4751,3003,7.02,nan,400,0.0831,0.14,0.07,300.0,500.0,3.53,False,1.1984,,rejected,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia sources G=17.5 at 3.2"" and G=20.5 at 1.7"" inside the W4 beam. Second source in the beam."
 4505690902799634304,A-0500,280.725929,13.566656,218.76,0.1954,9765,3.74,7.04,175,0.000137,0.24,0.000151,300.0,150.0,0.44,False,-2.615,wise_variability_w3w4,unvetted,
-4507969670696045568,A-0500,284.119761,15.921473,172.15,3.1884,3237,7.13,2.43,191,0.0492,1.35,0.0616,380.0,150.0,0.42,False,-0.4244,,unvetted,
-4509496449976842496,A-0500,277.619425,14.777202,286.65,2.1659,3676,26.65,7.48,400,0.151,22.41,0.133,300.0,500.0,36.9,False,1.7348,,unvetted,
-4511526010999580800,A-0500,280.333038,16.226996,45.77,1.195,4910,10.0,-0.9,1500,0.0349,28.17,0.00269,380.0,500.0,295.86,False,0.0211,,unvetted,
-4512582195009849984,A-0500,281.430521,19.10254,203.28,3.0329,3391,6.59,nan,369,0.0246,0.0,0.0238,380.0,350.0,0.05,False,-0.9781,,unvetted,
+4507969670696045568,A-0500,284.119761,15.921473,172.15,3.1884,3237,7.13,2.43,191,0.0492,1.35,0.0616,380.0,150.0,0.42,False,-0.4244,,rejected,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia source G=20.9 at 1.0"" plus 7 more within 12"" of the star. Excess cannot be assigned to the target."
+4509496449976842496,A-0500,277.619425,14.777202,286.65,2.1659,3676,26.65,7.48,400,0.151,22.41,0.133,300.0,500.0,36.9,False,1.7348,,rejected,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia source G=19.9 at 1.0"" and another at 4.4"" inside the 12"" W4 beam; dust fit poor (chi2 22). Excess most likely from blended sources."
+4511526010999580800,A-0500,280.333038,16.226996,45.77,1.195,4910,10.0,-0.9,1500,0.0349,28.17,0.00269,380.0,500.0,295.86,False,0.0211,,rejected,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Target is saturated in unWISE with diffraction spikes; Gaia neighbour G=15.2 at 6.9"" (and G=18.2 at 9.6"") inside the W4 beam; 1500 K dust fit poor (chi2 28). Blend/artefact."
+4512582195009849984,A-0500,281.430521,19.10254,203.28,3.0329,3391,6.59,nan,369,0.0246,0.0,0.0238,380.0,350.0,0.05,False,-0.9781,,needs_followup,"No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Nearest Gaia neighbour G=19.6 at 6.1"" (4 within 12""); unWISE source looks single but field is confused. Needs Pan-STARRS imaging and a SIMBAD check (SIMBAD unreachable from Actions)."

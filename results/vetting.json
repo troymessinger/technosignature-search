@@ -190,5 +190,65 @@
   "reason": "Track R event toward HIP 105769 (Green Bank, MJD 57458.77, SNR ~520, 'partial'). The vetting plot results/radio/vetting/R-0004_1426.6129.png shows the same tone at 1426.613 MHz in all six scans, including all three OFF pointings (summed SNR 217-1250 in OFF scans, results/radio/vetting/R-0004_1426.6129.json), with a drift that wanders between -0.2 and +1.6 Hz/s from scan to scan: local interference, not from the star's direction. Not seen at that frequency in 5 other cadences of the same and previous day. The pipeline missed the OFF copies because it extrapolated a straight drift; fixed in track_r r0.2.0 (OFF wander-window search).",
   "checked_by": "Claude (radio-vet workflow + plot review)",
   "date": "2026-12-13"
+ },
+ "4509496449976842496": {
+  "status": "rejected",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia source G=19.9 at 1.0\" and another at 4.4\" inside the 12\" W4 beam; dust fit poor (chi2 22). Excess most likely from blended sources.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "4511526010999580800": {
+  "status": "rejected",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Target is saturated in unWISE with diffraction spikes; Gaia neighbour G=15.2 at 6.9\" (and G=18.2 at 9.6\") inside the W4 beam; 1500 K dust fit poor (chi2 28). Blend/artefact.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "915114598561845376": {
+  "status": "rejected",
+  "reason": "Legacy DR10 cutout shows a red, elongated double source ~5\" east of the star and another star ~5\" north-west, both inside the 12\" W4 beam; unWISE source looks slightly extended. Second source in the beam.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "4507969670696045568": {
+  "status": "rejected",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia source G=20.9 at 1.0\" plus 7 more within 12\" of the star. Excess cannot be assigned to the target.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "4505507559233325824": {
+  "status": "rejected",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Gaia sources G=17.5 at 3.2\" and G=20.5 at 1.7\" inside the W4 beam. Second source in the beam.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "4503999166740715136": {
+  "status": "rejected",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. 12 Gaia sources within 12\", one at 2.0\" (no G mag); WISE W3/W4 variability flag. Excess cannot be assigned to the target.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "4512582195009849984": {
+  "status": "needs_followup",
+  "reason": "No Legacy DR10 coverage (Galactic plane field, unit A-0500); unWISE cutout is crowded. Nearest Gaia neighbour G=19.6 at 6.1\" (4 within 12\"); unWISE source looks single but field is confused. Needs Pan-STARRS imaging and a SIMBAD check (SIMBAD unreachable from Actions).",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "1382999264817481088": {
+  "status": "needs_followup",
+  "reason": "Legacy DR10 and unWISE show a single isolated red star, no Gaia source within 12\"; W1/W2 position moves with the star. W3/W4 variability flag set and SIMBAD was unreachable, so YSO/literature check and SPHEREx still needed.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "1227155036451758208": {
+  "status": "needs_followup",
+  "reason": "No Gaia source within 12\"; unWISE source single and comoving with the star; AllWISE W3/W4 profiles point-like (rchi2 0.94/0.86). Star is saturated in Legacy DR10 (bleed trail, halo), so a close companion within ~5\" can't be excluded. SIMBAD unreachable; needs literature/YSO and SPHEREx check.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
+ },
+ "1692783985883621376": {
+  "status": "needs_followup",
+  "reason": "Legacy DR10 shows a single star (saturated core), no Gaia source within 12\"; unWISE source isolated and comoving with the star. Weak excess (W3 5.6 sigma). SIMBAD unreachable; needs literature/YSO and SPHEREx check.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-14"
  }
 }
