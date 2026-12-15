@@ -132,3 +132,12 @@ def test_limits_helpers():
     comp = {"continuous_snr10_drift0-1": {"fraction": 0.1}, "continuous_snr10_drift1-10": {"fraction": 0.5},
             "continuous_snr15_drift0-1": {"fraction": 1.0}, "continuous_snr15_drift1-10": {"fraction": 0.95}}
     assert limits.snr_at(comp) == 15
+
+
+def test_expected_sky_drift_near_meridian():
+    from pipeline.track_r import skydrift
+    # a source on the meridian at dec 0: about -0.12 Hz/s at 1.42 GHz
+    mjd = 60000.0
+    ra = math.degrees(skydrift.gmst_rad(mjd)) + skydrift.GBT_LON_DEG
+    d, ha = skydrift.expected_drift(1420.0, ra % 360, 0.0, mjd)
+    assert d == pytest.approx(-0.124, abs=0.003) and min(ha, 360 - ha) < 1e-6

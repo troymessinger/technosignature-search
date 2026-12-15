@@ -250,5 +250,95 @@
   "reason": "Legacy DR10 shows a single star (saturated core), no Gaia source within 12\"; unWISE source isolated and comoving with the star. Weak excess (W3 5.6 sigma). SIMBAD unreachable; needs literature/YSO and SPHEREx check.",
   "checked_by": "Claude weekly run",
   "date": "2026-12-14"
+ },
+ "radio:R-0034@1415.9887MHz": {
+  "status": "rejected",
+  "reason": "Present in this cadence's OFF scans too (summed SNR 35-81), and at the same frequency in other stars' cadences from the same session (R-0033, ON and OFF scans, SNR up to 309): local interference. Plot and numbers: results/radio/vetting/R-0034_1415.9887.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0108@1399.9979MHz": {
+  "status": "rejected",
+  "reason": "Present in this cadence's OFF scans too (summed SNR 147-184), and at the same frequency in other stars' cadences from the same session (all 18 scans of R-0103/R-0104/R-0105): local interference. Plot and numbers: results/radio/vetting/R-0108_1399.9979.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0121@1406.3049MHz": {
+  "status": "rejected",
+  "reason": "Present in this cadence's OFF scans too (summed SNR 326-406), and at the same frequency in other stars' cadences from the same session (all 18 scans of R-0123/R-0125/R-0141): local interference. Plot and numbers: results/radio/vetting/R-0121_1406.3049.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0136@1409.9953MHz": {
+  "status": "rejected",
+  "reason": "Present in this cadence's OFF scans too (summed SNR 36-82), and at the same frequency in other stars' cadences from the same session (all 18 scans of R-0135/R-0198/R-0204): local interference. Plot and numbers: results/radio/vetting/R-0136_1409.9953.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0153@1399.9975MHz": {
+  "status": "rejected",
+  "reason": "Present in this cadence's OFF scans too (summed SNR 26-581), and at the same frequency in other stars' cadences from the same session (12 of 18 scans of R-0137/R-0138/R-0223): local interference. Plot and numbers: results/radio/vetting/R-0153_1399.9975.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0000@1424.3819MHz": {
+  "status": "rejected",
+  "reason": "Frequency recurs within 2 kHz in stored events toward 3 other stars (R-0029, R-0157, R-0166), so it is not tied to this star's direction: interference. Weak (SNR 10.2-10.7 in two ON scans). Plot and numbers: results/radio/vetting/R-0000_1424.3819.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0001@1399.9774MHz": {
+  "status": "rejected",
+  "reason": "Frequency recurs within 2 kHz in stored events toward 9 other stars (e.g. R-0019, R-0064, R-0065, R-0070, R-0071; 31 stars within 10 kHz), so it is not tied to this star's direction: interference. The 1399.97-1400.02 MHz range is crowded with interference in this survey. Plot and numbers: results/radio/vetting/R-0001_1399.9774.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0072@1403.9946MHz": {
+  "status": "rejected",
+  "reason": "Frequency recurs within 2 kHz in stored events toward 3 other stars (R-0036, R-0076, R-0152), so it is not tied to this star's direction: interference. Weak (SNR 11-12 in two ON scans). Plot and numbers: results/radio/vetting/R-0072_1403.9946.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0187@1406.2500MHz": {
+  "status": "rejected",
+  "reason": "Frequency recurs within 2 kHz in stored events toward 22 other stars (e.g. R-0010, R-0011, R-0016, R-0023, R-0025), so it is not tied to this star's direction: interference. Exactly 1406.2500 MHz: an instrumental or local tone. Also in R-0074's ON and OFF scans (SNR 13-15). Plot and numbers: results/radio/vetting/R-0187_1406.2500.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0215@1406.2500MHz": {
+  "status": "rejected",
+  "reason": "Frequency recurs within 2 kHz in stored events toward 22 other stars (e.g. R-0010, R-0011, R-0016, R-0023, R-0025), so it is not tied to this star's direction: interference. Exactly 1406.2500 MHz: an instrumental or local tone. Plot and numbers: results/radio/vetting/R-0215_1406.2500.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0045@1412.4760MHz": {
+  "status": "rejected",
+  "reason": "Seen at the same frequency in a neighbouring session's cadence R-0084 (ON and OFF scans, SNR 6-11) and in an OFF scan of R-0053: interference. Plot and numbers: results/radio/vetting/R-0045_1412.4760.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0045@1400.0059MHz": {
+  "status": "rejected",
+  "reason": "In all three ON scans at threshold level (SNR 10.7-11.5), none in OFF. But the drift is +0.03 Hz/s, while a source fixed on the sky would drift by -0.12 Hz/s here (python -m pipeline.track_r.skydrift; Earth's rotation at hour angle ~0, dec -11.6; Earth's orbit adds at most 0.03 Hz/s): it is not moving with the sky, as local interference does not. Also within 1 kHz of events toward R-0071, and 63 other stars have events within 10 kHz (crowded 1400 MHz band edge). Plot and numbers: results/radio/vetting/R-0045_1400.0059.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0017@1423.4331MHz": {
+  "status": "rejected",
+  "reason": "Near threshold (SNR 7.5-15.8 in ON scans, none in OFF) and drift +0.01 to +0.02 Hz/s, while a source fixed on the sky would drift by -0.12 Hz/s (python -m pipeline.track_r.skydrift; Earth's rotation, hour angle ~355 deg, dec -9.2; Earth's orbit adds at most 0.03 Hz/s): topocentrically stationary, like local interference. Its SNR rises scan by scan in step with a second event 3.1 MHz away in the same cadence, which points to a system or interference effect, not a star. Nearest event toward another star: R-0103 (1.6 kHz away). Plot and numbers: results/radio/vetting/R-0017_1423.4331.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0017@1426.5581MHz": {
+  "status": "rejected",
+  "reason": "Near threshold (SNR 7.5-15.8 in ON scans, none in OFF) and drift +0.01 to +0.02 Hz/s, while a source fixed on the sky would drift by -0.12 Hz/s (python -m pipeline.track_r.skydrift; Earth's rotation, hour angle ~355 deg, dec -9.2; Earth's orbit adds at most 0.03 Hz/s): topocentrically stationary, like local interference. Its SNR rises scan by scan in step with a second event 3.1 MHz away in the same cadence, which points to a system or interference effect, not a star. Nearest event toward another star: R-0148 (1.5 kHz away). Plot and numbers: results/radio/vetting/R-0017_1426.5581.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
+ },
+ "radio:R-0159@1399.5801MHz": {
+  "status": "rejected",
+  "reason": "In two of three ON scans (SNR 12.5, 10.3), absent from the third and from OFF scans. Drift -0.021 Hz/s, but a source fixed on the sky would drift by -0.084 to -0.092 Hz/s here (python -m pipeline.track_r.skydrift; Earth's rotation, hour angle 42-48 deg, dec -1.2; Earth's orbit adds at most 0.03 Hz/s), so it is not moving with the sky. Near threshold. Plot and numbers: results/radio/vetting/R-0159_1399.5801.png/.json.",
+  "checked_by": "Claude (radio-vet workflow, cross-star recurrence in results/radio, plot review)",
+  "date": "2026-12-15"
  }
 }
