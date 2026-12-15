@@ -63,6 +63,10 @@ def check(c):
     except Exception as e:
         out["simbad_15arcsec"] = f"unavailable: {e}"
     out["ir_motion"] = ir_motion_check(c, tap_fn=tap)
+    if isinstance(out["gaia_neighbours_12arcsec"], str) or str(out["ir_motion"].get("verdict", "")).startswith("error"):
+        # Gaia or IRSA was down: save nothing, so the candidate is picked up again next run (an error-only
+        # checks.json used to block re-vetting).
+        return "skipped"
     d = ROOT / "results" / "vetting_auto" / str(sid)
     d.mkdir(parents=True, exist_ok=True)
     for name, url in CUTOUTS.items():
@@ -138,6 +142,9 @@ def main(argv=None):
     cands.sort(key=lambda c: (not (eb(c) and c["prefers_swarm_template"]), not eb(c), not c["prefers_swarm_template"], -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0)))
     for c in (cands if a.sources else cands[: a.max]):
         auto = check(c)
+        if auto == "skipped":
+            print(c["source_id"], "skipped: archive unavailable, will retry", flush=True)
+            continue
         if auto and str(c["source_id"]) not in vetting:
             vetting[str(c["source_id"])] = auto
         print(c["source_id"], auto["status"] if auto else "needs review", flush=True)
