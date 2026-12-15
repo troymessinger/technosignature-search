@@ -1,0 +1,116 @@
+# Track W: waste-heat infrared excess and deep ZTF dips around Gaia white dwarfs (docs/track_w.md).
+# A push to a claude/** branch that changes Track W code runs the whole search and commits the results to
+# that same branch (the bot's push does not retrigger workflows). Dispatch on main does the same on main.
+name: white-dwarfs
+on:
+  workflow_dispatch:
+    inputs:
+      redo: {description: "Re-run units that already have results (true/false)", default: "false"}
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/track_w/**", ".github/workflows/white-dwarfs.yml"]
+concurrency: {group: "white-dwarfs-${{ github.ref }}", cancel-in-progress: false}
+permissions:
+  contents: read
+jobs:
+  smoke:  # one polar unit end to end, so a broken query fails in minutes
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m pipeline.track_w.run W-111 --contributor github-actions
+          python - <<'PY'
+          import json
+          r = json.load(open("results/track_w/units/W-111.json"))
+          print(json.dumps({k: r[k] for k in ("counts", "class_counts", "flag_counts", "sensitivity")}, indent=1))
+          for s in r["sources"][:20]:
+              print(json.dumps(s))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-w-units-smoke", path: results/track_w/units/*.json}
+  units:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {SHARD: "${{ matrix.shard }}", REDO: "${{ inputs.redo || 'false' }}"}
+        run: |
+          start=$(date +%s)
+          for p in $(seq 0 110); do
+            [ $(( p % 8 )) -ne "$SHARD" ] && continue
+            u=$(printf "W-%03d" "$p")
+            [ "$REDO" != "true" ] && [ -f "results/track_w/units/$u.json" ] && continue
+            [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            python -m pipeline.track_w.run "$u" --contributor github-actions || echo "FAILED $u"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-w-units-${{ matrix.shard }}", path: results/track_w/units/*.json, if-no-files-found: ignore}
+  ztf:
+    needs: [smoke, units]
+    if: always() && needs.smoke.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "track-w-units-*", path: incoming, merge-multiple: true}
+      - env: {SHARD: "${{ matrix.shard }}"}
+        run: |
+          mkdir -p results/track_w/units
+          cp incoming/*.json results/track_w/units/ 2>/dev/null || true
+          python -m pipeline.track_w.ztf --shard "$SHARD" --of 8 --max-seconds 18000
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-w-ztf-${{ matrix.shard }}", path: results/track_w/ztf/*.json, if-no-files-found: ignore}
+  finish:
+    needs: [smoke, units, ztf]
+    if: always() && needs.smoke.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "track-w-units-*", path: incoming, merge-multiple: true}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "track-w-ztf-*", path: incoming_ztf, merge-multiple: true}
+      - env: {REF: "${{ github.ref_name }}"}
+        run: |
+          mkdir -p results/track_w/units results/track_w/ztf
+          cp incoming/*.json results/track_w/units/ 2>/dev/null || true
+          cp incoming_ztf/*.json results/track_w/ztf/ 2>/dev/null || true
+          python -m pipeline.track_w.known || echo "literature check failed"
+          python -m pipeline.track_w.aggregate
+          cat results/track_w/SUMMARY.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/track_w
+          git diff --cached --quiet || git commit -m "Track W: $(ls results/track_w/units/*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase origin "$REF" && git push origin "HEAD:$REF" && break; sleep 10; done
