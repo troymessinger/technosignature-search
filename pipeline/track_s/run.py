@@ -17,7 +17,7 @@ from pipeline.track_s import VERSION, analysis as A, fetch, physics as P
 
 OUT = pathlib.Path("results/track_s")
 MAX_CONE_CHECKS = 60
-STREAM_VERSIONS = {"pma": 2, "gaia_accel": 2, "hvs": 2}  # bump one to make --skip-done redo that stream
+STREAM_VERSIONS = {"pma": 3, "gaia_accel": 2, "hvs": 2}  # bump one to make --skip-done redo that stream
 
 
 def _f(x, nd=4):
