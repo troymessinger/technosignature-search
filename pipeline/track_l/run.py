@@ -71,6 +71,27 @@ def spectro_logg(rows, abund):
             r["ms_spec"] = look.get(r["ms_id"], {})
 
 
+ID_FIELDS = ("source_id", "id1", "id2", "evolved_id", "ms_id")
+
+
+def attach_gaia(rows, errors):
+    """Add Gaia DR3 RUWE, RV, non_single_star, variability and GSP-Phot logg to every flagged star."""
+    ids = {r[f] for r in rows for f in ID_FIELDS if f in r}
+    if not ids:
+        return
+    try:
+        info = F.gaia_info(ids).set_index("source_id")
+    except Exception as e:  # noqa: BLE001
+        errors["gaia_info"] = f"{type(e).__name__}: {str(e)[:300]}"
+        return
+    for r in rows:
+        for f in ID_FIELDS:
+            if f in r and r[f] in info.index:
+                g = info.loc[r[f]]
+                r[f"gaia_{f}"] = {c: (A._f(g[c], 3) if c != "phot_variable_flag" else str(g[c]))
+                                  for c in info.columns}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="binaries,clusters,inverted")
@@ -118,6 +139,7 @@ def main(argv=None):
         stats["inverted_evolution"] = st
         spectro_logg(rw, abund)
         rows += rw
+    attach_gaia(rows, errors)
     vet_path = OUT / "vetting.json"
     vetting = json.loads(vet_path.read_text()) if vet_path.exists() else {}
     for r in rows:

@@ -117,3 +117,12 @@ def test_fits_columns_reads_big_endian_and_missing(tmp_path):
                                     "vsini": ["VSINI"]})
     assert df["source_id"].tolist() == [5, 7] and df["id"].tolist() == ["2M1", "2M2"]
     assert (df["feh"] * 2).round(3).tolist() == [0.2, -0.4] and df["vsini"].isna().all()
+
+
+def test_attach_gaia_adds_ruwe(monkeypatch):
+    from pipeline.track_l import fetch as F, run
+    monkeypatch.setattr(F, "gaia_info", lambda ids: pd.DataFrame(
+        {"source_id": ["11", "22"], "ruwe": [1.0, 3.2], "phot_variable_flag": ["NOT_AVAILABLE", "VARIABLE"]}))
+    rows, errors = [{"test": "binary_feh", "id1": "11", "id2": "22"}], {}
+    run.attach_gaia(rows, errors)
+    assert rows[0]["gaia_id2"]["ruwe"] == 3.2 and rows[0]["gaia_id1"]["phot_variable_flag"] == "NOT_AVAILABLE"

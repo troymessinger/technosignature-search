@@ -240,3 +240,31 @@ def _gspspec():
 
 def gspspec():
     return _cached("gspspec", _gspspec)
+
+
+GAIA_INFO_COLS = ["source_id", "ruwe", "radial_velocity", "radial_velocity_error", "rv_nb_transits",
+                  "non_single_star", "phot_variable_flag", "teff_gspphot", "logg_gspphot", "ag_gspphot"]
+
+
+def gaia_info(ids) -> pd.DataFrame:
+    """Gaia DR3 columns that help vetting (unresolved companions, RV, variability), for a few hundred stars."""
+    ids = sorted({str(i) for i in ids if str(i).isdigit()})
+    out = []
+    for k in range(0, len(ids), 400):
+        q = (f"SELECT {', '.join(GAIA_INFO_COLS)} FROM gaiadr3.gaia_source "
+             f"WHERE source_id IN ({', '.join(ids[k:k + 400])})")
+        for attempt in range(3):
+            try:
+                r = requests.post(f"{GAIA_TAP}/sync", data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+                                                            "QUERY": q}, timeout=600, headers=UA)
+                r.raise_for_status()
+                if r.text.lstrip().startswith("<"):
+                    raise RuntimeError(r.text[:300])
+                out.append(pd.read_csv(io.StringIO(r.text), dtype={"source_id": str, "phot_variable_flag": str}))
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 2:
+                    raise
+                print(f"Gaia sync retry: {e}")
+                time.sleep(60 * (attempt + 1))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=GAIA_INFO_COLS)
