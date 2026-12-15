@@ -14,12 +14,12 @@ jobs:
       - name: ESO ObsCore
         run: |
           q() { curl -sS -m 300 https://archive.eso.org/tap_obs/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode MAXREC=40 --data-urlencode "QUERY=$1" | head -45; echo; }
-          q "SELECT TOP 40 column_name, datatype FROM TAP_SCHEMA.columns WHERE table_name='ivoa.ObsCore'"
-          q "SELECT obs_collection, COUNT(*) AS n, COUNT(DISTINCT target_name) AS nt FROM ivoa.ObsCore WHERE dataproduct_type='spectrum' GROUP BY obs_collection ORDER BY n DESC"
-          q "SELECT TOP 10 dp_id, obs_collection, target_name, s_ra, s_dec, em_min, em_max, em_res_power, snr, access_url FROM ivoa.ObsCore WHERE dataproduct_type='spectrum' AND obs_collection IN ('HARPS','UVES','FEROS') AND CONTAINS(POINT('',s_ra,s_dec), CIRCLE('',169.0605,-46.7128,0.01))=1 ORDER BY snr DESC"
+          q "SELECT column_name, datatype FROM TAP_SCHEMA.columns WHERE table_name='ivoa.ObsCore' AND column_name > 's_dec'"
+          q "SELECT table_name FROM TAP_SCHEMA.tables"
+          q "SELECT TOP 10 dp_id, obs_collection, target_name, s_ra, s_dec, em_min, em_max, em_res_power, snr, access_url FROM ivoa.ObsCore WHERE dataproduct_type='spectrum' AND obs_collection IN ('HARPS','UVES','FEROS') AND s_ra BETWEEN 169.04 AND 169.08 AND s_dec BETWEEN -46.73 AND -46.70"
       - name: Download one
         run: |
-          id=$(curl -sS -m 300 https://archive.eso.org/tap_obs/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode "QUERY=SELECT TOP 1 dp_id FROM ivoa.ObsCore WHERE obs_collection='HARPS' AND CONTAINS(POINT('',s_ra,s_dec), CIRCLE('',169.0605,-46.7128,0.01))=1 ORDER BY snr DESC" | tail -1 | tr -d '"\r')
+          id=$(curl -sS -m 300 https://archive.eso.org/tap_obs/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode "QUERY=SELECT TOP 1 dp_id FROM ivoa.ObsCore WHERE obs_collection='HARPS' AND s_ra BETWEEN 169.04 AND 169.08 AND s_dec BETWEEN -46.73 AND -46.70" | tail -1 | tr -d '"\r')
           echo "id=$id"
           curl -sS -m 300 -L -o s.fits -w '%{http_code} %{size_download}\n' "https://dataportal.eso.org/dataportal_new/file/$id"
           pip install -q astropy numpy
