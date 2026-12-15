@@ -1,0 +1,304 @@
+{
+ "designation": "Gaia589125481283408000-deep",
+ "ra": 142.779472,
+ "dec": 10.101996,
+ "run_utc": "2026-12-15T03:56:56+00:00",
+ "checks": {
+  "vizier": {
+   "ok": true,
+   "VIII/65/nvss": {
+    "what": "NVSS 1.4 GHz radio",
+    "radius_arcsec": 30,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/ApJS/255/30/comp": {
+    "what": "VLASS epoch 1 3 GHz radio",
+    "radius_arcsec": 10,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "VIII/62/wenss": {
+    "what": "WENSS 325 MHz radio",
+    "radius_arcsec": 30,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/A+A/598/A78/table3": {
+    "what": "TGSS 150 MHz radio",
+    "radius_arcsec": 25,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/A+A/659/A1/catalog": {
+    "what": "LoTSS DR2 144 MHz radio",
+    "radius_arcsec": 10,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "VII/294/catalog": {
+    "what": "Milliquas QSO/AGN",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/349/ps1": {
+    "what": "Pan-STARRS1 DR1",
+    "radius_arcsec": 3,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/297/irc": {
+    "what": "AKARI IRC 9/18 um",
+    "radius_arcsec": 15,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/298/fis": {
+    "what": "AKARI FIS 65-160 um",
+    "radius_arcsec": 40,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/125/main": {
+    "what": "IRAS PSC",
+    "radius_arcsec": 60,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/156A/main": {
+    "what": "IRAS FSC",
+    "radius_arcsec": 60,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/A+A/588/A103/cat2rxs": {
+    "what": "ROSAT 2RXS X-ray",
+    "radius_arcsec": 30,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/MNRAS/458/3479/clasyso": {
+    "what": "Marton+2016 WISE YSO candidates",
+    "radius_arcsec": 5,
+    "error": "https://vizier.cfa.harvard.edu: #INFO\tError=Table 'clasyso' does not exist in catalog: J/MNRAS/458/3479\t"
+   },
+   "J/ApJS/234/23/r90cat": {
+    "what": "Assef+2018 WISE AGN R90",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/ApJS/253/7/table4": {
+    "what": "Kirkpatrick+2021 nearby brown dwarfs (1 deg)",
+    "radius_arcsec": 3600,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/365/catwise": {
+    "what": "CatWISE2020",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "VIII/100/gleamegc": {
+    "what": "GLEAM radio",
+    "radius_arcsec": 120,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "J/A+A/657/A138/pccs2": {
+    "what": "Planck",
+    "radius_arcsec": 300,
+    "error": "https://vizier.cfa.harvard.edu: #INFO\tError=Table 'pccs2' does not exist in catalog: J/A+A/657/A138\t"
+   },
+   "II/335/gal_ais": {
+    "what": "GALEX GR6/7 AIS UV (activity)",
+    "radius_arcsec": 5,
+    "error": "https://vizier.cfa.harvard.edu: #INFO\tError=Table 'gal_ais' does not exist in catalog: II/335\t"
+   },
+   "J/A+A/682/A34/erass1-m": {
+    "what": "eROSITA eRASS1 X-ray (activity)",
+    "radius_arcsec": 30,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "II/319/las9": {
+    "what": "UKIDSS LAS DR9 near-IR",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "V/154/sdss16": {
+    "what": "SDSS DR16 photometry/spectra",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 4,
+    "rows": [
+     {
+      "_r": "0.189",
+      "objID": "1237661066023993729",
+      "RA_ICRS": "142.779520",
+      "DE_ICRS": "+10.102018",
+      "mode": "2",
+      "class": "6",
+      "clean": "0",
+      "e_RA_ICRS": "    0.013",
+      "e_DE_ICRS": "    0.013",
+      "umag": "23.025",
+      "gmag": "21.739",
+      "rmag": "20.275",
+      "imag": "18.281",
+      "zmag": "17.197",
+      "e_umag": "   0.385",
+      "e_gmag": "   0.063",
+      "e_rmag": "  0.024",
+      "e_imag": "  0.009",
+      "e_zmag": "   0.012",
+      "zsp": "        ",
+      "e_zsp": "           ",
+      "f_zsp": "   ",
+      "zph": "       ",
+      "e_zph": "       ",
+      "<zph>": "       ",
+      "Q": "3",
+      "SDSS16": "SDSS J093107.08+100607.2",
+      "Sp-ID": "                ",
+      "MJD": "52667.2653"
+     },
+     {
+      "_r": "0.206",
+      "objID": "1237661068171346281",
+      "RA_ICRS": "142.779527",
+      "DE_ICRS": "+10.102014",
+      "mode": "1",
+      "class": "6",
+      "clean": "1",
+      "e_RA_ICRS": "    0.009",
+      "e_DE_ICRS": "    0.009",
+      "umag": "24.506",
+      "gmag": "21.876",
+      "rmag": "20.238",
+      "imag": "18.299",
+      "zmag": "17.228",
+      "e_umag": "   0.615",
+      "e_gmag": "   0.058",
+      "e_rmag": "  0.021",
+      "e_imag": "  0.009",
+      "e_zmag": "   0.012",
+      "zsp": " 0.00008",
+      "e_zsp": "    0.00001",
+      "f_zsp": "  0",
+      "zph": "       ",
+      "e_zph": "       ",
+      "<zph>": "       ",
+      "Q": "3",
+      "SDSS16": "SDSS J093107.08+100607.2",
+      "Sp-ID": "1303-53050-0405 ",
+      "MJD": "52667.3805"
+     },
+     {
+      "_r": "0.223",
+      "objID": "1237661068171346280",
+      "RA_ICRS": "142.779534",
+      "DE_ICRS": "+10.102005",
+      "mode": "3",
+      "class": "6",
+      "clean": "0",
+      "e_RA_ICRS": "    0.053",
+      "e_DE_ICRS": "    0.045",
+      "umag": "23.878",
+      "gmag": "21.841",
+      "rmag": "20.236",
+      "imag": "18.298",
+      "zmag": "17.226",
+      "e_umag": "   0.504",
+      "e_gmag": "   0.058",
+      "e_rmag": "  0.024",
+      "e_imag": "  0.009",
+      "e_zmag": "   0.012",
+      "zsp": "        ",
+      "e_zsp": "           ",
+      "f_zsp": "   ",
+      "zph": "       ",
+      "e_zph": "       ",
+      "<zph>": "       ",
+      "Q": "3",
+      "SDSS16": "SDSS J093107.08+100607.2",
+      "Sp-ID": "                ",
+      "MJD": "52667.3805"
+     },
+     {
+      "_r": "0.235",
+      "objID": "1237661066023993728",
+      "RA_ICRS": "142.779532",
+      "DE_ICRS": "+10.102024",
+      "mode": "3",
+      "class": "6",
+      "clean": "0",
+      "e_RA_ICRS": "    0.059",
+      "e_DE_ICRS": "    0.056",
+      "umag": "23.022",
+      "gmag": "21.677",
+      "rmag": "20.269",
+      "imag": "18.279",
+      "zmag": "17.196",
+      "e_umag": "   0.384",
+      "e_gmag": "   0.060",
+      "e_rmag": "  0.026",
+      "e_imag": "  0.009",
+      "e_zmag": "   0.012",
+      "zsp": "        ",
+      "e_zsp": "           ",
+      "f_zsp": "   ",
+      "zph": "       ",
+      "e_zph": "       ",
+      "<zph>": "       ",
+      "Q": "3",
+      "SDSS16": "SDSS J093107.08+100607.2",
+      "Sp-ID": "                ",
+      "MJD": "52667.2653"
+     }
+    ]
+   },
+   "II/363/unwise": {
+    "what": "unWISE catalogue W1/W2",
+    "radius_arcsec": 5,
+    "mirror": "https://vizier.cfa.harvard.edu",
+    "n": 0,
+    "rows": []
+   },
+   "seconds": 70.9
+  },
+  "gaia_star": {
+   "ok": false,
+   "error": "RuntimeError: HTTP 400: ers: flags_espels [l.1 c.564 - l.1 c.578] !\n - Unknown column \"a.flags_espels\" !\n</INFO>\n<INFO name=\"HttpErrorCode\" value=\"400\"/>\n<INFO name=\"Action\" value=\"Handling request\"/>\n</RESOURCE>\n</VOTABLE>\n",
+   "trace": "osignature-search/technosignature-search/pipeline/track_d/followup.py\", line 626, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 512, in check_gaia_star\n    g = gaia_nearest(ra, dec)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 507, in gaia_nearest\n    raise RuntimeError(last)\nRuntimeError: HTTP 400: ers: flags_espels [l.1 c.564 - l.1 c.578] !\n - Unknown column \"a.flags_espels\" !\n</INFO>\n<INFO name=\"HttpErrorCode\" value=\"400\"/>\n<INFO name=\"Action\" value=\"Handling request\"/>\n</RESOURCE>\n</VOTABLE>\n\n",
+   "seconds": 185.9
+  },
+  "wise_centroid": {
+   "ok": false,
+   "error": "RuntimeError: HTTP 400: ers: flags_espels [l.1 c.564 - l.1 c.578] !\n - Unknown column \"a.flags_espels\" !\n</INFO>\n<INFO name=\"HttpErrorCode\" value=\"400\"/>\n<INFO name=\"Action\" value=\"Handling request\"/>\n</RESOURCE>\n</VOTABLE>\n",
+   "trace": "nature-search/technosignature-search/pipeline/track_d/followup.py\", line 626, in main\n    res[\"checks\"][name] = {\"ok\": True, **CHECKS[name](a.ra, a.dec)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 542, in check_wise_centroid\n    g = gaia_nearest(ra, dec)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/technosignature-search/technosignature-search/pipeline/track_d/followup.py\", line 507, in gaia_nearest\n    raise RuntimeError(last)\nRuntimeError: HTTP 400: ers: flags_espels [l.1 c.564 - l.1 c.578] !\n - Unknown column \"a.flags_espels\" !\n</INFO>\n<INFO name=\"HttpErrorCode\" value=\"400\"/>\n<INFO name=\"Action\" value=\"Handling request\"/>\n</RESOURCE>\n</VOTABLE>\n\n",
+   "seconds": 208.6
+  }
+ }
+}
