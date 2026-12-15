@@ -250,5 +250,54 @@
   "reason": "Legacy DR10 shows a single star (saturated core), no Gaia source within 12\"; unWISE source isolated and comoving with the star. Weak excess (W3 5.6 sigma). SIMBAD unreachable; needs literature/YSO and SPHEREx check.",
   "checked_by": "Claude weekly run",
   "date": "2026-12-14"
+ },
+ "4041697094653956736": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "Only Gaia DR3 acceleration solution that would need a dark companion above 1.4 Msun (12 Msun minimum). Rejected as a probable spurious solution: Acceleration9 at significance 20.06, right at Gaia's acceptance threshold; RUWE 1.52; it sits at l=357, b=-4, in the crowded bulge field where Gaia DR3 astrometry has known artefacts; the implied 3.6e-3 m/s^2 is 10^6 times any stellar-engine ceiling. Check: gaiadr3.nss_acceleration_astro for this source_id.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "4450458649852400640": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "Track S hypervelocity check: passes the strict Gaia DR3 quality cut and is unbound with p>0.5 (v_GC 600 (16th pct 544) km/s vs escape 559), and its traced-back path for 1 Gyr misses the Galactic centre, disc and LMC. Not a stellar-engine candidate: it is a distant red giant (M_G about 0-1, 2.5-7 kpc), the excess over escape speed is within ~1 sigma and smaller than the spread between Milky Way mass models (escape speed at the Sun 500-580 km/s), and halo giants on such orbits are expected from accreted dwarf galaxies. See results/track_s/hvs.csv.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "4856695936817617280": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "Track S hypervelocity check: passes the strict Gaia DR3 quality cut and is unbound with p>0.5 (v_GC 529 (505) vs 524), and its traced-back path for 1 Gyr misses the Galactic centre, disc and LMC. Not a stellar-engine candidate: it is a distant red giant (M_G about 0-1, 2.5-7 kpc), the excess over escape speed is within ~1 sigma and smaller than the spread between Milky Way mass models (escape speed at the Sun 500-580 km/s), and halo giants on such orbits are expected from accreted dwarf galaxies. See results/track_s/hvs.csv.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "1482119928824455680": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "Track S hypervelocity check: passes the strict Gaia DR3 quality cut and is unbound with p>0.5 (v_GC 533 (479) vs 519), and its traced-back path for 1 Gyr misses the Galactic centre, disc and LMC. Not a stellar-engine candidate: it is a distant red giant (M_G about 0-1, 2.5-7 kpc), the excess over escape speed is within ~1 sigma and smaller than the spread between Milky Way mass models (escape speed at the Sun 500-580 km/s), and halo giants on such orbits are expected from accreted dwarf galaxies. See results/track_s/hvs.csv.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "6101394261113685376": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "Track S hypervelocity check: passes the strict Gaia DR3 quality cut and is unbound with p>0.5 (v_GC 585 (534) vs 567), and its traced-back path for 1 Gyr misses the Galactic centre, disc and LMC. Not a stellar-engine candidate: it is a distant red giant (M_G about 0-1, 2.5-7 kpc), the excess over escape speed is within ~1 sigma and smaller than the spread between Milky Way mass models (escape speed at the Sun 500-580 km/s), and halo giants on such orbits are expected from accreted dwarf galaxies. See results/track_s/hvs.csv.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "3325820883581121664": {
+  "status": "needs_followup",
+  "track": "S",
+  "reason": "HIP 30365: Hipparcos-Gaia proper-motion anomaly 15.7 +/- 1.3 mas/yr (HGCA chi2 116) at the Gaia distance of 2.0 kpc, a 150 km/s change in sideways velocity, which no companion lighter than ~47 Msun could cause and which is 10^4-10^5 times any stellar-engine ceiling. Not in WDS or SB9; RUWE 0.96. Most likely an astrometric artefact (a faint Hipparcos star, G = 11.35, where Hipparcos and Gaia measured different photocentres of an unrecognised close pair, or a wrong Gaia parallax). SIMBAD was unreachable at check time. Next: Gaia DR3 neighbours within 2\", SIMBAD type, Hipparcos solution type.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
+ },
+ "3456343870254809344": {
+  "status": "rejected",
+  "track": "S",
+  "reason": "BD+37 1310B: anomaly 31 +/- 4 mas/yr at 1 kpc (HGCA chi2 29). The name says it is the B component of a double, so Hipparcos and Gaia very likely measured different stars or photocentres; not a physical acceleration.",
+  "checked_by": "Claude (Track S review)",
+  "date": "2026-12-15"
  }
 }

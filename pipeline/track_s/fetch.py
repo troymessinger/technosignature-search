@@ -147,8 +147,8 @@ def allwise(stars: pd.DataFrame, radius_arcsec=3.0) -> pd.DataFrame:
     """AllWISE photometry for stars with columns key, ra, dec (epoch 2010.5 positions)."""
     if not len(stars):
         return pd.DataFrame()
-    up = stars[["key", "ra", "dec"]].rename(columns={"key": "sid"})  # KEY is reserved in IRSA's SQL
-    up["sid"] = up["sid"].astype(str)
+    up = stars[["key", "ra", "dec"]].rename(columns={"key": "sid"}).dropna()  # KEY is reserved in IRSA's SQL
+    up["sid"] = up["sid"].astype(int)  # integer ids, like Track D's uploads
     r = radius_arcsec / 3600
     q = ("SELECT t.sid, a.designation, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro, "
          "a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.ext_flg, a.cc_flags, a.ph_qual "
