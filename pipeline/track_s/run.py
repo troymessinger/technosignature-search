@@ -78,7 +78,7 @@ def run_pma(summary: dict) -> None:
         cand = cand[cand["known_multiple"] != True]  # noqa: E712 - None (no SIMBAD entry) stays
         cand = A.unexplained(cand)  # re-apply the spectral-type cut with SIMBAD types filled in
     except Exception as e:  # noqa: BLE001
-        summary["errors"].append(f"simbad: {str(e)[:200]}")
+        summary["errors"].append(f"pma simbad: {str(e)[:200]}")
         cand = cand.assign(simbad=None, simbad_otypes=None, known_multiple=None)
     # infrared: every star sensitive to a thruster, and every unexplained acceleration
     ir_set = pd.concat([sens, cand]).drop_duplicates("hip")
@@ -87,7 +87,7 @@ def run_pma(summary: dict) -> None:
         ir = A.ir_excess(ir_set, w)
         summary["archives"].append({"catalogue": "IRSA allwise_p3as_psd (3\" upload match)", "rows": int(len(w))})
     except Exception as e:  # noqa: BLE001
-        summary["errors"].append(f"allwise: {str(e)[:300]}")
+        summary["errors"].append(f"pma allwise: {str(e)[:300]}")
         ir = A.ir_excess(ir_set, pd.DataFrame())
     irk = ir.set_index("hip")[["allwise", "ks_w3", "ks_w4", "ir_excess"]]
     sens = sens.join(irk, on="hip")
