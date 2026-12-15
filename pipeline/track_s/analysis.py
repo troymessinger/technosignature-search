@@ -112,7 +112,7 @@ def gaia_accel_table(g: pd.DataFrame) -> pd.DataFrame:
     o["m1_msun"] = P.mass_from_mg(mg)
     o["ceiling_caplan"] = P.ceiling_accel(o["m1_msun"], "caplan")
     o["m2_min_msun"] = P.min_companion_mass(o["accel_lo3"].to_numpy(), o["m1_msun"].to_numpy(), GAIA_SPAN_YR)
-    o["thruster_range"] = o["accel_lo3"] <= o["ceiling_caplan"]
+    o["thruster_range"] = (o["accel_lo3"] > 0) & (o["accel_lo3"] <= o["ceiling_caplan"])  # nonzero at 3 sigma
     # Main sequence only (rough): white dwarfs and giants get wrong masses from M_G
     br = o["bp_rp"]
     o["main_sequence"] = br.notna() & (mg > 2.4 * br - 1.0) & (mg < 3.2 * br + 4.5)
@@ -193,7 +193,7 @@ def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2, chunk=2
                                 d["rv"].ravel())
     good = np.isfinite(pos).all(1)
     mg = h["phot_g_mean_mag"] + 5 * np.log10(h["parallax"] / 100.0)
-    t_star = np.minimum(lifetime_myr(P.mass_from_mg(mg)), t_cap_myr).astype(float)
+    t_star = np.nan_to_num(np.minimum(lifetime_myr(P.mass_from_mg(mg)), t_cap_myr).astype(float), nan=t_cap_myr)
     t_max = float(np.max(t_star))
     times, orb = P.integrate_back(np.where(good[:, None], pos, 0.0), np.where(good[:, None], vel, 0.0), t_max, dt_myr)
     lmc = lmc_track(t_max, dt_myr)

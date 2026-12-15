@@ -52,9 +52,9 @@ def numeric(df: pd.DataFrame, keep_str=()) -> pd.DataFrame:
     return df
 
 
-def vizier(params: dict, timeout=900) -> tuple[pd.DataFrame, str]:
+def vizier(params: dict, timeout=900, attempts=3) -> tuple[pd.DataFrame, str]:
     errs = []
-    for attempt in range(3):
+    for attempt in range(attempts):
         for m in MIRRORS:
             try:
                 r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=timeout, headers=UA)
@@ -62,7 +62,8 @@ def vizier(params: dict, timeout=900) -> tuple[pd.DataFrame, str]:
                 return parse_tsv(r.text), m
             except Exception as e:  # noqa: BLE001 - try the next mirror
                 errs.append(f"{m}: {str(e)[:150]}")
-        time.sleep(20 * (attempt + 1))
+        if attempt + 1 < attempts:
+            time.sleep(20 * (attempt + 1))
     raise RuntimeError(f"VizieR {params.get('-source')} failed: {errs[-4:]}")
 
 
@@ -160,5 +161,5 @@ def allwise(stars: pd.DataFrame, radius_arcsec=3.0) -> pd.DataFrame:
 
 def cone_hits(cat: str, ra: float, dec: float, radius_arcsec: float) -> pd.DataFrame:
     df, _ = vizier({"-source": cat, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": f"{radius_arcsec:.1f}", "-out.max": "50"},
-                   timeout=120)
+                   timeout=120, attempts=1)
     return df

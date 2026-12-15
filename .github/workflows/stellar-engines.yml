@@ -24,10 +24,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests/test_track_s.py
       - name: accelerations (Hipparcos-Gaia and Gaia DR3)
-        env: {ONLY: "${{ inputs.only || 'pma,gaia_accel,hvs' }}"}
+        env: {ONLY: "${{ inputs.only || 'pma,gaia_accel,hvs' }}", SKIP: "${{ github.event_name == 'push' && '--skip-done' || '' }}"}
         run: |
           S=$(echo "$ONLY" | tr ',' '\n' | grep -v '^hvs$' | paste -sd, -)
-          [ -n "$S" ] && python -m pipeline.track_s.run --only "$S" || true
+          [ -n "$S" ] && python -m pipeline.track_s.run --only "$S" $SKIP || true
         timeout-minutes: 90
       - if: always()
         run: |
@@ -37,9 +37,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Track S: search results"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
       - name: hypervelocity stars
-        env: {ONLY: "${{ inputs.only || 'pma,gaia_accel,hvs' }}"}
+        env: {ONLY: "${{ inputs.only || 'pma,gaia_accel,hvs' }}", SKIP: "${{ github.event_name == 'push' && '--skip-done' || '' }}"}
         run: |
-          case ",$ONLY," in *,hvs,*) python -m pipeline.track_s.run --only hvs ;; esac
+          case ",$ONLY," in *,hvs,*) python -m pipeline.track_s.run --only hvs $SKIP ;; esac
         timeout-minutes: 180
       - if: always()
         run: |

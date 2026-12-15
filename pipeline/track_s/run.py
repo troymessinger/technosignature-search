@@ -17,6 +17,7 @@ from pipeline.track_s import VERSION, analysis as A, fetch, physics as P
 
 OUT = pathlib.Path("results/track_s")
 MAX_CONE_CHECKS = 60
+STREAM_VERSIONS = {"pma": 1, "gaia_accel": 2, "hvs": 1}  # bump one to make --skip-done redo that stream
 
 
 def _f(x, nd=4):
@@ -116,9 +117,17 @@ def run_gaia_accel(summary: dict) -> None:
 
 
 def run_hvs(summary: dict) -> None:
-    h, s = fetch.hvs_candidates()
+    cache = OUT / "hvs_input.csv.gz"  # the full-sky IRSA scan takes ~30 min; keep its fast subset
+    if cache.exists():
+        h = pd.read_csv(cache, dtype={"source_id": str})
+        s = json.loads((OUT / "hvs_input.json").read_text())
+    else:
+        h, s = fetch.hvs_candidates()
+        h = h[A.nominal_vgc(h) > 350].reset_index(drop=True)  # MC only where an unbound speed is within reach
+        h.to_csv(cache, index=False)
+        s = {**s, "cached_as": cache.name, "cached_rows": int(len(h))}
+        (OUT / "hvs_input.json").write_text(json.dumps(s) + "\n")
     summary["archives"].append(s)
-    h = h[A.nominal_vgc(h) > 350].reset_index(drop=True)  # MC only where an unbound speed is within reach
     print(f"hvs: {s['rows']} preselected, {len(h)} with nominal v_GC > 350 km/s", flush=True)
     v = A.hvs_speeds(h)
     fast = v[(v["p_unbound"] >= 0.5) | (v["v_gc"] > 450)].copy()
@@ -139,6 +148,7 @@ def run_hvs(summary: dict) -> None:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="pma,gaia_accel,hvs")
+    ap.add_argument("--skip-done", action="store_true", help="skip streams already in summary.json at this VERSION")
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {"track": "S", "version": VERSION, "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -150,8 +160,13 @@ def main(argv=None):
     for name, fn in (("pma", run_pma), ("gaia_accel", run_gaia_accel), ("hvs", run_hvs)):
         if name not in a.only.split(","):
             continue
+        done = summary.get(name) or {}
+        if a.skip_done and done and done.get("stream_version", 1) == STREAM_VERSIONS[name]:
+            print(f"== {name}: already done at stream version {STREAM_VERSIONS[name]}, skipped")
+            continue
         try:
             fn(summary)
+            summary[name]["stream_version"] = STREAM_VERSIONS[name]
         except Exception as e:  # noqa: BLE001 - keep going with the other streams
             traceback.print_exc()
             summary["errors"].append(f"{name}: {str(e)[:400]}")
