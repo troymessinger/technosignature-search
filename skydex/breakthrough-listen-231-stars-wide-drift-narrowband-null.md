@@ -60,7 +60,7 @@ reproduce:
       label: "Per cadence: star, distance, band, channel width, scan length, flux and EIRP limits, event counts, pipeline version"
     - path: findings/code/breakthrough-listen-231-stars-wide-drift-narrowband-null/vetting.json
       label: "The 16 vetted events with reasons (from results/vetting.json)"
-  repo: "https://github.com/troymessinger/technosignature-search/tree/COMMIT"
+  repo: "https://github.com/troymessinger/technosignature-search/tree/7a23ce53bb073b1d96b21dd368e04dee515b05e0"
   data_inputs: "Breakthrough Listen Open Data Archive (seti.berkeley.edu/opendata), fine-resolution 0000 HDF5 products, read with HTTP range requests; targets from the Price et al. (2020) L-band event table; Hipparcos parallaxes (van Leeuwen 2007) from the Gaia Archive. Method: docs/track-r.md."
 
 credit:
@@ -120,7 +120,7 @@ The counts and limits are computed. Whether the 16 vetted events are interferenc
 - Re-run the r0.1.0 cadences with r0.2.0 for uniform event lists.
 
 ## Reproduce
-Code: github.com/troymessinger/technosignature-search at commit COMMIT (pipeline/track_r; workflows run-radio, radio-vet, radio-limits). One unit per cadence (R-0000 to R-0230, work_units/track_r_units.json). Per-unit JSON is in results/radio/, the summary in results/radio/SUMMARY.md, and the limits in results/radio/limits.json.
+Code: github.com/troymessinger/technosignature-search at commit 7a23ce5 (pipeline/track_r; workflows run-radio, radio-vet, radio-limits). One unit per cadence (R-0000 to R-0230, work_units/track_r_units.json). Per-unit JSON is in results/radio/, the summary in results/radio/SUMMARY.md, and the limits in results/radio/limits.json.
 
 ## Corrections
 None yet.
