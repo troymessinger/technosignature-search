@@ -150,9 +150,11 @@ def _xmatch(adql: str, wd: pd.DataFrame, ra, dec, chunk=4000) -> pd.DataFrame:
     return df
 
 
-def allwise(wd: pd.DataFrame, radius_arcsec: float = 6.0) -> pd.DataFrame:
-    """Every AllWISE source within `radius_arcsec` of each white dwarf's position at the AllWISE epoch."""
+def allwise(wd: pd.DataFrame, radius_arcsec: float = 6.0, offset_arcsec: float = 0.0) -> pd.DataFrame:
+    """Every AllWISE source within `radius_arcsec` of each white dwarf's position at the AllWISE epoch.
+    `offset_arcsec` shifts every position north: a control sample that measures chance alignments."""
     ra, dec = propagate(wd, WISE_EPOCH)
+    dec = np.clip(dec + offset_arcsec / 3600.0, -90.0, 90.0)
     return _xmatch(ALLWISE_X.format(r_deg=radius_arcsec / 3600.0), wd, ra, dec)
 
 

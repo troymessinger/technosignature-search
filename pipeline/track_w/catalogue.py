@@ -14,7 +14,8 @@ import requests
 
 from pipeline.track_w.fetch import P_WD_MIN, UA
 
-URLS = ["https://cdsarc.cds.unistra.fr/ftp/J/MNRAS/508/3877/maincat.dat.gz",
+URLS = ["https://cdsarc.cds.unistra.fr/viz-bin/nph-Cat/txt.gz?J/MNRAS/508/3877/maincat.dat",
+        "https://cdsarc.cds.unistra.fr/ftp/J/MNRAS/508/3877/maincat.dat.gz",
         "https://cdsarc.cds.unistra.fr/ftp/J/MN/508/3877/maincat.dat.gz",
         "https://cdsarc.u-strasbg.fr/ftp/J/MNRAS/508/3877/maincat.dat.gz"]
 SPECS = {  # label: (first byte, last byte), 1-based inclusive

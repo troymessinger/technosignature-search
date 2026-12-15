@@ -196,8 +196,14 @@ def tier(flags) -> str:
     return "flagged" if s else "clean"
 
 
-def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = None):
-    """Return (excess sources, sensitivity counts, stats)."""
+def wise_density_per_arcsec2(wise: pd.DataFrame, n_wd: int, radius_arcsec: float = 6.0) -> float:
+    """Surface density of AllWISE sources around the targets, from a (control) 6-arcsec cone table."""
+    return float(len(wise)) / (max(n_wd, 1) * math.pi * radius_arcsec**2)
+
+
+def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = None, density: float | None = None):
+    """Return (excess sources, sensitivity counts, stats).  `density` (AllWISE sources per arcsec^2, from the
+    offset control) gives each source the chance that an unrelated AllWISE source lies as close as the match."""
     if len(wise):
         wise = wise.sort_values("sep_arcsec")
         n6 = wise.groupby("wid").size()
@@ -256,11 +262,19 @@ def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = No
             flags.append("pwd_below_0.9")
         if T < 5000:
             flags.append("cool_wd_model_uncertain")
+        if pred[3] < SENS_5SIG_MJY["W1"] * 1e-3 and pred[4] < SENS_5SIG_MJY["W2"] * 1e-3:
+            flags.append("photosphere_below_wise_limit")   # WISE cannot see the WD itself: a chance match fits too
+        p_chance = None
+        if density is not None:
+            p_chance = 1 - math.exp(-math.pi * float(w["sep_arcsec"]) ** 2 * density)
+            if p_chance > 0.01:
+                flags.append("chance_alignment_possible")
         out.append({
             "gaia_id": str(wid), "wdj": str(row.get("WDJname", "")), "ra": round(_f(row["RAdeg"]), 6),
             "dec": round(_f(row["DEdeg"]), 6), "pmra": _r(row["pmRA"]), "pmdec": _r(row["pmDE"]), "glat": round(_f(row["GLAT"]), 3), "G": _r(row["Gmag"]),
             "plx_mas": _r(plx), "dist_pc": _r(1000 / plx) if plx > 0 else None, "pwd": _r(row["Pwd"]),
             "teff_K": round(T), "atm": atm, "allwise": str(w["designation"]), "wise_sep_arcsec": _r(w["sep_arcsec"]),
+            "p_chance": None if p_chance is None else round(p_chance, 4),
             "ph_qual": str(w["ph_qual"]), "excess_bands": exb,
             "obs_over_pred": {IR[i][0]: _r(ratio[i]) for i in range(7) if det[i]},
             "chi": {IR[i][0]: _r(chi[i]) for i in range(7) if det[i]},
