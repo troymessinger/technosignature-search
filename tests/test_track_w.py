@@ -133,3 +133,23 @@ def test_catalogue_fixed_width_parse():
     df = cat.parse(io.StringIO("".join(line) + "\n" + "".join(low) + "\n"))
     assert len(df) == 1 and int(df.GaiaEDR3[0]) == 1234567890123456789 and abs(df.RAdeg[0] - 10.12345678901) < 1e-9
     assert np.isnan(df.TeffHe[0])
+
+
+def test_aggregate_runs(tmp_path, monkeypatch):
+    import json
+    from pipeline.track_w import aggregate
+    row = _wd()
+    rows, sens, stats = an.analyse(pd.DataFrame([row]), _wise(row, _ex(350.0, 0.3)), None, 1e-4)
+    (tmp_path / "units").mkdir()
+    (tmp_path / "ztf").mkdir()
+    unit = {"unit_id": "W-000", "area_deg2": 400.0, "counts": dict(stats, rejected=0, flagged=0, clean=1),
+            "class_counts": {"waste_heat_compatible|clean": 1}, "flag_counts": {}, "sensitivity": sens,
+            "control": {"excess_not_rejected_by_class": {"companion_like": 2}}, "ztf_targets": [["1", 10.0, 40.0, 15.0]],
+            "sources": rows}
+    (tmp_path / "units" / "W-000.json").write_text(json.dumps(unit))
+    (tmp_path / "ztf" / "shard-0.json").write_text(json.dumps({"n_targets": 1, "done": 1, "no_data": 0, "errors": 0, "flagged": []}))
+    monkeypatch.setattr(aggregate, "D", tmp_path)
+    aggregate.main()
+    s = json.loads((tmp_path / "summary.json").read_text())
+    assert s["unexplained_by_class"] == {"waste_heat_compatible": 1}
+    assert "chance control" in (tmp_path / "SUMMARY.md").read_text()
