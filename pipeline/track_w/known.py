@@ -25,7 +25,7 @@ KNOWN_CATS = [
     ("J/ApJ/920/156", "Lai+2021 IR excess around bright WDs, Gaia+unWISE II"),
     ("J/ApJ/902/127", "Xu+2020 bright Gaia WDs with unWISE photometry"),
 ]
-BINARY_OTYPES = {"**", "EB*", "SB*", "CV*", "Nova", "XB*", "LXB", "HXB", "WD?", "BD*", "BD?"}
+BINARY_OTYPES = {"**", "EB*", "SB*", "CV*", "Nova", "XB*", "LXB", "HXB"}  # SIMBAD otypes of binaries / CVs
 
 
 def _epoch2000(s):
@@ -34,24 +34,30 @@ def _epoch2000(s):
     return s["ra"] + pmra * dt / 3.6e6 / np.cos(np.radians(s["dec"])), s["dec"] + pmde * dt / 3.6e6
 
 
+def verdict(out: dict) -> dict:
+    """Classify from stored SIMBAD rows and catalogue hits.  Only the nearest SIMBAD object within 3 arcsec is
+    taken to be the white dwarf itself."""
+    rows = [r for r in (out["simbad"].get("rows") or []) if float(r.get("sep") or 99) < 3.0][:1]
+    sp = str(rows[0].get("sp_type") or "") if rows else ""
+    sp = "" if sp == "nan" else sp
+    ot = str(rows[0].get("otype")) if rows else ""
+    v = []
+    if any(c.get("n", 0) > 0 for c in out["catalogues"].values()):
+        v.append("known_ir_excess")
+    if any(x in sp.upper() for x in ("DAZ", "DBZ", "DZ", "DBAZ", "DAZB")):
+        v.append("metal_polluted")
+    if ot in BINARY_OTYPES or "+" in sp:
+        v.append("known_binary")
+    return {"simbad_main_id": rows[0].get("main_id") if rows else None, "simbad_otype": ot or None,
+            "simbad_sp_type": sp or None, "verdict": v}
+
+
 def check(s) -> dict:
     ra0, de0 = _epoch2000(s)
     out = {"simbad": fetch.simbad_cone(ra0, de0, 5.0), "catalogues": {}}
     for cat, what in KNOWN_CATS:
         out["catalogues"][cat] = {"what": what, **fetch.vizier_cone(cat, s["ra"], s["dec"], 3.0)}
-    rows = out["simbad"].get("rows") or []
-    sp = " ".join(str(r.get("sp_type") or "") for r in rows[:1])
-    ot = {str(r.get("otype")) for r in rows[:2]}
-    verdict = []
-    if any(c.get("n", 0) > 0 for c in out["catalogues"].values()):
-        verdict.append("known_ir_excess")
-    if rows and any(x in sp.upper() for x in ("DAZ", "DBZ", "DZ", "DBAZ", "DAZB")):
-        verdict.append("metal_polluted")
-    if ot & BINARY_OTYPES or "+" in sp:
-        verdict.append("known_binary")
-    out["simbad_main_id"] = rows[0].get("main_id") if rows else None
-    out["simbad_sp_type"] = sp or None
-    out["verdict"] = verdict
+    out.update(verdict(out))
     return out
 
 

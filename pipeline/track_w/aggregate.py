@@ -36,7 +36,8 @@ def status(s, known, vetting):
 
 def main():
     us = [json.loads(p.read_text()) for p in sorted((D / "units").glob("W-*.json"))]
-    known = _load(D / "known.json", {})
+    from pipeline.track_w.known import verdict
+    known = {k: dict(v, **verdict(v)) for k, v in _load(D / "known.json", {}).items()}
     vetting = _load(D / "vetting.json", {})
     counts, flags, classes = collections.Counter(), collections.Counter(), collections.Counter()
     sens = {T: collections.Counter() for T in us[0]["sensitivity"]} if us else {}
