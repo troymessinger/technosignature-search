@@ -16,6 +16,7 @@ LI_TWIN_TEFF, LI_DMIN, LI_ZMIN = 150.0, 1.0, 4.0
 LI_SYS = 0.10  # dex added in quadrature to Li errors
 # Clusters
 CL_MIN_N, CL_FEH_DMIN, CL_FEH_ZMIN, CL_FEH_FLOOR = 8, 0.25, 5.0, 0.03
+CL_FEH_WINDOW, CL_FEH_LOGG, CL_FEH_MIN_SIB = 400.0, 0.5, 5
 CL_LI_WINDOW, CL_LI_MIN_SIB = 150.0, 4
 # Inverted-evolution pairs (Gaia photometry only)
 PLX_MIN = 2.0          # mas: within 500 pc, so extinction is small
@@ -118,28 +119,59 @@ def _pair_row(r, survey, test, d, z, li=False):
 
 
 def cluster_feh(mem: pd.DataFrame, ab: pd.DataFrame, survey: str):
+    """[Fe/H] against siblings of similar Teff and logg in the same open cluster, so that the Teff-dependent
+    systematics of each survey (cool dwarfs come out metal-poor in GALAH and APOGEE) cancel."""
     m = mem.merge(ab, on="source_id")
-    m = m[m["feh"].notna()]
-    rows, n_cl, n_st, sig = [], 0, 0, []
+    m = m[m["feh"].notna() & m["teff"].notna() & m["logg"].notna()]
+    rows, n_cl, n_tested, sig = [], 0, 0, []
     for cl, g in m.groupby("cluster"):
         if len(g) < CL_MIN_N:
             continue
         n_cl += 1
-        n_st += len(g)
-        med = float(np.median(g["feh"]))
-        s = max(robust_sigma(g["feh"]), CL_FEH_FLOOR)
-        sig.append(s)
         rv_med = float(np.nanmedian(g["rv"])) if g["rv"].notna().sum() >= 3 else np.nan
-        z = (g["feh"] - med) / np.sqrt(s ** 2 + g["e_feh"].fillna(0.05) ** 2)
-        hit = (z.abs() >= CL_FEH_ZMIN) & ((g["feh"] - med).abs() >= CL_FEH_DMIN)
-        for (_, r), zz in zip(g[hit].iterrows(), z[hit]):
-            rows.append({"test": "cluster_feh", "survey": survey, "cluster": cl, "source_id": str(r["source_id"]),
-                         "n_cluster": int(len(g)), "cluster_median": _f(med), "cluster_sigma": _f(s),
-                         "value": _f(r["feh"]), "delta": _f(r["feh"] - med), "z": _f(zz, 2), "prob": _f(r["prob"]),
-                         "teff": _f(r["teff"]), "logg": _f(r["logg"]), "rv": _f(r["rv"]),
-                         "rv_offset": _f(r["rv"] - rv_med, 2)})
-    return {"n_clusters": n_cl, "n_stars": n_st, "median_cluster_sigma": _f(np.median(sig)) if sig else None,
+        for _, r in g.iterrows():
+            sib = g[(g["source_id"] != r["source_id"]) & ((g["teff"] - r["teff"]).abs() < CL_FEH_WINDOW)
+                    & ((g["logg"] - r["logg"]).abs() < CL_FEH_LOGG)]
+            if len(sib) < CL_FEH_MIN_SIB:
+                continue
+            n_tested += 1
+            med = float(np.median(sib["feh"]))
+            s = max(robust_sigma(sib["feh"]), CL_FEH_FLOOR)
+            sig.append(s)
+            d = float(r["feh"] - med)
+            z = d / np.sqrt(s ** 2 + float(np.nan_to_num(r["e_feh"], nan=0.05)) ** 2)
+            if abs(z) >= CL_FEH_ZMIN and abs(d) >= CL_FEH_DMIN:
+                rows.append({"test": "cluster_feh", "survey": survey, "cluster": cl, "source_id": str(r["source_id"]),
+                             "n_cluster": int(len(g)), "n_siblings": int(len(sib)), "sibling_median": _f(med),
+                             "sibling_sigma": _f(s), "value": _f(r["feh"]), "delta": _f(d), "z": _f(z, 2),
+                             "prob": _f(r["prob"]), "teff": _f(r["teff"]), "logg": _f(r["logg"]), "rv": _f(r["rv"]),
+                             "rv_offset": _f(r["rv"] - rv_med, 2), "vsini": _f(r["vsini"])})
+    return {"n_clusters": n_cl, "n_stars_tested": n_tested, "median_sibling_sigma": _f(np.median(sig)) if sig else None,
             "n_flagged": len(rows)}, rows
+
+
+MIMIC_RULES = "rv_mismatch |rv_offset| > 5 km/s; ruwe > 1.4; gaia_binary non_single_star > 0; cool_star Teff < 4000 K; " \
+              "fast_rotator vsini > 20 km/s"
+
+
+def mimics(r: dict) -> list[str]:
+    """Known non-technological explanations visible in the row itself (see docs/track_l.md)."""
+    out = []
+    if r.get("rv_offset") is not None and abs(r["rv_offset"]) > 5:
+        out.append("rv_mismatch")
+    for f in ("source_id", "id1", "id2", "evolved_id", "ms_id"):
+        g = r.get(f"gaia_{f}") or {}
+        if (g.get("ruwe") or 0) > 1.4 and "ruwe" not in out:
+            out.append("ruwe")
+        if (g.get("non_single_star") or 0) > 0 and "gaia_binary" not in out:
+            out.append("gaia_binary")
+    teffs = [r.get(k) for k in ("teff", "teff_1", "teff_2") if r.get(k) is not None]
+    if teffs and min(teffs) < 4000:
+        out.append("cool_star")
+    vs = [r.get(k) for k in ("vsini", "vsini_1", "vsini_2") if r.get(k) is not None]
+    if vs and max(vs) > 20:
+        out.append("fast_rotator")
+    return out
 
 
 def cluster_li(mem: pd.DataFrame, ab: pd.DataFrame, survey: str):
