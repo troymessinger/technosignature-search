@@ -1,0 +1,30 @@
+# Track L (star lifting): chemical and evolutionary mismatches between stars born together.
+name: star-lifting
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/track_l/**", ".github/workflows/star-lifting.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: |
+          for m in https://vizier.cds.unistra.fr https://vizier.cfa.harvard.edu; do
+            for c in J/MNRAS/506/2269 J/A+A/673/A114 III/286 I/355/paramp; do
+              echo "=== $m $c"
+              curl -sS -m 300 -G "$m/viz-bin/asu-tsv" --data-urlencode "-source=$c" --data-urlencode "-out.max=2" \
+                --data-urlencode "-out.all=" | grep -v '^#[^IT]' | head -40
+            done
+          done
+          for u in https://cloud.datacentral.org.au/teamdata/GALAH/public/GALAH_DR4/catalogs/galah_dr4_allstar_240705.fits \
+                   https://data.sdss.org/sas/dr17/apogee/spectro/aspcap/dr17/synspec_rev1/allStarLite-dr17-synspec_rev1.fits; do
+            echo "=== $u"; curl -sSI -m 120 "$u" | head -12
+          done
+          echo "=== gaia gspspec"
+          curl -sS -m 600 https://gea.esac.esa.int/tap-server/tap/sync --data-urlencode REQUEST=doQuery \
+            --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv \
+            --data-urlencode "QUERY=SELECT COUNT(*) FROM gaiadr3.astrophysical_parameters WHERE mh_gspspec IS NOT NULL AND flags_gspspec LIKE '0000000000000%'" | head -20
