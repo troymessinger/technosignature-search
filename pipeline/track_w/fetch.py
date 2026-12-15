@@ -19,7 +19,7 @@ P_WD_MIN = 0.75                      # the authors' recommended high-confidence 
 WD_COLS = ["GaiaEDR3", "WDJname", "RAdeg", "DEdeg", "Plx", "e_Plx", "pmRA", "pmDE", "Pwd", "Gmag", "e_Gmag",
            "BPmag", "e_BPmag", "RPmag", "e_RPmag", "TeffH", "e_TeffH", "loggH", "MassH", "chisqH", "TeffHe",
            "chisqHe", "GLON", "GLAT", "meanAV"]
-ALIASES = {"RA_ICRS": "RAdeg", "DE_ICRS": "DEdeg", "Source": "GaiaEDR3", "EDR3": "GaiaEDR3", "WDJ": "WDJname"}
+ALIASES = {"RA_ICRS": "RAdeg", "DE_ICRS": "DEdeg", "RAJ2000": "RAJ2000_vizier", "DEJ2000": "DEJ2000_vizier", "Source": "GaiaEDR3", "EDR3": "GaiaEDR3", "WDJ": "WDJname"}
 WISE_EPOCH = 2010.5   # AllWISE mean epoch (approximate; the survey ran 2010.0-2011.1)
 GAIA_EPOCH = 2016.0
 ZTF_EPOCH = 2021.5
@@ -48,7 +48,8 @@ def _numeric(df: pd.DataFrame, keep_str=("WDJname",)) -> pd.DataFrame:
 
 def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
     """All high-confidence white dwarfs in a unit box.  Returns (table, mirror used)."""
-    params = {"-source": WD_CAT, "-out": ",".join(WD_COLS), "-out.max": "unlimited",
+    # VizieR leaves the position columns out of an explicit -out list, so ask for every column and keep ours.
+    params = {"-source": WD_CAT, "-out.all": "", "-out.max": "unlimited",
               "Pwd": f">={P_WD_MIN}", "RAdeg": f"{u['ra0']}..{u['ra1']}", "DEdeg": f"{u['dec0']}..{u['dec1']}"}
     last = None
     for attempt in range(3):
@@ -63,7 +64,7 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
                 if df.empty or not {"GaiaEDR3", "RAdeg", "DEdeg"} <= set(df.columns):
                     head = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")][:2]
                     raise RuntimeError(f"{len(df)} rows, header {list(df.columns)[:30]}; first lines {head}")
-                df = _numeric(df)
+                df = _numeric(df[[c for c in WD_COLS if c in df.columns]].copy())
                 # the boxes are half-open, as in Track D, so a WD on a boundary is counted once
                 df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
                 df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")
