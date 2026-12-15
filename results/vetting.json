@@ -156,10 +156,10 @@
   "date": "2026-12-11"
  },
  "589125481283408000": {
-  "status": "needs_followup",
-  "reason": "Deep check 2026-12-11: AllWISE W3=11.15 (S/N 6.3), W4=8.17 (S/N 4.3), cc_flags 0000, point source, no neighbours, good PSF fits (rchi2 ~0.95). W2-W3 = 2.9 mag, far redder than an M5 photosphere, but both detections are near the survey limits, so Eddington bias or a faint background galaxy remain likely. NEOWISE (257 epochs, 2014-2024): W1 scatter 0.09, W2 0.22 mag, consistent with noise; no strong variability. Isolated, high latitude, clean Legacy DR10 image. SIMBAD unavailable. Next: SPHEREx forced photometry at 3-5 um, deeper mid-IR imaging (JWST/MIRI or ground).",
-  "checked_by": "Claude (deep check)",
-  "date": "2026-12-11"
+  "status": "rejected",
+  "reason": "Probable background blend. Legacy Survey DR10 Tractor finds an extended source (type REX) 4.05 arcsec SE of the star. Its forced W3 flux is 421 nanomaggies (S/N 10.8), against 25 (S/N 0.6) for the star, so the neighbour carries ~94% of the W3 flux. Free-centre fits to the AllWISE Atlas images move from the star in W1 (0.36 arcsec) to the neighbour in W3 (0.85 arcsec from it, 3.56 from the star); W4 is too noisy to say. The W3 detection itself is real (WISE All-Sky S/N 7.9, AllWISE 6.3), so this isn't Eddington bias. Chance-blend rate: 214 W3<=11.2 sources per sq deg, so ~37 alignments within 1 arcsec are expected across the 743,713 Track A stars. The galaxy class is photometric only, and the centroid errors aren't yet calibrated. An injection-calibrated centroid check is in run 49451087791 on branch claude/project-thread-h5u9wn.",
+  "checked_by": "Troy (independent Legacy DR10 + WISE image check) and Claude (catalogue checks)",
+  "date": "2026-12-15"
  },
  "65190667182097536": {
   "status": "needs_followup",

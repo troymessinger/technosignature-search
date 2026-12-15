@@ -2,7 +2,7 @@
 
 Sky units done: **144 / 768**. Stars analysed: **206,420**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 1079 (1073 not yet rejected; 66 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 1079 (1072 not yet rejected; 65 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
@@ -771,7 +771,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0051 | 466063363908910208 | 138 | 5.9 | 2.2 | 0.022 | no | - | unvetted |
 | A-0047 | 430605007269150592 | 251 | 5.7 | 5.9 | 0.013 | no | wise_variability_w3w4 | unvetted |
 | A-0141 | 1273535013892813184 | 247 | 5.8 | 2.2 | 0.0066 | no | - | unvetted |
-| A-0065 | 589125481283408000 | 151 | 5.8 | 4.1 | 0.21 | yes | - | needs_followup |
+| A-0065 | 589125481283408000 | 151 | 5.8 | 4.1 | 0.21 | yes | - | rejected |
 | A-0142 | 1286969018760107904 | 286 | 5.8 | 0.5 | 0.0022 | no | wise_variability_w3w4 | unvetted |
 | A-0046 | 422065714626840064 | 250 | 5.8 | 3.0 | 0.071 | no | - | unvetted |
 | A-0051 | 461310587454889728 | 261 | 5.8 | 3.2 | 0.013 | no | - | unvetted |
