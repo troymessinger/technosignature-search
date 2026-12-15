@@ -1,21 +1,21 @@
 {
  "track": "S",
  "version": 1,
- "date": "2026-12-15T07:38:54+00:00",
+ "date": "2026-12-15T07:45:32+00:00",
  "archives": [
   {
-   "catalogue": "Gaia DR3 gaia_source, RV, parallax/error > 5, RUWE < 1.4, heliocentric speed > 250 km/s",
-   "archive": "IRSA gaia_dr3_source",
-   "rows": 688185
+   "catalogue": "gaiadr3.nss_acceleration_astro JOIN gaia_source (parallax/error > 5)",
+   "archive": "ESA Gaia Archive, 48 source_id chunks",
+   "rows": 338215
   }
  ],
  "errors": [
-  "hvs: cannot convert float NaN to integer"
+  "pma: VizieR J/ApJS/254/42/catalog failed: ['https://vizier.cfa.harvard.edu: #INFO\\tError=The database is not currently reachable.\\t', 'https://vizier.cds.unistra.fr: 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CD', 'https://vizier.cfa.harvard.edu: #INFO\\tError=The database is not currently reachable."
  ],
  "gaia_accel": {
   "solutions": 338215,
   "main_sequence": 319185,
-  "thruster_range": 641,
+  "thruster_range": 0,
   "min_accel": 2.98512e-07,
   "median_accel": 0.000148842,
   "dark_massive_needed": 1,
@@ -37,6 +37,7 @@
     "m2_min_msun": 12.3487,
     "radial_velocity": -8.45394
    }
-  ]
+  ],
+  "stream_version": 2
  }
 }
