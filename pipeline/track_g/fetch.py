@@ -10,6 +10,8 @@ import requests
 SKYSERVER = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
 Z_MIN, Z_MAX = 0.01, 0.15
 SLICE_DEG = 5.0
+# Names of the WISE contamination / extent / blend flags in SkyServer's wise_allsky (set after probing)
+WISE_FLAGS = "w.cc_flags, w.ext_flg, w.nb"
 
 SQL = """
 SELECT s.specObjID, s.ra, s.dec, s.z, s.veldisp, s.veldispErr,
@@ -18,7 +20,7 @@ SELECT s.specObjID, s.ra, s.dec, s.z, s.veldisp, s.veldispErr,
  e.lgm_tot_p50, e.sfr_tot_p50, e.sfr_tot_p16, e.sfr_tot_p84, e.bptclass,
  l.h_alpha_flux, l.h_alpha_flux_err, l.h_beta_flux, l.h_beta_flux_err,
  x.match_dist, w.cntr AS wise_cntr, w.w1mpro, w.w1sigmpro, w.w2mpro, w.w2sigmpro, w.w3mpro, w.w3sigmpro,
- w.w3snr, w.w4mpro, w.w4sigmpro, w.w4snr, w.cc_flags, w.ext_flg, w.nb
+ w.w3snr, w.w4mpro, w.w4sigmpro, w.w4snr, {wise_flags}
 FROM SpecObj AS s
 JOIN PhotoObj AS p ON p.objID = s.bestObjID
 JOIN galSpecExtra AS e ON e.specObjID = s.specObjID
@@ -32,7 +34,7 @@ WHERE s.class = 'GALAXY' AND s.zWarning = 0 AND s.z BETWEEN {zmin} AND {zmax}
 
 def sql_for_slice(i: int, zmin: float = Z_MIN, zmax: float = Z_MAX, dec_range=None) -> str:
     ra0, ra1 = i * SLICE_DEG, (i + 1) * SLICE_DEG
-    q = SQL.format(zmin=zmin, zmax=zmax, ra0=ra0, ra1=ra1)
+    q = SQL.format(zmin=zmin, zmax=zmax, ra0=ra0, ra1=ra1, wise_flags=WISE_FLAGS)
     if dec_range:
         q += f" AND s.dec BETWEEN {dec_range[0]} AND {dec_range[1]}"
     return " ".join(q.split())
@@ -43,6 +45,8 @@ def skyserver(sql: str, tries: int = 4) -> pd.DataFrame:
         try:
             r = requests.get(SKYSERVER, params={"cmd": sql, "format": "csv"}, timeout=900)
             text = r.text
+            if '"ErrorMessage"' in text[:400] and "Invalid" in text[:400]:
+                raise ValueError(text[:600])  # SQL error: retrying will not help
             if r.status_code != 200 or text.lstrip().startswith("<") or "error" in text[:300].lower():
                 raise RuntimeError(f"HTTP {r.status_code}: {text[:600]}")
             lines = text.splitlines()

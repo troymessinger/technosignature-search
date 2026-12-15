@@ -22,6 +22,9 @@ jobs:
           python - <<'PY'
           import time
           from pipeline.track_g import fetch
+          cols = fetch.skyserver("SELECT name FROM DBColumns WHERE tablename = 'wise_allsky'")
+          print("wise_allsky columns:", " ".join(cols.iloc[:, 0].astype(str)))
+          fetch.WISE_FLAGS = "w.w3snr AS w3snr_dup"
           t = time.time()
           df = fetch.fetch_slice(36)
           print("rows", len(df), "seconds", round(time.time() - t))
