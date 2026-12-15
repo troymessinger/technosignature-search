@@ -3,7 +3,8 @@
 Upper limit on the fraction of stars hosting a swarm: if N stars are sensitive to covering fraction f
 (their 3-sigma limit is below f) and none of them hosts a surviving candidate, the 95 % upper limit on
 the hosting fraction is about 3 / N (Poisson, zero events).  Surviving candidates are those whose
-vetting status in results/vetting.json is not 'rejected'.
+vetting status in results/vetting.json is not 'rejected'.  That 3 / N table is kept for reference but is not a
+valid limit while candidates remain; summary.json "limits_vetted" (pipeline/track_a/limits.py) is the valid one.
 """
 from __future__ import annotations
 
@@ -11,6 +12,8 @@ import json
 import pathlib
 
 import numpy as np
+
+from pipeline.track_a import limits as track_a_limits
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -72,8 +75,12 @@ def main():
         "candidates_unrejected_preferring_swarm": len(swarmlike),
         "f_bins": f_bins, "T_rad_grid_K": T_rad, "n_sensitive_by_Trad_and_f": sens.tolist(),
         "hosting_fraction_95pct_upper_limit_by_Trad_and_f": limits,
-        "note": "Upper limits assume no unrejected swarm-like candidate; they are invalid while any remain unvetted.",
+        "note": "hosting_fraction_95pct_upper_limit_by_Trad_and_f assumes no unrejected candidate and is not valid; "
+                "use limits_vetted, which counts every unrejected candidate as a possible host.",
     }
+    checks = track_a_limits.load_checks()
+    if checks:
+        summary["limits_vetted"] = track_a_limits.compute(res, checks, vetting)
     (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
 
     lines = ["# Results summary", "",
@@ -82,7 +89,24 @@ def main():
              f"({len(surviving)} not yet rejected; {len(swarmlike)} of those fit the swarm template better than dust).", "",
              "None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; "
              "see docs/cautions.md.", ""]
-    if ok:
+    lv = summary.get("limits_vetted")
+    if lv:
+        lines += ["## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)", "",
+                  f"Every candidate not rejected by the automated vetting ({lv['candidates'] - lv['candidates_rejected_auto']}"
+                  f" of {lv['candidates']}, {lv['candidates_pending']} still pending) counts as a possible host. "
+                  f"Sensitivity uses injection recovery (T_arr = {lv['T_arr_K']:g} K) and the fraction of "
+                  f"{lv['controls_checked']} random control stars passing the same vetting "
+                  f"({lv['control_pass_fraction']:.0%}; 95 % lower bound {lv['control_pass_fraction_95pct_lower']:.0%} used). "
+                  "See pipeline/track_a/limits.py.", "",
+                  "| T_rad (K) | " + " | ".join(f"f>={f:g}" for f in lv["f"]) + " |",
+                  "|---|" + "---|" * len(lv["f"])]
+        for i, T in enumerate(lv["T_rad_grid_K"]):
+            row = lv["hosting_fraction_95pct_upper_limit_by_Trad_and_f"][i]
+            lines.append(f"| {T:.0f} | " + " | ".join(
+                f"{v:.2g} (k={lv['k_possible_hosts_by_Trad_and_f'][i][j]})" if v is not None and v < 1 else "none"
+                for j, v in enumerate(row)) + " |")
+        lines.append("")
+    if ok and not lv:
         lines += ["## 95 % upper limit on the fraction of nearby stars hosting a swarm", "",
                   "Rows: radiator temperature. Columns: swarm covering fraction at least f. "
                   "Valid only once every candidate is vetted.", "",
