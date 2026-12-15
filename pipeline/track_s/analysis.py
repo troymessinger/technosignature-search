@@ -134,8 +134,18 @@ def mc_draws(h: pd.DataFrame, n: int, rng) -> dict:
             "rv": h["radial_velocity"].to_numpy()[:, None] + h["radial_velocity_error"].to_numpy()[:, None] * rng.standard_normal(s)}
 
 
-def hvs_speeds(h: pd.DataFrame, n=300, seed=1) -> pd.DataFrame:
-    """Monte Carlo Galactocentric speed and probability of being unbound."""
+def nominal_vgc(h: pd.DataFrame) -> np.ndarray:
+    """Galactocentric speed at the catalogue values (no errors), for a cheap first cut."""
+    _, vel = P.galactocentric(h["ra"].to_numpy(), h["dec"].to_numpy(), (h["parallax"] - PLX_ZP).to_numpy(),
+                              h["pmra"].to_numpy(), h["pmdec"].to_numpy(), h["radial_velocity"].to_numpy())
+    return np.linalg.norm(vel, axis=1)
+
+
+def hvs_speeds(h: pd.DataFrame, n=300, seed=1, chunk=2000) -> pd.DataFrame:
+    """Monte Carlo Galactocentric speed and probability of being unbound (in chunks to bound memory)."""
+    if len(h) > chunk:
+        parts = [hvs_speeds(h.iloc[i:i + chunk], n, seed + i, chunk) for i in range(0, len(h), chunk)]
+        return pd.concat(parts)
     if not len(h):
         return h.assign(v_gc=np.nan, v_gc_lo=np.nan, v_gc_hi=np.nan, v_esc=np.nan, p_unbound=np.nan)
     rng = np.random.default_rng(seed)
@@ -167,10 +177,13 @@ def lmc_track(t_myr, dt_myr=0.5):
     return P.integrate_back(pos, vel, t_myr, dt_myr)[1][:, 0, :]
 
 
-def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2) -> pd.DataFrame:
+def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2, chunk=25) -> pd.DataFrame:
     """Trace each star back for min(its main-sequence lifetime, t_cap) and ask where it could have started:
     near the Galactic centre (r < 1 kpc), in the disc (crossed |z| = 0 inside R < 25 kpc), or near the LMC
     (within 10 kpc).  'none' means none of these in that time."""
+    if len(h) > chunk:  # the orbit array is steps x stars x draws x 3
+        return pd.concat([origins(h.iloc[i:i + chunk], n, t_cap_myr, dt_myr, seed + i, chunk)
+                          for i in range(0, len(h), chunk)])
     if not len(h):
         return h.assign(p_gc=np.nan, p_disc=np.nan, p_lmc=np.nan, p_none=np.nan, t_back_myr=np.nan)
     rng = np.random.default_rng(seed)

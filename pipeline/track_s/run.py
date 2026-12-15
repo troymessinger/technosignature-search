@@ -118,6 +118,8 @@ def run_gaia_accel(summary: dict) -> None:
 def run_hvs(summary: dict) -> None:
     h, s = fetch.hvs_candidates()
     summary["archives"].append(s)
+    h = h[A.nominal_vgc(h) > 350].reset_index(drop=True)  # MC only where an unbound speed is within reach
+    print(f"hvs: {s['rows']} preselected, {len(h)} with nominal v_GC > 350 km/s", flush=True)
     v = A.hvs_speeds(h)
     fast = v[(v["p_unbound"] >= 0.5) | (v["v_gc"] > 450)].copy()
     org = A.origins(fast) if len(fast) else fast
@@ -128,7 +130,7 @@ def run_hvs(summary: dict) -> None:
     org[[c for c in cols if c in org]].to_csv(OUT / "hvs.csv", index=False, float_format="%.5g")
     unb = org[org["p_unbound"] >= 0.5] if len(org) else org
     noorig = unb[unb["p_none"] >= 0.5] if len(unb) else unb
-    summary["hvs"] = {"preselected": int(len(h)), "fast_or_unbound": int(len(org)),
+    summary["hvs"] = {"preselected": int(s["rows"]), "nominal_vgc_over_350": int(len(h)), "fast_or_unbound": int(len(org)),
                       "unbound_p50": int(len(unb)), "unbound_p90": int((org["p_unbound"] >= 0.9).sum()) if len(org) else 0,
                       "unbound_no_origin": int(len(noorig)),
                       "unbound_top": unb[[c for c in cols if c in unb]].head(25).to_dict("records") if len(unb) else []}
@@ -154,6 +156,7 @@ def main(argv=None):
             traceback.print_exc()
             summary["errors"].append(f"{name}: {str(e)[:400]}")
         prev.write_text(json.dumps(clean(summary), indent=1, default=str) + "\n")  # after each stream
+        print(f"== {name} done: " + json.dumps(clean(summary.get(name)), default=str)[:3000], flush=True)
     summary = clean(summary)
     print(json.dumps({k: v for k, v in summary.items() if k != "archives"}, indent=1, default=str)[:20000])
 
