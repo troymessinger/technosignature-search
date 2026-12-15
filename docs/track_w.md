@@ -49,7 +49,7 @@ Earlier work: Zuckerman 2022 (MNRAS 514, 227) on the detectability of Dyson sphe
 
 ## Running
 
-`white-dwarfs.yml` (dispatch, or a push to a `claude/**` branch that changes Track W code) runs the 112
+`white-dwarfs.yml` (manual dispatch on any branch) runs the 112
 units in 8 shards, then the ZTF search in 8 shards, then `pipeline.track_w.known` and
 `pipeline.track_w.aggregate`, and commits `results/track_w/`. Vetting decisions go in
 `results/track_w/vetting.json` (`gaia_id → {status, reason, checked_by, date}`).

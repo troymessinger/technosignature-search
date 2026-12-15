@@ -250,15 +250,15 @@ def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = No
         ulim = np.where(det, 0.0, np.maximum(f - pred, 0.0))
         fit = fit_excess(resid, sig, det, ulim)
         cls = excess_class(fit["T_K"])
-        flags = neighbour_flags(_f(row["Gmag"]), nb_groups.get(wid), int(n6.get(wid, 0)), w)
+        flags = neighbour_flags(_f(row.get("Gmag")), nb_groups.get(wid), int(n6.get(wid, 0)), w)
         if len(exb) < 2:
             flags.append("single_band_excess")
-        if abs(_f(row["GLAT"])) < 10:
+        if abs(_f(row.get("GLAT"))) < 10:
             flags.append("galactic_plane")
-        plx, eplx = _f(row["Plx"]), _f(row["e_Plx"])
+        plx, eplx = _f(row.get("Plx")), _f(row.get("e_Plx"))
         if not (np.isfinite(plx) and np.isfinite(eplx) and plx / eplx >= 5):
             flags.append("parallax_snr_below_5")
-        if _f(row["Pwd"]) < 0.9:
+        if _f(row.get("Pwd")) < 0.9:
             flags.append("pwd_below_0.9")
         if T < 5000:
             flags.append("cool_wd_model_uncertain")
@@ -271,8 +271,8 @@ def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = No
                 flags.append("chance_alignment_possible")
         out.append({
             "gaia_id": str(wid), "wdj": str(row.get("WDJname", "")), "ra": round(_f(row["RAdeg"]), 6),
-            "dec": round(_f(row["DEdeg"]), 6), "pmra": _r(row["pmRA"]), "pmdec": _r(row["pmDE"]), "glat": round(_f(row["GLAT"]), 3), "G": _r(row["Gmag"]),
-            "plx_mas": _r(plx), "dist_pc": _r(1000 / plx) if plx > 0 else None, "pwd": _r(row["Pwd"]),
+            "dec": round(_f(row["DEdeg"]), 6), "pmra": _r(row.get("pmRA")), "pmdec": _r(row.get("pmDE")), "glat": round(_f(row.get("GLAT")), 3), "G": _r(row.get("Gmag")),
+            "plx_mas": _r(plx), "dist_pc": _r(1000 / plx) if plx > 0 else None, "pwd": _r(row.get("Pwd")),
             "teff_K": round(T), "atm": atm, "allwise": str(w["designation"]), "wise_sep_arcsec": _r(w["sep_arcsec"]),
             "p_chance": None if p_chance is None else round(p_chance, 4),
             "ph_qual": str(w["ph_qual"]), "excess_bands": exb,

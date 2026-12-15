@@ -74,6 +74,9 @@ def white_dwarfs(u: dict, catalogue: str | None = None) -> tuple[pd.DataFrame, s
                     head = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")][:2]
                     raise RuntimeError(f"{len(df)} rows, header {list(df.columns)[:30]}; first lines {head}")
                 df = _numeric(df[[c for c in WD_COLS if c in df.columns]].copy())
+                for c in WD_COLS:   # a column VizieR leaves out becomes NaN instead of a KeyError downstream
+                    if c not in df.columns:
+                        df[c] = np.nan
                 # the boxes are half-open, as in Track D, so a WD on a boundary is counted once
                 df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
                 df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")

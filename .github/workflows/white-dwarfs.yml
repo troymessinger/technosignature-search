@@ -1,14 +1,11 @@
 # Track W: waste-heat infrared excess and deep ZTF dips around Gaia white dwarfs (docs/track_w.md).
-# A push to a claude/** branch that changes Track W code runs the whole search and commits the results to
-# that same branch (the bot's push does not retrigger workflows). Dispatch on main does the same on main.
+# Manual runs only (dispatch, choosing the branch): the results are committed to that same branch.
+# A push trigger fired on every branch that merged main, as it did for Track D.
 name: white-dwarfs
 on:
   workflow_dispatch:
     inputs:
       redo: {description: "Re-run units that already have results (true/false)", default: "false"}
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/track_w/**", ".github/workflows/white-dwarfs.yml"]
 concurrency: {group: "white-dwarfs-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: read
