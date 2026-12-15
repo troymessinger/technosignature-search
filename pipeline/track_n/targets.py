@@ -31,17 +31,23 @@ def unitvec(ra, dec):
 
 
 def group(spec: pd.DataFrame) -> pd.DataFrame:
+    """One row per star.  Spectra are first collapsed into ~3.6" cells (a planet-search star can have
+    thousands of spectra, which would make all-pairs grouping quadratic), then cells within
+    GROUP_ARCSEC are joined friends-of-friends."""
+    from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     spec = spec.dropna(subset=["s_ra", "s_dec", "snr"]).reset_index(drop=True)
-    xyz = unitvec(spec.s_ra.values, spec.s_dec.values)
+    cell = (spec.s_ra.round(3).astype(str) + "_" + spec.s_dec.round(3).astype(str)).values
+    spec["cell"] = pd.factorize(cell)[0]
+    cells = spec.groupby("cell")[["s_ra", "s_dec"]].mean()
+    xyz = unitvec(cells.s_ra.values, cells.s_dec.values)
     pairs = cKDTree(xyz).query_pairs(np.radians(GROUP_ARCSEC / 3600), output_type="ndarray")
-    from scipy.sparse import coo_matrix
-    n = len(spec)
+    n = len(cells)
     g = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n, n)) if len(pairs) else coo_matrix((n, n))
     _, lab = connected_components(g, directed=False)
-    spec["grp"] = lab
-    best = spec.sort_values("snr", ascending=False).groupby("grp", sort=False)
+    spec["grp"] = lab[spec.cell.values]
+    best = spec.sort_values(["snr", "dp_id"], ascending=[False, True]).groupby("grp", sort=False)
     out = best.head(1).copy()
     out["n_spectra"] = best.size().reindex(out.grp).values
     out = out.sort_values("s_ra").reset_index(drop=True)
