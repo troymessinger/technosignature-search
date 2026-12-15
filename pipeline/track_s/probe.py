@@ -11,6 +11,7 @@ def viz(src):
         try:
             r = requests.get(f"{m}/viz-bin/asu-tsv", params={"-source": src, "-out.max": "2", "-out.all": ""},
                              timeout=300, headers=UA)
+            r.raise_for_status()
             print(f"== {src} via {m}: HTTP {r.status_code}")
             print("\n".join(ln for ln in r.text.splitlines() if ln and not ln.startswith("#=")
                             and not ln.startswith("#INFO"))[:6000])
@@ -30,6 +31,7 @@ def tq(q, url=tap.IRSA_TAP):
 if __name__ == "__main__":
     for s in ["J/A+A/657/A7", "J/ApJS/254/42", "I/357/tbooc", "I/357/tboasb1c", "B/wds/wds", "B/sb9"]:
         viz(s)
-    tq("SELECT table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE '%gaia%'")
-    tq("SELECT TOP 2 * FROM gaia_dr3_source")
-    tq("SELECT TOP 2 * FROM gaiadr3.nss_acceleration_astro", url="https://gea.esac.esa.int/tap-server/tap")
+    g = "https://gea.esac.esa.int/tap-server/tap"
+    tq("SELECT TOP 2 * FROM public.hipparcos_newreduction", url=g)
+    tq("SELECT TOP 2 * FROM gaiadr3.hipparcos2_best_neighbour", url=g)
+    tq("SELECT COUNT(*) FROM gaiadr3.nss_acceleration_astro", url=g)
