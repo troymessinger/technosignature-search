@@ -8,8 +8,10 @@ dust or a companion; a DAZ/DBZ spectral type (metal pollution) is the usual sign
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
+import time
 
 import numpy as np
 
@@ -53,19 +55,33 @@ def check(s) -> dict:
     return out
 
 
-def main():
+ORDER = {"waste_heat_compatible": 0, "warm_dust_like": 1, "companion_like": 2, "unfit": 3}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max-seconds", type=float, default=9000)
+    a = ap.parse_args(argv)
+    t0 = time.time()
     srcs = []
     for p in sorted((D / "units").glob("W-*.json")):
         srcs += [s for s in json.loads(p.read_text())["sources"] if s["tier"] != "rejected"]
-    for p in sorted((D / "ztf").glob("shard-*.json")):
-        srcs += json.loads(p.read_text())["flagged"]
+    # waste-heat candidates first, then clean before flagged, brightest first: a time-out drops the least useful
+    srcs.sort(key=lambda s: (ORDER.get(s["class"], 9), s["tier"] != "clean", s.get("G") or 99))
+    ztf = [f for p in sorted((D / "ztf").glob("shard-*.json")) for f in json.loads(p.read_text())["flagged"]]
+    srcs = ztf + srcs
     path = D / "known.json"
     done = json.loads(path.read_text()) if path.exists() else {}
     for s in srcs:
+        if time.time() - t0 > a.max_seconds:
+            print("time budget reached; unchecked sources stay 'unvetted'")
+            break
         if s["gaia_id"] in done and "error" not in done[s["gaia_id"]]["simbad"]:
             continue
         done[s["gaia_id"]] = check(s)
-        print(s["gaia_id"], done[s["gaia_id"]]["verdict"], done[s["gaia_id"]]["simbad_main_id"])
+        print(s["gaia_id"], done[s["gaia_id"]]["verdict"], done[s["gaia_id"]]["simbad_main_id"], flush=True)
+        if len(done) % 50 == 0:
+            path.write_text(json.dumps(dict(sorted(done.items())), indent=1, default=str) + "\n")
     path.write_text(json.dumps(dict(sorted(done.items())), indent=1, default=str) + "\n")
     errs = {c: sum(1 for v in done.values() if "error" in v["catalogues"].get(c, {})) for c, _ in KNOWN_CATS}
     print("catalogue errors:", errs)

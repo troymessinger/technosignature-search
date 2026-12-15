@@ -202,7 +202,7 @@ def simbad_cone(ra: float, dec: float, r_arcsec: float = 5.0) -> dict:
     for u in SIMBAD_TAPS:
         try:
             r = requests.post(u, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
-                              timeout=120, headers=UA)
+                              timeout=40, headers=UA)
             if not r.ok or r.text.lstrip().startswith("<"):
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[-200:]}")
             df = pd.read_csv(io.StringIO(r.text))
@@ -212,12 +212,15 @@ def simbad_cone(ra: float, dec: float, r_arcsec: float = 5.0) -> dict:
     return {"error": errs}
 
 
+CONE_MIRRORS = ["https://vizier.cfa.harvard.edu", "http://vizier.china-vo.org"]  # the ones that answered from Actions
+
+
 def vizier_cone(cat: str, ra: float, dec: float, r_arcsec: float) -> dict:
     last = None
-    for m in VIZIER_MIRRORS:
+    for m in CONE_MIRRORS:
         try:
             r = requests.get(f"{m}/viz-bin/asu-tsv", params={"-source": cat, "-c": f"{ra:.6f} {dec:+.6f}",
-                             "-c.rs": r_arcsec, "-out.max": 5, "-out.add": "_r", "-sort": "_r"}, timeout=90, headers=UA)
+                             "-c.rs": r_arcsec, "-out.max": 5, "-out.add": "_r", "-sort": "_r"}, timeout=30, headers=UA)
             r.raise_for_status()
             bad = [ln for ln in r.text.splitlines() if ln.startswith("#INFO") and "Error" in ln]
             if bad:
