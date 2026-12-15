@@ -196,8 +196,14 @@ def tier(flags) -> str:
     return "flagged" if s else "clean"
 
 
-def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = None):
-    """Return (excess sources, sensitivity counts, stats)."""
+def wise_density_per_arcsec2(wise: pd.DataFrame, n_wd: int, radius_arcsec: float = 6.0) -> float:
+    """Surface density of AllWISE sources around the targets, from a (control) 6-arcsec cone table."""
+    return float(len(wise)) / (max(n_wd, 1) * math.pi * radius_arcsec**2)
+
+
+def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = None, density: float | None = None):
+    """Return (excess sources, sensitivity counts, stats).  `density` (AllWISE sources per arcsec^2, from the
+    offset control) gives each source the chance that an unrelated AllWISE source lies as close as the match."""
     if len(wise):
         wise = wise.sort_values("sep_arcsec")
         n6 = wise.groupby("wid").size()
@@ -244,23 +250,31 @@ def analyse(wd: pd.DataFrame, wise: pd.DataFrame, nbrs: pd.DataFrame | None = No
         ulim = np.where(det, 0.0, np.maximum(f - pred, 0.0))
         fit = fit_excess(resid, sig, det, ulim)
         cls = excess_class(fit["T_K"])
-        flags = neighbour_flags(_f(row["Gmag"]), nb_groups.get(wid), int(n6.get(wid, 0)), w)
+        flags = neighbour_flags(_f(row.get("Gmag")), nb_groups.get(wid), int(n6.get(wid, 0)), w)
         if len(exb) < 2:
             flags.append("single_band_excess")
-        if abs(_f(row["GLAT"])) < 10:
+        if abs(_f(row.get("GLAT"))) < 10:
             flags.append("galactic_plane")
-        plx, eplx = _f(row["Plx"]), _f(row["e_Plx"])
+        plx, eplx = _f(row.get("Plx")), _f(row.get("e_Plx"))
         if not (np.isfinite(plx) and np.isfinite(eplx) and plx / eplx >= 5):
             flags.append("parallax_snr_below_5")
-        if _f(row["Pwd"]) < 0.9:
+        if _f(row.get("Pwd")) < 0.9:
             flags.append("pwd_below_0.9")
         if T < 5000:
             flags.append("cool_wd_model_uncertain")
+        if pred[3] < SENS_5SIG_MJY["W1"] * 1e-3 and pred[4] < SENS_5SIG_MJY["W2"] * 1e-3:
+            flags.append("photosphere_below_wise_limit")   # WISE cannot see the WD itself: a chance match fits too
+        p_chance = None
+        if density is not None:
+            p_chance = 1 - math.exp(-math.pi * float(w["sep_arcsec"]) ** 2 * density)
+            if p_chance > 0.01:
+                flags.append("chance_alignment_possible")
         out.append({
             "gaia_id": str(wid), "wdj": str(row.get("WDJname", "")), "ra": round(_f(row["RAdeg"]), 6),
-            "dec": round(_f(row["DEdeg"]), 6), "pmra": _r(row["pmRA"]), "pmdec": _r(row["pmDE"]), "glat": round(_f(row["GLAT"]), 3), "G": _r(row["Gmag"]),
-            "plx_mas": _r(plx), "dist_pc": _r(1000 / plx) if plx > 0 else None, "pwd": _r(row["Pwd"]),
+            "dec": round(_f(row["DEdeg"]), 6), "pmra": _r(row.get("pmRA")), "pmdec": _r(row.get("pmDE")), "glat": round(_f(row.get("GLAT")), 3), "G": _r(row.get("Gmag")),
+            "plx_mas": _r(plx), "dist_pc": _r(1000 / plx) if plx > 0 else None, "pwd": _r(row.get("Pwd")),
             "teff_K": round(T), "atm": atm, "allwise": str(w["designation"]), "wise_sep_arcsec": _r(w["sep_arcsec"]),
+            "p_chance": None if p_chance is None else round(p_chance, 4),
             "ph_qual": str(w["ph_qual"]), "excess_bands": exb,
             "obs_over_pred": {IR[i][0]: _r(ratio[i]) for i in range(7) if det[i]},
             "chi": {IR[i][0]: _r(chi[i]) for i in range(7) if det[i]},

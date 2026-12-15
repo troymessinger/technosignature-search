@@ -41,11 +41,14 @@ def main():
     counts, flags, classes = collections.Counter(), collections.Counter(), collections.Counter()
     sens = {T: collections.Counter() for T in us[0]["sensitivity"]} if us else {}
     area, sources = 0.0, []
+    control, observed = collections.Counter(), collections.Counter()
     for u in us:
         area += u["area_deg2"]
         counts.update(u["counts"])
         flags.update(u["flag_counts"])
         classes.update(u["class_counts"])
+        control.update(u.get("control", {}).get("excess_not_rejected_by_class", {}))
+        observed.update(s["class"] for s in u["sources"] if s["tier"] != "rejected")
         for T, c in u["sensitivity"].items():
             sens[T].update(c)
         for s in u["sources"]:
@@ -75,6 +78,8 @@ def main():
         "excess_not_rejected": sum(1 for s in sources if s["tier"] != "rejected"),
         "explained_by_literature": sum(1 for s in sources if s["status"] == "explained"),
         "unexplained_by_class": dict(by_class), "limits": limits, "ztf": zsum,
+        "observed_vs_chance_by_class": {c: {"observed_not_rejected": observed.get(c, 0), "chance_control": control.get(c, 0)}
+                                        for c in ("waste_heat_compatible", "warm_dust_like", "companion_like")},
         "notes": "Classes describe the excess spectrum only. Limits count every unexplained source in the matching "
                  "temperature range as possibly real. Nothing here is a detection (docs/cautions.md).",
     }
@@ -102,6 +107,11 @@ def main():
           f"| already published / known binary | {summary['explained_by_literature']} |\n",
           "## Unexplained excess sources by spectrum class\n", "| class | n |", "|---|---|"]
     md += [f"| {c} | {by_class.get(c, 0)} |" for c in order]
+    md += ["\n## Observed against chance alignments\n",
+           "The control repeats the AllWISE match 60″ north of every white dwarf, so each control 'excess' is an "
+           "unrelated source. Where the two numbers are close, the class is dominated by chance alignments.\n",
+           "| class | observed (not rejected) | chance control |", "|---|---|---|"]
+    md += [f"| {c} | {v['observed_not_rejected']} | {v['chance_control']} |" for c, v in summary["observed_vs_chance_by_class"].items()]
     md += ["\n## 95 % upper limits on the fraction of white dwarfs with a structure\n",
            "A structure intercepting a fraction f of the white dwarf's light and re-radiating it all at T. "
            "Every unexplained source in the matching class counts as possibly real.\n",

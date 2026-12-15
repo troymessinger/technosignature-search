@@ -1,19 +1,16 @@
 # Track W: waste-heat infrared excess and deep ZTF dips around Gaia white dwarfs (docs/track_w.md).
-# A push to a claude/** branch that changes Track W code runs the whole search and commits the results to
-# that same branch (the bot's push does not retrigger workflows). Dispatch on main does the same on main.
+# Manual runs only (dispatch, choosing the branch): the results are committed to that same branch.
+# A push trigger fired on every branch that merged main, as it did for Track D.
 name: white-dwarfs
 on:
   workflow_dispatch:
     inputs:
       redo: {description: "Re-run units that already have results (true/false)", default: "false"}
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/track_w/**", ".github/workflows/white-dwarfs.yml"]
 concurrency: {group: "white-dwarfs-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: read
 jobs:
-  smoke:  # one polar unit end to end, so a broken query fails in minutes
+  catalogue:  # one download of the white dwarf catalogue from the CDS archive (VizieR's query service is flaky)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions: {contents: read}
@@ -23,8 +20,28 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
+      # The CDS archive has answered 404 to every path from Actions so far; the units then query the VizieR CfA mirror.
+      - run: python -m pipeline.track_w.catalogue wd_catalogue.csv.gz || echo "CDS archive unreachable; units will query VizieR"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-w-catalogue", path: wd_catalogue.csv.gz, retention-days: 7, if-no-files-found: ignore}
+  smoke:  # one polar unit end to end, so a broken query fails in minutes
+    needs: catalogue
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with: {name: "track-w-catalogue", path: cat}
       - run: |
-          python -m pipeline.track_w.run W-111 --contributor github-actions
+          CAT=""; [ -f cat/wd_catalogue.csv.gz ] && CAT="--catalogue cat/wd_catalogue.csv.gz"
+          python -m pipeline.track_w.run W-111 --contributor github-actions $CAT
           python - <<'PY'
           import json
           r = json.load(open("results/track_w/units/W-111.json"))
@@ -35,7 +52,8 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: "track-w-units-smoke", path: results/track_w/units/*.json}
   units:
-    needs: smoke
+    needs: [catalogue, smoke]
+    if: ${{ !cancelled() && needs.smoke.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions: {contents: read}
@@ -49,21 +67,25 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with: {name: "track-w-catalogue", path: cat}
       - env: {SHARD: "${{ matrix.shard }}", REDO: "${{ inputs.redo || 'false' }}"}
         run: |
+          CAT=""; [ -f cat/wd_catalogue.csv.gz ] && CAT="--catalogue cat/wd_catalogue.csv.gz"
           start=$(date +%s)
           for p in $(seq 0 110); do
             [ $(( p % 8 )) -ne "$SHARD" ] && continue
             u=$(printf "W-%03d" "$p")
             [ "$REDO" != "true" ] && [ -f "results/track_w/units/$u.json" ] && continue
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
-            python -m pipeline.track_w.run "$u" --contributor github-actions || echo "FAILED $u"
+            python -m pipeline.track_w.run "$u" --contributor github-actions $CAT || echo "FAILED $u"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: "track-w-units-${{ matrix.shard }}", path: results/track_w/units/*.json, if-no-files-found: ignore}
   ztf:
     needs: [smoke, units]
-    if: always() && needs.smoke.result == 'success'
+    if: ${{ !cancelled() && needs.smoke.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     permissions: {contents: read}
@@ -88,7 +110,7 @@ jobs:
         with: {name: "track-w-ztf-${{ matrix.shard }}", path: results/track_w/ztf/*.json, if-no-files-found: ignore}
   finish:
     needs: [smoke, units, ztf]
-    if: always() && needs.smoke.result == 'success'
+    if: ${{ !cancelled() && needs.smoke.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     permissions: {contents: write}

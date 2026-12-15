@@ -13,7 +13,10 @@ import requests
 from pipeline.track_d import tap
 
 UA = {"User-Agent": "technosignature-search/track-w"}
-VIZIER_MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.cds.unistra.fr"]
+# CDS itself answers 404 from GitHub Actions and the CfA mirror's database drops out for hours, so try the
+# other official VizieR mirrors too.
+VIZIER_MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.iucaa.in", "https://vizier.nao.ac.jp",
+                  "https://vizier.idia.ac.za", "http://vizier.china-vo.org", "https://vizier.cds.unistra.fr"]
 WD_CAT = "J/MNRAS/508/3877/maincat"  # Gentile Fusillo et al. 2021, Gaia EDR3 white dwarfs
 P_WD_MIN = 0.75                      # the authors' recommended high-confidence cut (~359k objects)
 WD_COLS = ["GaiaEDR3", "WDJname", "RAdeg", "DEdeg", "Plx", "e_Plx", "pmRA", "pmDE", "Pwd", "Gmag", "e_Gmag",
@@ -46,16 +49,25 @@ def _numeric(df: pd.DataFrame, keep_str=("WDJname",)) -> pd.DataFrame:
     return df
 
 
-def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
-    """All high-confidence white dwarfs in a unit box.  Returns (table, mirror used)."""
-    # VizieR leaves the position columns out of an explicit -out list, so ask for every column and keep ours.
-    params = {"-source": WD_CAT, "-out.all": "", "-out.max": "unlimited",
-              "Pwd": f">={P_WD_MIN}", "RAdeg": f"{u['ra0']}..{u['ra1']}", "DEdeg": f"{u['dec0']}..{u['dec1']}"}
+def white_dwarfs(u: dict, catalogue: str | None = None) -> tuple[pd.DataFrame, str]:
+    """All high-confidence white dwarfs in a unit box.  Returns (table, source used).  `catalogue` is a local
+    copy written by pipeline.track_w.catalogue; without it, VizieR is queried."""
+    if catalogue:
+        df = pd.read_csv(catalogue, dtype={"WDJname": str})
+        df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
+        df = df[df.Pwd >= P_WD_MIN].dropna(subset=["GaiaEDR3"])
+        df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")
+        return df.reset_index(drop=True), "CDS archive maincat.dat.gz"
+    # Select by a cone that covers the box (VizieR's own positional search, independent of column names), then
+    # cut to the half-open box locally.  RA_ICRS/DE_ICRS are how VizieR labels the catalogue's RAdeg/DEdeg.
+    ra_c, de_c, r_deg = covering_cone(u)
+    params = {"-source": WD_CAT, "-out": ",".join(WD_COLS + ["RA_ICRS", "DE_ICRS"]), "-out.max": "unlimited",
+              "-c": f"{ra_c:.4f} {de_c:+.4f}", "-c.rd": f"{r_deg:.4f}", "Pwd": f">={P_WD_MIN}"}
     last = None
-    for attempt in range(3):
+    for attempt in range(4):
         for m in VIZIER_MIRRORS:
             try:
-                r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=600, headers=UA)
+                r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=300, headers=UA)
                 r.raise_for_status()
                 bad = [ln for ln in r.text.splitlines() if ln.startswith("#INFO") and "Error" in ln]
                 if bad:
@@ -65,6 +77,9 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
                     head = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")][:2]
                     raise RuntimeError(f"{len(df)} rows, header {list(df.columns)[:30]}; first lines {head}")
                 df = _numeric(df[[c for c in WD_COLS if c in df.columns]].copy())
+                for c in WD_COLS:   # a column VizieR leaves out becomes NaN instead of a KeyError downstream
+                    if c not in df.columns:
+                        df[c] = np.nan
                 # the boxes are half-open, as in Track D, so a WD on a boundary is counted once
                 df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
                 df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")
@@ -79,8 +94,23 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
             except Exception as e:
                 last = f"{m}: {e}"
                 print(f"VizieR retry: {last[-300:]}")
-        time.sleep(30 * (attempt + 1))
+        time.sleep(120 * (attempt + 1))
     raise RuntimeError(last)
+
+
+def covering_cone(u: dict) -> tuple[float, float, float]:
+    """Centre and radius (deg) of a cone that contains the RA x Dec box, with a 0.2 deg margin."""
+    if u["dec1"] >= 90.0 and u["ra1"] - u["ra0"] >= 360.0:
+        return 0.0, 90.0, 90.0 - u["dec0"] + 0.2
+    if u["dec0"] <= -90.0 and u["ra1"] - u["ra0"] >= 360.0:
+        return 0.0, -90.0, u["dec1"] + 90.0 + 0.2
+    ra_c = 0.5 * (u["ra0"] + u["ra1"])
+    de_c = 0.5 * (u["dec0"] + u["dec1"])
+    ras = np.linspace(u["ra0"], u["ra1"], 41)
+    pts = [(r, d) for r in ras for d in (u["dec0"], u["dec1"])] + [(u["ra0"], d) for d in np.linspace(u["dec0"], u["dec1"], 11)] \
+        + [(u["ra1"], d) for d in np.linspace(u["dec0"], u["dec1"], 11)]
+    r = max(float(sep_arcsec(ra_c, de_c, a, b)) / 3600.0 for a, b in pts)
+    return ra_c, de_c, r + 0.2
 
 
 def propagate(df: pd.DataFrame, epoch: float) -> tuple[np.ndarray, np.ndarray]:
@@ -126,9 +156,11 @@ def _xmatch(adql: str, wd: pd.DataFrame, ra, dec, chunk=4000) -> pd.DataFrame:
     return df
 
 
-def allwise(wd: pd.DataFrame, radius_arcsec: float = 6.0) -> pd.DataFrame:
-    """Every AllWISE source within `radius_arcsec` of each white dwarf's position at the AllWISE epoch."""
+def allwise(wd: pd.DataFrame, radius_arcsec: float = 6.0, offset_arcsec: float = 0.0) -> pd.DataFrame:
+    """Every AllWISE source within `radius_arcsec` of each white dwarf's position at the AllWISE epoch.
+    `offset_arcsec` shifts every position north: a control sample that measures chance alignments."""
     ra, dec = propagate(wd, WISE_EPOCH)
+    dec = np.clip(dec + offset_arcsec / 3600.0, -90.0, 90.0)
     return _xmatch(ALLWISE_X.format(r_deg=radius_arcsec / 3600.0), wd, ra, dec)
 
 
