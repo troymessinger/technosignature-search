@@ -58,6 +58,14 @@ def band_fraction(lam_um: float, t: float) -> float:
 def derive(df: pd.DataFrame) -> pd.DataFrame:
     """Add luminosities, colours, quality flags and conservative waste-heat limits."""
     d = df.copy()
+    d["petroR50_r"] = d.petroR50_r.where(d.petroR50_r > 0)
+    # AllWISE profile-fit (mpro) magnitudes miss flux from galaxies in the 2MASS extended source catalogue;
+    # use the elliptical-aperture (gmag) magnitudes there when they exist.
+    ext = d.get("ext_flg", pd.Series(0, index=d.index)).fillna(0).astype(int) > 0
+    for b in ("w1", "w2", "w3", "w4"):
+        g = d.get(f"{b}gmag", pd.Series(np.nan, index=d.index))
+        d[f"{b}_used_gmag"] = ext & g.notna()
+        d[f"{b}mpro"] = np.where(d[f"{b}_used_gmag"], g, d[f"{b}mpro"])
     d["dl_cm"] = lum_dist_cm(d.z.values)
     da_kpc = d.dl_cm / (1 + d.z) ** 2 / MPC * 1e3
     r0 = d.petroMag_r - d.extinction_r
@@ -72,7 +80,7 @@ def derive(df: pd.DataFrame) -> pd.DataFrame:
     d["w4_det"] = d.w4snr >= 3
     cc = d.cc_flags.fillna("????").astype(str)
     d["wise_clean"] = d.wise_cntr.notna() & (cc.str[:4] == "0000") & (d.nb.fillna(9) == 1)
-    d["wise_extended"] = d.ext_flg.fillna(0).astype(int) > 0
+    d["wise_extended"] = ext & ~d.w3_used_gmag   # extended, and no aperture photometry to fall back on
     d["agn_bpt"] = d.bptclass.isin(AGN_BPT)
     d["agn_wise"] = d.w12 > W12_AGN
     d["has_mass_sfr"] = (d.lgm_tot_p50 > 6) & (d.sfr_tot_p50 > -90)

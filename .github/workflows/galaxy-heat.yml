@@ -1,7 +1,12 @@
-# Track G: galaxy-scale waste heat (G-HAT style) in SDSS DR17 + MPA-JHU + WISE.
+# Track G: galaxy-scale waste heat (G-HAT style) in SDSS DR17 + MPA-JHU + AllWISE. See docs/track_g.md.
+# Fetches all 72 RA slices, fits twins, checks the top candidates, and commits results/track_g/ to the
+# branch it ran on. A push to a claude/** branch that touches Track G code runs it too.
 name: galaxy-heat
 on:
   workflow_dispatch:
+    inputs:
+      slices: {description: "RA slices (5 deg each), e.g. 0-71 or 36-37", default: "0-71"}
+      top: {description: "Candidates to follow up", default: "25"}
   push:
     branches: ["claude/**"]
     paths: ["pipeline/track_g/**", ".github/workflows/galaxy-heat.yml"]
@@ -9,29 +14,40 @@ concurrency: {group: "galaxy-heat-${{ github.ref }}", cancel-in-progress: true}
 permissions:
   contents: read
 jobs:
-  probe:
+  search:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - name: timing
-        timeout-minutes: 25
-        run: |
-          python - <<'PY'
-          import time
-          from pipeline.track_g import fetch
-          for box in ((0, 0.5), None):
-              t = time.time()
-              df = fetch.skyserver(fetch.sql_for_slice(36, dec_range=box), tries=1)
-              print("sdss box", box, "rows", len(df), "seconds", round(time.time() - t), flush=True)
-          df["specObjID"] = df.specObjID.astype(str)
-          t = time.time()
-          df = fetch.add_allwise(df)
-          print("allwise matched", int(df.wise_cntr.notna().sum()), "of", len(df), "seconds", round(time.time() - t))
-          print(df.describe().T.to_string())
-          print("bpt", df.bptclass.value_counts().to_dict())
-          PY
+      - name: fetch and analyse
+        env: {SLICES: "${{ inputs.slices || '0-71' }}"}
+        run: python -m pipeline.track_g.run --slices "$SLICES" --workers 4
+      - name: follow up top candidates
+        timeout-minutes: 120
+        continue-on-error: true
+        env: {TOP: "${{ inputs.top || '25' }}"}
+        run: python -m pipeline.track_g.followup --top "$TOP" --spherex 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "track-g-results", path: results/track_g/, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "track-g-galaxies", path: work/track_g/all_galaxies.csv.gz, if-no-files-found: ignore, retention-days: 30}
+  commit:
+    needs: search
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: "track-g-results", path: results/track_g}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/track_g
+          git diff --cached --quiet || git commit -m "Track G: results"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

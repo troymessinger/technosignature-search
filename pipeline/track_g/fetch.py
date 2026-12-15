@@ -63,7 +63,8 @@ def skyserver(sql: str, tries: int = 4) -> pd.DataFrame:
 WISE_MATCH_ARCSEC = 3.0
 ALLWISE_XMATCH = """
 SELECT u.cntr AS row_id, a.cntr AS wise_cntr, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro,
- a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.cc_flags, a.ext_flg, a.nb
+ a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.cc_flags, a.ext_flg, a.nb,
+ a.w1gmag, a.w2gmag, a.w3gmag, a.w4gmag
 FROM allwise_p3as_psd AS a, TAP_UPLOAD.t AS u
 WHERE CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
 """
