@@ -3,8 +3,8 @@
  "units_total": 768,
  "stars_analysed": 206420,
  "candidates_total": 1079,
- "candidates_unrejected": 1073,
- "candidates_unrejected_preferring_swarm": 66,
+ "candidates_unrejected": 577,
+ "candidates_unrejected_preferring_swarm": 44,
  "f_bins": [
   0.0001,
   0.0003,
@@ -126,7 +126,182 @@
    1.4543691673736516e-05
   ]
  ],
- "note": "Upper limits assume no unrejected swarm-like candidate; they are invalid while any remain unvetted.",
+ "note": "hosting_fraction_95pct_upper_limit_by_Trad_and_f assumes no unrejected candidate and is not valid; use limits_vetted, which counts every unrejected candidate as a possible host.",
+ "limits_vetted": {
+  "method": "p95 = mu95(k) / sum_u n_u R_u P_pass_u (pipeline/track_a/limits.py)",
+  "T_rad_grid_K": [
+   300.0,
+   320.0,
+   340.0,
+   360.0,
+   380.0
+  ],
+  "f": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "T_arr_K": 250.0,
+  "units": 144,
+  "units_with_checked_controls": 0,
+  "controls_checked": 0,
+  "controls_passing": 0,
+  "control_pass_fraction": 0.0,
+  "control_pass_fraction_95pct_lower": 0.0,
+  "candidates": 1079,
+  "candidates_rejected_auto": 518,
+  "candidates_pending": 279,
+  "k_possible_hosts_by_Trad_and_f": [
+   [
+    511,
+    483,
+    435,
+    364,
+    220
+   ],
+   [
+    511,
+    483,
+    435,
+    364,
+    220
+   ],
+   [
+    511,
+    483,
+    435,
+    364,
+    220
+   ],
+   [
+    511,
+    483,
+    435,
+    364,
+    220
+   ],
+   [
+    511,
+    483,
+    435,
+    364,
+    220
+   ]
+  ],
+  "n_detectable_before_vetting_by_Trad_and_f": [
+   [
+    62384,
+    102873,
+    157156,
+    185372,
+    199660
+   ],
+   [
+    61545,
+    104810,
+    156945,
+    185072,
+    199226
+   ],
+   [
+    61263,
+    105651,
+    155451,
+    185302,
+    199078
+   ],
+   [
+    59936,
+    104327,
+    156312,
+    185022,
+    199498
+   ],
+   [
+    58924,
+    103959,
+    155067,
+    185797,
+    199298
+   ]
+  ],
+  "n_effective_by_Trad_and_f": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "hosting_fraction_95pct_upper_limit_by_Trad_and_f": [
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
  "dimming": {
   "units_searched": 767,
   "dippers": 8164,
