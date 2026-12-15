@@ -2,21 +2,21 @@
 
 Sky units done: **144 / 768**. Stars analysed: **206,420**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 1079 (1073 not yet rejected; 66 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 1079 (1056 not yet rejected; 66 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
-## 95 % upper limit on the fraction of nearby stars hosting a swarm
+## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)
 
-Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid only once every candidate is vetted.
+Every candidate not rejected by the automated vetting (1060 of 1079, 1060 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 0 random control stars passing the same vetting (0%; 95 % lower bound 0% used). See pipeline/track_a/limits.py.
 
-| T_rad (K) | f>=0.0001 | f>=0.0003 | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 | f>=0.3 |
-|---|---|---|---|---|---|---|---|---|
-| 300 | 0.0032 | 0.00031 | 4.8e-05 | 2.4e-05 | 1.6e-05 | 1.5e-05 | 1.5e-05 | 1.5e-05 |
-| 320 | 0.0033 | 0.00032 | 4.9e-05 | 2.4e-05 | 1.6e-05 | 1.5e-05 | 1.5e-05 | 1.5e-05 |
-| 340 | 0.0034 | 0.00033 | 4.9e-05 | 2.4e-05 | 1.6e-05 | 1.5e-05 | 1.5e-05 | 1.5e-05 |
-| 360 | 0.0035 | 0.00034 | 5e-05 | 2.4e-05 | 1.6e-05 | 1.5e-05 | 1.5e-05 | 1.5e-05 |
-| 380 | 0.0035 | 0.00035 | 5e-05 | 2.4e-05 | 1.6e-05 | 1.5e-05 | 1.5e-05 | 1.5e-05 |
+| T_rad (K) | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 |
+|---|---|---|---|---|---|
+| 300 | none | none | none | none | none |
+| 320 | none | none | none | none | none |
+| 340 | none | none | none | none | none |
+| 360 | none | none | none | none | none |
+| 380 | none | none | none | none | none |
 
 ## Candidates
 
@@ -35,7 +35,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0013 | 124030138589484672 | 297 | 61.2 | 20.3 | 0.11 | no | - | unvetted |
 | A-0018 | 164738521519622656 | 130 | 60.2 | 33.6 | 0.21 | yes | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
 | A-0016 | 149623711269425408 | 130 | 59.2 | 20.1 | 0.044 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0007 | 64808204638390912 | 140 | 59.0 | 21.5 | 0.0099 | no | wise_variability_w3w4 | unvetted |
+| A-0007 | 64808204638390912 | 140 | 59.0 | 21.5 | 0.0099 | no | wise_variability_w3w4 | rejected |
 | A-0059 | 540216042984524800 | 170 | 58.2 | 34.7 | 0.018 | no | wise_variability_w3w4 | unvetted |
 | A-0013 | 121322625565818496 | 286 | 57.8 | 23.6 | 0.16 | no | wise_variability_w3w4 | unvetted |
 | A-0027 | 249236647249997696 | 174 | 57.3 | 22.3 | 0.049 | no | - | unvetted |
@@ -98,7 +98,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0016 | 148354733113981696 | 141 | 29.4 | 5.8 | 0.11 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0153 | 1384384649468452224 | 165 | 8.8 | 29.2 | 8e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0020 | 180149418232233472 | 157 | 29.1 | 3.9 | 0.08 | no | - | unvetted |
-| A-0005 | 48058592395097856 | 214 | 22.9 | 28.7 | 0.0037 | no | - | unvetted |
+| A-0005 | 48058592395097856 | 214 | 22.9 | 28.7 | 0.0037 | no | - | rejected |
 | A-0070 | 635470171272075136 | 174 | 28.1 | -1.0 | 0.0045 | no | wise_variability_w3w4 | unvetted |
 | A-0009 | 86410279525158912 | 216 | 27.0 | -0.8 | 0.0097 | no | - | unvetted |
 | A-0016 | 148400229703257856 | 140 | 27.0 | 7.0 | 0.074 | no | - | unvetted |
@@ -192,12 +192,12 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0097 | 882269158287767040 | 214 | 12.7 | 0.6 | 0.00067 | no | - | unvetted |
 | A-0051 | 460044358077547776 | 225 | 12.7 | 6.4 | 0.7 | yes | wise_variability_w3w4 | needs_followup |
 | A-0007 | 65203723882387200 | 138 | 12.7 | 7.5 | 0.49 | yes | - | needs_followup |
-| A-0007 | 65203758244032512 | 141 | 12.7 | 6.5 | 0.11 | no | - | unvetted |
+| A-0007 | 65203758244032512 | 141 | 12.7 | 6.5 | 0.11 | no | - | rejected |
 | A-0083 | 752277235725496192 | 76 | 1.2 | 12.6 | 9.7e-05 | no | - | unvetted |
 | A-0016 | 152305248330621184 | 164 | 12.6 | 0.4 | 0.038 | no | - | unvetted |
 | A-0040 | 366260178050346368 | 226 | 12.6 | 1.9 | 0.00043 | no | - | unvetted |
 | A-0054 | 492855472974255232 | 269 | 3.5 | 12.6 | 0.00014 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0002 | 26042658754047360 | 122 | 2.2 | 12.5 | 6.6e-05 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0002 | 26042658754047360 | 122 | 2.2 | 12.5 | 6.6e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0020 | 183684378177692672 | 279 | 12.5 | 6.7 | 0.38 | no | wise_variability_w3w4 | unvetted |
 | A-0080 | 723047852972321664 | 73 | -0.8 | 12.5 | 7.7e-05 | no | - | unvetted |
 | A-0105 | 954697944875755136 | 9 | 12.4 | -0.1 | 0.035 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
@@ -369,7 +369,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0010 | 97338291233869952 | 195 | 8.5 | 3.4 | 0.088 | no | - | unvetted |
 | A-0027 | 252058268964166016 | 275 | 8.4 | 5.8 | 0.21 | no | - | unvetted |
 | A-0140 | 1264923810622207232 | 182 | 8.4 | 1.3 | 0.017 | no | wise_variability_w3w4 | unvetted |
-| A-0005 | 48246196564745856 | 193 | 8.4 | nan | 0.21 | no | - | unvetted |
+| A-0005 | 48246196564745856 | 193 | 8.4 | nan | 0.21 | no | - | rejected |
 | A-0024 | 216961445483933312 | 106 | 8.4 | nan | 0.062 | no | wise_variability_w3w4 | unvetted |
 | A-0051 | 464831223689147264 | 229 | 8.4 | 6.9 | 0.0015 | no | - | unvetted |
 | A-0047 | 430575938929550336 | 270 | 8.4 | 7.1 | 0.057 | no | wise_variability_w3w4 | unvetted |
@@ -409,7 +409,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0024 | 216579841934585984 | 272 | 7.1 | 8.0 | 0.39 | no | - | unvetted |
 | A-0122 | 1103679571415859712 | 195 | 8.0 | 0.8 | 0.0072 | no | wise_variability_w3w4 | unvetted |
 | A-0021 | 190577354010150272 | 288 | 8.0 | 2.4 | 0.0013 | no | - | unvetted |
-| A-0002 | 25588629171332096 | 146 | 1.3 | 8.0 | 5.2e-05 | no | wise_variability_w3w4 | unvetted |
+| A-0002 | 25588629171332096 | 146 | 1.3 | 8.0 | 5.2e-05 | no | wise_variability_w3w4 | rejected |
 | A-0056 | 507543883172685824 | 255 | 8.0 | nan | 0.11 | no | - | unvetted |
 | A-0056 | 506487699177585536 | 291 | 8.0 | 2.7 | 0.024 | no | wise_variability_w3w4 | unvetted |
 | A-0018 | 170673689586582144 | 275 | 8.0 | 2.4 | 0.061 | no | - | unvetted |
@@ -462,7 +462,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0063 | 570398320066235776 | 234 | 6.0 | 7.6 | 0.1 | no | - | unvetted |
 | A-0024 | 219453797829848960 | 281 | 7.6 | 2.4 | 0.026 | no | wise_variability_w3w4 | unvetted |
 | A-0057 | 513495470892822912 | 176 | 7.6 | 5.9 | 0.23 | yes | wise_variability_w3w4 | needs_followup |
-| A-0007 | 65201039527567232 | 135 | 7.6 | 0.5 | 0.0027 | no | - | unvetted |
+| A-0007 | 65201039527567232 | 135 | 7.6 | 0.5 | 0.0027 | no | - | rejected |
 | A-0075 | 678615179346198528 | 262 | 7.6 | 1.1 | 0.0017 | no | - | unvetted |
 | A-0047 | 425712382376489472 | 266 | 7.6 | nan | 0.13 | no | - | unvetted |
 | A-0005 | 45743605022092288 | 229 | 7.6 | nan | 0.012 | no | - | unvetted |
@@ -505,12 +505,12 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0013 | 119513997657933696 | 281 | 7.3 | 3.7 | 0.027 | no | wise_variability_w3w4 | unvetted |
 | A-0147 | 1332622523955579136 | 288 | 7.3 | nan | 0.051 | no | - | unvetted |
 | A-0051 | 464464124244282880 | 138 | 7.3 | 2.6 | 0.072 | no | wise_variability_w3w4 | unvetted |
-| A-0006 | 58166157974528000 | 242 | 7.3 | 2.4 | 0.19 | no | wise_variability_w3w4 | unvetted |
+| A-0006 | 58166157974528000 | 242 | 7.3 | 2.4 | 0.19 | no | wise_variability_w3w4 | rejected |
 | A-0083 | 756291174721509376 | 34 | 0.9 | 7.2 | 8.5e-05 | no | - | unvetted |
 | A-0083 | 753371524673249920 | 194 | 1.0 | 7.2 | 8.8e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0089 | 808226331582990592 | 285 | 7.2 | 3.7 | 0.061 | no | - | unvetted |
 | A-0024 | 217338779836152448 | 281 | 2.0 | 7.2 | 0.036 | no | - | unvetted |
-| A-0006 | 59713415648346752 | 157 | 7.2 | 3.1 | 0.053 | no | - | unvetted |
+| A-0006 | 59713415648346752 | 157 | 7.2 | 3.1 | 0.053 | no | - | rejected |
 | A-0153 | 1379675269368630272 | 141 | -1.4 | 7.2 | 3.2e-05 | no | - | unvetted |
 | A-0057 | 513788112786754816 | 245 | 7.2 | 2.4 | 0.18 | no | - | unvetted |
 | A-0140 | 1269095701335212800 | 120 | 7.2 | 1.2 | 0.022 | no | - | unvetted |
@@ -653,7 +653,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0020 | 182695852803152256 | 246 | 6.4 | 3.9 | 0.076 | no | - | unvetted |
 | A-0057 | 520879546166451072 | 190 | 6.3 | nan | 0.039 | no | - | unvetted |
 | A-0030 | 271329409263342336 | 246 | 6.3 | 3.5 | 0.016 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0000 | 1345188052692608 | 179 | 5.8 | 6.3 | 0.035 | no | - | unvetted |
+| A-0000 | 1345188052692608 | 179 | 5.8 | 6.3 | 0.035 | no | - | rejected |
 | A-0042 | 381476147668703744 | 251 | 6.3 | nan | 0.016 | no | - | unvetted |
 | A-0030 | 272561270309316224 | 278 | 6.3 | 4.3 | 0.065 | no | - | unvetted |
 | A-0148 | 1339789243824894208 | 205 | 6.3 | 1.8 | 0.034 | no | - | unvetted |
@@ -716,7 +716,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0059 | 531617823402663808 | 275 | 6.1 | 4.7 | 0.15 | yes | - | unvetted |
 | A-0097 | 874659339529118720 | 233 | 6.1 | nan | 0.011 | no | - | unvetted |
 | A-0056 | 507138365241651200 | 288 | 6.0 | nan | 0.11 | no | - | unvetted |
-| A-0007 | 64992544636157568 | 122 | 6.0 | 1.7 | 0.1 | no | - | unvetted |
+| A-0007 | 64992544636157568 | 122 | 6.0 | 1.7 | 0.1 | no | - | rejected |
 | A-0041 | 376768451197479424 | 199 | 6.0 | nan | 0.016 | no | - | unvetted |
 | A-0141 | 1270854400248275072 | 247 | 6.0 | nan | 0.023 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0129 | 1163153632830246400 | 143 | 6.0 | nan | 0.011 | no | elevated_ruwe_possible_binary | unvetted |
@@ -884,7 +884,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0027 | 250665153372871552 | 237 | 5.5 | 2.7 | 0.096 | no | - | unvetted |
 | A-0049 | 449774266637014656 | 233 | 5.5 | 3.9 | 0.1 | no | - | unvetted |
 | A-0051 | 463021530620770816 | 281 | 5.5 | 5.1 | 0.32 | no | - | unvetted |
-| A-0007 | 65199669435111552 | 293 | 3.9 | 5.5 | 0.018 | no | - | unvetted |
+| A-0007 | 65199669435111552 | 293 | 3.9 | 5.5 | 0.018 | no | - | rejected |
 | A-0056 | 511465944229529600 | 298 | 5.5 | 1.2 | 0.026 | no | - | unvetted |
 | A-0126 | 1139932801949992320 | 299 | 3.4 | 5.5 | 0.00043 | no | wise_variability_w3w4 | unvetted |
 | A-0083 | 750673593721746048 | 241 | 2.2 | 5.5 | 8.9e-05 | no | - | unvetted |
@@ -978,7 +978,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0041 | 372835291944709376 | 211 | 5.3 | nan | 0.026 | no | - | unvetted |
 | A-0050 | 453683447091970176 | 249 | 5.3 | nan | 0.055 | no | - | unvetted |
 | A-0024 | 217641905743704448 | 290 | 5.3 | nan | 0.021 | no | - | unvetted |
-| A-0001 | 14167619640871296 | 236 | 5.3 | nan | 0.12 | no | - | unvetted |
+| A-0001 | 14167619640871296 | 236 | 5.3 | nan | 0.12 | no | - | rejected |
 | A-0021 | 190517636785898880 | 76 | 5.3 | -1.0 | 0.00046 | no | - | unvetted |
 | A-0068 | 615533036163086592 | 143 | 1.1 | 5.3 | 0.00012 | no | wise_variability_w3w4 | unvetted |
 | A-0047 | 426617280451156352 | 251 | 5.3 | 2.5 | 0.11 | no | - | unvetted |
@@ -995,7 +995,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0130 | 1177094439544831360 | 149 | 5.2 | nan | 0.078 | no | - | unvetted |
 | A-0021 | 189283542359761536 | 225 | 5.2 | 2.5 | 0.0015 | no | wise_variability_w3w4 | unvetted |
 | A-0024 | 217195985061363072 | 161 | 5.2 | 2.6 | 0.068 | yes | - | unvetted |
-| A-0000 | 1860274890621824 | 242 | 5.2 | nan | 0.018 | no | - | unvetted |
+| A-0000 | 1860274890621824 | 242 | 5.2 | nan | 0.018 | no | - | rejected |
 | A-0053 | 478781930297152000 | 264 | 5.2 | nan | 0.01 | no | - | unvetted |
 | A-0025 | 229697741506414592 | 278 | 5.2 | 2.1 | 0.08 | no | - | unvetted |
 | A-0047 | 432197959096728704 | 264 | 5.2 | 3.0 | 0.002 | no | - | unvetted |
@@ -1015,7 +1015,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0091 | 823832902706539392 | 175 | 5.2 | nan | 0.013 | no | - | unvetted |
 | A-0053 | 483707226993661312 | 288 | 5.2 | nan | 0.024 | no | - | unvetted |
 | A-0110 | 996120533623006976 | 95 | 5.2 | -0.0 | 0.00041 | no | - | unvetted |
-| A-0004 | 38298846151115520 | 237 | 5.2 | 2.0 | 0.031 | no | - | unvetted |
+| A-0004 | 38298846151115520 | 237 | 5.2 | 2.0 | 0.031 | no | - | rejected |
 | A-0116 | 1049768351641766656 | 206 | 5.2 | nan | 0.015 | no | - | unvetted |
 | A-0119 | 1074403115820517632 | 225 | 5.2 | -0.3 | 0.00088 | no | - | unvetted |
 | A-0130 | 1176164149626737792 | 135 | 5.2 | -0.1 | 0.0058 | no | - | unvetted |
@@ -1051,7 +1051,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0041 | 374881208205867776 | 86 | 5.1 | 0.4 | 0.0099 | no | wise_variability_w3w4 | unvetted |
 | A-0003 | 32735042434897792 | 245 | 5.1 | nan | 0.0018 | no | - | unvetted |
 | A-0023 | 214928478548758400 | 272 | 5.1 | nan | 0.021 | no | - | unvetted |
-| A-0007 | 65209560743193728 | 258 | 5.1 | 2.2 | 0.19 | no | - | unvetted |
+| A-0007 | 65209560743193728 | 258 | 5.1 | 2.2 | 0.19 | no | - | rejected |
 | A-0060 | 545890485057697408 | 211 | 5.1 | 1.2 | 0.0068 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
 | A-0060 | 542571231253785728 | 281 | 5.1 | 0.8 | 0.0095 | no | - | unvetted |
 | A-0027 | 252031434008621312 | 235 | 5.1 | nan | 0.057 | no | - | unvetted |
@@ -1083,7 +1083,7 @@ Rows: radiator temperature. Columns: swarm covering fraction at least f. Valid o
 | A-0090 | 811977212421706624 | 165 | 5.0 | nan | 0.0075 | no | - | unvetted |
 | A-0087 | 792044131760283264 | 138 | -0.9 | 5.0 | 3e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0070 | 635871699174688000 | 113 | 5.0 | nan | 0.011 | no | wise_variability_w3w4 | unvetted |
-| A-0007 | 64981863053470592 | 140 | 4.0 | 5.0 | 0.058 | no | wise_variability_w3w4 | unvetted |
+| A-0007 | 64981863053470592 | 140 | 4.0 | 5.0 | 0.058 | no | wise_variability_w3w4 | rejected |
 | A-0026 | 242703864549784704 | 227 | 3.5 | 5.0 | 0.024 | no | - | unvetted |
 | A-0084 | 763883401295381248 | 191 | 5.0 | nan | 0.0072 | no | wise_variability_w3w4 | unvetted |
 | A-0039 | 358572564550104576 | 219 | 5.0 | nan | 0.025 | no | - | unvetted |

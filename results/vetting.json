@@ -250,5 +250,107 @@
   "reason": "Legacy DR10 shows a single star (saturated core), no Gaia source within 12\"; unWISE source isolated and comoving with the star. Weak excess (W3 5.6 sigma). SIMBAD unreachable; needs literature/YSO and SPHEREx check.",
   "checked_by": "Claude weekly run",
   "date": "2026-12-14"
+ },
+ "1345188052692608": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 1345115037718400 (G=21.3) at 5.8\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "1860274890621824": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J030313.71+032935.2 does not move with the star (offset 0.087\", pm difference 3.82 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "14167619640871296": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 14167623936395776 (G=19.8) at 1.6\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "25588629171332096": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J024652.93+121538.0 does not move with the star (offset 0.075\", pm difference 3.89 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "26042658754047360": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J023425.21+113619.5 at 11.6\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "38298846151115520": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J035542.61+121446.8 does not move with the star (offset 0.038\", pm difference 3.1 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "48058592395097856": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J042807.12+193602.9 at 9.8\", inside the W4 beam; AllWISE J042806.47+193606.6 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "48246196564745856": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J042142.19+194440.3 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "58166157974528000": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J033729.76+203735.8 at 10.7\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "59713415648346752": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J030632.05+183956.5 at 9.7\", inside the W4 beam; AllWISE J030631.96+183946.9 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "64808204638390912": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034638.41+225510.5 does not move with the star (offset 0.045\", pm difference 3.08 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "64981863053470592": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034622.48+232907.6 does not move with the star (offset 0.064\", pm difference 3.02 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "64992544636157568": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034749.46+233152.4 does not move with the star (offset 0.105\", pm difference 3.43 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "65199669435111552": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034650.26+234723.0 does not move with the star (offset 0.094\", pm difference 3.07 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "65201039527567232": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034602.77+234413.9 does not move with the star (offset 0.083\", pm difference 3.28 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "65203758244032512": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: CatWISE2020 J034622.21+235240.6 does not move with the star (offset 0.089\", pm difference 3.2 sigma). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
+ },
+ "65209560743193728": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J034723.26+240023.4 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v1",
+  "date": "2026-12-15"
  }
 }
