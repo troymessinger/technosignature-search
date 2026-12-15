@@ -163,3 +163,51 @@ def cone_hits(cat: str, ra: float, dec: float, radius_arcsec: float) -> pd.DataF
     df, _ = vizier({"-source": cat, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": f"{radius_arcsec:.1f}", "-out.max": "50"},
                    timeout=120, attempts=1)
     return df
+
+
+# ------------------------------------------------------------------ fallbacks when VizieR is down
+
+def hip_gaia_esa() -> tuple[pd.DataFrame, dict]:
+    """Hipparcos (new reduction, epoch 1991.25) matched to Gaia DR3 (epoch 2016.0) on the ESA archive, for
+    building the long-baseline proper motion ourselves when the HGCA cannot be fetched."""
+    q = ("SELECT h.hip, h.ra AS ra_hip, h.dec AS dec_hip, h.e_ra_rad AS e_ra_hip, h.e_de_rad AS e_dec_hip, h.hp_mag, "
+         "g.source_id, g.ra, g.dec, g.ra_error, g.dec_error, g.parallax, g.parallax_error, g.pmra, g.pmdec, "
+         "g.pmra_error, g.pmdec_error, g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.radial_velocity "
+         "FROM gaiadr3.hipparcos2_best_neighbour AS x "
+         "JOIN public.hipparcos_newreduction AS h ON h.hip = x.original_ext_source_id "
+         "JOIN gaiadr3.gaia_source AS g ON g.source_id = x.source_id "
+         "WHERE x.source_id >= {lo} AND x.source_id < {hi}")
+    df = esa_chunked(q, 24, "hipparcos x gaia")
+    df["source_id"] = df["source_id"].astype(str)
+    return df, {"catalogue": "public.hipparcos_newreduction x gaiadr3.hipparcos2_best_neighbour x gaia_source",
+                "archive": "ESA Gaia Archive, 24 source_id chunks", "rows": int(len(df))}
+
+
+SIMBAD_TAPS = ["https://simbad.harvard.edu/simbad/sim-tap/sync", "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"]
+
+
+def simbad_hip(hips) -> pd.DataFrame:
+    """SIMBAD main identifier, object type, spectral type and all object types ('otypes') for HIP numbers."""
+    out = []
+    hips = [int(h) for h in hips]
+    for i in range(0, len(hips), 200):
+        ids = ",".join(f"'HIP {h}'" for h in hips[i:i + 200])
+        q = ("SELECT i.id AS hipid, b.main_id, b.otype, b.sp_type, "
+             "(SELECT LISTAGG(o.otype, '|') FROM otypes AS o WHERE o.oidref = b.oid) AS otypes "
+             f"FROM ident AS i JOIN basic AS b ON b.oid = i.oidref WHERE i.id IN ({ids})")
+        errs = []
+        for u in SIMBAD_TAPS:
+            try:
+                r = requests.post(u, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
+                                  timeout=240, headers=UA)
+                if not r.ok or r.text.lstrip().startswith("<"):
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[-200:]}")
+                out.append(pd.read_csv(io.StringIO(r.text), dtype=str))
+                break
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"{u}: {str(e)[-200:]}")
+        else:
+            raise RuntimeError(f"SIMBAD failed: {errs}")
+    df = pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["hipid", "main_id", "otype", "sp_type"])
+    df["hip"] = df["hipid"].str.replace("HIP", "").str.strip().astype(int)
+    return df

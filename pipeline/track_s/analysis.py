@@ -122,6 +122,13 @@ def gaia_accel_table(g: pd.DataFrame) -> pd.DataFrame:
 
 # ------------------------------------------------------------------ hypervelocity stars
 
+def hvs_strict(h: pd.DataFrame) -> pd.Series:
+    """Quality cut against the spurious large radial velocities of faint Gaia DR3 stars (Katz et al. 2023) and
+    against distance errors: many RVS transits, small RV error, parallax/error > 10, G < 14."""
+    return ((h["rv_nb_transits"] >= 10) & (h["radial_velocity_error"] < 5) &
+            (h["parallax"] > 10 * h["parallax_error"]) & (h["phot_g_mean_mag"] < 14))
+
+
 PLX_ZP = -0.017  # Lindegren et al. 2021 median parallax zero point; parallax_true = parallax - PLX_ZP
 
 
@@ -194,6 +201,8 @@ def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2, chunk=2
     good = np.isfinite(pos).all(1)
     mg = h["phot_g_mean_mag"] + 5 * np.log10(h["parallax"] / 100.0)
     t_star = np.nan_to_num(np.minimum(lifetime_myr(P.mass_from_mg(mg)), t_cap_myr).astype(float), nan=t_cap_myr)
+    giant = ((mg < 2.5) & (h["bp_rp"] > 0.8)).to_numpy()  # old low-mass giants: the main-sequence lifetime is wrong
+    t_star = np.where(giant, t_cap_myr, t_star)
     t_max = float(np.max(t_star))
     times, orb = P.integrate_back(np.where(good[:, None], pos, 0.0), np.where(good[:, None], vel, 0.0), t_max, dt_myr)
     lmc = lmc_track(t_max, dt_myr)
@@ -212,3 +221,75 @@ def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2, chunk=2
         o[k] = np.nanmean(np.where(good, v, np.nan).reshape(shape), axis=1) if good.any() else np.nan
     o["t_back_myr"] = t_star
     return o
+
+
+# ------------------------------------------------------------------ our own Hipparcos-Gaia anomaly (VizieR down)
+
+G_BINS = [-9.0, 9.0, 10.5, 30.0]  # Gaia's bright-star reference frame differs by magnitude (Cantat-Gaudin & Brandt 2021)
+
+
+def rotation_basis(ra_deg, dec_deg):
+    """Proper motion (pmra*, pmdec) induced by a rigid rotation (wx, wy, wz): two rows of a 3-column design."""
+    a, d = np.radians(ra_deg), np.radians(dec_deg)
+    ba = np.stack([np.sin(d) * np.cos(a), np.sin(d) * np.sin(a), -np.cos(d)], 1)
+    bd = np.stack([-np.sin(a), np.cos(a), np.zeros_like(a)], 1)
+    return ba, bd
+
+
+def hgca_like(x: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Build HGCA-style columns from Hipparcos 1991.25 and Gaia 2016.0 positions.  Removes a rigid frame rotation
+    per G bin and scales the errors so the 40th percentile of chi^2 matches a 2-dof chi^2 distribution (a third of
+    Hipparcos stars are binaries, so the median is pulled up).  Coarser than Brandt's calibration."""
+    x = x.dropna(subset=["ra_hip", "dec_hip", "ra", "dec", "pmra", "pmdec"]).copy()
+    T = P.BASELINE_YR
+    dmean = np.radians((x["dec"] + x["dec_hip"]) / 2)
+    dra = (((x["ra"] - x["ra_hip"] + 180) % 360) - 180) * np.cos(dmean) * 3.6e6
+    ddec = (x["dec"] - x["dec_hip"]) * 3.6e6
+    x["pmRAhg"], x["pmDEhg"] = dra / T, ddec / T
+    x["e_pmRAhg"] = np.hypot(x["e_ra_hip"], x["ra_error"]) / T
+    x["e_pmDEhg"] = np.hypot(x["e_dec_hip"], x["dec_error"]) / T
+    info = {"rotation_masyr": {}, "error_scale": None}
+    for lo, hi in zip(G_BINS[:-1], G_BINS[1:]):
+        m = (x["phot_g_mean_mag"] >= lo) & (x["phot_g_mean_mag"] < hi)
+        if m.sum() < 50:
+            continue
+        ba, bd = rotation_basis(x.loc[m, "ra"].to_numpy(), x.loc[m, "dec"].to_numpy())
+        ya = (x.loc[m, "pmra"] - x.loc[m, "pmRAhg"]).to_numpy()
+        yd = (x.loc[m, "pmdec"] - x.loc[m, "pmDEhg"]).to_numpy()
+        keep = np.hypot(ya, yd) < 1.0  # leave binaries out of the frame fit
+        w = np.zeros(3)
+        for _ in range(3):
+            A_ = np.vstack([ba[keep], bd[keep]])
+            y = np.concatenate([ya[keep], yd[keep]])
+            w = np.linalg.lstsq(A_, y, rcond=None)[0]
+            res = np.hypot(ya - ba @ w, yd - bd @ w)
+            keep = res < 5 * np.median(res[keep]) / 0.83
+        x.loc[m, "pmRAhg"] += ba @ w
+        x.loc[m, "pmDEhg"] += bd @ w
+        info["rotation_masyr"][f"G{lo:g}-{hi:g}"] = [round(float(v), 4) for v in w]
+    ra_ = x["pmra"] - x["pmRAhg"]
+    de_ = x["pmdec"] - x["pmDEhg"]
+    chi2_raw = (ra_ ** 2 / (x["pmra_error"] ** 2 + x["e_pmRAhg"] ** 2) +
+                de_ ** 2 / (x["pmdec_error"] ** 2 + x["e_pmDEhg"] ** 2))
+    k = float(np.sqrt(np.nanpercentile(chi2_raw, 40) / 1.0217))  # chi2(2 dof) 40th percentile
+    info["error_scale"] = round(k, 3)
+    out = pd.DataFrame({"HIP": x["hip"].astype(int), "Gaia": x["source_id"], "RA_ICRS": x["ra"], "DE_ICRS": x["dec"],
+                        "plx": x["parallax"], "e_plx": x["parallax_error"], "pmRA": x["pmra"], "pmDE": x["pmdec"],
+                        "e_pmRA": x["pmra_error"] * k, "e_pmDE": x["pmdec_error"] * k, "pmRAhg": x["pmRAhg"],
+                        "pmDEhg": x["pmDEhg"], "e_pmRAhg": x["e_pmRAhg"] * k, "e_pmDEhg": x["e_pmDEhg"] * k,
+                        "chi2": chi2_raw / k ** 2})
+    kv = pd.DataFrame({"HIP": out["HIP"], "Name": None, "Gmag": x["phot_g_mean_mag"], "Kmag": np.nan, "SpType": None,
+                       "RUWE": x["ruwe"], "M1": np.nan, "L": 0, "B": 0})
+    return out.reset_index(drop=True), kv.reset_index(drop=True), info
+
+
+def simbad_flags(t: pd.DataFrame, sb: pd.DataFrame) -> pd.DataFrame:
+    """Join SIMBAD types; 'known_multiple' if any object type says double, binary, or white dwarf/compact."""
+    if not len(sb):
+        return t.assign(simbad=None, simbad_otypes=None, known_multiple=None)
+    sb = sb.drop_duplicates("hip")
+    m = t.merge(sb[["hip", "main_id", "otype", "sp_type", "otypes"]], on="hip", how="left")
+    txt = m["otypes"].fillna("") + "|" + m["otype"].fillna("")
+    m["known_multiple"] = txt.str.contains(r"\*\*|SB\*|EB\*|El\*|WD\*|BH|NS|XB|\bPl\b", regex=True)
+    m["sptype"] = m["sptype"].fillna(m["sp_type"])
+    return m.rename(columns={"main_id": "simbad", "otypes": "simbad_otypes"}).drop(columns=["otype", "sp_type"])

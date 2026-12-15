@@ -65,8 +65,10 @@ Stars with Gaia DR3 radial velocities, parallax/error > 5, RUWE < 1.4 and helioc
 moved to the Galactic frame (R₀ = 8.122 kpc, solar motion from Drimmel & Poggio 2018) with 300 Monte Carlo
 draws over their errors (parallax zero point −0.017 mas). The potential is a Hernquist bulge, a
 Miyamoto–Nagai disc and an NFW halo scaled to v_c(R₀) = 229 km/s; escape speed at the Sun is 538 km/s.
+Faint Gaia DR3 stars carry many spurious large radial velocities (Katz et al. 2023), so the headline sample
+is the *strict* one: at least 10 RVS transits, RV error < 5 km/s, parallax/error > 10 and G < 14.
 Stars more likely unbound than not are traced back (40 draws each) for their main-sequence lifetime or
-1 Gyr, whichever is shorter, and checked for passing within 1 kpc of the Galactic centre, crossing the disc
+1 Gyr, whichever is shorter (giants, whose main-sequence lifetime from M_G would be wrong, get 1 Gyr), and checked for passing within 1 kpc of the Galactic centre, crossing the disc
 inside 25 kpc, or passing within 10 kpc of the LMC (whose orbit is traced back the same way).
 
 ## Running it
@@ -81,6 +83,12 @@ container) and commits `results/track_s/`:
 * `pma_unexplained.csv`: anomalies no ordinary companion explains, with WDS/SB9 hits;
 * `gaia_accel_dark.csv`: Gaia DR3 acceleration solutions needing a dark companion above 1.4 M☉;
 * `hvs.csv`: fast and unbound stars with their origin probabilities.
+
+When VizieR is down, the anomaly is built from the ESA archive instead: Hipparcos new-reduction positions
+(1991.25) against Gaia DR3 (2016.0), minus a rigid frame rotation fitted per G bin, with errors scaled so the
+40th percentile of χ² matches a 2-degree-of-freedom χ² (a third of Hipparcos stars are binaries, so the median
+is pulled up). Masses then come from M_G, and SIMBAD object types replace Kervella's resolved-companion counts.
+SIMBAD (Harvard mirror first) is checked for every unexplained star either way.
 
 Archive notes: the CDS VizieR mirror returns a 404 page from Actions, so the CfA mirror goes first. The ESA
 Gaia Archive aborts anonymous jobs after 60 s, so its queries are split into source_id ranges; the

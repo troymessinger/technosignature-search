@@ -17,7 +17,7 @@ from pipeline.track_s import VERSION, analysis as A, fetch, physics as P
 
 OUT = pathlib.Path("results/track_s")
 MAX_CONE_CHECKS = 60
-STREAM_VERSIONS = {"pma": 1, "gaia_accel": 2, "hvs": 1}  # bump one to make --skip-done redo that stream
+STREAM_VERSIONS = {"pma": 1, "gaia_accel": 2, "hvs": 2}  # bump one to make --skip-done redo that stream
 
 
 def _f(x, nd=4):
@@ -55,13 +55,31 @@ def known_binary(row) -> dict:
 
 
 def run_pma(summary: dict) -> None:
-    hg, s1 = fetch.hgca()
-    kv, s2 = fetch.kervella()
-    summary["archives"] += [s1, s2]
+    try:
+        hg, s1 = fetch.hgca()
+        kv, s2 = fetch.kervella()
+        summary["archives"] += [s1, s2]
+        source = "HGCA EDR3 (Brandt 2021) + Kervella et al. 2022"
+    except Exception as e:  # noqa: BLE001 - VizieR down: build the anomaly ourselves from the ESA archive
+        summary["errors"].append(f"pma VizieR: {str(e)[:200]}")
+        x, s1 = fetch.hip_gaia_esa()
+        hg, kv, info = A.hgca_like(x)
+        summary["archives"].append({**s1, **info})
+        source = "own Hipparcos-Gaia anomaly (ESA archive; VizieR unreachable)"
+    print(f"pma: {len(hg)} stars from {source}", flush=True)
     t = A.pma_table(hg, kv)
     counts = t["cls"].value_counts().to_dict()
     sens = t[t["caplan_sensitive"]].copy()
     cand = A.unexplained(t).copy()
+    n_before_simbad = len(cand)
+    try:
+        sb = fetch.simbad_hip(cand["hip"].tolist())
+        cand = A.simbad_flags(cand, sb)
+        cand = cand[cand["known_multiple"] != True]  # noqa: E712 - None (no SIMBAD entry) stays
+        cand = A.unexplained(cand)  # re-apply the spectral-type cut with SIMBAD types filled in
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"simbad: {str(e)[:200]}")
+        cand = cand.assign(simbad=None, simbad_otypes=None, known_multiple=None)
     # infrared: every star sensitive to a thruster, and every unexplained acceleration
     ir_set = pd.concat([sens, cand]).drop_duplicates("hip")
     try:
@@ -81,11 +99,11 @@ def run_pma(summary: dict) -> None:
             "chi2", "dpm_masyr", "e_dpm_masyr", "pa_deg", "accel", "e_accel", "accel_lo3", "accel_ul3",
             "ceiling_caplan", "ceiling_shkadov", "m2_min_msun", "cls", "allwise", "ks_w3", "ks_w4", "ir_excess"]
     sens[cols].to_csv(OUT / "pma_thruster_limits.csv", index=False, float_format="%.5g")
-    cand[cols + ["wds", "sb9"]].to_csv(OUT / "pma_unexplained.csv", index=False, float_format="%.5g")
+    cand[cols + ["simbad", "simbad_otypes", "wds", "sb9"]].to_csv(OUT / "pma_unexplained.csv", index=False, float_format="%.5g")
     tr = t[t["cls"] == "thruster_range"]
     shk = t[t["shkadov_sensitive"]]
     summary["pma"] = {
-        "stars": int(len(t)), "classes": {k: int(v) for k, v in counts.items()},
+        "source": source, "stars": int(len(t)), "classes": {k: int(v) for k, v in counts.items()},
         "significant_5sigma": int(t["significant"].sum()),
         "caplan_sensitive": int(len(sens)), "shkadov_sensitive": int(len(shk)),
         "caplan_sensitive_with_ir_excess": int(sens["ir_excess"].fillna(False).sum()),
@@ -93,9 +111,9 @@ def run_pma(summary: dict) -> None:
         "caplan_sensitive_by_type": sens["sptype"].fillna("?").str[:1].value_counts().to_dict(),
         "thruster_range": tr[["hip", "name", "sptype", "dist_pc", "chi2", "accel", "ceiling_caplan", "ruwe",
                               "n_resolved_companions"]].head(50).to_dict("records"),
-        "unexplained": int(len(cand)),
+        "unexplained_before_simbad": int(n_before_simbad), "unexplained": int(len(cand)),
         "unexplained_no_known_binary": int(((cand["wds"] == 0) & (cand["sb9"] == 0)).sum()),
-        "unexplained_top": cand[["hip", "name", "sptype", "dist_pc", "m1_msun", "m2_min_msun", "accel", "chi2", "ruwe",
+        "unexplained_top": cand[["hip", "name", "simbad", "sptype", "dist_pc", "m1_msun", "m2_min_msun", "accel", "chi2", "ruwe",
                                  "wds", "sb9", "ir_excess"]].head(25).to_dict("records"),
         "ceilings_sun": {"caplan": P.A_CAPLAN_SUN, "shkadov": P.A_SHKADOV_SUN},
     }
@@ -117,7 +135,7 @@ def run_gaia_accel(summary: dict) -> None:
 
 
 def run_hvs(summary: dict) -> None:
-    cache = OUT / "hvs_input.csv.gz"  # the full-sky IRSA scan takes ~30 min; keep its fast subset
+    cache = OUT / "hvs_input.csv"  # the full-sky IRSA scan takes ~30 min; keep its fast subset
     if cache.exists():
         h = pd.read_csv(cache, dtype={"source_id": str})
         s = json.loads((OUT / "hvs_input.json").read_text())
@@ -134,15 +152,19 @@ def run_hvs(summary: dict) -> None:
     org = A.origins(fast) if len(fast) else fast
     cols = ["source_id", "ra", "dec", "parallax", "parallax_error", "phot_g_mean_mag", "bp_rp", "ruwe",
             "radial_velocity", "radial_velocity_error", "rv_nb_transits", "v_gc", "v_gc_lo", "v_gc_hi", "v_esc",
-            "p_unbound", "p_gc", "p_disc", "p_lmc", "p_none", "t_back_myr"]
+            "p_unbound", "p_gc", "p_disc", "p_lmc", "p_none", "t_back_myr", "strict"]
     org = org.sort_values("p_unbound", ascending=False)
+    org["strict"] = A.hvs_strict(org) if len(org) else False
     org[[c for c in cols if c in org]].to_csv(OUT / "hvs.csv", index=False, float_format="%.5g")
     unb = org[org["p_unbound"] >= 0.5] if len(org) else org
     noorig = unb[unb["p_none"] >= 0.5] if len(unb) else unb
+    st = unb[unb["strict"]] if len(unb) else unb
     summary["hvs"] = {"preselected": int(s["rows"]), "nominal_vgc_over_350": int(len(h)), "fast_or_unbound": int(len(org)),
                       "unbound_p50": int(len(unb)), "unbound_p90": int((org["p_unbound"] >= 0.9).sum()) if len(org) else 0,
                       "unbound_no_origin": int(len(noorig)),
-                      "unbound_top": unb[[c for c in cols if c in unb]].head(25).to_dict("records") if len(unb) else []}
+                      "unbound_strict": int(len(st)), "unbound_strict_no_origin": int((st["p_none"] >= 0.5).sum()),
+                      "unbound_rv_over_400_fraction": float((unb["radial_velocity"].abs() > 400).mean()) if len(unb) else None,
+                      "unbound_strict_list": st[[c for c in cols if c in st]].to_dict("records")}
 
 
 def main(argv=None):
@@ -157,6 +179,8 @@ def main(argv=None):
     if prev.exists():  # keep streams that are not re-run this time
         old = json.loads(prev.read_text())
         summary.update({k: v for k, v in old.items() if k in ("pma", "gaia_accel", "hvs")})
+        rerun = set(a.only.split(","))  # keep errors of streams not re-run now
+        summary["errors"] = [e for e in old.get("errors", []) if e.split(":")[0].split(" ")[0] not in rerun]
     for name, fn in (("pma", run_pma), ("gaia_accel", run_gaia_accel), ("hvs", run_hvs)):
         if name not in a.only.split(","):
             continue

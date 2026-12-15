@@ -134,3 +134,38 @@ def test_parse_tsv_rejects_html():
     txt = "#c\nHIP\tchi2\n \t \n---\t---\n1\t2.5\n"
     df = fetch.numeric(fetch.parse_tsv(txt))
     assert df["chi2"].iloc[0] == 2.5
+
+
+def test_hgca_like_removes_frame_rotation_and_finds_acceleration():
+    rng = np.random.default_rng(0)
+    n = 3000
+    ra, dec = rng.uniform(0, 360, n), np.degrees(np.arcsin(rng.uniform(-1, 1, n)))
+    w = np.array([0.08, -0.05, 0.1])  # mas/yr frame spin of Hipparcos relative to Gaia
+    ba, bd = A.rotation_basis(ra, dec)
+    pmra, pmdec = rng.normal(0, 50, n), rng.normal(0, 50, n)
+    # long-baseline proper motion = Gaia proper motion - spin - noise; star 0 accelerates by 2 mas/yr
+    hra = pmra - ba @ w + rng.normal(0, 0.03, n)
+    hde = pmdec - bd @ w + rng.normal(0, 0.03, n)
+    hra[0] -= 2.0
+    T = P.BASELINE_YR
+    x = pd.DataFrame({"hip": np.arange(n) + 1, "source_id": [str(i) for i in range(n)], "ra": ra, "dec": dec,
+                      "ra_hip": ra - hra * T / 3.6e6 / np.cos(np.radians(dec)), "dec_hip": dec - hde * T / 3.6e6,
+                      "e_ra_hip": 0.5, "e_dec_hip": 0.5, "ra_error": 0.02, "dec_error": 0.02, "parallax": 20.0,
+                      "parallax_error": 0.05, "pmra": pmra, "pmdec": pmdec, "pmra_error": 0.02, "pmdec_error": 0.02,
+                      "phot_g_mean_mag": 8.0, "ruwe": 1.0})
+    hg, kv, info = A.hgca_like(x)
+    assert info["rotation_masyr"]["G-9-9"] == pytest.approx(list(w), abs=0.01)
+    assert 0.7 < info["error_scale"] < 1.6
+    chi = hg["chi2"].to_numpy()
+    assert chi[0] > 1000 and np.median(chi[1:]) < 3
+    t = A.pma_table(hg, kv)
+    assert t["significant"].sum() < 0.01 * n + 1 and bool(t["significant"].iloc[0])
+
+
+def test_simbad_flags():
+    t = pd.DataFrame({"hip": [1, 2, 3], "sptype": [None, "G2V", None]})
+    sb = pd.DataFrame({"hip": [1, 2], "main_id": ["* a", "* b"], "otype": ["*", "SB*"], "sp_type": ["K0V", "G2V"],
+                       "otypes": ["*|PM*", "SB*|*"]})
+    m = A.simbad_flags(t, sb).set_index("hip")
+    assert m.loc[1, "known_multiple"] == False and m.loc[2, "known_multiple"] == True  # noqa: E712
+    assert m.loc[1, "sptype"] == "K0V"
