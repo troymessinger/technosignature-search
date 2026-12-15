@@ -488,7 +488,7 @@ def gaia_nearest(ra, dec, r_arcsec=3.0):
          "g.bp_rp, g.phot_bp_rp_excess_factor, g.radial_velocity, g.phot_variable_flag, g.has_xp_continuous, "
          "g.has_epoch_photometry, a.teff_gspphot, a.logg_gspphot, a.mh_gspphot, a.spectraltype_esphs, "
          "a.classlabel_espels, a.ew_espels_halpha, a.ew_espels_halpha_uncertainty, a.activityindex_espcs, "
-         "a.activityindex_espcs_uncertainty, a.classprob_dsc_combmod_star, a.flags_espels, "
+         "a.activityindex_espcs_uncertainty, a.classprob_dsc_combmod_star, "
          f"DISTANCE(POINT('ICRS', g.ra, g.dec), POINT('ICRS', {ra:.6f}, {dec:.6f})) * 3600 AS sep "
          "FROM gaiadr3.gaia_source AS g LEFT JOIN gaiadr3.astrophysical_parameters AS a USING (source_id) "
          f"WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r_arcsec / 3600:.6f})) = 1 "
