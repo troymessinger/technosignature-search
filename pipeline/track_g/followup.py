@@ -42,12 +42,12 @@ def check_legacy(ra, dec):
     q = ("SELECT ra, dec, type, flux_r, flux_w1, flux_w2, flux_w3, flux_ivar_w3, flux_w4, flux_ivar_w4, shape_r, "
          "maskbits, brick_primary FROM ls_dr10.tractor "
          f"WHERE 't' = q3c_radial_query(ra, dec, {ra:.6f}, {dec:.6f}, {15 / 3600:.6f})")
-    for attempt in range(5):
+    for attempt in range(8):
         r = requests.post(fu.DATALAB, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
                           timeout=180, headers=fu.UA)
         if r.ok and not r.text.lstrip().startswith("<") and "Exception" not in r.text[:300]:
             break
-        time.sleep(45)
+        time.sleep(60)
     else:
         raise RuntimeError(f"Data Lab: HTTP {r.status_code} {r.text[-200:]}")
     df = fu._csv(r.text)
@@ -72,7 +72,7 @@ def check_legacy(ra, dec):
 
 
 def check_allwise(ra, dec):
-    df = fu.cone("allwise_p3as_psd", ra, dec, 6, "designation, ra, dec, w1mpro, w2mpro, w3mpro, w3snr, w4mpro, w4snr, "
+    df = fu.cone("allwise_p3as_psd", ra, dec, 8, "designation, ra, dec, w1mpro, w2mpro, w3mpro, w3snr, w4mpro, w4snr, "
                  "cc_flags, ext_flg, nb, w1gmag, w3gmag")
     if len(df):
         df["sep"] = fu.sep_arcsec(ra, dec, df.ra, df.dec)
@@ -81,11 +81,21 @@ def check_allwise(ra, dec):
     return {"n": len(df), "rows": fu.rows(df, 3)}
 
 
+def retry(fn, *args, tries=3, wait=40):
+    for k in range(tries):
+        try:
+            return fn(*args)
+        except Exception:
+            if k == tries - 1:
+                raise
+            time.sleep(wait * (k + 1))
+
+
 def check_agn(ra, dec):
     out = {}
     for cat, r, what in AGN_CATS:
         try:
-            out[cat] = {"what": what, "radius_arcsec": r, **fu.vizier_cone(cat, ra, dec, r)}
+            out[cat] = {"what": what, "radius_arcsec": r, **retry(fu.vizier_cone, cat, ra, dec, r)}
         except Exception as e:
             out[cat] = {"what": what, "error": str(e)[-200:]}
     return out
@@ -101,7 +111,7 @@ def check_spherex(ra, dec):
 
 
 CHECKS = {"legacy": check_legacy, "allwise": check_allwise, "agn": check_agn,
-          "simbad": fu.check_simbad, "ned": fu.check_ned}
+          "simbad": lambda ra, dec: retry(fu.check_simbad, ra, dec), "ned": fu.check_ned}
 
 
 def run_checks(row, spherex: bool) -> dict:
@@ -137,13 +147,14 @@ def main(argv=None):
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--spherex", type=int, default=3, help="SPHEREx spectra for this many top candidates")
     ap.add_argument("--candidates", default=str(OUT / "candidates.csv"))
+    ap.add_argument("--name", default="followup", help="output file stem")
     a = ap.parse_args(argv)
     cand = pd.read_csv(a.candidates, dtype={"specObjID": str, "objID": str}).head(a.top)
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(2) as ex:
         res = list(ex.map(lambda t: run_checks(t[1], t[0] < a.spherex), cand.iterrows()))
-    (OUT / "followup.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    (OUT / f"{a.name}.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     b = [brief(r) for r in res]
-    (OUT / "followup_brief.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
+    (OUT / f"{a.name}_brief.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
     for x in b:
         print(json.dumps(x, default=str))
     for r in res:

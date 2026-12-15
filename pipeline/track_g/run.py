@@ -55,7 +55,8 @@ def markdown(s: dict) -> str:
     lines = [
         "# Track G: galaxy-scale waste heat (SDSS DR17 + MPA-JHU + WISE)", "",
         "Archival search, not a detection. See docs/track_g.md and docs/cautions.md.", "",
-        f"- Galaxies (0.01 < z < 0.15, SDSS spectra with MPA-JHU): **{q['galaxies']:,}**, with a WISE match: {q['with_wise']:,}",
+        f"- Galaxies (0.01 < z < 0.15, SDSS spectra with MPA-JHU) matched to AllWISE: {q['all_matched']['with_wise']:,}; "
+        f"with clean WISE and sane SDSS photometry (the sample below): **{q['galaxies']:,}**",
         f"- Conservative limit (all W3/W4 light treated as waste heat, worst case over 150-600 K): median galaxy "
         f"f_max = {q['fmax_any_quantiles'].get(0.5, 'n/a')}; galaxies with f_max < 1%: {q['count_fmax_any_below']['0.01']:,}, "
         f"< 10%: {q['count_fmax_any_below']['0.1']:,}",
@@ -103,6 +104,7 @@ def main(argv=None):
          "bol_per_nuLnu_r": analysis.BOL_PER_NU_LNU_R, "twins_k": analysis.K}
     (out / "summary.json").write_text(json.dumps(s, indent=1) + "\n")
     cand.to_csv(out / "candidates.csv", index=False, float_format="%.5g")
+    analysis.high_fmax(d).to_csv(out / "high_fmax.csv", index=False, float_format="%.5g")
     (out / "SUMMARY.md").write_text(markdown(s))
     d.to_csv(CACHE / "all_galaxies.csv.gz", index=False, float_format="%.5g")
     print(json.dumps(s["summary"], indent=1))

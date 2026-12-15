@@ -86,6 +86,15 @@ def derive(df: pd.DataFrame) -> pd.DataFrame:
     d["has_mass_sfr"] = (d.lgm_tot_p50 > 6) & (d.sfr_tot_p50 > -90)
     d["sigma_ok"] = (d.veldisp > 70) & (d.veldisp < 420) & (d.veldispErr > 0) & (d.veldispErr < 0.2 * d.veldisp)
     d["log_Lstar"] = d.log_nuLr + np.log10(BOL_PER_NU_LNU_R)
+    # Photometry sanity: SDSS sometimes splits a big galaxy into pieces ("shredding"), and the spectrum is
+    # then attached to a piece whose r magnitude is far too faint. WISE W1 (3.4 um, 6" beam) still sees
+    # the whole galaxy's stars, so a shred has an extreme r - W1 colour. Starlight capture would dim both
+    # r and W1 (W1 is stellar light too), so a normal r - W1 colour is kept as required.
+    d["r_w1"] = r0 - (d.w1mpro + 2.699)
+    zbin = np.clip((d.z / 0.01).astype(int), 0, 20)
+    med = d.groupby(zbin).r_w1.transform("median")
+    mad = d.groupby(zbin).r_w1.transform(lambda x: 1.4826 * (x - x.median()).abs().median())
+    d["phot_ok"] = (d.r_w1 - med).abs().lt(4 * mad) & d.petroR50_r.notna() & (r0 < 18.0)
     # f_max(T): if every W3/W4 photon were waste heat at T, the most power it could be. Both bands must fit,
     # so the limit is the smaller of the two; W3/W4 non-detections give allsky 95% upper-limit magnitudes.
     worst = np.zeros(len(d))
@@ -147,7 +156,7 @@ def excesses(d: pd.DataFrame) -> pd.DataFrame:
 
 def select(d: pd.DataFrame, z_ir: float = 3.0, z_opt: float = -2.0) -> pd.DataFrame:
     """Candidates: clean, non-AGN, W3 excess (W4 not contradicting) plus an optical deficit."""
-    ok = d.wise_clean & ~d.wise_extended & ~d.agn_bpt & ~d.agn_wise & d.w3_det
+    ok = d.wise_clean & d.phot_ok & ~d.wise_extended & ~d.agn_bpt & ~d.agn_wise & d.w3_det
     ir = (d.w3_z > z_ir) & ~(d.w4_z < 0)
     opt = d.r_z < z_opt
     d = d.copy()
@@ -157,14 +166,19 @@ def select(d: pd.DataFrame, z_ir: float = 3.0, z_opt: float = -2.0) -> pd.DataFr
     return d
 
 
-def summary(d: pd.DataFrame) -> dict:
+def summary(d: pd.DataFrame, headline: bool = True) -> dict:
     w = d.wise_cntr.notna()
+    if headline:  # limits quoted from galaxies with clean WISE and sane SDSS photometry
+        out = summary(d[d.wise_clean & d.phot_ok], headline=False)
+        out["all_matched"] = summary(d, headline=False)
+        out["all_matched"].pop("flag_ir", None)
+        return out
     lim = d.loc[w, "fmax_any"]
     lim300 = d.loc[w, "fmax_300K"]
     det = d.w3_det & w
     return {
         "galaxies": int(len(d)), "with_wise": int(w.sum()), "w3_detected_snr5": int(det.sum()),
-        "wise_clean": int(d.wise_clean.sum()), "agn_bpt": int(d.agn_bpt.sum()), "agn_wise": int((d.agn_wise & w).sum()),
+        "wise_clean": int(d.wise_clean.sum()), "phot_ok": int(d.phot_ok.sum()), "agn_bpt": int(d.agn_bpt.sum()), "agn_wise": int((d.agn_wise & w).sum()),
         "sigma_ok": int(d.sigma_ok.sum()),
         "fmax_any_quantiles": {q: round(float(lim.quantile(q)), 4) for q in (0.01, 0.1, 0.5, 0.9, 0.99)} if len(lim) else {},
         "count_fmax_any_below": {str(x): int((lim < x).sum()) for x in (0.01, 0.05, 0.1, 0.25, 0.5)},
@@ -178,10 +192,16 @@ def summary(d: pd.DataFrame) -> dict:
 CANDIDATE_COLS = ["specObjID", "objID", "ra", "dec", "z", "bptclass", "lgm_tot_p50", "sfr_tot_p50", "veldisp",
                   "fracDeV_r", "gr0", "w12", "w3snr", "w4snr", "log_nuLr", "log_nuLw3", "w3_pred", "w3_excess_dex",
                   "w3_z", "w4_excess_dex", "w4_z", "r_deficit_dex", "r_z", "f_waste_w3", "ir_over_missing",
-                  "fmax_300K", "fmax_any", "flag_both", "balance_ok"]
+                  "fmax_300K", "fmax_any", "r_w1", "phot_ok", "wise_clean", "flag_both", "balance_ok"]
 
 
 def candidates(d: pd.DataFrame, n: int = 200) -> pd.DataFrame:
     c = d[d.flag_ir].copy()
     c["rank_key"] = c.flag_both.astype(int) * 100 + c.w3_z.clip(upper=50) - c.r_z.clip(lower=-20).fillna(0)
     return c.sort_values("rank_key", ascending=False)[CANDIDATE_COLS].head(n).reset_index(drop=True)
+
+
+def high_fmax(d: pd.DataFrame, n: int = 100) -> pd.DataFrame:
+    """Galaxies whose W3/W4 could hide the largest share of their power (clean WISE, sane photometry)."""
+    c = d[d.wise_clean & d.phot_ok].sort_values("fmax_300K", ascending=False)
+    return c[CANDIDATE_COLS].head(n).reset_index(drop=True)

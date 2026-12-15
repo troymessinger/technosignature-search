@@ -47,7 +47,7 @@ def population(n=3000, seed=1):
         "modelMag_r": r_ab, "extinction_g": 0.0, "fracDeV_r": rng.uniform(0, 1, n),
         "lgm_tot_p50": lgm, "sfr_tot_p50": sfr, "sfr_tot_p16": sfr - 0.2, "sfr_tot_p84": sfr + 0.2,
         "bptclass": 1, "h_alpha_flux": 100.0, "h_alpha_flux_err": 5.0, "h_beta_flux": 30.0, "h_beta_flux_err": 3.0,
-        "match_dist": 0.5, "wise_cntr": np.arange(n) + 1.0, "w1mpro": 13.0, "w1sigmpro": 0.03, "w2mpro": 13.0,
+        "match_dist": 0.5, "wise_cntr": np.arange(n) + 1.0, "w1mpro": r_ab - 3.7 + rng.normal(0, 0.1, n), "w1sigmpro": 0.03, "w2mpro": 13.0,
         "w2sigmpro": 0.03, "w3mpro": wmag(log_w3, "w3"), "w3sigmpro": 0.05, "w3snr": 20.0,
         "w4mpro": wmag(log_w4, "w4"), "w4sigmpro": 0.1, "w4snr": 8.0, "cc_flags": "0000", "ext_flg": 0, "nb": 1,
     })
@@ -63,6 +63,11 @@ def test_injected_starlight_capture_is_flagged_and_balances():
     f = 0.6
     waste = f * lstar  # captured power = f x the original starlight
     df.loc[i, "petroMag_r"] += -2.5 * np.log10(1 - f)
+    df.loc[i, "w1mpro"] += -2.5 * np.log10(1 - f)  # W1 is starlight too
+    # A shredded SDSS photometric object: r far too faint while W1 still sees the whole galaxy.
+    k = 23
+    df.loc[k, "petroMag_r"] += 2.5
+    df.loc[k, "w3mpro"] -= 1.0
     w3 = 10 ** d0.log_nuLw3[i] + waste * an.band_fraction(an.WISE_LAM["w3"], 300)
     w4 = 10 ** d0.log_nuLw4[i] + waste * an.band_fraction(an.WISE_LAM["w4"], 300)
     df.loc[i, "w3mpro"] = wmag(np.log10(w3), "w3")[i]
@@ -76,11 +81,12 @@ def test_injected_starlight_capture_is_flagged_and_balances():
     before = an.excesses(d0).r_deficit_dex[i]
     assert d.r_deficit_dex[i] - before == pytest.approx(np.log10(1 - f), abs=0.05)
     assert not d.flag_ir[j]
+    assert not d.phot_ok[k] and not d.flag_ir[k]
     assert d.flag_both.sum() <= 3  # the injected galaxy, plus at most a couple of noise outliers
     c = an.candidates(d)
     assert c.specObjID.iloc[0] == str(i)
     s = an.summary(d)
-    assert s["galaxies"] == len(df) and s["balance_ok"] >= 1
+    assert s["all_matched"]["galaxies"] == len(df) and s["galaxies"] < len(df) and s["balance_ok"] >= 1
 
 
 def test_fmax_is_a_hard_upper_bound():

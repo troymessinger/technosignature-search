@@ -30,7 +30,9 @@ jobs:
         timeout-minutes: 120
         continue-on-error: true
         env: {TOP: "${{ inputs.top || '25' }}"}
-        run: python -m pipeline.track_g.followup --top "$TOP" --spherex 3
+        run: |
+          python -m pipeline.track_g.followup --top "$TOP" --spherex 3
+          python -m pipeline.track_g.followup --top 10 --spherex 3 --candidates results/track_g/high_fmax.csv --name followup_high_fmax
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: {name: "track-g-results", path: results/track_g/, if-no-files-found: ignore}
