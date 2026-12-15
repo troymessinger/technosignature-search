@@ -19,7 +19,7 @@ Both signs also have natural causes, listed below, so every flag is a candidate 
 | What | Source | Use |
 |---|---|---|
 | 1.3 million wide binaries, chance-alignment control | El-Badry, Rix & Heintz 2021 (VizieR J/MNRAS/506/2269), `R < 0.1`, both stars G < 16 | birth siblings; the shifted catalogue gives unrelated pairs as a control |
-| Open-cluster members | Hunt & Reffert 2023 (VizieR J/A+A/673/A114), membership probability ≥ 0.7 | birth siblings |
+| Open-cluster members | Hunt & Reffert 2023 (VizieR J/A+A/673/A114), membership probability ≥ 0.7, open clusters only (globulars such as ω Cen have real metallicity spreads) | birth siblings |
 | GALAH DR4 | allstar FITS (Buder et al. 2025): `flag_sp == 0`, S/N(ccd3) > 30 | [Fe/H], A(Li) (detections and upper limits), mass, age |
 | APOGEE DR17 | allStarLite (Abdurro'uf et al. 2022): STAR_BAD unset, `FE_H_FLAG == 0`, S/N > 70 | [Fe/H] |
 | Gaia DR3 GSP-Spec | `astrophysical_parameters`, first 13 `flags_gspspec` digits 0 | [M/H] |
@@ -33,9 +33,13 @@ obvious next addition, mainly for lithium.
 |---|---|---|
 | `binary_feh` | twins (ΔTeff < 300 K, Δlogg < 0.3) differ by ≥ 0.20 dex and ≥ 5σ, with errors rescaled so twins have unit robust scatter | planet engulfment (typically ≤ 0.1 dex), atomic diffusion, unresolved third star, bad fit of one spectrum, chance alignment |
 | `binary_li` | Teff twins (ΔTeff < 150 K) differ in A(Li) by ≥ 1.0 dex and ≥ 4σ; an upper limit counts only on the low side | rotation and spin-down history, engulfment (Li-rich side), one star a short-period binary (tidal mixing) |
-| `cluster_feh` | member's [Fe/H] off the cluster median by ≥ 0.25 dex and ≥ 5σ (cluster scatter ≥ 0.03 dex) | non-member (check RV offset), hot Am/Ap star, binary |
+| `cluster_feh` | member's [Fe/H] off the median of siblings with similar Teff (±400 K) and logg (±0.5), ≥ 5 of them, by ≥ 0.25 dex and ≥ 5σ (sibling scatter ≥ 0.03 dex). Matching Teff cancels survey systematics such as metal-poor cool dwarfs | non-member (check RV offset), hot Am/Ap star, binary |
 | `cluster_li` | A(Li) off the median of same-Teff siblings (±150 K, ≥ 4 detections) by ≥ 1.0 dex and ≥ 4σ | the large real Li spread in young clusters, non-member, blue straggler |
 | `inverted_evolution` | within 500 pc, one star is a subgiant (> 1 mag above the empirical main-sequence ridge, BP−RP 0.55–1.3, M_G 1.5–4.5) and its main-sequence companion is ≥ 0.5 mag brighter and ≥ 0.1 bluer | blue straggler (inner-binary merger or mass transfer: expected at the per-cent level), pre-main-sequence star in a young pair, extinction, wrong parallax |
+
+Each flag is also checked for natural explanations that show in the data: RV offset from the companion or
+cluster > 5 km/s, Gaia RUWE > 1.4 or a Gaia non-single-star solution (unresolved companion), Teff < 4000 K
+(poor spectral fits), vsini > 20 km/s. Flags with any of these are marked `explained`; the rest are `candidate`.
 
 The `control_shifted_feh_*` rows run the same twin selection on unrelated stars: true binaries must be far
 more alike than these, which checks that the binary test works at all.

@@ -68,9 +68,12 @@ def test_cluster_feh_outlier_and_rv_offset():
     ab = abund(100)
     ab["feh"] = np.repeat([0.0, -0.2, 0.1, 0.3, -0.1], 40)[: len(ab)] + rng.normal(0, 0.03, len(ab))
     ab.loc[5, ["feh", "rv"]] = [-0.6, 30.0]
+    # cool dwarfs that all come out 0.4 dex low (a survey systematic) are compared with each other: no flag
+    ab.loc[40:49, "teff"] = 3900.0
+    ab.loc[40:49, "feh"] -= 0.4
     st, rows = A.cluster_feh(members_for(ab, 40), ab, "galah")
     assert st["n_clusters"] == 5 and [r["source_id"] for r in rows] == ["10005"]
-    assert rows[0]["rv_offset"] == 30.0
+    assert rows[0]["rv_offset"] == 30.0 and A.mimics(rows[0]) == ["rv_mismatch"]
 
 
 def test_cluster_li_poor_sibling():

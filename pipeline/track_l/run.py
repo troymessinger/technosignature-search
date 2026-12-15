@@ -147,7 +147,9 @@ def main(argv=None):
         r["key"] = key
         v = vetting.get(key, {"status": "unvetted"})
         r["vetting_status"], r["vetting_reason"] = v["status"], v.get("reason", "")
-    rows.sort(key=lambda r: (r["test"], -abs(r.get("z") or r.get("delta") or 0)))
+        r["mimics"] = A.mimics(r)
+        r["tier"] = "explained" if r["mimics"] else "candidate"
+    rows.sort(key=lambda r: (r["test"], r["tier"] != "candidate", -abs(r.get("z") or r.get("delta") or 0)))
     by_test = {}
     for r in rows:
         by_test.setdefault(f"{r['test']}_{r['survey']}", []).append(r)
@@ -176,6 +178,7 @@ def write_md(summary, by_test):
     for k, st in summary["stats"].items():
         n = st.get("n_twins", st.get("n_stars", st.get("n_stars_tested", st.get("n_subgiant_plus_ms", st.get("n_pairs")))))
         L.append(f"| {k} | {n} | {st.get('n_flagged')} |")
+    L += ["", f"Rows with a visible natural explanation are marked `explained` ({A.MIMIC_RULES})."]
     if summary["errors"]:
         L += ["", "Archive errors: " + "; ".join(f"{k}: {v[:120]}" for k, v in summary["errors"].items())]
     for k, v in by_test.items():
@@ -183,7 +186,7 @@ def write_md(summary, by_test):
         for r in v[:10]:
             ident = r.get("source_id") or r.get("key")
             L.append(f"- {ident}: delta {r.get('delta')}, z {r.get('z')}, {r.get('cluster', '')} "
-                     f"[{r['vetting_status']}]")
+                     f"{r['tier']} {','.join(r['mimics'])} [{r['vetting_status']}]")
     (OUT / "SUMMARY.md").write_text("\n".join(L) + "\n")
 
 

@@ -29,6 +29,7 @@ APOGEE_URL = ("https://data.sdss.org/sas/dr17/apogee/spectro/aspcap/dr17/synspec
               "allStarLite-dr17-synspec_rev1.fits")
 GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 G_MAX = 16.0  # spectroscopic surveys stop near G ~ 15-16; both pair members brighter than this
+DEC_BAND = 15  # degrees per VizieR request for the binary catalogues
 GALAH_LI_SUN = 1.05  # A(Li)_sun used by GALAH DR4 to turn [Li/Fe] into A(Li)
 ABUND_COLS = ["source_id", "teff", "e_teff", "logg", "feh", "e_feh", "ali", "e_ali", "ali_limit", "rv", "vsini", "snr"]
 
@@ -46,7 +47,7 @@ def _cached(name, build):
 def vizier(cat: str, cols: list[str], constraints: dict) -> tuple[pd.DataFrame, str]:
     params = {"-source": cat, "-out": ",".join(cols), "-out.max": "unlimited", "-oc.form": "d", **constraints}
     errs = []
-    for attempt in range(3):
+    for attempt in range(5):
         for m in MIRRORS:
             try:
                 r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=1800, headers=UA)
@@ -60,8 +61,8 @@ def vizier(cat: str, cols: list[str], constraints: dict) -> tuple[pd.DataFrame, 
                 return df, m
             except Exception as e:  # noqa: BLE001 - try the next mirror
                 errs.append(f"{m}: {str(e)[:200]}")
-        time.sleep(30 * (attempt + 1))
-    raise RuntimeError(f"VizieR {cat} failed: {errs}")
+        time.sleep(60 * (attempt + 1))
+    raise RuntimeError(f"VizieR {cat} failed: {errs[-4:]}")
 
 
 def _num(df, cols):
@@ -71,17 +72,24 @@ def _num(df, cols):
 
 
 def _pairs(table: str) -> tuple[pd.DataFrame, dict]:
+    """Fetched in declination bands: one request for the whole sky is often cut off by the mirror."""
     cols = ["Source1", "Source2", "Plx1", "Plx2", "Gmag1", "Gmag2", "BPmag1", "BPmag2", "RPmag1", "RPmag2",
             "sepAU", "BinType", "R"]
     cons = {"Gmag1": f"<{G_MAX}", "Gmag2": f"<{G_MAX}"}
     if table == "catalog":
         cons["R"] = "<0.1"  # chance-alignment likelihood; < 0.1 is the paper's high-confidence cut
-    raw, m = vizier(f"J/MNRAS/506/2269/{table}", cols, cons)
+    parts, mirrors = [], set()
+    for d0 in range(-90, 90, DEC_BAND):
+        raw, m = vizier(f"J/MNRAS/506/2269/{table}", cols, cons | {"DE_ICRS": f"{d0}..{d0 + DEC_BAND}"})
+        parts.append(raw)
+        mirrors.add(m)
+    raw = pd.concat(parts, ignore_index=True).drop_duplicates(["Source1", "Source2"])
     df = _num(raw.rename(columns={"Source1": "id1", "Source2": "id2", "BinType": "bintype", "R": "r_chance",
                                   "sepAU": "sep_au"}), ["Plx1", "Plx2", "Gmag1", "Gmag2", "BPmag1", "BPmag2",
                                                         "RPmag1", "RPmag2", "sep_au", "r_chance"])
     df.columns = [c.lower() for c in df.columns]
-    return df, {"catalogue": f"VizieR J/MNRAS/506/2269/{table}", "mirror": m, "constraints": cons, "rows": len(df)}
+    return df, {"catalogue": f"VizieR J/MNRAS/506/2269/{table}", "mirror": sorted(mirrors), "constraints": cons,
+                "dec_band_deg": DEC_BAND, "rows": len(df)}
 
 
 def binaries():
@@ -100,7 +108,13 @@ def _members():
                                   "Gmag": "g", "BPmag": "bp", "RPmag": "rp", "RV": "rv_gaia"}),
               ["prob", "plx", "g", "bp", "rp", "rv_gaia"])
     df["cluster"] = df["cluster"].str.strip()
-    return df, {"catalogue": "VizieR J/A+A/673/A114/members", "mirror": m, "constraints": cons, "rows": len(df)}
+    cl, _ = vizier("J/A+A/673/A114/clusters", ["Name", "Type"], {})
+    types = dict(zip(cl["Name"].str.strip(), cl["Type"].str.strip()))
+    df["cluster_type"] = df["cluster"].map(types)
+    n_all = len(df)
+    df = df[df["cluster_type"] == "o"]  # open clusters only: globulars (omega Cen, M4, ...) have real spreads
+    return df, {"catalogue": "VizieR J/A+A/673/A114/members (+clusters Type)", "mirror": m, "constraints": cons,
+                "rows": len(df), "rows_before_open_cluster_cut": n_all}
 
 
 def members():
@@ -162,6 +176,7 @@ def _galah():
     df["e_ali"] = np.where(good_li, df["e_li_fe"], np.nan)
     df["ali_limit"] = df["flag_li"] == 1
     df = df.sort_values("snr", ascending=False).drop_duplicates("source_id")
+    p.unlink()  # only the extracted columns are kept (and cached)
     keep = ABUND_COLS + ["mass", "age"]
     li_col = next((c for c in ("li_fe", "nn_li_fe") if c in [a.lower() for a in allcols]), None)
     return df[keep], {"catalogue": "GALAH DR4 allstar 240705", "url": GALAH_URL, "rows": len(df),
@@ -186,6 +201,7 @@ def _apogee():
     df = df[ok].copy()
     df["source_id"] = df["source_id"].astype("int64").astype(str)
     df = df.sort_values("snr", ascending=False).drop_duplicates("source_id")
+    p.unlink()
     for c in ("ali", "e_ali"):
         df[c] = np.nan
     df["ali_limit"] = False
