@@ -124,3 +124,11 @@ def test_wandering_interference_in_off_scans_is_rejected():
         injection.add_tone(raws[i], scale, 12000 + 20 * rng.standard_normal(), d / FOFF * TSAMP, 200 / 4)
     ev, counts = core.process_channel(raws, TSTARTS, ON, FOFF, TSAMP, F0)
     assert ev == []
+
+
+def test_limits_helpers():
+    from pipeline.track_r import limits
+    assert limits.hip_of("HIP105769") == 105769 and limits.hip_of("GJ699") == 87937
+    comp = {"continuous_snr10_drift0-1": {"fraction": 0.1}, "continuous_snr10_drift1-10": {"fraction": 0.5},
+            "continuous_snr15_drift0-1": {"fraction": 1.0}, "continuous_snr15_drift1-10": {"fraction": 0.95}}
+    assert limits.snr_at(comp) == 15
