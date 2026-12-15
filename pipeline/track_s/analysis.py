@@ -1,0 +1,201 @@
+"""Track S analysis: proper-motion anomalies against stellar-engine ceilings and companion masses, infrared
+excess, Gaia DR3 acceleration solutions, and hypervelocity-star traceback."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from pipeline.track_s import physics as P
+
+CHI2_3SIG, CHI2_5SIG = 11.83, 28.74  # chi^2 with 2 degrees of freedom at 3 and 5 sigma
+GAIA_BRIGHT_G = 4.0  # brighter than this, Gaia EDR3 proper motions carry known systematics
+DARK_MASS_MSUN = 1.4  # above this, no white dwarf can be the hidden companion
+GAIA_SPAN_YR = 34 / 12  # Gaia DR3 observing span
+
+
+# ------------------------------------------------------------------ Hipparcos-Gaia proper-motion anomalies
+
+def pma_table(hg: pd.DataFrame, kv: pd.DataFrame) -> pd.DataFrame:
+    """One row per HGCA star: anomaly, implied acceleration, thruster ceiling, minimum companion mass, class."""
+    d = hg.merge(kv, on="HIP", how="left", suffixes=("", "_k"))
+    out = pd.DataFrame({"hip": d["HIP"].astype("Int64"), "gaia_edr3": d["Gaia"].astype(str), "name": d.get("Name"),
+                        "ra": d["RA_ICRS"], "dec": d["DE_ICRS"], "plx": d["plx"], "e_plx": d["e_plx"],
+                        "pmra": d["pmRA"], "pmdec": d["pmDE"], "gmag": d.get("Gmag"), "kmag": d.get("Kmag"),
+                        "sptype": d.get("SpType"), "ruwe": d.get("RUWE"), "chi2": d["chi2"],
+                        "n_resolved_companions": d.get("L", 0).fillna(0) + d.get("B", 0).fillna(0)})
+    out["dist_pc"] = 1000.0 / out["plx"]
+    dra = d["pmRA"] - d["pmRAhg"]
+    ddec = d["pmDE"] - d["pmDEhg"]
+    sra = np.hypot(d["e_pmRA"], d["e_pmRAhg"])
+    sdec = np.hypot(d["e_pmDE"], d["e_pmDEhg"])
+    out["dpm_masyr"] = np.hypot(dra, ddec)
+    out["e_dpm_masyr"] = np.sqrt((sra ** 2 + sdec ** 2) / 2)
+    out["pa_deg"] = np.degrees(np.arctan2(dra, ddec)) % 360
+    out["accel"] = P.accel_from_pma(out["dpm_masyr"], out["dist_pc"])
+    out["e_accel"] = P.accel_from_pma(out["e_dpm_masyr"], out["dist_pc"])
+    out["accel_ul3"] = P.accel_from_pma(out["dpm_masyr"] + 3 * out["e_dpm_masyr"], out["dist_pc"])
+    out["accel_lo3"] = np.maximum(out["accel"] - 3 * out["e_accel"], 0.0)
+    m1 = pd.to_numeric(d.get("M1"), errors="coerce")
+    mg = out["gmag"] + 5 * np.log10(out["plx"] / 100.0)
+    out["m1_source"] = np.where(m1.notna(), "Kervella2022", "MG_main_sequence")
+    out["m1_msun"] = m1.fillna(pd.Series(P.mass_from_mg(mg), index=out.index)).clip(lower=0.08)
+    out["ceiling_caplan"] = P.ceiling_accel(out["m1_msun"], "caplan")
+    out["ceiling_shkadov"] = P.ceiling_accel(out["m1_msun"], "shkadov")
+    out["m2_min_msun"] = P.min_companion_mass(out["accel_lo3"].to_numpy(), out["m1_msun"].to_numpy())
+    out["significant"] = out["chi2"] > CHI2_5SIG
+    out["caplan_sensitive"] = (out["accel_ul3"] < out["ceiling_caplan"]) & (out["plx"] > 10 * out["e_plx"])
+    out["shkadov_sensitive"] = (out["accel_ul3"] < out["ceiling_shkadov"]) & (out["plx"] > 10 * out["e_plx"])
+    out["bright_systematics"] = out["gmag"] < GAIA_BRIGHT_G
+    out["cls"] = classify(out)
+    return out
+
+
+def classify(t: pd.DataFrame) -> pd.Series:
+    cls = pd.Series("no_anomaly", index=t.index)
+    sig = t["significant"]
+    cls[sig] = "companion_possible"
+    cls[sig & (t["m2_min_msun"] >= 0.5 * t["m1_msun"])] = "massive_companion_needed"
+    cls[sig & (t["m2_min_msun"] >= np.maximum(DARK_MASS_MSUN, t["m1_msun"]))] = "dark_massive_needed"
+    cls[sig & (t["accel_lo3"] <= t["ceiling_caplan"])] = "thruster_range"
+    cls[t["chi2"].isna() | t["plx"].isna()] = "no_data"
+    return cls
+
+
+def unexplained(t: pd.DataFrame) -> pd.DataFrame:
+    """Accelerations that need a companion at least half the star's mass (or a dark one), or that fall in the range
+    a thruster could produce, with no sign of a companion in Gaia (RUWE, resolved pairs) or the spectral type."""
+    keep = t["cls"].isin(["massive_companion_needed", "dark_massive_needed", "thruster_range"])
+    keep &= (t["ruwe"].fillna(99) < 1.4) & (t["n_resolved_companions"] == 0)
+    keep &= ~t["sptype"].fillna("").str.contains(r"\+|SB|D[ABOQZ]", regex=True)
+    keep &= ~t["bright_systematics"].fillna(False)
+    keep &= t["plx"] > 5 * t["e_plx"]
+    return t[keep].sort_values("m2_min_msun", ascending=False)
+
+
+# ------------------------------------------------------------------ infrared excess (mirror waste heat)
+
+def epoch_2010(t: pd.DataFrame) -> pd.DataFrame:
+    """Gaia 2016.0 positions moved back to the AllWISE mean epoch, ~2010.5."""
+    dt = -5.5
+    cosd = np.cos(np.radians(t["dec"]))
+    return pd.DataFrame({"key": t["hip"].astype(str), "ra": t["ra"] + t["pmra"] * dt / 3.6e6 / cosd,
+                         "dec": t["dec"] + t["pmdec"] * dt / 3.6e6})
+
+
+def ir_excess(t: pd.DataFrame, w: pd.DataFrame) -> pd.DataFrame:
+    """Ks - W3 and Ks - W4 colours; FGKM and A photospheres sit near zero.  Excess needs S/N >= 5 in the band."""
+    if not len(w):
+        return t.assign(ks_w3=np.nan, ks_w4=np.nan, ir_excess=False, allwise=None)
+    w = w.sort_values("w4snr", ascending=False).drop_duplicates("key")
+    m = t.assign(key=t["hip"].astype(str)).merge(w, on="key", how="left")
+    m["ks_w3"] = m["kmag"] - m["w3mpro"]
+    m["ks_w4"] = m["kmag"] - m["w4mpro"]
+    ex3 = (m["w3snr"] >= 5) & (m["ks_w3"] > 0.3)
+    ex4 = (m["w4snr"] >= 5) & (m["ks_w4"] > 0.5)
+    m["ir_excess"] = (ex3 | ex4) & (m["kmag"] > 3.5)  # 2MASS Ks saturates for brighter stars
+    m["ir_bright_unreliable"] = m["kmag"] <= 3.5
+    m = m.rename(columns={"designation": "allwise"})
+    return m.drop(columns=["key"])
+
+
+# ------------------------------------------------------------------ Gaia DR3 acceleration solutions
+
+def gaia_accel_table(g: pd.DataFrame) -> pd.DataFrame:
+    o = g.copy()
+    o["dist_pc"] = 1000.0 / o["parallax"]
+    acc = np.hypot(o["accel_ra"], o["accel_dec"])
+    e = np.sqrt((o["accel_ra_error"] ** 2 + o["accel_dec_error"] ** 2) / 2)
+    o["accel"] = P.accel_from_gaia(acc, o["dist_pc"])
+    o["accel_lo3"] = P.accel_from_gaia(np.maximum(acc - 3 * e, 0), o["dist_pc"])
+    mg = o["phot_g_mean_mag"] + 5 * np.log10(o["parallax"] / 100.0)
+    o["mg"] = mg
+    o["m1_msun"] = P.mass_from_mg(mg)
+    o["ceiling_caplan"] = P.ceiling_accel(o["m1_msun"], "caplan")
+    o["m2_min_msun"] = P.min_companion_mass(o["accel_lo3"].to_numpy(), o["m1_msun"].to_numpy(), GAIA_SPAN_YR)
+    o["thruster_range"] = o["accel_lo3"] <= o["ceiling_caplan"]
+    # Main sequence only (rough): white dwarfs and giants get wrong masses from M_G
+    br = o["bp_rp"]
+    o["main_sequence"] = br.notna() & (mg > 2.4 * br - 1.0) & (mg < 3.2 * br + 4.5)
+    o["dark_massive_needed"] = o["main_sequence"] & (o["m2_min_msun"] >= np.maximum(DARK_MASS_MSUN, o["m1_msun"]))
+    return o
+
+
+# ------------------------------------------------------------------ hypervelocity stars
+
+PLX_ZP = -0.017  # Lindegren et al. 2021 median parallax zero point; parallax_true = parallax - PLX_ZP
+
+
+def mc_draws(h: pd.DataFrame, n: int, rng) -> dict:
+    s = (len(h), n)
+    return {"ra": np.repeat(h["ra"].to_numpy()[:, None], n, 1), "dec": np.repeat(h["dec"].to_numpy()[:, None], n, 1),
+            "plx": (h["parallax"].to_numpy() - PLX_ZP)[:, None] + h["parallax_error"].to_numpy()[:, None] * rng.standard_normal(s),
+            "pmra": h["pmra"].to_numpy()[:, None] + h["pmra_error"].to_numpy()[:, None] * rng.standard_normal(s),
+            "pmdec": h["pmdec"].to_numpy()[:, None] + h["pmdec_error"].to_numpy()[:, None] * rng.standard_normal(s),
+            "rv": h["radial_velocity"].to_numpy()[:, None] + h["radial_velocity_error"].to_numpy()[:, None] * rng.standard_normal(s)}
+
+
+def hvs_speeds(h: pd.DataFrame, n=300, seed=1) -> pd.DataFrame:
+    """Monte Carlo Galactocentric speed and probability of being unbound."""
+    if not len(h):
+        return h.assign(v_gc=np.nan, v_gc_lo=np.nan, v_gc_hi=np.nan, v_esc=np.nan, p_unbound=np.nan)
+    rng = np.random.default_rng(seed)
+    d = mc_draws(h, n, rng)
+    ok = d["plx"] > 0
+    plx = np.where(ok, d["plx"], np.nan)
+    pos, vel = P.galactocentric(d["ra"].ravel(), d["dec"].ravel(), plx.ravel(), d["pmra"].ravel(), d["pmdec"].ravel(),
+                                d["rv"].ravel())
+    v = np.linalg.norm(vel, axis=1).reshape(len(h), n)
+    vesc = P.v_escape(np.nan_to_num(pos, nan=1e3)).reshape(len(h), n)
+    unb = np.where(ok, v > vesc, True)  # a negative parallax draw means "very far": counts as unbound
+    o = h.copy()
+    o["v_gc"] = np.nanmedian(v, axis=1)
+    o["v_gc_lo"] = np.nanpercentile(v, 16, axis=1)
+    o["v_gc_hi"] = np.nanpercentile(v, 84, axis=1)
+    o["v_esc"] = np.nanmedian(vesc, axis=1)
+    o["p_unbound"] = unb.mean(axis=1)
+    return o
+
+
+def lifetime_myr(m_msun):
+    return np.minimum(1e4 * np.asarray(m_msun, dtype=float) ** -2.5, 13000.0)
+
+
+def lmc_track(t_myr, dt_myr=0.5):
+    L = P.LMC_OBS
+    pos, vel = P.galactocentric(np.array([L["ra"]]), np.array([L["dec"]]), np.array([L["plx"]]), np.array([L["pmra"]]),
+                                np.array([L["pmdec"]]), np.array([L["rv"]]))
+    return P.integrate_back(pos, vel, t_myr, dt_myr)[1][:, 0, :]
+
+
+def origins(h: pd.DataFrame, n=40, t_cap_myr=1000.0, dt_myr=0.5, seed=2) -> pd.DataFrame:
+    """Trace each star back for min(its main-sequence lifetime, t_cap) and ask where it could have started:
+    near the Galactic centre (r < 1 kpc), in the disc (crossed |z| = 0 inside R < 25 kpc), or near the LMC
+    (within 10 kpc).  'none' means none of these in that time."""
+    if not len(h):
+        return h.assign(p_gc=np.nan, p_disc=np.nan, p_lmc=np.nan, p_none=np.nan, t_back_myr=np.nan)
+    rng = np.random.default_rng(seed)
+    d = mc_draws(h, n, rng)
+    plx = np.where(d["plx"] > 0, d["plx"], np.nan)
+    pos, vel = P.galactocentric(d["ra"].ravel(), d["dec"].ravel(), plx.ravel(), d["pmra"].ravel(), d["pmdec"].ravel(),
+                                d["rv"].ravel())
+    good = np.isfinite(pos).all(1)
+    mg = h["phot_g_mean_mag"] + 5 * np.log10(h["parallax"] / 100.0)
+    t_star = np.minimum(lifetime_myr(P.mass_from_mg(mg)), t_cap_myr).astype(float)
+    t_max = float(np.max(t_star))
+    times, orb = P.integrate_back(np.where(good[:, None], pos, 0.0), np.where(good[:, None], vel, 0.0), t_max, dt_myr)
+    lmc = lmc_track(t_max, dt_myr)
+    within = times[:, None] <= np.repeat(t_star, n)[None, :]
+    r = np.linalg.norm(orb, axis=2)
+    R = np.hypot(orb[..., 0], orb[..., 1])
+    z = orb[..., 2]
+    cross = (np.sign(z[1:]) != np.sign(z[:-1])) & (R[1:] < 25) & within[1:]
+    gc = ((r < 1.0) & within).any(0)
+    disc = cross.any(0)
+    lm = ((np.linalg.norm(orb - lmc[:, None, :], axis=2) < 10.0) & within).any(0)
+    none = ~(gc | disc | lm)
+    shape = (len(h), n)
+    o = h.copy()
+    for k, v in (("p_gc", gc), ("p_disc", disc), ("p_lmc", lm), ("p_none", none)):
+        o[k] = np.nanmean(np.where(good, v, np.nan).reshape(shape), axis=1) if good.any() else np.nan
+    o["t_back_myr"] = t_star
+    return o
