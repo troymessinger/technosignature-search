@@ -19,6 +19,7 @@ P_WD_MIN = 0.75                      # the authors' recommended high-confidence 
 WD_COLS = ["GaiaEDR3", "WDJname", "RAdeg", "DEdeg", "Plx", "e_Plx", "pmRA", "pmDE", "Pwd", "Gmag", "e_Gmag",
            "BPmag", "e_BPmag", "RPmag", "e_RPmag", "TeffH", "e_TeffH", "loggH", "MassH", "chisqH", "TeffHe",
            "chisqHe", "GLON", "GLAT", "meanAV"]
+ALIASES = {"RA_ICRS": "RAdeg", "DE_ICRS": "DEdeg", "Source": "GaiaEDR3", "EDR3": "GaiaEDR3", "WDJ": "WDJname"}
 WISE_EPOCH = 2010.5   # AllWISE mean epoch (approximate; the survey ran 2010.0-2011.1)
 GAIA_EPOCH = 2016.0
 ZTF_EPOCH = 2021.5
@@ -58,9 +59,10 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
                 bad = [ln for ln in r.text.splitlines() if ln.startswith("#INFO") and "Error" in ln]
                 if bad:
                     raise RuntimeError("; ".join(bad)[:300])
-                df = _vizier_tsv(r.text)
-                if df.empty or "GaiaEDR3" not in df:
-                    raise RuntimeError(f"no rows / unexpected header: {r.text[:300]}")
+                df = _vizier_tsv(r.text).rename(columns=lambda c: ALIASES.get(c.strip(), c.strip()))
+                if df.empty or not {"GaiaEDR3", "RAdeg", "DEdeg"} <= set(df.columns):
+                    head = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")][:2]
+                    raise RuntimeError(f"{len(df)} rows, header {list(df.columns)[:30]}; first lines {head}")
                 df = _numeric(df)
                 # the boxes are half-open, as in Track D, so a WD on a boundary is counted once
                 df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
