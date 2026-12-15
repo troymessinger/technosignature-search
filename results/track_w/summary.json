@@ -1,0 +1,183 @@
+{
+ "units_done": 112,
+ "units_total": 112,
+ "area_deg2": 41252.8,
+ "counts": {
+  "white_dwarfs": 359051,
+  "no_teff": 57615,
+  "allwise_matched": 17196,
+  "excess": 3432,
+  "rejected": 1277,
+  "flagged": 2061,
+  "clean": 94
+ },
+ "class_counts": {
+  "companion_like|flagged": 1059,
+  "companion_like|rejected": 1007,
+  "warm_dust_like|flagged": 947,
+  "warm_dust_like|rejected": 245,
+  "companion_like|clean": 55,
+  "waste_heat_compatible|flagged": 55,
+  "warm_dust_like|clean": 33,
+  "waste_heat_compatible|rejected": 25,
+  "waste_heat_compatible|clean": 6
+ },
+ "flag_counts": {
+  "photosphere_below_wise_limit": 3181,
+  "chance_alignment_possible": 1193,
+  "gaia_neighbour_within_6arcsec": 964,
+  "pwd_below_0.9": 529,
+  "wise_artefact_flag": 461,
+  "parallax_snr_below_5": 426,
+  "galactic_plane": 329,
+  "wise_extended": 112,
+  "wise_blended": 110,
+  "cool_wd_model_uncertain": 92,
+  "moon_contamination_possible": 41,
+  "second_wise_source_within_6arcsec": 35,
+  "single_band_excess": 10
+ },
+ "excess_not_rejected": 2155,
+ "explained_by_literature": 0,
+ "unexplained_by_class": {
+  "companion_like": 1114,
+  "warm_dust_like": 980,
+  "waste_heat_compatible": 61
+ },
+ "limits": [
+  {
+   "T_K": 300,
+   "covering_fraction": "f<=0.01",
+   "N_wd_sensitive": 5068,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.015
+  },
+  {
+   "T_K": 300,
+   "covering_fraction": "f<=0.1",
+   "N_wd_sensitive": 51174,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.0015
+  },
+  {
+   "T_K": 300,
+   "covering_fraction": "f<=0.5",
+   "N_wd_sensitive": 239575,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.00032
+  },
+  {
+   "T_K": 300,
+   "covering_fraction": "f<=0.9",
+   "N_wd_sensitive": 301434,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.00025
+  },
+  {
+   "T_K": 500,
+   "covering_fraction": "f<=0.01",
+   "N_wd_sensitive": 11615,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.0065
+  },
+  {
+   "T_K": 500,
+   "covering_fraction": "f<=0.1",
+   "N_wd_sensitive": 104524,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.00072
+  },
+  {
+   "T_K": 500,
+   "covering_fraction": "f<=0.5",
+   "N_wd_sensitive": 301389,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.00025
+  },
+  {
+   "T_K": 500,
+   "covering_fraction": "f<=0.9",
+   "N_wd_sensitive": 301434,
+   "k_unexplained": 61,
+   "frac_95_upper": 0.00025
+  },
+  {
+   "T_K": 700,
+   "covering_fraction": "f<=0.01",
+   "N_wd_sensitive": 18209,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.057
+  },
+  {
+   "T_K": 700,
+   "covering_fraction": "f<=0.1",
+   "N_wd_sensitive": 142237,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0073
+  },
+  {
+   "T_K": 700,
+   "covering_fraction": "f<=0.5",
+   "N_wd_sensitive": 301428,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0034
+  },
+  {
+   "T_K": 700,
+   "covering_fraction": "f<=0.9",
+   "N_wd_sensitive": 301433,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0034
+  },
+  {
+   "T_K": 1000,
+   "covering_fraction": "f<=0.01",
+   "N_wd_sensitive": 17715,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.058
+  },
+  {
+   "T_K": 1000,
+   "covering_fraction": "f<=0.1",
+   "N_wd_sensitive": 139843,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0074
+  },
+  {
+   "T_K": 1000,
+   "covering_fraction": "f<=0.5",
+   "N_wd_sensitive": 301427,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0034
+  },
+  {
+   "T_K": 1000,
+   "covering_fraction": "f<=0.9",
+   "N_wd_sensitive": 301433,
+   "k_unexplained": 980,
+   "frac_95_upper": 0.0034
+  }
+ ],
+ "ztf": {
+  "n_targets": 13609,
+  "done": 4927,
+  "no_data": 332,
+  "errors": 103,
+  "flagged": 26
+ },
+ "observed_vs_chance_by_class": {
+  "waste_heat_compatible": {
+   "observed_not_rejected": 61,
+   "chance_control": 37
+  },
+  "warm_dust_like": {
+   "observed_not_rejected": 980,
+   "chance_control": 481
+  },
+  "companion_like": {
+   "observed_not_rejected": 1114,
+   "chance_control": 2039
+  }
+ },
+ "notes": "Classes describe the excess spectrum only. Limits count every unexplained source in the matching temperature range as possibly real. Nothing here is a detection (docs/cautions.md)."
+}

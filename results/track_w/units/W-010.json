@@ -1,0 +1,111 @@
+{
+ "unit_id": "W-010",
+ "track": "W",
+ "box": {
+  "id": "W-010",
+  "ra0": 120.0,
+  "ra1": 180.0,
+  "dec0": -60.0,
+  "dec1": -50.0
+ },
+ "area_deg2": 343.71,
+ "counts": {
+  "white_dwarfs": 4607,
+  "no_teff": 922,
+  "allwise_matched": 30,
+  "excess": 22,
+  "rejected": 17,
+  "flagged": 5,
+  "clean": 0
+ },
+ "class_counts": {
+  "companion_like|flagged": 5,
+  "companion_like|rejected": 16,
+  "warm_dust_like|rejected": 1
+ },
+ "flag_counts": {
+  "chance_alignment_possible": 15,
+  "cool_wd_model_uncertain": 1,
+  "gaia_neighbour_within_6arcsec": 14,
+  "galactic_plane": 19,
+  "parallax_snr_below_5": 2,
+  "photosphere_below_wise_limit": 19,
+  "pwd_below_0.9": 4,
+  "wise_artefact_flag": 10,
+  "wise_blended": 7,
+  "wise_extended": 1
+ },
+ "sensitivity": {
+  "300K": {
+   "f<=0.01": 78,
+   "f<=0.1": 669,
+   "f<=0.5": 3004,
+   "f<=0.9": 3685
+  },
+  "500K": {
+   "f<=0.01": 145,
+   "f<=0.1": 1418,
+   "f<=0.5": 3683,
+   "f<=0.9": 3685
+  },
+  "700K": {
+   "f<=0.01": 227,
+   "f<=0.1": 1915,
+   "f<=0.5": 3685,
+   "f<=0.9": 3685
+  },
+  "1000K": {
+   "f<=0.01": 215,
+   "f<=0.1": 1892,
+   "f<=0.5": 3685,
+   "f<=0.9": 3685
+  }
+ },
+ "control": {
+  "offset_arcsec": 60.0,
+  "wise_per_arcmin2": 6.515,
+  "excess_not_rejected_by_class": {
+   "companion_like": 23
+  },
+  "note": "AllWISE matched at positions 60 arcsec north of each WD: every 'excess' here is a chance alignment"
+ },
+ "ztf_targets": [],
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "git_commit": "7bd937b5289d6d250e46c16f17d5ed17c8614a02",
+  "archives": {
+   "white_dwarfs": "J/MNRAS/508/3877/maincat Pwd>=0.75 via http://vizier.china-vo.org",
+   "infrared": "IRSA allwise_p3as_psd (6 arcsec, positions moved to epoch 2010.5)",
+   "neighbours": "IRSA gaia_dr3_source (8 arcsec, excess sources only)"
+  },
+  "input_rows": 4607,
+  "input_sha256": "b3390977191e97308319efd4eb98e8a64154afe6524627b1f90c5bbf415f3c07",
+  "allwise_rows": 855,
+  "run_utc": "2026-12-15T08:02:43+00:00",
+  "contributor": "github-actions"
+ },
+ "sources": [
+{"gaia_id":"5320324977678609792","wdj":"WDJ080700.06-535049.78 ","ra":121.749857,"dec":-53.847105,"pmra":-50.375,"pmdec":11.883,"glat":-11.431,"G":19.31,"plx_mas":13.907,"dist_pc":71.907,"pwd":0.756,"teff_K":3953,"atm":"He","allwise":"J080700.05-535050.7","wise_sep_arcsec":1.188,"p_chance":0.008,"ph_qual":"AACU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":3.529,"H":3.975,"Ks":4.987,"W1":4.836,"W2":5.634},"chi":{"J":7.681,"H":7.411,"Ks":6.524,"W1":12.417,"W2":12.795},"excess_fit":{"chi2":1.91,"T_K":3000.0,"F_bol_wm2":1.571e-15},"L_ex_over_L_wd":2.2,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","pwd_below_0.9","cool_wd_model_uncertain"],"tier":"rejected"},
+{"gaia_id":"5291328790173328512","wdj":"WDJ081144.62-591707.82 ","ra":122.935963,"dec":-59.285522,"pmra":6.838,"pmdec":-3.83,"glat":-13.649,"G":17.627,"plx_mas":4.732,"dist_pc":211.345,"pwd":1.0,"teff_K":16707,"atm":"H","allwise":"J081144.49-591706.2","wise_sep_arcsec":1.85,"p_chance":0.0193,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":3.231,"W2":3.856},"chi":{"W1":5.947,"W2":3.533},"excess_fit":{"chi2":0.0,"T_K":2576.0,"F_bol_wm2":1.236e-16},"L_ex_over_L_wd":0.018,"class":"companion_like","flags":["wise_artefact_flag","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5316260770389028864","wdj":"WDJ082620.66-560009.08 ","ra":126.586013,"dec":-56.002237,"pmra":-9.142,"pmdec":64.206,"glat":-10.242,"G":16.377,"plx_mas":7.77,"dist_pc":128.703,"pwd":1.0,"teff_K":20370,"atm":"H","allwise":"J082620.88-560008.6","wise_sep_arcsec":1.974,"p_chance":0.0219,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":2.916,"W2":1.975},"chi":{"W1":8.018,"W2":3.042},"excess_fit":{"chi2":9.95,"T_K":3000.0,"F_bol_wm2":2.919e-16},"L_ex_over_L_wd":0.009,"class":"companion_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"5305080038507072000","wdj":"WDJ085710.34-552613.48 ","ra":134.293117,"dec":-55.437092,"pmra":5.204,"pmdec":-3.315,"glat":-6.442,"G":18.258,"plx_mas":3.446,"dist_pc":290.217,"pwd":1.0,"teff_K":17838,"atm":"H","allwise":"J085710.51-552613.6","wise_sep_arcsec":1.486,"p_chance":0.0125,"ph_qual":"AACU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":45.679,"W2":62.574},"chi":{"W1":16.279,"W2":15.141},"excess_fit":{"chi2":0.0,"T_K":2103.0,"F_bol_wm2":9.096e-16},"L_ex_over_L_wd":0.212,"class":"companion_like","flags":["wise_artefact_flag","wise_extended","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5324980065095515264","wdj":"WDJ090138.04-504558.02 ","ra":135.407935,"dec":-50.766301,"pmra":-79.709,"pmdec":-41.736,"glat":-2.886,"G":18.608,"plx_mas":3.09,"dist_pc":323.656,"pwd":1.0,"teff_K":16685,"atm":"H","allwise":"J090137.80-504558.2","wise_sep_arcsec":1.441,"p_chance":0.0117,"ph_qual":"AACU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":7.277,"H":13.881,"Ks":23.778,"W1":34.896,"W2":30.452},"chi":{"J":4.239,"H":5.268,"Ks":4.627,"W1":12.661,"W2":9.078},"excess_fit":{"chi2":7.27,"T_K":3000.0,"F_bol_wm2":8.999e-16},"L_ex_over_L_wd":0.331,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5310197547872256512","wdj":"WDJ091513.42-551910.65 ","ra":138.805835,"dec":-55.319694,"pmra":-11.367,"pmdec":-15.418,"glat":-4.457,"G":17.101,"plx_mas":6.064,"dist_pc":164.913,"pwd":0.989,"teff_K":16173,"atm":"H","allwise":"J091513.43-551912.3","wise_sep_arcsec":1.599,"p_chance":0.0144,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":7.839,"H":13.159,"Ks":17.412,"W1":19.712,"W2":14.516},"chi":{"J":12.46,"H":11.722,"Ks":10.903,"W1":17.082,"W2":14.662},"excess_fit":{"chi2":121.02,"T_K":3000.0,"F_bol_wm2":2.19e-15},"L_ex_over_L_wd":0.198,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5312902758796789248","wdj":"WDJ093303.67-510802.85 ","ra":143.265296,"dec":-51.134147,"pmra":2.134,"pmdec":-5.103,"glat":0.399,"G":19.799,"plx_mas":2.405,"dist_pc":415.766,"pwd":0.989,"teff_K":12736,"atm":"H","allwise":"J093303.58-510803.9","wise_sep_arcsec":1.304,"p_chance":0.0096,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":44.079,"H":83.144,"Ks":125.586,"W1":133.129,"W2":94.633},"chi":{"J":11.452,"H":12.663,"Ks":9.393,"W1":15.837,"W2":11.401},"excess_fit":{"chi2":81.93,"T_K":3000.0,"F_bol_wm2":1.576e-15},"L_ex_over_L_wd":2.91,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"5260151798677246208","wdj":"WDJ095841.69-551530.05 ","ra":149.672989,"dec":-55.257939,"pmra":-90.615,"pmdec":91.591,"glat":-0.28,"G":17.767,"plx_mas":10.288,"dist_pc":97.2,"pwd":0.881,"teff_K":7907,"atm":"H","allwise":"J095841.69-551527.4","wise_sep_arcsec":1.905,"p_chance":0.0204,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":17.401,"H":40.198,"Ks":56.189,"W1":62.383,"W2":54.562},"chi":{"J":16.799,"H":17.423,"Ks":17.175,"W1":17.858,"W2":17.686},"excess_fit":{"chi2":61.05,"T_K":3000.0,"F_bol_wm2":1.087e-14},"L_ex_over_L_wd":5.266,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","wise_artefact_flag","galactic_plane","pwd_below_0.9","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5259980167476656640","wdj":"WDJ095914.20-555549.55 ","ra":149.808611,"dec":-55.930243,"pmra":-72.287,"pmdec":42.089,"glat":-0.767,"G":18.692,"plx_mas":2.905,"dist_pc":344.27,"pwd":0.999,"teff_K":16357,"atm":"H","allwise":"J095913.95-555550.6","wise_sep_arcsec":1.99,"p_chance":0.0223,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":11.01,"H":62.994,"Ks":107.562,"W1":185.849,"W2":173.968},"chi":{"J":6.665,"H":13.692,"Ks":12.25,"W1":18.314,"W2":17.671},"excess_fit":{"chi2":66.32,"T_K":2212.0,"F_bol_wm2":2.492e-15},"L_ex_over_L_wd":1.013,"class":"companion_like","flags":["galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"5259249679439897472","wdj":"WDJ100214.45-573215.56 ","ra":150.560117,"dec":-57.537614,"pmra":-10.725,"pmdec":9.623,"glat":-1.8,"G":19.02,"plx_mas":1.793,"dist_pc":557.724,"pwd":0.998,"teff_K":20528,"atm":"H","allwise":"J100214.34-573213.9","wise_sep_arcsec":1.663,"p_chance":0.0156,"ph_qual":"AABB","excess_bands":["J","H","Ks","W1","W2","W3"],"obs_over_pred":{"J":23.002,"H":66.934,"Ks":117.417,"W1":209.667,"W2":232.579,"W3":10630.087},"chi":{"J":10.898,"H":9.929,"Ks":9.916,"W1":16.587,"W2":14.918,"W3":8.13},"excess_fit":{"chi2":68.39,"T_K":2327.0,"F_bol_wm2":2.176e-15},"L_ex_over_L_wd":0.739,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5351815231227125120","wdj":"WDJ102335.44-565311.66 ","ra":155.897557,"dec":-56.886559,"pmra":-11.772,"pmdec":2.869,"glat":0.376,"G":19.692,"plx_mas":1.189,"dist_pc":841.255,"pwd":0.997,"teff_K":27427,"atm":"H","allwise":"J102335.27-565311.7","wise_sep_arcsec":1.175,"p_chance":0.0078,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":343.671,"W2":312.478},"chi":{"W1":16.195,"W2":14.53},"excess_fit":{"chi2":18.86,"T_K":2327.0,"F_bol_wm2":1.416e-15},"L_ex_over_L_wd":0.443,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","galactic_plane","parallax_snr_below_5","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"5358019225575187968","wdj":"WDJ103006.43-510658.15 ","ra":157.526802,"dec":-51.11615,"pmra":1.615,"pmdec":0.298,"glat":5.787,"G":19.893,"plx_mas":5.094,"dist_pc":196.313,"pwd":0.994,"teff_K":8048,"atm":"H","allwise":"J103006.37-510659.9","wise_sep_arcsec":1.912,"p_chance":0.0206,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":41.092,"H":54.577,"Ks":54.918,"W1":56.774,"W2":34.057},"chi":{"J":12.495,"H":12.578,"Ks":7.565,"W1":17.044,"W2":10.614},"excess_fit":{"chi2":175.89,"T_K":3000.0,"F_bol_wm2":1.186e-15},"L_ex_over_L_wd":4.115,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5338938575674279936","wdj":"WDJ105856.88-580626.23 ","ra":164.737164,"dec":-58.107286,"pmra":17.88,"pmdec":0.006,"glat":1.579,"G":20.217,"plx_mas":3.767,"dist_pc":265.435,"pwd":0.905,"teff_K":6448,"atm":"H","allwise":"J105856.72-580625.0","wise_sep_arcsec":1.861,"p_chance":0.0195,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":52.262,"W2":34.26},"chi":{"W1":10.467,"W2":7.782},"excess_fit":{"chi2":13.25,"T_K":3000.0,"F_bol_wm2":1.076e-15},"L_ex_over_L_wd":5.86,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5350008935472818816","wdj":"WDJ111149.05-500546.79 ","ra":167.95426,"dec":-50.096286,"pmra":-19.076,"pmdec":10.052,"glat":9.674,"G":19.387,"plx_mas":4.678,"dist_pc":213.785,"pwd":0.882,"teff_K":6666,"atm":"H","allwise":"J111149.03-500546.7","wise_sep_arcsec":0.071,"p_chance":0.0,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.202,"W2":6.922},"chi":{"W1":9.856,"W2":5.243},"excess_fit":{"chi2":0.0,"T_K":3000.0,"F_bol_wm2":3.142e-16},"L_ex_over_L_wd":0.748,"class":"companion_like","flags":["galactic_plane","pwd_below_0.9","photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5346155701281048832","wdj":"WDJ111351.82-554311.46 ","ra":168.465782,"dec":-55.719797,"pmra":-19.708,"pmdec":12.322,"glat":4.574,"G":19.401,"plx_mas":2.308,"dist_pc":433.2,"pwd":0.981,"teff_K":11163,"atm":"H","allwise":"J111351.74-554309.7","wise_sep_arcsec":1.688,"p_chance":0.0161,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":30.752,"H":61.7,"Ks":69.183,"W1":73.842,"W2":64.359},"chi":{"J":10.757,"H":12.053,"Ks":8.18,"W1":16.433,"W2":13.325},"excess_fit":{"chi2":72.39,"T_K":3000.0,"F_bol_wm2":1.634e-15},"L_ex_over_L_wd":2.519,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5346312514819760896","wdj":"WDJ111803.09-544218.04 ","ra":169.512788,"dec":-54.705023,"pmra":-10.712,"pmdec":-2.831,"glat":5.736,"G":17.377,"plx_mas":3.37,"dist_pc":296.701,"pwd":0.95,"teff_K":10832,"atm":"H","allwise":"J111803.15-544217.6","wise_sep_arcsec":0.811,"p_chance":0.0037,"ph_qual":"ABUU","excess_bands":["H","W1","W2"],"obs_over_pred":{"J":1.886,"H":3.556,"W1":5.468,"W2":3.619},"chi":{"J":2.8,"H":4.626,"W1":11.413,"W2":4.9},"excess_fit":{"chi2":17.14,"T_K":3000.0,"F_bol_wm2":5.589e-16},"L_ex_over_L_wd":0.138,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"5348425368157400448","wdj":"WDJ111948.57-522612.66 ","ra":169.952209,"dec":-52.43679,"pmra":-24.355,"pmdec":13.744,"glat":7.951,"G":18.456,"plx_mas":2.958,"dist_pc":338.055,"pwd":0.971,"teff_K":23768,"atm":"H","allwise":"J111948.47-522614.1","wise_sep_arcsec":1.767,"p_chance":0.0176,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":19.005,"W2":11.367},"chi":{"W1":13.719,"W2":4.857},"excess_fit":{"chi2":19.33,"T_K":3000.0,"F_bol_wm2":4.545e-16},"L_ex_over_L_wd":0.059,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5339788773040576640","wdj":"WDJ112346.07-571028.59 ","ra":170.941828,"dec":-57.174617,"pmra":-17.621,"pmdec":-1.683,"glat":3.692,"G":19.842,"plx_mas":9.701,"dist_pc":103.085,"pwd":0.998,"teff_K":5296,"atm":"H","allwise":"J112346.26-571028.2","wise_sep_arcsec":1.804,"p_chance":0.0183,"ph_qual":"AAUU","excess_bands":["J","H","W1","W2"],"obs_over_pred":{"J":9.344,"H":12.297,"W1":17.96,"W2":11.67},"chi":{"J":6.743,"H":6.658,"W1":15.46,"W2":9.438},"excess_fit":{"chi2":32.21,"T_K":3000.0,"F_bol_wm2":9.942e-16},"L_ex_over_L_wd":3.582,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","galactic_plane","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"5345519462005866240","wdj":"WDJ113557.34-530322.12 ","ra":173.987413,"dec":-53.055574,"pmra":-204.777,"pmdec":128.491,"glat":8.148,"G":15.969,"plx_mas":11.498,"dist_pc":86.974,"pwd":0.999,"teff_K":14804,"atm":"H","allwise":"J113556.96-530322.1","wise_sep_arcsec":1.836,"p_chance":0.019,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":2.411,"W2":2.595},"chi":{"W1":6.687,"W2":5.967},"excess_fit":{"chi2":0.6,"T_K":2212.0,"F_bol_wm2":2.763e-16},"L_ex_over_L_wd":0.011,"class":"companion_like","flags":["galactic_plane","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"5344463140576621568","wdj":"WDJ114640.89-541331.31 ","ra":176.670278,"dec":-54.225438,"pmra":-13.677,"pmdec":-16.41,"glat":7.452,"G":16.89,"plx_mas":9.069,"dist_pc":110.266,"pwd":0.976,"teff_K":9649,"atm":"H","allwise":"J114640.84-541331.4","wise_sep_arcsec":0.268,"p_chance":0.0004,"ph_qual":"AAUC","excess_bands":["W1","W2"],"obs_over_pred":{"J":1.467,"H":1.384,"W1":2.392,"W2":2.383},"chi":{"J":2.158,"H":1.498,"W1":6.565,"W2":4.857},"excess_fit":{"chi2":8.24,"T_K":1716.0,"F_bol_wm2":1.414e-16},"L_ex_over_L_wd":0.023,"class":"warm_dust_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","galactic_plane"],"tier":"rejected"},
+{"gaia_id":"5368532991986820736","wdj":"WDJ115318.18-523930.76 ","ra":178.325728,"dec":-52.658524,"pmra":-4.394,"pmdec":4.661,"glat":9.209,"G":19.608,"plx_mas":6.559,"dist_pc":152.465,"pwd":0.919,"teff_K":5060,"atm":"H","allwise":"J115318.11-523930.1","wise_sep_arcsec":0.772,"p_chance":0.0034,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":4.221,"W2":3.089},"chi":{"W1":10.092,"W2":3.778},"excess_fit":{"chi2":5.1,"T_K":3000.0,"F_bol_wm2":3.158e-16},"L_ex_over_L_wd":0.832,"class":"companion_like","flags":["wise_artefact_flag","galactic_plane","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"5344245742197211264","wdj":"WDJ115726.54-544323.60 ","ra":179.360507,"dec":-54.723227,"pmra":-10.298,"pmdec":-1.141,"glat":7.327,"G":20.041,"plx_mas":0.989,"dist_pc":1011.225,"pwd":0.778,"teff_K":11197,"atm":"He","allwise":"J115726.37-544322.4","wise_sep_arcsec":1.732,"p_chance":0.0169,"ph_qual":"AABU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":83.635,"W2":95.756},"chi":{"W1":17.152,"W2":14.028},"excess_fit":{"chi2":0.4,"T_K":2851.0,"F_bol_wm2":9.602e-16},"L_ex_over_L_wd":2.54,"class":"companion_like","flags":["galactic_plane","parallax_snr_below_5","pwd_below_0.9","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"}
+ ]
+}

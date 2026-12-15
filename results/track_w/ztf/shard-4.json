@@ -1,0 +1,38 @@
+{
+ "shard": 4,
+ "of": 8,
+ "n_targets": 1701,
+ "done": 592,
+ "errors": 10,
+ "no_data": 44,
+ "flagged": [
+  {
+   "gaia_id": "4264942214777843712",
+   "ra": 284.046661,
+   "dec": -1.897206,
+   "G": 17.4,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips"
+   ],
+   "objects": [
+    {
+     "oid": 436211400133245,
+     "filter": "zr",
+     "n": 1168,
+     "median_mag": 17.541,
+     "mad_mag": 0.0219,
+     "n_dip": 4,
+     "dip_nights": 3,
+     "max_depth_frac": 0.238,
+     "dip_mjd": [
+      59180.0687,
+      59180.0828,
+      59251.5691,
+      59263.5422
+     ]
+    }
+   ]
+  }
+ ]
+}

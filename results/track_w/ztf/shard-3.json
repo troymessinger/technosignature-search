@@ -1,0 +1,90 @@
+{
+ "shard": 3,
+ "of": 8,
+ "n_targets": 1701,
+ "done": 590,
+ "errors": 15,
+ "no_data": 40,
+ "flagged": [
+  {
+   "gaia_id": "4121925988524164864",
+   "ra": 260.039783,
+   "dec": -20.532873,
+   "G": 18.01,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips"
+   ],
+   "objects": [
+    {
+     "oid": 280213200002123,
+     "filter": "zr",
+     "n": 470,
+     "median_mag": 17.75,
+     "mad_mag": 0.0708,
+     "n_dip": 1,
+     "dip_nights": 1,
+     "max_depth_frac": 0.66,
+     "dip_mjd": [
+      60878.2643
+     ]
+    },
+    {
+     "oid": 331204400093186,
+     "filter": "zr",
+     "n": 793,
+     "median_mag": 17.746,
+     "mad_mag": 0.0598,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.702,
+     "dip_mjd": [
+      60877.2146,
+      60881.2586,
+      60928.1898
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "4215194227034205824",
+   "ra": 291.807039,
+   "dec": -1.116433,
+   "G": 16.02,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips"
+   ],
+   "objects": [
+    {
+     "oid": 437110200016841,
+     "filter": "zg",
+     "n": 430,
+     "median_mag": 15.863,
+     "mad_mag": 0.0142,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.142,
+     "dip_mjd": [
+      59407.2784,
+      59725.4412,
+      60516.3195
+     ]
+    },
+    {
+     "oid": 437210200017932,
+     "filter": "zr",
+     "n": 1116,
+     "median_mag": 16.194,
+     "mad_mag": 0.024,
+     "n_dip": 1,
+     "dip_nights": 1,
+     "max_depth_frac": 0.142,
+     "dip_mjd": [
+      59723.4574
+     ]
+    }
+   ]
+  }
+ ]
+}
