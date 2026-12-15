@@ -76,3 +76,19 @@ def test_followup_season_and_aperture():
     b = f.bin_spectrum([{"lam_um": 3.3, "flux_mJy_raw": 1.0, "err_mJy_raw": 0.5, "ap_flags": 1 << 21},
                         {"lam_um": 3.31, "flux_mJy_raw": 3.0, "err_mJy_raw": 0.5, "ap_flags": 0}])
     assert b[0]["flux_mJy_raw"] == 2.0
+
+
+def test_centroid_finds_offset_background_source():
+    from pipeline.track_d import centroid as cen
+    rng = np.random.default_rng(3)
+    img = rng.normal(0, 1.0, (200, 200))
+    s3 = cen.FWHM_ARCSEC[3] / cen.PIX_ARCSEC / 2.3548
+    star = (100.0, 100.0)
+    on_star = img + cen.gauss(img.shape, *star, 20.0, s3)
+    off = img + cen.gauss(img.shape, 102.0, 100.0, 20.0, s3)  # 2 px = 2.75 arcsec off the star
+    f_on, f_off = cen.fit_psf(on_star, *star, cen.FWHM_ARCSEC[3]), cen.fit_psf(off, *star, cen.FWHM_ARCSEC[3])
+    err = cen.injection_errors(img, 20.0, cen.FWHM_ARCSEC[3], star, n=60)
+    assert abs(f_on["x"] - 100) < 4 * err["sx_pix"] and abs(f_off["x"] - 102) < 4 * err["sx_pix"]
+    assert 0.02 < err["sx_pix"] < 0.5 and err["n"] == 60
+    d = cen.band_offsets({1: f_on, 3: f_off}, {1: star, 3: star})
+    assert abs(d[3]["dx_minus_w1_arcsec"] - 2.75) < 1.0
