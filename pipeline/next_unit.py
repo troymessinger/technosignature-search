@@ -33,17 +33,20 @@ def claimed() -> set[str]:
         page += 1
 
 
-def main():
-    import sys
-    n = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "--list" else 1
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--list", type=int, default=1, metavar="N", help="print up to N free units")
+    ap.add_argument("--skip", nargs="*", default=[], metavar="UNIT",
+                    help="units to leave out, e.g. ones that already failed in this run")
+    args = ap.parse_args(argv)
     done = {p.stem for p in (ROOT / "results" / "units").glob("A-*.json")}
-    taken = done | claimed()
-    free = []
+    taken = done | claimed() | {u.upper() for u in args.skip}
     with open(ROOT / "work_units" / "track_a_units.csv") as f:
         free = [row["unit_id"] for row in csv.DictReader(f) if row["unit_id"] not in taken]
     if not free:
         print("ALL_DONE")
-    for u in free[:n]:
+    for u in free[:args.list]:
         print(u)
 
 

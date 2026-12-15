@@ -1,0 +1,239 @@
+{
+ "unit": "R-0187",
+ "target": "HIP74995",
+ "f_mhz": 1406.2500342,
+ "drift_hz_s": -0.0263,
+ "window_khz": 2.0,
+ "scans": [
+  {
+   "source": "HIP74995",
+   "on": true,
+   "dt_s": 0.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.15
+  },
+  {
+   "source": "HIP74995_OFF",
+   "on": false,
+   "dt_s": 327.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.52
+  },
+  {
+   "source": "HIP74995",
+   "on": true,
+   "dt_s": 653.0,
+   "best_hit": {
+    "f_start_mhz": 1406.25,
+    "drift_hz_s": 0.0105,
+    "snr": 124.0028,
+    "top2": 204.3434,
+    "level": 0
+   },
+   "spectrum_peak_snr": 123.08
+  },
+  {
+   "source": "HIP74995_OFF",
+   "on": false,
+   "dt_s": 979.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.69
+  },
+  {
+   "source": "HIP74995",
+   "on": true,
+   "dt_s": 1305.0,
+   "best_hit": {
+    "f_start_mhz": 1406.25,
+    "drift_hz_s": -0.0,
+    "snr": 134.4782,
+    "top2": 167.1562,
+    "level": 0
+   },
+   "spectrum_peak_snr": 134.48
+  },
+  {
+   "source": "HIP74995_OFF",
+   "on": false,
+   "dt_s": 1631.0,
+   "best_hit": {
+    "f_start_mhz": 1406.25,
+    "drift_hz_s": 0.0815,
+    "snr": 3.72,
+    "top2": 7.5658,
+    "level": 0
+   },
+   "spectrum_peak_snr": 4.08
+  }
+ ],
+ "compare": [
+  {
+   "unit": "R-0185",
+   "source": "HIP73457",
+   "on": true,
+   "mjd": 57477.38926,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.2
+  },
+  {
+   "unit": "R-0185",
+   "source": "HIP73457_OFF",
+   "on": false,
+   "mjd": 57477.39304,
+   "best_hit": null,
+   "spectrum_peak_snr": 4.38
+  },
+  {
+   "unit": "R-0185",
+   "source": "HIP73457",
+   "on": true,
+   "mjd": 57477.39683,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.47
+  },
+  {
+   "unit": "R-0185",
+   "source": "HIP73457_OFF",
+   "on": false,
+   "mjd": 57477.40061,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.62
+  },
+  {
+   "unit": "R-0185",
+   "source": "HIP73457",
+   "on": true,
+   "mjd": 57477.4044,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.65
+  },
+  {
+   "unit": "R-0185",
+   "source": "HIP73457_OFF",
+   "on": false,
+   "mjd": 57477.40818,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.25
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201",
+   "on": true,
+   "mjd": 57477.45693,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.34
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201_OFF",
+   "on": false,
+   "mjd": 57477.46069,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.85
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201",
+   "on": true,
+   "mjd": 57477.46446,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.7
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201_OFF",
+   "on": false,
+   "mjd": 57477.46822,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.78
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201",
+   "on": true,
+   "mjd": 57477.47198,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.3
+  },
+  {
+   "unit": "R-0188",
+   "source": "HIP75201_OFF",
+   "on": false,
+   "mjd": 57477.47574,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.91
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220",
+   "on": true,
+   "mjd": 57477.90031,
+   "best_hit": {
+    "f_start_mhz": 1406.2511,
+    "drift_hz_s": -2.1188,
+    "snr": 13.0327,
+    "top2": 14.3038,
+    "level": 4
+   },
+   "spectrum_peak_snr": 12.37
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220_OFF",
+   "on": false,
+   "mjd": 57477.9041,
+   "best_hit": {
+    "f_start_mhz": 1406.2501,
+    "drift_hz_s": -0.042,
+    "snr": 15.2458,
+    "top2": 29.2878,
+    "level": 0
+   },
+   "spectrum_peak_snr": 14.69
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220",
+   "on": true,
+   "mjd": 57477.90788,
+   "best_hit": {
+    "f_start_mhz": 1406.2519,
+    "drift_hz_s": 0.3973,
+    "snr": 13.6324,
+    "top2": 17.5556,
+    "level": 2
+   },
+   "spectrum_peak_snr": 11.8
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220_OFF",
+   "on": false,
+   "mjd": 57477.91167,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.74
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220",
+   "on": true,
+   "mjd": 57477.91546,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.69
+  },
+  {
+   "unit": "R-0074",
+   "source": "HIP25220_OFF",
+   "on": false,
+   "mjd": 57477.91926,
+   "best_hit": {
+    "f_start_mhz": 1406.25,
+    "drift_hz_s": -0.0184,
+    "snr": 4.6432,
+    "top2": 8.2651,
+    "level": 0
+   },
+   "spectrum_peak_snr": 5.79
+  }
+ ]
+}

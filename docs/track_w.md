@@ -1,0 +1,55 @@
+# Track W: white dwarfs
+
+A civilisation could outlive its star by building around the white dwarf left behind. A white dwarf is
+Earth-sized and faint (typically 10⁻³ L☉), so a structure that intercepts its light (a) re-radiates it as
+infrared waste heat and (b) can block a large fraction of the disk when it passes in front.
+
+**This is an archival search. Nothing here is a detection.** Follow docs/cautions.md.
+
+## Data
+
+* White dwarfs: Gentile Fusillo et al. 2021 (MNRAS 508, 3877; VizieR `J/MNRAS/508/3877`), Gaia EDR3,
+  P_WD ≥ 0.75 (about 359,000 objects).
+* Infrared: AllWISE (IRSA `allwise_p3as_psd`, includes 2MASS J/H/Ks), position moved by proper motion to
+  epoch 2010.5, match ≤ 2″; every AllWISE source within 6″ is counted.
+* Neighbours: Gaia DR3 (IRSA `gaia_dr3_source`) within 8″ of every excess source.
+* Light curves: ZTF (IRSA light-curve service), epochs with `catflags = 0`.
+
+## Method
+
+1. **Photosphere.** Blackbody at the catalogue Teff (pure-H; pure-He if H is missing) scaled to Gaia BP/G/RP.
+   15 % model floor in the infrared (`pipeline/track_w/analysis.py` explains why that is enough).
+2. **Excess.** ≥ 2 bands with obs/pred ≥ 1.3 and χ ≥ 3, or one W3/W4 band with S/N ≥ 5 and χ ≥ 5.
+3. **Excess spectrum.** One blackbody (150–3000 K) fitted to obs − pred. Classes:
+   `companion_like` (≥ 1800 K: M/L-dwarf companion or blended star), `warm_dust_like` (700–1800 K: the known
+   natural debris disks, dust near its sublimation temperature), `waste_heat_compatible` (< 700 K).
+4. **Rejected automatically:** a Gaia neighbour within 6″ (brighter than G_WD + 2, or within 3″), a second
+   AllWISE source within 6″, AllWISE `nb > 1`, artefact flags or extended.
+5. **Literature.** SIMBAD (5″) and four published white dwarf infrared-excess catalogues on VizieR
+   (Murillo-Ojeda+2026 `J/A+A/707/A268`, Rebassa-Mansergas+2019, Lai+2021, Xu+2020). A hit marks the excess
+   `explained`; a DAZ/DBZ type (metal pollution) supports a natural debris disk.
+6. **Sensitivity and limits.** For every white dwarf, matched or not, the smallest covering fraction f whose
+   energy-balanced emission at T = 300, 500, 700, 1000 K would pass step 2 (or the AllWISE 5σ limit:
+   0.054, 0.071, 0.73, 5 mJy). The 95 % upper limit on the fraction of white dwarfs with such a structure counts
+   every unexplained source of the matching class as possibly real.
+7. **ZTF dips.** The 100 pc sample (dec > −28°) and every non-rejected excess source. A ZTF object is flagged
+   when ≥ 3 epochs on ≥ 2 nights are ≥ 0.15 mag and ≥ 5σ fainter than the median (but ≤ 30 % of epochs).
+   Natural causes: eclipsing binaries, debris transits (WD 1145+017, ZTF J0328−1219), bad epochs.
+
+## Limitations
+
+* WISE is shallow for white dwarfs: a 300 K structure is only visible around the nearest ones. The limits table
+  says how many white dwarfs each (T, f) is tested on.
+* A structure with f → 1 dims the white dwarf, which can move it out of the Gaia white dwarf selection.
+* WISE beams are 6–12″, so a background galaxy or a red neighbour can mimic an excess; check images before any
+  claim (docs/cautions.md, step 1).
+* TESS is not used: most white dwarfs are too faint for TESS photometry.
+
+Earlier work: Zuckerman 2022 (MNRAS 514, 227) on the detectability of Dyson spheres around white dwarfs.
+
+## Running
+
+`white-dwarfs.yml` (dispatch, or a push to a `claude/**` branch that changes Track W code) runs the 112
+units in 8 shards, then the ZTF search in 8 shards, then `pipeline.track_w.known` and
+`pipeline.track_w.aggregate`, and commits `results/track_w/`. Vetting decisions go in
+`results/track_w/vetting.json` (`gaia_id → {status, reason, checked_by, date}`).
