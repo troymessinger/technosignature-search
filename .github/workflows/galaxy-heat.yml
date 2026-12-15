@@ -1,0 +1,31 @@
+# Track G: galaxy-scale waste heat (G-HAT style) in SDSS DR17 + MPA-JHU + WISE.
+name: galaxy-heat
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/track_g/**", ".github/workflows/galaxy-heat.yml"]
+concurrency: {group: "galaxy-heat-${{ github.ref }}", cancel-in-progress: true}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'PY'
+          import time
+          from pipeline.track_g import fetch
+          t = time.time()
+          df = fetch.fetch_slice(36)
+          print("rows", len(df), "seconds", round(time.time() - t))
+          print(df.describe().T.to_string())
+          print(df.head(5).T.to_string())
+          print("bpt", df.bptclass.value_counts().to_dict())
+          PY
