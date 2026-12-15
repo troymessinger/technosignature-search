@@ -62,7 +62,7 @@ def skyserver(sql: str, tries: int = 4) -> pd.DataFrame:
 
 WISE_MATCH_ARCSEC = 3.0
 ALLWISE_XMATCH = """
-SELECT u.uid, a.cntr AS wise_cntr, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro,
+SELECT u.cntr AS row_id, a.cntr AS wise_cntr, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro,
  a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.cc_flags, a.ext_flg, a.nb
 FROM allwise_p3as_psd AS a, TAP_UPLOAD.t AS u
 WHERE CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
@@ -79,14 +79,14 @@ def add_allwise(df: pd.DataFrame, chunk: int = 20000) -> pd.DataFrame:
     parts = []
     for k in range(0, len(df), chunk):
         # Upload an integer row id: IRSA rejects unicode columns and specObjID overflows int64.
-        up = pd.DataFrame({"uid": np.arange(k, min(k + chunk, len(df)), dtype=np.int64),
+        up = pd.DataFrame({"cntr": np.arange(k, min(k + chunk, len(df)), dtype=np.int64),
                            "ra": df.ra.values[k:k + chunk], "dec": df.dec.values[k:k + chunk]})
         parts.append(tap.query(ALLWISE_XMATCH.format(r_deg=WISE_MATCH_ARCSEC / 3600), upload=up))
     w = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
     if w.empty:
         return df.assign(wise_cntr=np.nan)
-    w["specObjID"] = df.specObjID.values[w.uid.astype(int).values]
-    w = w.drop(columns=["uid"])
+    w["specObjID"] = df.specObjID.values[w.row_id.astype(int).values]
+    w = w.drop(columns=["row_id"])
     m = w.merge(df[["specObjID", "ra", "dec"]], on="specObjID")
     dra = (m.w_ra - m.ra) * np.cos(np.radians(m.dec))
     m["match_dist"] = np.hypot(dra, m.w_dec - m.dec) * 3600
