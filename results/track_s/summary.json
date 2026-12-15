@@ -1,0 +1,42 @@
+{
+ "track": "S",
+ "version": 1,
+ "date": "2026-12-15T07:11:47+00:00",
+ "archives": [
+  {
+   "catalogue": "gaiadr3.nss_acceleration_astro JOIN gaia_source (parallax/error > 5)",
+   "archive": "ESA Gaia Archive, 48 source_id chunks",
+   "rows": 338215
+  }
+ ],
+ "errors": [
+  "pma: VizieR J/ApJS/254/42/catalog failed: ['https://vizier.cfa.harvard.edu: #INFO\\tError=The database is not currently reachable.\\t', 'https://vizier.cds.unistra.fr: 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CD', 'https://vizier.cfa.harvard.edu: #INFO\\tError=The database is not currently reachable."
+ ],
+ "gaia_accel": {
+  "solutions": 338215,
+  "main_sequence": 319185,
+  "thruster_range": 641,
+  "min_accel": 2.98512e-07,
+  "median_accel": 0.000148842,
+  "dark_massive_needed": 1,
+  "dark_top": [
+   {
+    "source_id": "4041697094653956736",
+    "nss_solution_type": "Acceleration9",
+    "ra": 267.892,
+    "dec": -33.6649,
+    "dist_pc": 552.568,
+    "phot_g_mean_mag": 11.904,
+    "bp_rp": 0.885131,
+    "mg": 3.19207,
+    "ruwe": 1.51993,
+    "significance": 20.06,
+    "accel": 0.00358786,
+    "accel_lo3": 0.00319814,
+    "m1_msun": 1.30198,
+    "m2_min_msun": 12.3487,
+    "radial_velocity": -8.45394
+   }
+  ]
+ }
+}
