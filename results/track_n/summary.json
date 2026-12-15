@@ -1,0 +1,81 @@
+{
+ "track": "N",
+ "track_version": 1,
+ "units_done": 8,
+ "units_total": 539,
+ "stars": 400,
+ "stars_scored": 354,
+ "spectrum_errors": 46,
+ "tiers": {
+  "none": 352,
+  "natural_or_unreliable": 2
+ },
+ "element_passes": {
+  "Tc": 0,
+  "Pm": 2,
+  "Th": 0,
+  "U": 0
+ },
+ "flag_counts": {
+  "no_gaia": 289,
+  "sparse_peers": 87,
+  "odd_everywhere": 32,
+  "low_snr": 14,
+  "s_process_enhanced": 11,
+  "hot_star": 6,
+  "r_process_enhanced": 5,
+  "cp_star": 4,
+  "luminous_cool_giant": 1
+ },
+ "upper_limits_5sigma": {
+  "Tc": {
+   "stars": 0,
+   "ew5_mA_median": null,
+   "ew5_mA_p10": null,
+   "ew5_mA_p90": null
+  },
+  "Pm": {
+   "stars": 0,
+   "ew5_mA_median": null,
+   "ew5_mA_p10": null,
+   "ew5_mA_p90": null
+  },
+  "Th": {
+   "stars": 0,
+   "ew5_mA_median": null,
+   "ew5_mA_p10": null,
+   "ew5_mA_p90": null
+  },
+  "U": {
+   "stars": 0,
+   "ew5_mA_median": null,
+   "ew5_mA_p10": null,
+   "ew5_mA_p90": null
+  }
+ },
+ "natural_catalogues": {
+  "cp_star": {
+   "catalogue": "VizieR III/260/catalog",
+   "description": "Renson & Manfroid 2009 catalogue of Ap, HgMn and Am stars",
+   "rows": 8205,
+   "mirror": "https://vizier.cfa.harvard.edu"
+  },
+  "s_star": {
+   "catalogue": "VizieR III/168/stars",
+   "error": "VizieR failed: ['https://vizier.cds.unistra.fr: 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=III%2F168%2Fstars&-out.max=unlimited&-out.add=_RAJ%2C_DEJ&-oc.form=d', \"https://vizier.cfa.harvard.edu: #INFO\\tError=Table 'stars' does not exist in catalog: III"
+  },
+  "carbon_star": {
+   "catalogue": "VizieR III/227/catalog",
+   "error": "III/227/catalog: no computed J2000 position; columns []"
+  }
+ },
+ "controls": {},
+ "thresholds": {
+  "k_peers": 30,
+  "z_line": 4.0,
+  "z_element": 4.0,
+  "min_lines": 2,
+  "control_odd_max": 0.1
+ },
+ "notes": "A candidate is a star whose spectrum is deeper than its spectral twins at >= 2 lines of Tc, Pm, Th or U, with no natural explanation flagged. Most will be unrecognised blends, binaries or peculiar stars. Nothing here is a detection."
+}
