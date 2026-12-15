@@ -38,8 +38,12 @@ infrared waste heat and (b) can block a large fraction of the disk when it passe
 
 ## Limitations
 
-* WISE is shallow for white dwarfs: a 300 K structure is only visible around the nearest ones. The limits table
-  says how many white dwarfs each (T, f) is tested on.
+* WISE is shallow for white dwarfs, but an energy-balanced structure puts the whole intercepted light into the
+  mid-infrared: at 300 K, f ≥ 0.5 is within reach for most catalogue white dwarfs, while f ≈ 0.01 is only
+  testable for the nearest few thousand. The limits table says how many white dwarfs each (T, f) is tested on.
+* The chance-alignment control skips the Gaia-neighbour rejection (it has no neighbour query), so it overstates
+  chance alignments, most of all for `companion_like`.
+* The ZTF search stops after 5 h per shard; the summary says how many light curves were read.
 * A structure with f → 1 dims the white dwarf, which can move it out of the Gaia white dwarf selection.
 * WISE beams are 6–12″, so a background galaxy or a red neighbour can mimic an excess; check images before any
   claim (docs/cautions.md, step 1).
