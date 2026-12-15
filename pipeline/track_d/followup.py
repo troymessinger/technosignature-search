@@ -42,6 +42,9 @@ VIZIER = [
     ("J/MNRAS/458/3479/clasyso", 5, "Marton+2016 WISE YSO candidates"), ("J/ApJS/234/23/r90cat", 5, "Assef+2018 WISE AGN R90"),
     ("J/ApJS/253/7/table4", 3600, "Kirkpatrick+2021 nearby brown dwarfs (1 deg)"), ("II/365/catwise", 5, "CatWISE2020"),
     ("VIII/100/gleamegc", 120, "GLEAM radio"), ("J/A+A/657/A138/pccs2", 300, "Planck"),
+    ("II/335/gal_ais", 5, "GALEX GR6/7 AIS UV (activity)"), ("J/A+A/682/A34/erass1-m", 30, "eROSITA eRASS1 X-ray (activity)"),
+    ("II/319/las9", 5, "UKIDSS LAS DR9 near-IR"), ("V/154/sdss16", 5, "SDSS DR16 photometry/spectra"),
+    ("II/363/unwise", 5, "unWISE catalogue W1/W2"),
 ]
 
 
@@ -476,10 +479,118 @@ def check_spherex_control(ra, dec):
     return out
 
 
+GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
+
+
+def gaia_nearest(ra, dec, r_arcsec=3.0):
+    q = ("SELECT TOP 1 g.source_id, g.ra, g.dec, g.pmra, g.pmdec, g.parallax, g.parallax_over_error, g.ruwe, "
+         "g.ipd_frac_multi_peak, g.ipd_gof_harmonic_amplitude, g.non_single_star, g.duplicated_source, g.phot_g_mean_mag, "
+         "g.bp_rp, g.phot_bp_rp_excess_factor, g.radial_velocity, g.phot_variable_flag, g.has_xp_continuous, "
+         "g.has_epoch_photometry, a.teff_gspphot, a.logg_gspphot, a.mh_gspphot, a.spectraltype_esphs, "
+         "a.classlabel_espels, a.ew_espels_halpha, a.ew_espels_halpha_uncertainty, a.activityindex_espcs, "
+         "a.activityindex_espcs_uncertainty, a.classprob_dsc_combmod_star, a.flags_espels, "
+         f"DISTANCE(POINT('ICRS', g.ra, g.dec), POINT('ICRS', {ra:.6f}, {dec:.6f})) * 3600 AS sep "
+         "FROM gaiadr3.gaia_source AS g LEFT JOIN gaiadr3.astrophysical_parameters AS a USING (source_id) "
+         f"WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r_arcsec / 3600:.6f})) = 1 "
+         "ORDER BY sep")
+    last = None
+    for _ in range(3):
+        r = requests.post(GAIA_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
+                          timeout=300, headers=UA)
+        if r.ok and not r.text.lstrip().startswith("<"):
+            df = _csv(r.text)
+            if len(df):
+                return rows(df, 1)[0]
+            raise RuntimeError("no Gaia DR3 source within 3 arcsec")
+        last = f"HTTP {r.status_code}: {r.text[-200:]}"
+        time.sleep(60)
+    raise RuntimeError(last)
+
+
+def check_gaia_star(ra, dec):
+    """The star's own Gaia DR3 properties: astrometric binarity hints, H-alpha (ESP-ELS), activity index (ESP-CS)."""
+    g = gaia_nearest(ra, dec)
+    vs = None
+    if g.get("phot_variable_flag") == "VARIABLE":
+        r = requests.post(GAIA_TAP, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY":
+                          f"SELECT * FROM gaiadr3.vari_summary WHERE source_id = {g['source_id']}"}, timeout=300, headers=UA)
+        vs = rows(_csv(r.text), 1) if r.ok and not r.text.lstrip().startswith("<") else r.text[-200:]
+    return {"gaia": g, "vari_summary": vs}
+
+
+def _ibe_cutout(ra, dec, band, size_arcsec):
+    from astropy.io import fits
+    s = requests.get("https://irsa.ipac.caltech.edu/ibe/search/wise/allwise/p3am_cdd",
+                     params={"POS": f"{ra:.6f},{dec:.6f}", "columns": "coadd_id,band", "ct": "csv"}, timeout=120, headers=UA)
+    s.raise_for_status()
+    t = _csv(s.text)
+    cid = str(t[t.band == band].coadd_id.iloc[0])
+    u = (f"https://irsa.ipac.caltech.edu/ibe/data/wise/allwise/p3am_cdd/{cid[:2]}/{cid[:4]}/{cid}/{cid}-w{band}-int-3.fits")
+    r = requests.get(u, params={"center": f"{ra:.6f},{dec:.6f}", "size": f"{size_arcsec}arcsec", "gzip": "false"},
+                     timeout=300, headers=UA)
+    r.raise_for_status()
+    h = fits.open(io.BytesIO(r.content))
+    return cid, h[0].data.astype(float), h[0].header
+
+
+def check_wise_centroid(ra, dec):
+    """Free-centre PSF fits in AllWISE Atlas W1-W4 images vs the Gaia star (propagated to the WISE epoch).
+
+    A blend with a background source would pull the W3/W4 centre off the star while W1 stays on it."""
+    from astropy.wcs import WCS
+    from pipeline.track_d import centroid as cen
+    g = gaia_nearest(ra, dec)
+    dt_yr = 2010.5 - 2016.0  # AllWISE W3/W4 data: cryogenic mission, 2010
+    sra = g["ra"] + (g["pmra"] or 0) * dt_yr / 3.6e6 / math.cos(math.radians(g["dec"]))
+    sdec = g["dec"] + (g["pmdec"] or 0) * dt_yr / 3.6e6
+    out = {"gaia_source_id": str(g["source_id"]), "star_radec_2010p5": [sra, sdec], "bands": {}}
+    fits_, star_xy = {}, {}
+    OUT.mkdir(parents=True, exist_ok=True)
+    stamps = {}
+    for b in (1, 2, 3, 4):
+        try:
+            cid, img, hdr = _ibe_cutout(sra, sdec, b, 400)
+            w = WCS(hdr)
+            sx, sy = (float(v) for v in w.world_to_pixel_values(sra, sdec))
+            fw = cen.FWHM_ARCSEC[b]
+            free = cen.fit_psf(img, sx, sy, fw)
+            forced = cen.fit_psf(img, sx, sy, fw, free=False)
+            half = max(12, int(2.5 * fw / cen.PIX_ARCSEC))
+            err = cen.injection_errors(img, free["amp"], fw, (sx, sy), half=half)
+            ra_fit, dec_fit = (float(v) for v in w.pixel_to_world_values(free["x"], free["y"]))
+            fits_[b], star_xy[b] = free, (sx, sy)
+            out["bands"][f"W{b}"] = {"coadd_id": cid, "fit": free, "fit_radec": [ra_fit, dec_fit], "forced_at_star": forced,
+                                     "snr_free": free["amp"] / err["s_amp"] if err["s_amp"] else None,
+                                     "injection": err, "sigma_centroid_arcsec":
+                                     round(math.hypot(err["sx_pix"], err["sy_pix"]) / math.sqrt(2) * cen.PIX_ARCSEC, 3)}
+            ix, iy = int(round(sx)), int(round(sy))
+            stamps[f"W{b}"] = img[iy - 20:iy + 21, ix - 20:ix + 21]
+            stamps[f"W{b}_star_xy"] = np.array([sx - (ix - 20), sy - (iy - 20)])
+        except Exception as e:
+            out["bands"][f"W{b}"] = {"error": f"{type(e).__name__}: {str(e)[-300:]}"}
+    off = cen.band_offsets(fits_, star_xy)
+    for b, d in off.items():
+        o = out["bands"][f"W{b}"]
+        o.update(d)
+        sig = o["sigma_centroid_arcsec"]
+        if b != 1 and 1 in fits_:
+            s1 = out["bands"]["W1"]["sigma_centroid_arcsec"]
+            tot = math.hypot(sig, s1)
+            o["offset_minus_w1_arcsec"] = round(math.hypot(d["dx_minus_w1_arcsec"], d["dy_minus_w1_arcsec"]), 3)
+            o["offset_minus_w1_sigma"] = round(o["offset_minus_w1_arcsec"] / tot, 2) if tot else None  # per-axis sigmas
+            # 2-D offset over per-axis sigma; chi2 with 2 dof: p = exp(-chi2/2)
+            chi2 = (d["dx_minus_w1_arcsec"] ** 2 + d["dy_minus_w1_arcsec"] ** 2) / tot ** 2 if tot else float("nan")
+            o["p_consistent_with_star"] = round(math.exp(-chi2 / 2), 4)
+    if stamps:
+        np.savez_compressed(OUT / f"{out['gaia_source_id']}_wise_stamps.npz", **stamps)
+    return out
+
+
 CHECKS = {"dust": check_dust, "spherex_control": check_spherex_control, "allwise": check_allwise, "catwise_pm": check_catwise_pm, "neowise": check_neowise,
           "twomass_gaia": check_2mass_gaia, "irsa_far_ir": check_irsa_far_ir, "legacy_dr10": check_legacy,
           "panstarrs": check_panstarrs, "simbad": check_simbad, "ned": check_ned, "vizier": check_vizier,
-          "vizier_all": check_vizier_all, "spherex": check_spherex}
+          "vizier_all": check_vizier_all, "spherex": check_spherex, "gaia_star": check_gaia_star,
+          "wise_centroid": check_wise_centroid}
 
 
 def write_spectrum(desig):
