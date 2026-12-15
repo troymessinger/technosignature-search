@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import io
 import time
 
@@ -42,7 +43,8 @@ def harps_spectra(ra0: float, ra1: float, min_snr: float) -> pd.DataFrame:
     return eso_query(
         "SELECT dp_id, target_name, s_ra, s_dec, snr, t_min FROM ivoa.ObsCore "
         f"WHERE obs_collection='HARPS' AND dataproduct_type='spectrum' AND snr >= {min_snr} "
-        f"AND s_ra >= {ra0} AND s_ra < {ra1} AND (is_solar IS NULL OR is_solar = 0)")
+        f"AND s_ra >= {ra0} AND s_ra < {ra1} AND (is_solar IS NULL OR is_solar = 0) "
+        f"AND obs_release_date < '{dt.date.today().isoformat()}'")  # skip proprietary (HTTP 401)
 
 
 def download(dp_id: str, path) -> int:

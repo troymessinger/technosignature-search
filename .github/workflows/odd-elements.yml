@@ -42,6 +42,14 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {name: "track-n-targets", path: work_units}
+      - name: VizieR probe (temporary)
+        run: |
+          V=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv
+          curl -sS -m 120 -G "$V" --data-urlencode "-source=I/355/gaiadr3" --data-urlencode "-c=174.4060 -46.7097" --data-urlencode "-c.rs=10" --data-urlencode "-out.max=3" | grep -v '^#' | head -8 | cut -c1-400
+          curl -sS -m 120 -G "$V" --data-urlencode "-source=I/355/gaiadr3" --data-urlencode "-c=174.4060 -46.7097" --data-urlencode "-c.rs=10" --data-urlencode "-out=Source,RA_ICRS,DE_ICRS,Plx,e_Plx,Gmag,BP-RP,Teff,logg,[Fe/H],RUWE" --data-urlencode "-out.max=3" | head -40 | cut -c1-300
+          for c in III/168 III/227 B/sstars; do
+            curl -sS -m 120 -G "$V" --data-urlencode "-source=$c" --data-urlencode "-out.max=2" --data-urlencode "-out.add=_RAJ,_DEJ" | grep -E '^#(RESOURCE|Table|Name|INFO)|^[^#]' | head -12 | cut -c1-200
+          done
       - run: |
           u=$(python -m pipeline.track_n.targets --find 174.4060 -46.7097)
           time python -m pipeline.track_n.run "$u" --contributor github-actions
@@ -92,7 +100,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {name: "track-n-targets", path: work_units}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: {pattern: "track-n-[0-9]*", path: incoming, merge-multiple: true}
+        with: {pattern: "track-n-*", path: incoming, merge-multiple: true}
       - run: |
           mkdir -p results/track_n/units
           cp incoming/*.json results/track_n/units/ 2>/dev/null || true
