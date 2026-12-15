@@ -51,14 +51,10 @@ def process_star(row, spectra_dir, tmp, offline):
     except Exception as e:  # noqa: BLE001 - one bad file must not stop the unit
         rec["error"] = f"spectrum: {str(e)[:300]}"
         return rec
-    if not offline:
-        try:
-            gm = fetch.gaia_match(float(row.ra), float(row.dec))
-            rec["gaia"] = gm
-            if gm:
-                gm["abs_g"] = abs_g(gm["g"], gm["plx"])
-        except Exception as e:  # noqa: BLE001
-            rec["gaia_error"] = str(e)[:300]
+    gm = targets.gaia_table().get(row.dp_id)
+    if gm:
+        gm = dict(gm, abs_g=abs_g(gm.get("g"), gm.get("plx")))
+    rec["gaia"] = gm
     return rec
 
 
@@ -83,7 +79,7 @@ def main(argv=None):
         "stars": stars,
         "provenance": {"pipeline_version": __version__, "git_commit": _git_commit(),
                        "archives": {"spectra": "ESO archive, HARPS Phase 3 1D (ivoa.ObsCore)",
-                                    "gaia": "VizieR I/355/gaiadr3"},
+                                    "gaia": "IRSA gaia_dr3_source (work_units/track_n_gaia.csv)"},
                        "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                        "contributor": a.contributor},
     }

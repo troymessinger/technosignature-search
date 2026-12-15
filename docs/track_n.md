@@ -8,7 +8,7 @@ blended).
 
 **Data.** Every public HARPS Phase 3 1D spectrum in the ESO archive with S/N ≥ 50 (R = 115,000,
 378–691 nm), one spectrum per star (the highest S/N), about 9,700 stars. Gaia DR3 colour and parallax
-come from VizieR. HARPS mostly observed nearby FGK and M dwarfs for planet searches, the stars where these
+come from IRSA (Gaia DR3 cross-match within 10″, brightest source). HARPS mostly observed nearby FGK and M dwarfs for planet searches, the stars where these
 lines have no natural source at all.
 
 **Method: spectral twins, not models.** Abundance analyses need a complete line list and a model
@@ -47,7 +47,7 @@ model atmospheres and is left for later.
 `odd_everywhere`, not to become a candidate. `tests/test_track_n.py` injects Tc lines into one synthetic
 star of 40 and checks it is the only candidate.
 
-**Run.** `odd-elements.yml`: dispatch with `units` (about 50 stars each, 8 shards). Results:
+**Run.** `odd-elements.yml`: dispatch with `units` (about 50 stars each, 16 shards). Results:
 `results/track_n/units/N-*.json` (measurements), `scores.csv`, `candidates.csv`, `summary.json`,
 `SUMMARY.md`. Vetting decisions go in `results/track_n/vetting.json` keyed by Gaia DR3 source_id.
 

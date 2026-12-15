@@ -2,7 +2,7 @@
 
   ESO archive TAP (ivoa.ObsCore)   HARPS Phase 3 1D spectra: 378-691 nm, R = 115,000, barycentric
   ESO data portal                   the spectrum files themselves (public, ~5 MB each)
-  VizieR I/355/gaiadr3              colour, parallax and GSP-Phot parameters (CDS, then the CfA mirror)
+  IRSA TAP gaia_dr3_source          colour, parallax, GSP-Phot parameters (targets.gaia_build)
   VizieR III/260, B/sstars, III/227 known chemically peculiar, S and carbon stars (natural look-alikes)
 """
 from __future__ import annotations
@@ -11,7 +11,6 @@ import datetime as dt
 import io
 import time
 
-import numpy as np
 import pandas as pd
 import requests
 
@@ -78,38 +77,15 @@ def vizier(params: dict) -> tuple[pd.DataFrame, str]:
                 return parse_tsv(r.text), m
             except Exception as e:  # noqa: BLE001 - try the next mirror
                 errs.append(f"{m}: {str(e)[:200]}")
-        time.sleep(20 * (attempt + 1))
+        time.sleep(5)
     raise RuntimeError(f"VizieR failed: {errs}")
-
-
-GAIA_OUT = ["Source", "RA_ICRS", "DE_ICRS", "Plx", "e_Plx", "Gmag", "BP-RP", "Teff", "logg", "[Fe/H]", "RUWE"]
-
-
-def gaia_match(ra: float, dec: float, radius_arcsec: float = 10.0) -> dict | None:
-    """Brightest Gaia DR3 source within the radius (HARPS targets are bright; pointing epochs vary)."""
-    df, _ = vizier({"-source": "I/355/gaiadr3", "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": f"{radius_arcsec}",
-                    "-out": ",".join(GAIA_OUT), "-out.max": "50", "-oc.form": "d"})
-    if not len(df):
-        return None
-    for c in GAIA_OUT[1:]:
-        if c in df:
-            df[c] = pd.to_numeric(df[c].replace("", np.nan), errors="coerce")
-    df = df.sort_values("Gmag")
-    r = df.iloc[0]
-
-    def f(c):
-        v = r.get(c, np.nan)
-        return None if pd.isna(v) else round(float(v), 4)
-    return {"source_id": str(r["Source"]), "g": f("Gmag"), "bp_rp": f("BP-RP"), "plx": f("Plx"),
-            "plx_err": f("e_Plx"), "teff": f("Teff"), "logg": f("logg"), "feh": f("[Fe/H]"), "ruwe": f("RUWE"),
-            "n_within": int(len(df))}
 
 
 # Known natural look-alikes.  Whole catalogues are small; fetched once by the aggregate step.
 NATURAL_CATALOGUES = {
-    "cp_star": ("III/260/catalog", "Renson & Manfroid 2009 catalogue of Ap, HgMn and Am stars"),
-    "s_star": ("III/168/stars", "Stephenson 1984 General Catalogue of Galactic S stars"),
-    "carbon_star": ("III/227/catalog", "Alksnis et al. 2001 General Catalog of Galactic Carbon Stars"),
+    "cp_star": ("III/260", "Renson & Manfroid 2009 catalogue of Ap, HgMn and Am stars"),
+    "s_star": ("III/168", "Stephenson 1984 General Catalogue of Galactic S stars"),
+    "carbon_star": ("III/227", "Alksnis et al. 2001 General Catalog of Galactic Carbon Stars"),
 }
 
 

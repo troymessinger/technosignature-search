@@ -5,6 +5,7 @@ position (20" friends-of-friends on the pointing coordinates), keeping the highe
 are sorted by RA and cut into units of UNIT_SIZE: N-0000, N-0001, ...
 
   python -m pipeline.track_n.targets --build            # query ESO, write work_units/track_n_targets.csv
+  python -m pipeline.track_n.targets --gaia             # IRSA Gaia DR3 cross-match -> track_n_gaia.csv
   python -m pipeline.track_n.targets --next 40 --shard 0 --of 4
   python -m pipeline.track_n.targets --find 174.406 -46.710   # unit holding a position
 """
@@ -19,6 +20,14 @@ import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV = ROOT / "work_units" / "track_n_targets.csv"
+GAIA_CSV = ROOT / "work_units" / "track_n_gaia.csv"
+GAIA_R_ARCSEC = 10.0  # pointing coordinates vs Gaia 2016.0; HARPS targets are bright, take the brightest
+GAIA_XMATCH = """
+SELECT u.dp_id, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
+       g.parallax_error AS plx_err, g.ruwe, g.teff_gspphot AS teff, g.logg_gspphot AS logg, g.mh_gspphot AS feh
+FROM gaia_dr3_source AS g, TAP_UPLOAD.t AS u
+WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
+"""
 DONE = ROOT / "results" / "track_n" / "units"
 MIN_SNR = 50
 UNIT_SIZE = 50
@@ -70,6 +79,37 @@ def build():
     print(f"{len(spec)} spectra -> {len(out)} stars -> {out.unit_id.nunique()} units")
 
 
+def gaia_build(chunk: int = 4000):
+    """Gaia DR3 for every target in one IRSA TAP upload per chunk (VizieR cones were unreliable)."""
+    from pipeline.track_d import tap
+    tb = table()
+    parts = []
+    for a in range(0, len(tb), chunk):
+        up = tb.iloc[a:a + chunk][["dp_id", "ra", "dec"]].reset_index(drop=True)
+        g = tap.query(GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600), upload=up)
+        print(f"targets {a}-{a + len(up)}: {len(g)} Gaia rows", flush=True)
+        parts.append(g)
+    g = pd.concat(parts, ignore_index=True)
+    g["source_id"] = g["source_id"].astype("Int64").astype(str)
+    n_within = g.groupby("dp_id").size()
+    g = g.sort_values("g").groupby("dp_id", as_index=False).head(1)
+    g["n_within"] = g.dp_id.map(n_within).values
+    g.to_csv(GAIA_CSV, index=False, float_format="%.6g")
+    print(f"{g.dp_id.nunique()} of {len(tb)} targets have a Gaia DR3 source within {GAIA_R_ARCSEC}\"")
+
+
+@functools.lru_cache(maxsize=1)
+def gaia_table() -> dict:
+    if not GAIA_CSV.exists():
+        return {}
+    g = pd.read_csv(GAIA_CSV, dtype={"dp_id": str, "source_id": str})
+    out = {}
+    for r in g.to_dict("records"):
+        out[r["dp_id"]] = {k: (None if pd.isna(v) else (v if k == "source_id" else round(float(v), 4)))
+                           for k, v in r.items() if k not in ("dp_id", "ra", "dec")}
+    return out
+
+
 @functools.lru_cache(maxsize=1)
 def table() -> pd.DataFrame:
     return pd.read_csv(CSV, dtype={"dp_id": str, "target_name": str, "unit_id": str})
@@ -99,6 +139,7 @@ def todo(n: int, shard: int, of: int) -> list[str]:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--gaia", action="store_true")
     ap.add_argument("--next", type=int)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
@@ -106,6 +147,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.build:
         build()
+    elif a.gaia:
+        gaia_build()
     elif a.find:
         print(find(*a.find))
     elif a.next is not None:
