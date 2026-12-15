@@ -116,3 +116,20 @@ def test_covering_cone_contains_box():
             for d in np.linspace(u["dec0"], u["dec1"], 7):
                 assert fetch.sep_arcsec(ra, de, a, d) / 3600 <= r
         assert r < 40
+
+
+def test_catalogue_fixed_width_parse():
+    import io
+    from pipeline.track_w import catalogue as cat
+    line = [" "] * 1436
+    def put(label, text):
+        a, b = cat.SPECS[label]
+        t = text.rjust(b - a + 1)
+        line[a - 1:b] = list(t)
+    put("WDJname", "WDJ000000.00+000000.00"); put("GaiaEDR3", "1234567890123456789")
+    put("RAdeg", "10.12345678901"); put("DEdeg", "-5.00000000000"); put("Pwd", "0.990000"); put("Gmag", "17.1234")
+    put("TeffH", "12000.00"); put("TeffHe", "-")
+    low = line.copy(); a, b = cat.SPECS["Pwd"]; low[a - 1:b] = list("0.100000")
+    df = cat.parse(io.StringIO("".join(line) + "\n" + "".join(low) + "\n"))
+    assert len(df) == 1 and int(df.GaiaEDR3[0]) == 1234567890123456789 and abs(df.RAdeg[0] - 10.12345678901) < 1e-9
+    assert np.isnan(df.TeffHe[0])

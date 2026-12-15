@@ -46,8 +46,15 @@ def _numeric(df: pd.DataFrame, keep_str=("WDJname",)) -> pd.DataFrame:
     return df
 
 
-def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
-    """All high-confidence white dwarfs in a unit box.  Returns (table, mirror used)."""
+def white_dwarfs(u: dict, catalogue: str | None = None) -> tuple[pd.DataFrame, str]:
+    """All high-confidence white dwarfs in a unit box.  Returns (table, source used).  `catalogue` is a local
+    copy written by pipeline.track_w.catalogue; without it, VizieR is queried."""
+    if catalogue:
+        df = pd.read_csv(catalogue, dtype={"WDJname": str})
+        df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
+        df = df[df.Pwd >= P_WD_MIN].dropna(subset=["GaiaEDR3"])
+        df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")
+        return df.reset_index(drop=True), "CDS archive maincat.dat.gz"
     # Select by a cone that covers the box (VizieR's own positional search, independent of column names), then
     # cut to the half-open box locally.  RA_ICRS/DE_ICRS are how VizieR labels the catalogue's RAdeg/DEdeg.
     ra_c, de_c, r_deg = covering_cone(u)

@@ -28,9 +28,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("unit")
     ap.add_argument("--contributor", default="anonymous")
+    ap.add_argument("--catalogue", help="local copy from pipeline.track_w.catalogue")
     a = ap.parse_args(argv)
     u = units.unit(a.unit)
-    wd, mirror = fetch.white_dwarfs(u)
+    wd, mirror = fetch.white_dwarfs(u, a.catalogue)
     wise = fetch.allwise(wd)
     first, _, _ = analysis.analyse(wd, wise)
     ids = {int(s["gaia_id"]) for s in first}
@@ -51,7 +52,7 @@ def main(argv=None):
         "ztf_targets": [[str(int(g)), round(float(r_), 6), round(float(d_), 6), round(float(m), 2)]
                         for g, r_, d_, m in zip(ztf.GaiaEDR3, ra, dec, ztf.Gmag)],
         "provenance": {"pipeline_version": __version__, "git_commit": _git_commit(),
-                       "archives": {"white_dwarfs": f"VizieR {fetch.WD_CAT} Pwd>={fetch.P_WD_MIN} via {mirror}",
+                       "archives": {"white_dwarfs": f"{fetch.WD_CAT} Pwd>={fetch.P_WD_MIN} via {mirror}",
                                     "infrared": "IRSA allwise_p3as_psd (6 arcsec, positions moved to epoch 2010.5)",
                                     "neighbours": "IRSA gaia_dr3_source (8 arcsec, excess sources only)"},
                        "input_rows": int(len(wd)), "input_sha256": digest, "allwise_rows": int(len(wise)),
