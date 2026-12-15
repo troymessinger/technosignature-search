@@ -1,83 +1,5 @@
 [
  {
-  "specObjID": "385114146481399808",
-  "ra": 236.75,
-  "dec": -0.9849,
-  "z": 0.0297,
-  "ls_others12": 6,
-  "ls_w3_share": 0.148,
-  "ls_w3": 8.541142736726012,
-  "ls_w3_snr": 95.2294119357561,
-  "ls_w12": 0.16465956772978885,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "first": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "simbad": [
-   [
-    "Z  22-36",
-    "Sy1"
-   ],
-   [
-    "SN 2002ck",
-    "SN*"
-   ]
-  ],
-  "ned": [
-   [
-    "SN 2002ck HOST",
-    null
-   ],
-   [
-    "NVSS J154700-005912",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
-  "specObjID": "1377027034894592000",
-  "ra": 172.06,
-  "dec": 9.1471,
-  "z": 0.0211,
-  "ls_others12": 9,
-  "ls_w3_share": 0.0,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "first": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "simbad": [
-   [
-    "IC 2853",
-    "GiG"
-   ],
-   [
-    "SDSS J112814.79+090854.3",
-    "rG"
-   ]
-  ],
-  "ned": [
-   [
-    "GALEXASC J112814.70+090849.5",
-    null
-   ],
-   [
-    "IC 2853",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
   "specObjID": "327674013755140096",
   "ra": 190.87,
   "dec": -1.2352,
@@ -87,12 +9,12 @@
   "ls_w3": null,
   "ls_w3_snr": -3.8008773744172935,
   "ls_w12": null,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "allwise_w3": 9.916,
+  "allwise_w12": 0.173,
+  "allwise_ext": 0,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
   "first": 0,
   "simbad": [
    [
@@ -117,50 +39,15 @@
   "errors": []
  },
  {
-  "specObjID": "1737356802581882880",
-  "ra": 5.6801,
-  "dec": 0.21781,
-  "z": 0.0615,
-  "ls_others12": 10,
-  "ls_w3_share": 0.611,
-  "ls_w3": 10.096777598911807,
-  "ls_w3_snr": 16.74664127430112,
-  "ls_w12": 0.29324108583448094,
-  "allwise_w3": 10.261,
-  "allwise_w12": 0.274,
-  "allwise_ext": 0,
-  "milliquas": 0,
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": 0,
-  "first": 0,
-  "simbad": [
-   [
-    "SDSS J002243.22+001304.0",
-    "G"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J002243.23+001304.2",
-    null
-   ],
-   [
-    "SDSS J002242.75+001319.8",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
   "specObjID": "376122345456166912",
   "ra": 186.13,
   "dec": -2.7074,
   "z": 0.1131,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
+  "ls_others12": 4,
+  "ls_w3_share": 0.034,
+  "ls_w3": 12.665869749425916,
+  "ls_w3_snr": 1.9993015102874474,
+  "ls_w12": 0.11456843260834404,
   "allwise_w3": 11.977,
   "allwise_w12": 0.442,
   "allwise_ext": 0,
@@ -188,108 +75,24 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
- },
- {
-  "specObjID": "2245079663124703232",
-  "ra": 193.89,
-  "dec": 31.561,
-  "z": 0.0563,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": 0,
-  "assef_agn": "erver Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F234%2F23%2Fr90cat&-c=193.890000+%2B31.561000&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "nvss": 1,
-  "first": "du: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F92%2Ffirst14&-c=193.890000+%2B31.561000&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "simbad": [
-   [
-    "SDSS J125534.47+313341.8",
-    "G"
-   ],
-   [
-    "NVSS J125534+313338",
-    "rG"
-   ]
-  ],
-  "ned": [
-   [
-    "SDSS J125534.47+313341.8",
-    null
-   ],
-   [
-    "SDSS J125532.74+313343.7",
-    null
-   ]
-  ],
-  "errors": [
-   "legacy"
-  ]
- },
- {
-  "specObjID": "1156391056447662080",
-  "ra": 319.13,
-  "dec": 0.33863,
-  "z": 0.1362,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": 0,
-  "assef_agn": "Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F234%2F23%2Fr90cat&-c=319.130000+%2B0.338630&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "nvss": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "first": "edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F92%2Ffirst14&-c=319.130000+%2B0.338630&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "simbad": [
-   [
-    "SDSS J211630.70+002019.0",
-    "G"
-   ],
-   [
-    "2SLAQ J211630.28+001958.0",
-    "*"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J211630.70+002018.9",
-    null
-   ],
-   [
-    "SDSS J211631.38+002028.9",
-    null
-   ]
-  ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "1784579989342021632",
   "ra": 124.77,
   "dec": 23.983,
   "z": 0.0948,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
+  "ls_others12": 4,
+  "ls_w3_share": 0.852,
+  "ls_w3": 9.289823057024375,
+  "ls_w3_snr": 28.854888369074935,
+  "ls_w12": 0.31420456909976835,
   "allwise_w3": 9.887,
   "allwise_w12": 0.291,
   "allwise_ext": 5,
   "milliquas": 0,
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "assef_agn": 0,
+  "nvss": 0,
   "first": 0,
   "simbad": [
    [
@@ -307,61 +110,22 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
- },
- {
-  "specObjID": "907550410070321152",
-  "ra": 52.926,
-  "dec": -1.1089,
-  "z": 0.0515,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": 9.86,
-  "allwise_w12": 0.301,
-  "allwise_ext": 0,
-  "milliquas": 0,
-  "assef_agn": 0,
-  "nvss": 0,
-  "first": 0,
-  "simbad": [
-   [
-    "SDSS J033142.36-010631.9",
-    "G"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J033142.35-010632.0",
-    null
-   ],
-   [
-    "WISEA J033142.22-010648.9",
-    null
-   ]
-  ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "716184802323097600",
   "ra": 313.53,
   "dec": -5.5517,
   "z": 0.0808,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
+  "ls_others12": 4,
+  "ls_w3_share": 0.035,
+  "ls_w3": 13.531935611280364,
+  "ls_w3_snr": 0.6719306455567116,
   "ls_w12": null,
   "allwise_w3": null,
   "allwise_w12": null,
   "allwise_ext": null,
-  "milliquas": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "milliquas": 0,
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
@@ -381,20 +145,18 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "1826293818329163776",
   "ra": 177.63,
   "dec": 7.1662,
   "z": 0.0509,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
+  "ls_others12": 7,
+  "ls_w3_share": 0.883,
+  "ls_w3": 8.22540570881765,
+  "ls_w3_snr": 71.66745658565227,
+  "ls_w12": 0.30776383391031636,
   "allwise_w3": 8.959,
   "allwise_w12": 0.196,
   "allwise_ext": 5,
@@ -418,63 +180,24 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
- },
- {
-  "specObjID": "1156431738377889792",
-  "ra": 320.65,
-  "dec": 0.82785,
-  "z": 0.1142,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": 10.145,
-  "allwise_w12": 0.313,
-  "allwise_ext": 0,
-  "milliquas": 0,
-  "assef_agn": 0,
-  "nvss": 0,
-  "first": 0,
-  "simbad": [
-   [
-    "SDSS J212235.65+004940.1",
-    "G"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J212235.64+004940.2",
-    null
-   ],
-   [
-    "WISEA J212235.39+004925.3",
-    null
-   ]
-  ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "718425330548762624",
   "ra": 317.11,
   "dec": -5.8194,
   "z": 0.0279,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
+  "ls_others12": 4,
+  "ls_w3_share": 0.874,
+  "ls_w3": 6.729241065243017,
+  "ls_w3_snr": 224.53947957533015,
+  "ls_w12": 0.18256199341026758,
+  "allwise_w3": 7.563,
+  "allwise_w12": 0.039,
+  "allwise_ext": 5,
   "milliquas": 0,
   "assef_agn": 0,
-  "nvss": 1,
+  "nvss": 0,
   "first": 0,
   "simbad": [
    [
@@ -496,9 +219,7 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "3125564738252072960",
@@ -534,45 +255,6 @@
    ],
    [
     "SDSS J144117.41+171637.5",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
-  "specObjID": "1759830257126369280",
-  "ra": 45.862,
-  "dec": 0.14886,
-  "z": 0.1354,
-  "ls_others12": 4,
-  "ls_w3_share": 0.973,
-  "ls_w3": 9.61830856750501,
-  "ls_w3_snr": 39.64901265319101,
-  "ls_w12": 0.4410061729573478,
-  "allwise_w3": 10.066,
-  "allwise_w12": 0.376,
-  "allwise_ext": 0,
-  "milliquas": 0,
-  "assef_agn": 0,
-  "nvss": 0,
-  "first": 0,
-  "simbad": [
-   [
-    "SDSS J030326.75+000856.1",
-    "G"
-   ],
-   [
-    "[WEG2004] 3h  32",
-    "X"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J030326.75+000856.1",
-    null
-   ],
-   [
-    "SDSS J030326.67+000845.8",
     null
    ]
   ],
@@ -618,123 +300,6 @@
   "errors": []
  },
  {
-  "specObjID": "1247535084072888320",
-  "ra": 325.9,
-  "dec": -1.0586,
-  "z": 0.0912,
-  "ls_others12": 8,
-  "ls_w3_share": 0.862,
-  "ls_w3": 7.503576557090693,
-  "ls_w3_snr": 185.8504942155732,
-  "ls_w12": 0.6020118400611096,
-  "allwise_w3": 7.732,
-  "allwise_w12": 0.54,
-  "allwise_ext": 5,
-  "milliquas": "d.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F294%2Fcatalog&-c=325.900000+-1.058600&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "nvss": "ard.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F65%2Fnvss&-c=325.900000+-1.058600&-c.rs=30&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "first": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "simbad": [
-   [
-    "NVSS J214335-010327",
-    "rG"
-   ],
-   [
-    "SDSSCGB 108.3",
-    "rG"
-   ]
-  ],
-  "ned": [
-   [
-    "SDSS J214336.06-010330.3",
-    null
-   ],
-   [
-    "WISEA J214335.96-010332.4",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
-  "specObjID": "1694613549558556672",
-  "ra": 29.798,
-  "dec": 0.11026,
-  "z": 0.0195,
-  "ls_others12": 0,
-  "ls_w3_share": 1.0,
-  "ls_w3": 6.6976021596813355,
-  "ls_w3_snr": 333.3287197708588,
-  "ls_w12": 0.24088471064653305,
-  "allwise_w3": 7.601,
-  "allwise_w12": 0.169,
-  "allwise_ext": 5,
-  "milliquas": 0,
-  "assef_agn": " Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F234%2F23%2Fr90cat&-c=29.798000+%2B0.110260&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "nvss": "rd.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F65%2Fnvss&-c=29.798000+%2B0.110260&-c.rs=30&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "first": 1,
-  "simbad": [
-   [
-    "Z 387-20",
-    "GiC"
-   ],
-   [
-    "DES J015911.90+000721.5",
-    "GiC"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J015911.45+000635.7",
-    null
-   ],
-   [
-    "[EKL2017] RESOLVE 397",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
-  "specObjID": "1232909093677590528",
-  "ra": 351.26,
-  "dec": 0.0009,
-  "z": 0.0342,
-  "ls_others12": 5,
-  "ls_w3_share": 0.044,
-  "ls_w3": 9.980521052963894,
-  "ls_w3_snr": 23.025340344630138,
-  "ls_w12": 0.4653842993268462,
-  "allwise_w3": null,
-  "allwise_w12": null,
-  "allwise_ext": null,
-  "milliquas": 0,
-  "assef_agn": 0,
-  "nvss": "d.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F65%2Fnvss&-c=351.260000+%2B0.000896&-c.rs=30&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "first": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
-  "simbad": [
-   [
-    "SDSS J232501.84-000001.4",
-    "G"
-   ],
-   [
-    "Z 380-54",
-    "AGN"
-   ]
-  ],
-  "ned": [
-   [
-    "UGC 12589 NED03",
-    null
-   ],
-   [
-    "SDSS J232501.84-000001.3",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
   "specObjID": "672336826400270336",
   "ra": 176.41,
   "dec": 64.513,
@@ -747,7 +312,7 @@
   "allwise_w3": null,
   "allwise_w12": null,
   "allwise_ext": null,
-  "milliquas": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "milliquas": 0,
   "assef_agn": 0,
   "nvss": 1,
   "first": 0,
@@ -787,8 +352,8 @@
   "allwise_w12": null,
   "allwise_ext": null,
   "milliquas": 0,
-  "assef_agn": "erver Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F234%2F23%2Fr90cat&-c=176.780000+%2B16.249000&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "nvss": ".edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VIII%2F65%2Fnvss&-c=176.780000+%2B16.249000&-c.rs=30&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
+  "assef_agn": 0,
+  "nvss": 0,
   "first": 0,
   "simbad": [
    [
@@ -815,18 +380,18 @@
   "ra": 151.69,
   "dec": 48.629,
   "z": 0.0651,
-  "ls_others12": 4,
-  "ls_w3_share": 0.179,
-  "ls_w3": 8.204313891385649,
-  "ls_w3_snr": 145.46437762767502,
-  "ls_w12": 0.6369603435085835,
+  "ls_others12": null,
+  "ls_w3_share": null,
+  "ls_w3": null,
+  "ls_w3_snr": null,
+  "ls_w12": null,
   "allwise_w3": 7.29,
   "allwise_w12": 0.532,
   "allwise_ext": 5,
-  "milliquas": "du: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F294%2Fcatalog&-c=151.690000+%2B48.629000&-c.rs=5&-out.max=50&-out.add=_r&-out.all=&-sort=_r",
-  "assef_agn": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "milliquas": 0,
+  "assef_agn": 0,
   "nvss": 1,
-  "first": "\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg_conn,     Status: S",
+  "first": 1,
   "simbad": [
    [
     "Z 240-8",
@@ -844,45 +409,6 @@
    ],
    [
     "CGCG 240-008 NED01",
-    null
-   ]
-  ],
-  "errors": []
- },
- {
-  "specObjID": "1693515412303538176",
-  "ra": 28.61,
-  "dec": -0.11436,
-  "z": 0.1485,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
-  "allwise_w3": 9.956,
-  "allwise_w12": 0.463,
-  "allwise_ext": 0,
-  "milliquas": 0,
-  "assef_agn": 0,
-  "nvss": 0,
-  "first": 0,
-  "simbad": [
-   [
-    "SDSS J015426.38-000651.7",
-    "G"
-   ],
-   [
-    "SDSS J015424.53-000658.4",
-    "G"
-   ]
-  ],
-  "ned": [
-   [
-    "WISEA J015426.37-000651.6",
-    null
-   ],
-   [
-    "WISEA J015426.09-000708.6",
     null
    ]
   ],
@@ -967,5 +493,452 @@
   "errors": [
    "legacy"
   ]
+ },
+ {
+  "specObjID": "1931020665482143744",
+  "ra": 224.24,
+  "dec": 10.425,
+  "z": 0.0928,
+  "ls_others12": 2,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -2.5501024723478944,
+  "ls_w12": null,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "LEDA 3837224",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J145658.34+102529.7",
+    null
+   ],
+   [
+    "SDSS J145656.70+102529.2",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "772538077536086016",
+  "ra": 3.1441,
+  "dec": 0.0498,
+  "z": 0.0397,
+  "ls_others12": 9,
+  "ls_w3_share": 0.096,
+  "ls_w3": 10.12389316312877,
+  "ls_w3_snr": 19.67196558959379,
+  "ls_w12": 0.29460368454654784,
+  "allwise_w3": 8.323,
+  "allwise_w12": 0.211,
+  "allwise_ext": 5,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 1,
+  "first": 1,
+  "simbad": [
+   [
+    "MCG+00-01-040",
+    "EmG"
+   ],
+   [
+    "SDSSCGB 29477",
+    "CGG"
+   ]
+  ],
+  "ned": [
+   [
+    "MCG +00-01-040",
+    null
+   ],
+   [
+    "2MASS J00123488+0002588",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "953654853983299584",
+  "ra": 192.84,
+  "dec": 4.2864,
+  "z": 0.1336,
+  "ls_others12": 7,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -1.756636033473117,
+  "ls_w12": null,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [],
+  "ned": [
+   [
+    "WISEA J125121.52+041702.9",
+    null
+   ],
+   [
+    "WISEA J125121.34+041654.5",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "589974059094140928",
+  "ra": 197.39,
+  "dec": 1.6731,
+  "z": 0.0188,
+  "ls_others12": 1,
+  "ls_w3_share": 1.0,
+  "ls_w3": 7.139596087121666,
+  "ls_w3_snr": 54.08223682690767,
+  "ls_w12": 0.29286108133369027,
+  "allwise_w3": 9.993,
+  "allwise_w12": -0.099,
+  "allwise_ext": 5,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "NGC  4999",
+    "Sy2"
+   ],
+   [
+    "2dFGRS TGN396Z134",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "NGC 4999",
+    null
+   ],
+   [
+    "[EKL2017] ECO 3089",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "1977131965136005120",
+  "ra": 122.05,
+  "dec": 6.7533,
+  "z": 0.1069,
+  "ls_others12": 1,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -0.2145077596400657,
+  "ls_w12": 1.2385125239347197,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "SDSS J080811.14+064511.8",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J080811.16+064512.0",
+    null
+   ],
+   [
+    "WISEA J080811.64+064456.5",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "425624835406718976",
+  "ra": 341.35,
+  "dec": -1.1998,
+  "z": 0.0613,
+  "ls_others12": 0,
+  "ls_w3_share": 1.0,
+  "ls_w3": 8.532277086269165,
+  "ls_w3_snr": 48.91396427290557,
+  "ls_w12": 0.3088078365078708,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "LEDA 1124449",
+    "rG"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J224523.34-011158.8",
+    null
+   ],
+   [
+    "WISEA J224524.02-011144.4",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "917672785336100864",
+  "ra": 245.06,
+  "dec": 42.743,
+  "z": 0.105,
+  "ls_others12": 0,
+  "ls_w3_share": null,
+  "ls_w3": null,
+  "ls_w3_snr": -1.8033372256738178,
+  "ls_w12": null,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "SDSS J162013.19+424436.2",
+    "EmG"
+   ],
+   [
+    "SDSS J162014.26+424406.6",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J162013.18+424436.3",
+    null
+   ],
+   [
+    "WISEA J162014.22+424420.9",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "2984768425236129792",
+  "ra": 199.83,
+  "dec": 21.626,
+  "z": 0.0457,
+  "ls_others12": 5,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -0.9659848034481457,
+  "ls_w12": 0.5678541981624825,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "ZW VIII 290",
+    "G"
+   ],
+   [
+    "LEDA 1654036",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "VIII Zw 284",
+    null
+   ],
+   [
+    "SDSS J131919.78+213735.6",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "3122152678440855552",
+  "ra": 215.92,
+  "dec": 19.606,
+  "z": 0.1344,
+  "ls_others12": 5,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -4.960580725694487,
+  "ls_w12": null,
+  "allwise_w3": 10.044,
+  "allwise_w12": 0.301,
+  "allwise_ext": 0,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "SDSS J142341.00+193619.8",
+    "G"
+   ],
+   [
+    "TYC 1472-1277-1",
+    "*"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J142341.00+193619.9",
+    null
+   ],
+   [
+    "SDSS J142339.89+193604.5",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "2285640641268443136",
+  "ra": 167.56,
+  "dec": 36.967,
+  "z": 0.0288,
+  "ls_others12": 0,
+  "ls_w3_share": 1.0,
+  "ls_w3": 12.40428571983339,
+  "ls_w3_snr": 2.7046686464166623,
+  "ls_w12": 0.6587943351169567,
+  "allwise_w3": null,
+  "allwise_w12": null,
+  "allwise_ext": null,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "NGC  3545B",
+    "GiP"
+   ],
+   [
+    "NGC  3545",
+    "GiP"
+   ]
+  ],
+  "ned": [
+   [
+    "NGC 3545B",
+    null
+   ],
+   [
+    "GALEXASC J111013.19+365759.9",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "2021092662978832384",
+  "ra": 196.86,
+  "dec": 8.2014,
+  "z": 0.1476,
+  "ls_others12": 8,
+  "ls_w3_share": 0.199,
+  "ls_w3": 10.896035162396302,
+  "ls_w3_snr": 11.77198257146946,
+  "ls_w12": 0.6270819331654582,
+  "allwise_w3": 9.855,
+  "allwise_w12": 0.402,
+  "allwise_ext": 0,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 0,
+  "first": 0,
+  "simbad": [
+   [
+    "SDSS J130725.93+081205.1",
+    "G"
+   ],
+   [
+    "SDSS J130724.83+081213.8",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "WISEA J130725.90+081205.0",
+    null
+   ],
+   [
+    "WISEA J130726.05+081216.2",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "specObjID": "1315080823824738304",
+  "ra": 238.14,
+  "dec": 46.338,
+  "z": 0.0593,
+  "ls_others12": 4,
+  "ls_w3_share": 0.0,
+  "ls_w3": null,
+  "ls_w3_snr": -5.532451462989703,
+  "ls_w12": null,
+  "allwise_w3": 8.79,
+  "allwise_w12": 0.238,
+  "allwise_ext": 5,
+  "milliquas": 0,
+  "assef_agn": 0,
+  "nvss": 1,
+  "first": 0,
+  "simbad": [
+   [
+    "KPAIR J1552+4620",
+    "PaG"
+   ],
+   [
+    "Z 250-15",
+    "G"
+   ]
+  ],
+  "ned": [
+   [
+    "CGCG 250-015",
+    null
+   ],
+   [
+    "GALEXASC J155233.60+462022.4",
+    null
+   ]
+  ],
+  "errors": []
  }
 ]
