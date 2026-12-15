@@ -107,3 +107,12 @@ def test_propagate():
     df = pd.DataFrame({"RAdeg": [10.0], "DEdeg": [0.0], "pmRA": [3600.0], "pmDE": [0.0]})
     ra, dec = fetch.propagate(df, 2017.0)
     assert abs(ra[0] - 10.001) < 1e-9
+
+
+def test_covering_cone_contains_box():
+    for u in units.units():
+        ra, de, r = fetch.covering_cone(u)
+        for a in np.linspace(u["ra0"], u["ra1"], 7):
+            for d in np.linspace(u["dec0"], u["dec1"], 7):
+                assert fetch.sep_arcsec(ra, de, a, d) / 3600 <= r
+        assert r < 40

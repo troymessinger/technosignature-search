@@ -48,9 +48,11 @@ def _numeric(df: pd.DataFrame, keep_str=("WDJname",)) -> pd.DataFrame:
 
 def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
     """All high-confidence white dwarfs in a unit box.  Returns (table, mirror used)."""
-    # VizieR leaves the position columns out of an explicit -out list, so ask for every column and keep ours.
-    params = {"-source": WD_CAT, "-out.all": "", "-out.max": "unlimited",
-              "Pwd": f">={P_WD_MIN}", "RAdeg": f"{u['ra0']}..{u['ra1']}", "DEdeg": f"{u['dec0']}..{u['dec1']}"}
+    # Select by a cone that covers the box (VizieR's own positional search, independent of column names), then
+    # cut to the half-open box locally.  RA_ICRS/DE_ICRS are how VizieR labels the catalogue's RAdeg/DEdeg.
+    ra_c, de_c, r_deg = covering_cone(u)
+    params = {"-source": WD_CAT, "-out": ",".join(WD_COLS + ["RA_ICRS", "DE_ICRS"]), "-out.max": "unlimited",
+              "-c": f"{ra_c:.4f} {de_c:+.4f}", "-c.rd": f"{r_deg:.4f}", "Pwd": f">={P_WD_MIN}"}
     last = None
     for attempt in range(3):
         for m in VIZIER_MIRRORS:
@@ -81,6 +83,21 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
                 print(f"VizieR retry: {last[-300:]}")
         time.sleep(30 * (attempt + 1))
     raise RuntimeError(last)
+
+
+def covering_cone(u: dict) -> tuple[float, float, float]:
+    """Centre and radius (deg) of a cone that contains the RA x Dec box, with a 0.2 deg margin."""
+    if u["dec1"] >= 90.0 and u["ra1"] - u["ra0"] >= 360.0:
+        return 0.0, 90.0, 90.0 - u["dec0"] + 0.2
+    if u["dec0"] <= -90.0 and u["ra1"] - u["ra0"] >= 360.0:
+        return 0.0, -90.0, u["dec1"] + 90.0 + 0.2
+    ra_c = 0.5 * (u["ra0"] + u["ra1"])
+    de_c = 0.5 * (u["dec0"] + u["dec1"])
+    ras = np.linspace(u["ra0"], u["ra1"], 41)
+    pts = [(r, d) for r in ras for d in (u["dec0"], u["dec1"])] + [(u["ra0"], d) for d in np.linspace(u["dec0"], u["dec1"], 11)] \
+        + [(u["ra1"], d) for d in np.linspace(u["dec0"], u["dec1"], 11)]
+    r = max(float(sep_arcsec(ra_c, de_c, a, b)) / 3600.0 for a, b in pts)
+    return ra_c, de_c, r + 0.2
 
 
 def propagate(df: pd.DataFrame, epoch: float) -> tuple[np.ndarray, np.ndarray]:
