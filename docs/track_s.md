@@ -94,7 +94,42 @@ Archive notes: the CDS VizieR mirror returns a 404 page from Actions, so the CfA
 Gaia Archive aborts anonymous jobs after 60 s, so its queries are split into source_id ranges; the
 radial-velocity scan uses IRSA.
 
-## Results
+## Results (first full run, 2026-12-15)
 
-See [results/track_s/summary.json](../results/track_s/summary.json) and the section below, filled in after
-each run.
+**No star shows an acceleration that needs a stellar engine.** Everything significant is explained by
+companions, or is an astrometric artefact. Counts are in [summary.json](../results/track_s/summary.json);
+vetting is in [vetting.json](../results/vetting.json) (entries with `"track": "S"`).
+
+**Hipparcos–Gaia anomalies (115,346 HGCA stars).** 28,537 are significant at 5σ; 28,497 of them can be
+explained by a companion lighter than half the star's mass. 12 need a near-twin or white dwarf and 20 a dark
+mass above 1.4 M☉; after the RUWE, resolved-pair, spectral-type and brightness cuts, 8 remain, and WDS lists
+6 of those as known doubles (Hipparcos and Gaia measuring different photocentres). The other two:
+BD+37 1310B is by name a B component (rejected); HIP 30365 (15.7 ± 1.3 mas/yr at 2 kpc, a 150 km/s change)
+is most likely an artefact but is marked `needs_followup`. 8 stars fall in `thruster_range` only because
+their errors are large (7 have RUWE 3–20, i.e. known binaries; the eighth is the A5Ia hypergiant HD 17378,
+a WDS double).
+
+**How tight are the limits?** Only 7 stars have a 3σ limit below the Caplan ceiling, all luminous OB or
+yellow supergiants 0.4–3 kpc away, whose large L/M lets an engine push them hard (ceilings ~10⁻⁵ m/s² from a
+rough mass–luminosity law; the 43 M☉ mass for AG Per in Kervella's table is likely wrong, which makes that
+star's limit too generous). 594 stars are within 10× of the Caplan ceiling and 52,861 within 100×. No star
+comes near the Shkadov ceiling (radiation-only thrusters are ~3,000 times weaker than Caplan's). So
+Hipparcos–Gaia can exclude Caplan-class engines only for a handful of supergiants and only for the sideways
+component; for Sun-like stars it is 10–100 times short. Four of the 7 supergiants have W3/W4 excess, as OB
+supergiant winds and dust usually do.
+
+**Gaia DR3 acceleration solutions (338,215 with parallax/error > 5).** The smallest acceleration is
+3 × 10⁻⁷ m/s², 300 times the Caplan ceiling for the Sun: Gaia's 34-month baseline cannot see engines at all.
+One solution would need a dark companion above 1.4 M☉ (Gaia DR3 4041697094653956736, 12 M☉ minimum); it is
+rejected as a spurious solution at the significance threshold in the crowded bulge field.
+
+**Hypervelocity stars.** 688,185 Gaia DR3 stars with radial velocities passed the preselection; 20,633 have
+v_GC > 350 km/s at their catalogue values. 762 are unbound with p > 0.5, but 74 % of those have |RV| > 400
+km/s, the signature of the spurious faint-star radial velocities in DR3. Only 8 pass the strict cut; all 8 are
+distant halo red giants within about 1σ of the escape speed (which itself is uncertain by ±40 km/s between
+Galaxy models). 4 of them have no Galactic-centre, disc or LMC origin within 1 Gyr, as expected for accreted
+halo stars; they are recorded as rejected in vetting.json.
+
+**What would make this stronger:** Gaia DR4 (66-month baseline, epoch astrometry) will cut acceleration
+errors several-fold; a proper mass and luminosity for each Caplan-sensitive star; and the radial component,
+from long-baseline RV surveys, which this track does not use.
