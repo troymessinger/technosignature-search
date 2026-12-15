@@ -6,7 +6,10 @@ anonymous request) and kept only if it shows real, repeated dimming:
 
   * >= 3 dip epochs fainter than the median by > max(5 robust sigma, 0.03 mag)
   * the dips fall on >= 2 separate occasions (gap > 2 days), so one bad scan can't make a dipper
-  * dips are confirmed in BP or RP where those exist (same epoch, also fainter by > 3 sigma)
+  * >= 3 dips are confirmed in BP or RP (same epoch, also fainter by > 3 sigma)
+  * the star is not a likely close pair or scan-angle artefact (see artefact_flags: Gaia's
+    ipd_frac_multi_peak > 2 %, ipd_gof_harmonic_amplitude > 0.1, or a large BP/RP flux excess),
+    because a companion falling in or out of the window at different scan angles fakes repeated dips
   * no single epoch carries most of the skewness: depth of the 2nd-deepest dip >= 30 % of the deepest
 
   python -m pipeline.track_c.lightcurves --probe 4499509963810414592   # print the light-curve columns
@@ -138,10 +141,50 @@ def assess(tab) -> dict:
         out["verdict"] = "rejected_single_occasion"
     elif depths[1] < 0.3 * depths[0]:
         out["verdict"] = "rejected_single_outlier_dominates"
-    elif confirmed == 0:
+    elif confirmed < 3:
         out["verdict"] = "unconfirmed_in_bp_rp"
     else:
         out["verdict"] = "multi_dip"
+    return out
+
+
+ARTEFACT_ADQL = """SELECT source_id, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude, phot_bp_rp_excess_factor, bp_rp
+FROM gaiadr4.gaia_source WHERE source_id IN ({ids})"""
+
+
+def artefact_flags(ids) -> dict:
+    """Close-pair / scan-angle indicators from gaiadr4.gaia_source, queried in chunks of 500."""
+    import io
+
+    import pandas as pd
+    import requests
+    from pipeline.track_a.query import TAP_SYNC
+    out = {}
+    ids = [int(i) for i in ids]
+    for k in range(0, len(ids), 500):
+        q = ARTEFACT_ADQL.format(ids=",".join(map(str, ids[k:k + 500])))
+        for attempt in range(5):
+            r = requests.post(TAP_SYNC, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
+                              timeout=600)
+            if r.ok and not r.text.lstrip().startswith("<"):
+                break
+            time.sleep(60 * (attempt + 1))
+        else:
+            print(f"::warning::artefact query chunk {k} failed")
+            continue
+        df = pd.read_csv(io.StringIO(r.text))
+        for _, row in df.iterrows():
+            c = row["bp_rp"] if row["bp_rp"] == row["bp_rp"] else 1.0
+            # Riello et al. 2021 expected excess factor C* ~ 0: approximate the locus by 1.15 + 0.06 (bp_rp)^2
+            excess = row["phot_bp_rp_excess_factor"] - (1.15 + 0.06 * c * c)
+            f = []
+            if row["ipd_frac_multi_peak"] > 2:
+                f.append("multi_peak")
+            if row["ipd_gof_harmonic_amplitude"] > 0.1:
+                f.append("scan_angle_harmonic")
+            if excess > 0.15:
+                f.append("bp_rp_flux_excess")
+            out[str(int(row["source_id"]))] = f
     return out
 
 
@@ -149,6 +192,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", help="comma-separated DR4 source_ids")
     ap.add_argument("--max", type=int, default=5000)
+    ap.add_argument("--reassess", action="store_true", help="add artefact flags to existing results and re-grade")
     ap.add_argument("--time-limit", type=float, default=4.5 * 3600, help="stop after this many seconds")
     a = ap.parse_args(argv)
     if a.probe:
@@ -161,6 +205,22 @@ def main(argv=None):
             print(json.dumps(assess(tab), indent=1))
         return
     rows = [r for r in csv.DictReader(open(ROOT / "results" / "catalogue" / "dippers.csv")) if not r["flags"]]
+    if a.reassess:
+        out_path = ROOT / "results" / "dippers_lc.json"
+        done = json.loads(out_path.read_text())
+        need = [k for k, v in done.items() if "artefact_flags" not in v]
+        flags = artefact_flags(need)
+        for k in need:
+            v = done[k]
+            v["artefact_flags"] = flags.get(k, ["not_found"])
+            if v.get("verdict") == "multi_dip" and v.get("dips_confirmed_in_bp_or_rp", 0) < 3:
+                v["verdict"] = "unconfirmed_in_bp_rp"
+            if v.get("verdict") == "multi_dip" and v["artefact_flags"]:
+                v["verdict"] = "likely_close_pair_or_scan_artefact"
+        out_path.write_text(json.dumps(done, indent=0) + "\n")
+        from collections import Counter
+        print(Counter(v["verdict"] for v in done.values()))
+        return
     rows = rows[: a.max]
     out_path = ROOT / "results" / "dippers_lc.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {}

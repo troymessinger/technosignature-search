@@ -20,7 +20,8 @@ jobs:
       - env: {PROBE: "${{ inputs.probe }}", MAX: "${{ inputs.max }}"}
         run: |
           if [ -n "$PROBE" ]; then python -m pipeline.track_c.lightcurves --probe "$PROBE"; exit 0; fi
-          python -m pipeline.track_c.lightcurves --max "$MAX"
+          python -m pipeline.track_c.lightcurves --max "$MAX" --time-limit 14400
+          python -m pipeline.track_c.lightcurves --reassess
           python -m pipeline.aggregate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
