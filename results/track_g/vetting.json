@@ -1,0 +1,71 @@
+{
+ "327674013755140096": {
+  "status": "rejected",
+  "reason": "Blend: Legacy DR10 deblended unWISE W3 for the galaxy itself has S/N -3.8; the AllWISE W3 comes from 8 other sources within 12 arcsec.",
+  "ra": 190.87,
+  "dec": -1.2352,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "376122345456166912": {
+  "status": "rejected",
+  "reason": "Blend: Legacy DR10 deblended W3 S/N 2.0, only 3% of the W3 flux within 12 arcsec is this galaxy's.",
+  "ra": 186.13,
+  "dec": -2.7074,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "1784579989342021632": {
+  "status": "rejected",
+  "reason": "Energy balance fails: extra mid-IR power is 6% of the starlight missing from the optical (a captured-starlight signal needs ~100%). Deblended W3 is real (85% share); SPHEREx 0.75-5 um is a normal stellar spectrum; extended 2MASS disk. Most likely ordinary dust in an inclined disk.",
+  "ra": 124.77,
+  "dec": 23.983,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "716184802323097600": {
+  "status": "rejected",
+  "reason": "Blend: Legacy DR10 deblended W3 S/N 0.7 (3% share within 12 arcsec).",
+  "ra": 313.53,
+  "dec": -5.5517,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "1826293818329163776": {
+  "status": "rejected",
+  "reason": "Edge-on disk: listed in the 2MASS flat galaxy catalogue (2MFGC 09294); inclination dust dims the optical and adds IR. Energy balance 0.10.",
+  "ra": 177.63,
+  "dec": 7.1662,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "718425330548762624": {
+  "status": "rejected",
+  "reason": "Known IRAS far-infrared starburst (IRAS 21058-0601 = MCG-01-54-001, SIMBAD EmG/FIR); very red r-W1. Energy balance 0.27.",
+  "ra": 317.11,
+  "dec": -5.8194,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "3125564738252072960": {
+  "status": "rejected",
+  "reason": "Energy balance fails: extra mid-IR power is 15% of the missing starlight; Legacy W1-W2 = 0.36 (mildly AGN-like); group member. No sign of starlight capture.",
+  "ra": 220.32,
+  "dec": 17.279,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "1466002264291305472": {
+  "status": "rejected",
+  "reason": "Blend plus radio: Legacy DR10 deblended W3 S/N -2.0 (AllWISE W3 from a neighbour); NVSS radio source (SIMBAD rG). Was the only balance_ok candidate.",
+  "ra": 139.34,
+  "dec": 8.3915,
+  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
+  "date": "2026-12-15"
+ },
+ "_note": {
+  "status": "info",
+  "reason": "All 8 flag_both candidates of run 2 (v1.1) are rejected. The top 10 high_fmax galaxies are AGN or starbursts by SIMBAD type (Sy1, Sy2, LINER, FIR), W1-W2 > 0.7 or radio; see followup_high_fmax_brief.json.",
+  "date": "2026-12-15"
+ }
+}
