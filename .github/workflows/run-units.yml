@@ -16,32 +16,46 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - name: Run units
+        # Stop starting new units after 4 h, after 3 failures in a row (archive likely down), or at
+        # the step timeout; the commit step below runs anyway, so finished units are never lost.
+        timeout-minutes: 280
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UNITS: ${{ inputs.units }}
           COUNT: ${{ inputs.count }}
           ACTOR: ${{ github.actor }}
         run: |
-          if [ "$UNITS" = "next" ]; then
-            for i in $(seq 1 "$COUNT"); do
-              u=$(python -m pipeline.next_unit); [ "$u" = "ALL_DONE" ] && break
-              python -m pipeline.run_unit "$u" --contributor "$ACTOR" || echo "::warning::$u failed"
-            done
-          else
-            for u in $UNITS; do
-              python -m pipeline.run_unit "$u" --contributor "$ACTOR" || echo "::warning::$u failed"
-            done
-          fi
-          python -m pipeline.aggregate
+          start=$(date +%s); failed=""; streak=0; n=0
+          if [ "$UNITS" != "next" ]; then set -- $UNITS; COUNT=$#; fi
+          while [ "$n" -lt "$COUNT" ]; do
+            if [ $(( $(date +%s) - start )) -gt 14400 ]; then echo "::warning::4 h budget used; stopping"; break; fi
+            if [ "$streak" -ge 3 ]; then echo "::warning::3 failures in a row; stopping (archive down?)"; break; fi
+            if [ "$UNITS" = "next" ]; then
+              # failed units are skipped so one bad unit can't use up the whole run
+              u=$(python -m pipeline.next_unit --skip $failed); [ "$u" = "ALL_DONE" ] && break
+            else
+              u=$1; shift
+            fi
+            n=$((n + 1))
+            if python -m pipeline.run_unit "$u" --contributor "$ACTOR"; then
+              streak=0
+            else
+              echo "::warning::$u failed"; failed="$failed $u"; streak=$((streak + 1))
+            fi
+          done
+          [ -n "$failed" ] && echo "::warning::failed units:$failed"
+          exit 0
       - name: Commit results
+        if: always()
         run: |
+          python -m pipeline.aggregate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/
