@@ -1,35 +1,104 @@
-# Track N (odd elements): temporary archive probe; replaced by the real workflow in this branch.
+# Track N: odd elements (Tc, Pm, Th, U) in public HARPS spectra, each star compared with its spectral twins.
+# Dispatch runs the next `units` units (about 50 stars each) in 8 shards, scores the whole sample and commits.
+# A push to a claude/** branch that touches Track N builds the target list if needed, runs the smoke unit
+# (the one holding Przybylski's star, HD 101065) and then the same as a dispatch with the default count.
 name: odd-elements
 on:
+  workflow_dispatch:
+    inputs:
+      units: {description: "Number of new units to run (about 50 stars each)", default: "400"}
   push:
     branches: ["claude/**"]
     paths: ["pipeline/track_n/**", ".github/workflows/odd-elements.yml"]
+concurrency: {group: "odd-elements-${{ github.ref }}", cancel-in-progress: false}
 permissions:
-  contents: read
+  contents: write
 jobs:
-  probe:
+  targets:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    permissions: {contents: read}
     steps:
-      - name: ESO ObsCore
-        run: |
-          q() { curl -sS -m 300 https://archive.eso.org/tap_obs/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode MAXREC=40 --data-urlencode "QUERY=$1" | head -45; echo; }
-          q "SELECT column_name, datatype FROM TAP_SCHEMA.columns WHERE table_name='ivoa.ObsCore' AND column_name > 's_dec'"
-          q "SELECT TOP 5 obs_collection, target_name, snr, em_min, em_max, em_res_power, access_url FROM ivoa.ObsCore WHERE target_name LIKE '%101065%'"
-          q "SELECT TOP 10 dp_id, obs_collection, target_name, s_ra, s_dec, em_min, em_max, em_res_power, snr, access_url FROM ivoa.ObsCore WHERE dataproduct_type='spectrum' AND obs_collection IN ('HARPS','UVES','FEROS') AND s_ra BETWEEN 174.38 AND 174.43 AND s_dec BETWEEN -46.73 AND -46.69"
-      - name: Download one
-        run: |
-          id=$(curl -sS -m 300 https://archive.eso.org/tap_obs/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode "QUERY=SELECT TOP 1 dp_id FROM ivoa.ObsCore WHERE obs_collection='HARPS' AND s_ra BETWEEN 174.38 AND 174.43 AND s_dec BETWEEN -46.73 AND -46.69" | tail -1 | tr -d '"\r')
-          echo "id=$id"
-          curl -sS -m 300 -L -o s.fits -w '%{http_code} %{size_download}\n' "https://dataportal.eso.org/dataportal_new/file/$id"
-          pip install -q astropy numpy
-          python - <<'PY'
-          from astropy.io import fits
-          h = fits.open("s.fits"); h.info()
-          for k in ("OBJECT","SPEC_RES","SNR","SPECSYS","WAVELMIN","WAVELMAX","SPEC_VAL","TUNIT1","TUTYP1","VOCLASS"):
-              print(k, h[0].header.get(k), h[1].header.get(k) if len(h)>1 else "")
-          if len(h) > 1: print(h[1].columns); d=h[1].data; print({c: d[c][0][:5] for c in d.columns.names})
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: |
+          [ -f work_units/track_n_targets.csv ] || python -m pipeline.track_n.targets --build
+          wc -l work_units/track_n_targets.csv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-n-targets", path: work_units/track_n_targets.csv}
+  smoke:  # the unit holding HD 101065 end to end, so a broken download or fit fails in minutes
+    needs: targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: "track-n-targets", path: work_units}
+      - run: |
+          u=$(python -m pipeline.track_n.targets --find 174.4060 -46.7097)
+          time python -m pipeline.track_n.run "$u" --contributor github-actions
+          python - "$u" <<'PY'
+          import json, sys
+          r = json.load(open(f"results/track_n/units/{sys.argv[1]}.json"))
+          print(json.dumps(r["counts"]))
+          for s in r["stars"]:
+              print(json.dumps({k: s.get(k) for k in ("target_name", "snr", "rv_kms", "ccf_fwhm_kms", "fe_index", "gaia", "error", "gaia_error")}))
           PY
-      - name: SIMBAD TAP
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-n-smoke", path: results/track_n/units/*.json}
+  run:
+    needs: [targets, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: "track-n-targets", path: work_units}
+      - env: {SHARD: "${{ matrix.shard }}", N: "${{ inputs.units || '8' }}"}
         run: |
-          curl -sS -m 120 https://simbad.cds.unistra.fr/simbad/sim-tap/sync --data-urlencode REQUEST=doQuery --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv --data-urlencode "QUERY=SELECT TOP 5 main_id, otype, sp_type FROM basic WHERE CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',169.0605,-46.7128,0.01))=1" | head -20
+          start=$(date +%s)
+          for u in $(python -m pipeline.track_n.targets --next "$N" --shard "$SHARD" --of 8); do
+            [ $(( $(date +%s) - start )) -gt 18000 ] && break
+            python -m pipeline.track_n.run "$u" --contributor github-actions || echo "FAILED $u"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-n-${{ matrix.shard }}", path: results/track_n/units/*.json, if-no-files-found: ignore}
+  commit:
+    needs: [targets, smoke, run]
+    if: always() && needs.smoke.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: "track-n-targets", path: work_units}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "track-n-[0-9]*", path: incoming, merge-multiple: true}
+      - run: |
+          mkdir -p results/track_n/units
+          cp incoming/*.json results/track_n/units/ 2>/dev/null || true
+          python -m pipeline.track_n.aggregate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/track_n work_units/track_n_targets.csv work_units/track_n_natural.csv 2>/dev/null || git add results/track_n work_units/track_n_targets.csv
+          git diff --cached --quiet || git commit -m "Track N: $(ls results/track_n/units/*.json | wc -l) units"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
