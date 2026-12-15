@@ -20,9 +20,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - run: python -m pipeline.track_w.catalogue wd_catalogue.csv.gz
+      # The CDS archive has answered 404 to every path from Actions so far; the units then query the VizieR CfA mirror.
+      - run: python -m pipeline.track_w.catalogue wd_catalogue.csv.gz || echo "CDS archive unreachable; units will query VizieR"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: {name: "track-w-catalogue", path: wd_catalogue.csv.gz, retention-days: 7}
+        with: {name: "track-w-catalogue", path: wd_catalogue.csv.gz, retention-days: 7, if-no-files-found: ignore}
   smoke:  # one polar unit end to end, so a broken query fails in minutes
     needs: catalogue
     if: ${{ !cancelled() }}
