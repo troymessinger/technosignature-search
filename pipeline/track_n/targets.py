@@ -23,7 +23,7 @@ CSV = ROOT / "work_units" / "track_n_targets.csv"
 GAIA_CSV = ROOT / "work_units" / "track_n_gaia.csv"
 GAIA_R_ARCSEC = 10.0  # pointing coordinates vs Gaia 2016.0; HARPS targets are bright, take the brightest
 GAIA_XMATCH = """
-SELECT u.dp_id, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
+SELECT u.cntr, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
        g.parallax_error AS plx_err, g.ruwe, g.teff_gspphot AS teff, g.logg_gspphot AS logg, g.mh_gspphot AS feh
 FROM gaia_dr3_source AS g, TAP_UPLOAD.t AS u
 WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
@@ -85,8 +85,11 @@ def gaia_build(chunk: int = 4000):
     tb = table()
     parts = []
     for a in range(0, len(tb), chunk):
-        up = tb.iloc[a:a + chunk][["dp_id", "ra", "dec"]].reset_index(drop=True)
+        up = tb.iloc[a:a + chunk][["ra", "dec"]].reset_index(drop=True)
+        up.insert(0, "cntr", np.arange(a, a + len(up), dtype=np.int64))  # IRSA rejects unicode upload columns
         g = tap.query(GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600), upload=up)
+        g["dp_id"] = tb.dp_id.values[g.cntr.astype(int).values]
+        g = g.drop(columns="cntr")
         print(f"targets {a}-{a + len(up)}: {len(g)} Gaia rows", flush=True)
         parts.append(g)
     g = pd.concat(parts, ignore_index=True)
