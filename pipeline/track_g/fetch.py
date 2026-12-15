@@ -1,32 +1,28 @@
-"""SDSS DR17 SkyServer SQL: spectroscopic galaxies with MPA-JHU star formation and WISE photometry."""
+"""SDSS DR17 SkyServer SQL (spectroscopic galaxies + MPA-JHU), then AllWISE at IRSA by TAP upload.
+
+SkyServer's own wise_xmatch join is far too slow (a 0.5 x 5 deg box ran > 9 min), so WISE comes from IRSA."""
 from __future__ import annotations
 
 import io
 import time
 
+import numpy as np
 import pandas as pd
 import requests
 
 SKYSERVER = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch"
 Z_MIN, Z_MAX = 0.01, 0.15
 SLICE_DEG = 5.0
-# Names of the WISE contamination / extent / blend flags in SkyServer's wise_allsky (set after probing)
-WISE_FLAGS = "w.cc_flags, w.ext_flg, w.nb"
-
 SQL = """
 SELECT s.specObjID, s.ra, s.dec, s.z, s.veldisp, s.veldispErr,
  p.objID, p.petroR50_r, p.petroMag_r, p.petroMagErr_r, p.extinction_r, p.modelMag_g, p.modelMag_r,
  p.extinction_g, p.fracDeV_r,
  e.lgm_tot_p50, e.sfr_tot_p50, e.sfr_tot_p16, e.sfr_tot_p84, e.bptclass,
- l.h_alpha_flux, l.h_alpha_flux_err, l.h_beta_flux, l.h_beta_flux_err,
- x.match_dist, w.cntr AS wise_cntr, w.w1mpro, w.w1sigmpro, w.w2mpro, w.w2sigmpro, w.w3mpro, w.w3sigmpro,
- w.w3snr, w.w4mpro, w.w4sigmpro, w.w4snr, {wise_flags}
+ l.h_alpha_flux, l.h_alpha_flux_err, l.h_beta_flux, l.h_beta_flux_err
 FROM SpecObj AS s
 JOIN PhotoObj AS p ON p.objID = s.bestObjID
 JOIN galSpecExtra AS e ON e.specObjID = s.specObjID
 JOIN galSpecLine AS l ON l.specObjID = s.specObjID
-LEFT OUTER JOIN wise_xmatch AS x ON x.sdss_objid = s.bestObjID
-LEFT OUTER JOIN wise_allsky AS w ON w.cntr = x.wise_cntr
 WHERE s.class = 'GALAXY' AND s.zWarning = 0 AND s.z BETWEEN {zmin} AND {zmax}
  AND s.ra >= {ra0} AND s.ra < {ra1}
 """
@@ -34,7 +30,7 @@ WHERE s.class = 'GALAXY' AND s.zWarning = 0 AND s.z BETWEEN {zmin} AND {zmax}
 
 def sql_for_slice(i: int, zmin: float = Z_MIN, zmax: float = Z_MAX, dec_range=None) -> str:
     ra0, ra1 = i * SLICE_DEG, (i + 1) * SLICE_DEG
-    q = SQL.format(zmin=zmin, zmax=zmax, ra0=ra0, ra1=ra1, wise_flags=WISE_FLAGS)
+    q = SQL.format(zmin=zmin, zmax=zmax, ra0=ra0, ra1=ra1)
     if dec_range:
         q += f" AND s.dec BETWEEN {dec_range[0]} AND {dec_range[1]}"
     return " ".join(q.split())
@@ -64,10 +60,42 @@ def skyserver(sql: str, tries: int = 4) -> pd.DataFrame:
     raise AssertionError
 
 
+WISE_MATCH_ARCSEC = 3.0
+ALLWISE_XMATCH = """
+SELECT u.specObjID, a.cntr AS wise_cntr, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro,
+ a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.cc_flags, a.ext_flg, a.nb
+FROM allwise_p3as_psd AS a, TAP_UPLOAD.t AS u
+WHERE CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
+"""
+
+
+def sdss_slice(i: int, **kw) -> pd.DataFrame:
+    return skyserver(sql_for_slice(i, **kw))
+
+
+def add_allwise(df: pd.DataFrame, chunk: int = 20000) -> pd.DataFrame:
+    """Nearest AllWISE source within 3 arcsec of each galaxy (IRSA TAP upload; separations computed here)."""
+    from pipeline.track_d import tap
+    parts = []
+    for k in range(0, len(df), chunk):
+        up = df.iloc[k:k + chunk][["specObjID", "ra", "dec"]].reset_index(drop=True)
+        parts.append(tap.query(ALLWISE_XMATCH.format(r_deg=WISE_MATCH_ARCSEC / 3600), upload=up))
+    w = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    if w.empty:
+        return df.assign(wise_cntr=np.nan)
+    w.columns = [c if c != "specobjid" else "specObjID" for c in w.columns]
+    w["specObjID"] = w.specObjID.astype(str)
+    m = w.merge(df[["specObjID", "ra", "dec"]], on="specObjID")
+    dra = (m.w_ra - m.ra) * np.cos(np.radians(m.dec))
+    m["match_dist"] = np.hypot(dra, m.w_dec - m.dec) * 3600
+    m = m.sort_values("match_dist").drop_duplicates("specObjID")
+    return df.merge(m.drop(columns=["ra", "dec", "w_ra", "w_dec"]), on="specObjID", how="left")
+
+
 def fetch_slice(i: int, **kw) -> pd.DataFrame:
-    """One 5-degree RA slice; keep the nearest WISE match per spectrum (SkyServer may return several)."""
-    df = skyserver(sql_for_slice(i, **kw))
+    """One 5-degree RA slice of SDSS galaxies with their nearest AllWISE match."""
+    df = sdss_slice(i, **kw)
     if df.empty:
         return df
-    df = df.sort_values("match_dist", na_position="last").drop_duplicates("specObjID", keep="first")
-    return df.reset_index(drop=True)
+    df["specObjID"] = df.specObjID.astype(str)
+    return add_allwise(df.drop_duplicates("specObjID").reset_index(drop=True))
