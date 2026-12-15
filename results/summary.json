@@ -3,8 +3,8 @@
  "units_total": 768,
  "stars_analysed": 206420,
  "candidates_total": 1079,
- "candidates_unrejected": 445,
- "candidates_unrejected_preferring_swarm": 41,
+ "candidates_unrejected": 397,
+ "candidates_unrejected_preferring_swarm": 39,
  "f_bins": [
   0.0001,
   0.0003,
@@ -145,49 +145,49 @@
   ],
   "T_arr_K": 250.0,
   "units": 144,
-  "units_with_checked_controls": 0,
-  "controls_checked": 0,
-  "controls_passing": 0,
-  "control_pass_fraction": 0.0,
-  "control_pass_fraction_95pct_lower": 0.0,
+  "units_with_checked_controls": 21,
+  "controls_checked": 121,
+  "controls_passing": 60,
+  "control_pass_fraction": 0.4959,
+  "control_pass_fraction_95pct_lower": 0.422,
   "candidates": 1079,
-  "candidates_rejected_auto": 652,
-  "candidates_pending": 79,
+  "candidates_rejected_auto": 708,
+  "candidates_pending": 0,
   "k_possible_hosts_by_Trad_and_f": [
    [
-    392,
-    371,
-    341,
-    296,
-    189
+    343,
+    327,
+    301,
+    267,
+    173
    ],
    [
-    392,
-    371,
-    341,
-    296,
-    189
+    343,
+    327,
+    301,
+    267,
+    173
    ],
    [
-    392,
-    371,
-    341,
-    296,
-    189
+    343,
+    327,
+    301,
+    267,
+    173
    ],
    [
-    392,
-    371,
-    341,
-    296,
-    189
+    343,
+    327,
+    301,
+    267,
+    173
    ],
    [
-    392,
-    371,
-    341,
-    296,
-    189
+    343,
+    327,
+    301,
+    267,
+    173
    ]
   ],
   "n_detectable_before_vetting_by_Trad_and_f": [
@@ -229,76 +229,76 @@
   ],
   "n_effective_by_Trad_and_f": [
    [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    3476.9,
+    6071.6,
+    9579.0,
+    11000.8,
+    11795.1
    ],
    [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    3650.2,
+    6333.6,
+    9440.6,
+    10976.6,
+    11842.6
    ],
    [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    3458.3,
+    6325.2,
+    9337.8,
+    11017.8,
+    11763.4
    ],
    [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    3510.3,
+    6354.0,
+    9354.3,
+    11023.7,
+    11848.5
    ],
    [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    3479.3,
+    6215.2,
+    9309.0,
+    11004.0,
+    11748.3
    ]
   ],
   "hosting_fraction_95pct_upper_limit_by_Trad_and_f": [
    [
-    null,
-    null,
-    null,
-    null,
-    null
+    0.10787433607734377,
+    0.05902043661929769,
+    0.034569618489969596,
+    0.026860249169683364,
+    0.01663831218868377
    ],
    [
-    null,
-    null,
-    null,
-    null,
-    null
+    0.10275073155367165,
+    0.05657854251104845,
+    0.03507646657606203,
+    0.02691933463338631,
+    0.016571572592388995
    ],
    [
-    null,
-    null,
-    null,
-    null,
-    null
+    0.10845466570261597,
+    0.05665395803129735,
+    0.03546250443349342,
+    0.026818675929622927,
+    0.016683150510115406
    ],
    [
-    null,
-    null,
-    null,
-    null,
-    null
+    0.10684749432229011,
+    0.05639665382277741,
+    0.035399924523311525,
+    0.026804526558916065,
+    0.016563334695893685
    ],
    [
-    null,
-    null,
-    null,
-    null,
-    null
+    0.10779927898933898,
+    0.057656946281423344,
+    0.035572060644016364,
+    0.026852425044583912,
+    0.01670452485403098
    ]
   ]
  },
