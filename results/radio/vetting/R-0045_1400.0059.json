@@ -1,0 +1,167 @@
+{
+ "unit": "R-0045",
+ "target": "HIP21556",
+ "f_mhz": 1400.0058537,
+ "drift_hz_s": 0.0315,
+ "window_khz": 2.0,
+ "scans": [
+  {
+   "source": "HIP21556",
+   "on": true,
+   "dt_s": 0.0,
+   "best_hit": {
+    "f_start_mhz": 1400.0059,
+    "drift_hz_s": -0.0105,
+    "snr": 11.5034,
+    "top2": 6.9784,
+    "level": 0
+   },
+   "spectrum_peak_snr": 7.58
+  },
+  {
+   "source": "HIP20806",
+   "on": false,
+   "dt_s": 355.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.37
+  },
+  {
+   "source": "HIP21556",
+   "on": true,
+   "dt_s": 711.0,
+   "best_hit": {
+    "f_start_mhz": 1400.0059,
+    "drift_hz_s": 0.021,
+    "snr": 11.1426,
+    "top2": 6.1505,
+    "level": 0
+   },
+   "spectrum_peak_snr": 5.92
+  },
+  {
+   "source": "HIP21210",
+   "on": false,
+   "dt_s": 1062.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.64
+  },
+  {
+   "source": "HIP21556",
+   "on": true,
+   "dt_s": 1413.0,
+   "best_hit": {
+    "f_start_mhz": 1400.0059,
+    "drift_hz_s": 0.0315,
+    "snr": 10.6827,
+    "top2": 6.5367,
+    "level": 0
+   },
+   "spectrum_peak_snr": 6.71
+  },
+  {
+   "source": "HIP21222",
+   "on": false,
+   "dt_s": 1766.0,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.23
+  }
+ ],
+ "compare": [
+  {
+   "unit": "R-0053",
+   "source": "HIP22288",
+   "on": true,
+   "mjd": 57543.794,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.96
+  },
+  {
+   "unit": "R-0053",
+   "source": "HIP21279",
+   "on": false,
+   "mjd": 57543.79809,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.87
+  },
+  {
+   "unit": "R-0053",
+   "source": "HIP22288",
+   "on": true,
+   "mjd": 57543.80216,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.44
+  },
+  {
+   "unit": "R-0053",
+   "source": "HIP21409",
+   "on": false,
+   "mjd": 57543.80628,
+   "best_hit": null,
+   "spectrum_peak_snr": 4.65
+  },
+  {
+   "unit": "R-0053",
+   "source": "HIP22288",
+   "on": true,
+   "mjd": 57543.81039,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.2
+  },
+  {
+   "unit": "R-0053",
+   "source": "HIP21430",
+   "on": false,
+   "mjd": 57543.81448,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.45
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP27435",
+   "on": true,
+   "mjd": 57543.84345,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.61
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP26133",
+   "on": false,
+   "mjd": 57543.84755,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.54
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP27435",
+   "on": true,
+   "mjd": 57543.85164,
+   "best_hit": null,
+   "spectrum_peak_snr": 4.15
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP26168",
+   "on": false,
+   "mjd": 57543.85574,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.31
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP27435",
+   "on": true,
+   "mjd": 57543.85983,
+   "best_hit": null,
+   "spectrum_peak_snr": 3.43
+  },
+  {
+   "unit": "R-0084",
+   "source": "HIP26243",
+   "on": false,
+   "mjd": 57543.86404,
+   "best_hit": null,
+   "spectrum_peak_snr": 4.23
+  }
+ ]
+}
