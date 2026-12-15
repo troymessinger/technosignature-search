@@ -68,6 +68,13 @@ def white_dwarfs(u: dict) -> tuple[pd.DataFrame, str]:
                 # the boxes are half-open, as in Track D, so a WD on a boundary is counted once
                 df = df[(df.RAdeg >= u["ra0"]) & (df.RAdeg < u["ra1"]) & (df.DEdeg >= u["dec0"]) & (df.DEdeg < u["dec1"])]
                 df["GaiaEDR3"] = df["GaiaEDR3"].astype("int64")
+                missing = [c for c in WD_COLS if c not in df.columns]
+                if missing:
+                    print(f"VizieR {m}: columns not returned: {missing}")
+                if "GLAT" not in df.columns or df["GLAT"].isna().all():
+                    from astropy.coordinates import SkyCoord
+                    gal = SkyCoord(df.RAdeg.to_numpy(), df.DEdeg.to_numpy(), unit="deg").galactic
+                    df["GLON"], df["GLAT"] = gal.l.deg, gal.b.deg
                 return df.reset_index(drop=True), m
             except Exception as e:
                 last = f"{m}: {e}"
