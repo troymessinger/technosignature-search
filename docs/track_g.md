@@ -60,3 +60,21 @@ its twins. `flag_both` adds an optical deficit > 2σ (velocity dispersion 70–4
 
 Results: `results/track_g/` (`SUMMARY.md`, `summary.json`, `candidates.csv`, `followup_brief.json`,
 `vetting.json`). Nothing here is a detection; see [cautions.md](cautions.md).
+
+## Results, run of 2026-12-15 (v1.1)
+
+- 568,757 SDSS galaxies, 557,369 matched to AllWISE; **438,265** with clean WISE photometry and sane
+  SDSS photometry (the limit sample). The first run (v1) had 443 galaxies apparently hiding > 85% of
+  their power: all were SDSS "shreds", where the spectrum is attached to a piece of a big galaxy whose r
+  magnitude is far too faint. The r − W1 check (v1.1) removes them.
+- **Hard limit:** even if every W3/W4 photon were 300 K waste heat, **no galaxy could hide ≥ 75% of its
+  power**; 40 could hide 50–75%, and the 10 highest are all AGN or starbursts (Seyfert/LINER/IRAS types,
+  W1 − W2 > 0.7, radio). The median galaxy hides at most 9% (worst case over 150–600 K); 99% hide < 42%.
+- **Twin test:** 623 clean, non-AGN galaxies have a W3 excess > 3σ over their twins; 8 of these are also
+  > 2σ too faint for their dynamics; 1 balanced its energy. All 8 are rejected
+  (`results/track_g/vetting.json`): 4 are blends that the deblended Legacy Survey unWISE photometry
+  resolves, 1 an edge-on dusty disk, 1 a known IRAS starburst, and 2 fail the energy balance (the extra
+  infrared is 6–15% of the missing starlight).
+- Compared with G-HAT (none > 85% among ~10⁵ galaxies), this tightens the per-galaxy bound to < 75% at
+  300 K for 4.4 × 10⁵ spectroscopic galaxies at z < 0.15, and adds a test that does not depend on
+  modelling natural dust: none shows a balanced infrared excess plus optical deficit.
