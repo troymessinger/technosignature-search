@@ -17,7 +17,7 @@ from pipeline.track_s import VERSION, analysis as A, fetch, physics as P
 
 OUT = pathlib.Path("results/track_s")
 MAX_CONE_CHECKS = 60
-STREAM_VERSIONS = {"pma": 1, "gaia_accel": 2, "hvs": 2}  # bump one to make --skip-done redo that stream
+STREAM_VERSIONS = {"pma": 2, "gaia_accel": 2, "hvs": 2}  # bump one to make --skip-done redo that stream
 
 
 def _f(x, nd=4):
@@ -95,12 +95,16 @@ def run_pma(summary: dict) -> None:
     checks = [known_binary(r) for _, r in cand.head(MAX_CONE_CHECKS).iterrows()]
     for k in ("wds", "sb9"):
         cand[k] = [c.get(k) for c in checks] + [None] * (len(cand) - len(checks))
+    cand["known_binary_catalogue"] = (cand["wds"].fillna(0) > 0) | (cand["sb9"].fillna(0) > 0)
     cols = ["hip", "gaia_edr3", "name", "sptype", "ra", "dec", "dist_pc", "gmag", "m1_msun", "m1_source", "ruwe",
             "chi2", "dpm_masyr", "e_dpm_masyr", "pa_deg", "accel", "e_accel", "accel_lo3", "accel_ul3",
             "ceiling_caplan", "ceiling_shkadov", "m2_min_msun", "cls", "allwise", "ks_w3", "ks_w4", "ir_excess"]
     sens[cols].to_csv(OUT / "pma_thruster_limits.csv", index=False, float_format="%.5g")
     cand[cols + ["simbad", "simbad_otypes", "wds", "sb9"]].to_csv(OUT / "pma_unexplained.csv", index=False, float_format="%.5g")
     tr = t[t["cls"] == "thruster_range"]
+    good = t[(t["plx"] > 10 * t["e_plx"]) & ~t["bright_systematics"].fillna(False)]
+    ratio = good["accel_ul3"] / good["ceiling_caplan"]
+    best = good.assign(ratio=ratio).sort_values("ratio")
     shk = t[t["shkadov_sensitive"]]
     summary["pma"] = {
         "source": source, "stars": int(len(t)), "classes": {k: int(v) for k, v in counts.items()},
@@ -112,9 +116,13 @@ def run_pma(summary: dict) -> None:
         "thruster_range": tr[["hip", "name", "sptype", "dist_pc", "chi2", "accel", "ceiling_caplan", "ruwe",
                               "n_resolved_companions"]].head(50).to_dict("records"),
         "unexplained_before_simbad": int(n_before_simbad), "unexplained": int(len(cand)),
-        "unexplained_no_known_binary": int(((cand["wds"] == 0) & (cand["sb9"] == 0)).sum()),
-        "unexplained_top": cand[["hip", "name", "simbad", "sptype", "dist_pc", "m1_msun", "m2_min_msun", "accel", "chi2", "ruwe",
-                                 "wds", "sb9", "ir_excess"]].head(25).to_dict("records"),
+        "unexplained_no_known_binary": int((~cand["known_binary_catalogue"]).sum()),
+        "unexplained_wds_sb9_checked": int(cand["wds"].notna().sum()),
+        "best_caplan_ratio": best[["hip", "gaia_edr3", "dist_pc", "gmag", "m1_msun", "accel_ul3", "ceiling_caplan",
+                                   "ratio"]].head(15).to_dict("records"),
+        "stars_within_10x_caplan": int((ratio < 10).sum()), "stars_within_100x_caplan": int((ratio < 100).sum()),
+        "unexplained_top": cand[["hip", "name", "simbad", "sptype", "dist_pc", "gmag", "m1_msun", "m2_min_msun", "accel",
+                                 "dpm_masyr", "chi2", "ruwe", "wds", "sb9", "ir_excess"]].head(25).to_dict("records"),
         "ceilings_sun": {"caplan": P.A_CAPLAN_SUN, "shkadov": P.A_SHKADOV_SUN},
     }
 

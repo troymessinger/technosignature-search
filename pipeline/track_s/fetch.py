@@ -147,14 +147,14 @@ def allwise(stars: pd.DataFrame, radius_arcsec=3.0) -> pd.DataFrame:
     """AllWISE photometry for stars with columns key, ra, dec (epoch 2010.5 positions)."""
     if not len(stars):
         return pd.DataFrame()
-    up = stars[["key", "ra", "dec"]].copy()
-    up["key"] = up["key"].astype(str)
+    up = stars[["key", "ra", "dec"]].rename(columns={"key": "sid"})  # KEY is reserved in IRSA's SQL
+    up["sid"] = up["sid"].astype(str)
     r = radius_arcsec / 3600
-    q = ("SELECT t.key, a.designation, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro, "
+    q = ("SELECT t.sid, a.designation, a.ra AS w_ra, a.dec AS w_dec, a.w1mpro, a.w1sigmpro, a.w2mpro, a.w2sigmpro, "
          "a.w3mpro, a.w3sigmpro, a.w3snr, a.w4mpro, a.w4sigmpro, a.w4snr, a.ext_flg, a.cc_flags, a.ph_qual "
          "FROM allwise_p3as_psd AS a, TAP_UPLOAD.t AS t "
          f"WHERE CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', t.ra, t.dec, {r:.6f})) = 1")
-    df = tap.query(q, upload=up)
+    df = tap.query(q, upload=up).rename(columns={"sid": "key"})
     df["key"] = df["key"].astype(str)
     return df
 
@@ -192,9 +192,9 @@ def simbad_hip(hips) -> pd.DataFrame:
     hips = [int(h) for h in hips]
     for i in range(0, len(hips), 200):
         ids = ",".join(f"'HIP {h}'" for h in hips[i:i + 200])
-        q = ("SELECT i.id AS hipid, b.main_id, b.otype, b.sp_type, "
-             "(SELECT LISTAGG(o.otype, '|') FROM otypes AS o WHERE o.oidref = b.oid) AS otypes "
-             f"FROM ident AS i JOIN basic AS b ON b.oid = i.oidref WHERE i.id IN ({ids})")
+        q = ("SELECT i.id AS hipid, b.main_id, b.otype, b.sp_type, o.otype AS other_otype "
+             "FROM ident AS i JOIN basic AS b ON b.oid = i.oidref LEFT JOIN otypes AS o ON o.oidref = b.oid "
+             f"WHERE i.id IN ({ids})")
         errs = []
         for u in SIMBAD_TAPS:
             try:
@@ -210,4 +210,7 @@ def simbad_hip(hips) -> pd.DataFrame:
             raise RuntimeError(f"SIMBAD failed: {errs}")
     df = pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["hipid", "main_id", "otype", "sp_type"])
     df["hip"] = df["hipid"].str.replace("HIP", "").str.strip().astype(int)
+    if "other_otype" in df:  # one row per (star, object type): collapse to 'otypes'
+        ot = df.groupby("hip")["other_otype"].apply(lambda v: "|".join(sorted(set(v.dropna()))))
+        df = df.drop(columns=["other_otype"]).drop_duplicates("hip").join(ot.rename("otypes"), on="hip")
     return df
