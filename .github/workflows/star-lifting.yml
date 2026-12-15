@@ -1,30 +1,41 @@
-# Track L (star lifting): chemical and evolutionary mismatches between stars born together.
+# Track L (star lifting): stars whose chemistry or evolutionary state does not match the stars born with them.
+# A push to a claude/** branch that touches Track L runs the whole search and uploads the result as an artifact
+# (read-only token, nothing committed).  A manual dispatch on main runs it and commits results/track_l.
 name: star-lifting
 on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
     paths: ["pipeline/track_l/**", ".github/workflows/star-lifting.yml"]
+concurrency: {group: "star-lifting-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: read
 jobs:
-  probe:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 240
+    permissions: {contents: read}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.track_l.run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "track-l", path: results/track_l}
+  commit:
+    needs: run
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: "track-l", path: results/track_l}
       - run: |
-          for m in https://vizier.cds.unistra.fr https://vizier.cfa.harvard.edu; do
-            for c in J/MNRAS/506/2269 J/A+A/673/A114 III/286 I/355/paramp; do
-              echo "=== $m $c"
-              curl -sS -m 300 -G "$m/viz-bin/asu-tsv" --data-urlencode "-source=$c" --data-urlencode "-out.max=2" \
-                --data-urlencode "-out.all=" | grep -v '^#[^IT]' | head -40
-            done
-          done
-          for u in https://cloud.datacentral.org.au/teamdata/GALAH/public/GALAH_DR4/catalogs/galah_dr4_allstar_240705.fits \
-                   https://data.sdss.org/sas/dr17/apogee/spectro/aspcap/dr17/synspec_rev1/allStarLite-dr17-synspec_rev1.fits; do
-            echo "=== $u"; curl -sSI -m 120 "$u" | head -12
-          done
-          echo "=== gaia gspspec"
-          curl -sS -m 600 https://gea.esac.esa.int/tap-server/tap/sync --data-urlencode REQUEST=doQuery \
-            --data-urlencode LANG=ADQL --data-urlencode FORMAT=csv \
-            --data-urlencode "QUERY=SELECT COUNT(*) FROM gaiadr3.astrophysical_parameters WHERE mh_gspspec IS NOT NULL AND flags_gspspec LIKE '0000000000000%'" | head -20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/track_l
+          git diff --cached --quiet || git commit -m "Track L: star-lifting search results"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
