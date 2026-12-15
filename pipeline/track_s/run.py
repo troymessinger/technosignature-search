@@ -153,8 +153,8 @@ def main(argv=None):
         except Exception as e:  # noqa: BLE001 - keep going with the other streams
             traceback.print_exc()
             summary["errors"].append(f"{name}: {str(e)[:400]}")
+        prev.write_text(json.dumps(clean(summary), indent=1, default=str) + "\n")  # after each stream
     summary = clean(summary)
-    prev.write_text(json.dumps(summary, indent=1, default=str) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "archives"}, indent=1, default=str)[:20000])
 
 

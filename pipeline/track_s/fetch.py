@@ -84,15 +84,25 @@ def kervella() -> tuple[pd.DataFrame, dict]:
     return numeric(df, keep_str=("Name", "SpType")), src
 
 
-def gaia_tap(adql: str) -> tuple[pd.DataFrame, str]:
-    """ESA Gaia Archive first (has the NSS tables), IRSA's gaia_dr3_source as fallback when the query allows it."""
-    try:
-        return tap.query(adql, url=GAIA_TAP, timeout_s=5400), "ESA Gaia Archive"
-    except Exception as e:  # noqa: BLE001
-        if "gaiadr3.gaia_source" not in adql or "nss_" in adql:
-            raise
-        print(f"Gaia Archive failed ({str(e)[:200]}); trying IRSA")
-        return tap.query(adql.replace("gaiadr3.gaia_source", "gaia_dr3_source")), "IRSA gaia_dr3_source"
+SOURCE_ID_MAX = 6917528997577384320  # 2^35 * 12 * 4^12: Gaia source_ids encode a level-12 HEALPix index
+
+
+def esa_chunked(template: str, n_chunks: int, label: str) -> pd.DataFrame:
+    """The ESA Gaia Archive aborts anonymous jobs after 60 s, so split a query into source_id ranges.
+    The template must contain {lo} and {hi} for a 'source_id >= {lo} AND source_id < {hi}' condition."""
+    edges = np.linspace(0, SOURCE_ID_MAX + 1, n_chunks + 1).astype(np.uint64)
+    parts = []
+    for i in range(n_chunks):
+        q = template.format(lo=int(edges[i]), hi=int(edges[i + 1]))
+        for attempt in range(3):
+            try:
+                parts.append(tap.query(q, url=GAIA_TAP, timeout_s=900))
+                break
+            except Exception as e:  # noqa: BLE001 - the 60 s abort is reported as a query error; retry the chunk
+                if attempt == 2:
+                    raise RuntimeError(f"{label} chunk {i}/{n_chunks}: {str(e)[-300:]}") from e
+                time.sleep(15 * (attempt + 1))
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 
 
 def gaia_accel() -> tuple[pd.DataFrame, dict]:
@@ -100,25 +110,33 @@ def gaia_accel() -> tuple[pd.DataFrame, dict]:
          "a.accel_dec, a.accel_dec_error, a.significance, g.ra, g.dec, g.phot_g_mean_mag, g.bp_rp, g.ruwe, "
          "g.radial_velocity, g.non_single_star "
          "FROM gaiadr3.nss_acceleration_astro AS a JOIN gaiadr3.gaia_source AS g ON g.source_id = a.source_id "
-         "WHERE a.parallax_error > 0 AND a.parallax > 5 * a.parallax_error")
-    df, where = gaia_tap(q)
+         "WHERE a.parallax_error > 0 AND a.parallax > 5 * a.parallax_error "
+         "AND a.source_id >= {lo} AND a.source_id < {hi}")
+    df = esa_chunked(q, 48, "nss_acceleration_astro")
     df["source_id"] = df["source_id"].astype(str)
-    return df, {"catalogue": "gaiadr3.nss_acceleration_astro JOIN gaia_source (parallax/error > 5)", "archive": where,
-                "rows": int(len(df))}
+    return df, {"catalogue": "gaiadr3.nss_acceleration_astro JOIN gaia_source (parallax/error > 5)",
+                "archive": "ESA Gaia Archive, 48 source_id chunks", "rows": int(len(df))}
 
 
 HVS_MIN_HELIO_KMS = 250.0  # a star with v_GC > 450 km/s moves at least ~200-250 km/s relative to the Sun
 
 
 def hvs_candidates() -> tuple[pd.DataFrame, dict]:
+    """IRSA first (no 60 s limit, one full scan); the ESA archive in source_id chunks if IRSA fails."""
     v2 = HVS_MIN_HELIO_KMS ** 2
-    q = ("SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, "
-         "radial_velocity, radial_velocity_error, rv_nb_transits, phot_g_mean_mag, bp_rp, ruwe "
-         "FROM gaiadr3.gaia_source WHERE radial_velocity IS NOT NULL AND parallax_over_error > 5 AND ruwe < 1.4 "
-         "AND radial_velocity_error < 20 "
-         f"AND (22.4720 * (pmra * pmra + pmdec * pmdec) / (parallax * parallax) "
-         f"+ radial_velocity * radial_velocity) > {v2:.0f}")
-    df, where = gaia_tap(q)
+    cond = ("radial_velocity IS NOT NULL AND parallax_over_error > 5 AND ruwe < 1.4 AND radial_velocity_error < 20 "
+            f"AND (22.4720 * (pmra * pmra + pmdec * pmdec) / (parallax * parallax) "
+            f"+ radial_velocity * radial_velocity) > {v2:.0f}")
+    cols = ("source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, "
+            "radial_velocity, radial_velocity_error, rv_nb_transits, phot_g_mean_mag, bp_rp, ruwe")
+    try:
+        df = tap.query(f"SELECT {cols} FROM gaia_dr3_source WHERE {cond}", timeout_s=10800)
+        where = "IRSA gaia_dr3_source"
+    except Exception as e:  # noqa: BLE001
+        print(f"IRSA failed ({str(e)[:200]}); trying the ESA archive in chunks")
+        df = esa_chunked(f"SELECT {cols} FROM gaiadr3.gaia_source WHERE {cond} "
+                         "AND source_id >= {lo} AND source_id < {hi}", 400, "hvs")
+        where = "ESA Gaia Archive, 400 source_id chunks"
     df["source_id"] = df["source_id"].astype(str)
     return df, {"catalogue": "Gaia DR3 gaia_source, RV, parallax/error > 5, RUWE < 1.4, heliocentric speed > "
                 f"{HVS_MIN_HELIO_KMS:.0f} km/s", "archive": where, "rows": int(len(df))}
