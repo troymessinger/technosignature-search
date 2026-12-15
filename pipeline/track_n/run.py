@@ -19,6 +19,7 @@ from pipeline.track_n import VERSION, fetch, measure, targets
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "track_n" / "units"
+RV_TOL_KMS = 5.0
 
 
 def write_unit(path, res):
@@ -47,14 +48,18 @@ def process_star(row, spectra_dir, tmp, offline):
         rec["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
         wave, flux, hdr = measure.load_fits(path)
         rec["mjd"] = hdr.get("MJD-OBS")
-        rec.update(measure.measure(wave, flux, row.snr))
+        gm = targets.gaia_table().get(row.dp_id)
+        if gm:
+            gm = dict(gm, abs_g=abs_g(gm.get("g"), gm.get("plx")))
+        rec["gaia"] = gm
+        m = measure.measure(wave, flux, row.snr)
+        grv = (gm or {}).get("gaia_rv")
+        if grv is not None and abs(grv - m["rv_kms"]) > RV_TOL_KMS:
+            m = measure.measure(wave, flux, row.snr, rv_force=grv)  # CCF locked on the wrong peak
+            m["rv_source"] = "gaia"
+        rec.update(m)
     except Exception as e:  # noqa: BLE001 - one bad file must not stop the unit
         rec["error"] = f"spectrum: {str(e)[:300]}"
-        return rec
-    gm = targets.gaia_table().get(row.dp_id)
-    if gm:
-        gm = dict(gm, abs_g=abs_g(gm.get("g"), gm.get("plx")))
-    rec["gaia"] = gm
     return rec
 
 

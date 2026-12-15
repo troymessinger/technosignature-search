@@ -142,15 +142,19 @@ def half_window(w0, fwhm_kms):
     return float(min(0.25, max(MIN_HALF_A, 0.5 * fwhm_kms / C_KMS * w0)))
 
 
-def measure(wave, flux, snr):
-    """All measurements for one spectrum.  `snr` is the archive's S/N (per spectral bin)."""
+def measure(wave, flux, snr, rv_force=None):
+    """All measurements for one spectrum.  `snr` is the archive's S/N (per spectral bin).  `rv_force` sets
+    the rest frame (km/s) instead of the CCF velocity (used when the CCF disagrees with Gaia DR3)."""
     norm0 = flux / coarse_continuum(wave, flux)
     rv, fwhm, ccf_depth = ccf_rv(wave, norm0)
+    rv_ccf = rv
+    if rv_force is not None:
+        rv = float(rv_force)
     wr = wave / (1 + rv / C_KMS)
     snr = float(snr) if snr and math.isfinite(float(snr)) and snr > 0 else 50.0
     ref = float(np.median(coarse_continuum(wave, flux)))
     sigma_ref = 1.0 / snr
-    res = {"rv_kms": round(rv, 3), "ccf_fwhm_kms": round(fwhm, 2), "ccf_depth": round(ccf_depth, 4), "lines": {},
+    res = {"rv_kms": round(rv, 3), "rv_ccf_kms": round(rv_ccf, 3), "ccf_fwhm_kms": round(fwhm, 2), "ccf_depth": round(ccf_depth, 4), "lines": {},
            "fe": {}, "control": {}}
     for el, w in L.all_lines():
         r = measure_line(wr, flux, w, half_window(w, fwhm), sigma_ref, ref)

@@ -149,6 +149,8 @@ def score_star(stars, X, i, scale=None):
         f.append("hot_star")
     if g.get("abs_g") is not None and g.get("bp_rp") is not None and g["abs_g"] < AGB_ABS_G and g["bp_rp"] > AGB_BP_RP:
         f.append("luminous_cool_giant")
+    if s.get("rv_source") == "gaia":
+        f.append("rv_from_gaia")  # the CCF peak was > 5 km/s from Gaia DR3; windows placed at the Gaia RV
     if s.get("snr", 0) < LOW_SNR:
         f.append("low_snr")
     if out["elements"].get("Eu", {}).get("pass"):
@@ -174,8 +176,21 @@ def tier(sc):
     return ("candidate" if clean else "natural_or_unreliable"), passed
 
 
+def dedupe(stars):
+    """One record per Gaia source (pointing offsets can split a star into two targets), highest S/N kept,
+    so a star is never its own twin."""
+    best = {}
+    for s in stars:
+        sid = (s.get("gaia") or {}).get("source_id")
+        if sid is None:
+            best[("dp", s["dp_id"])] = s
+        elif sid not in best or s["snr"] > best[sid]["snr"]:
+            best[sid] = s
+    return list(best.values())
+
+
 def score_all(stars):
-    stars = [s for s in stars if "error" not in s and s.get("lines")]
+    stars = dedupe([s for s in stars if "error" not in s and s.get("lines")])
     X = features(stars)
     scale = feature_scale(X)
     out = []

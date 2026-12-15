@@ -36,9 +36,9 @@ def synth(metal=1.0, rv=0.0, inject=None, snr=200, seed=0):
     return cont * f * (1 + rng.normal(0, 1 / snr, len(WAVE)))
 
 
-def star(flux, bp_rp, abs_g, snr=200):
-    rec = {"ra": 0.0, "dec": 0.0, "dp_id": "x", "snr": snr, "target_name": "t",
-           "gaia": {"bp_rp": bp_rp, "abs_g": abs_g, "source_id": "1"}}
+def star(flux, bp_rp, abs_g, snr=200, sid="1"):
+    rec = {"ra": 0.0, "dec": 0.0, "dp_id": f"x{sid}", "snr": snr, "target_name": "t",
+           "gaia": {"bp_rp": bp_rp, "abs_g": abs_g, "source_id": sid}}
     rec.update(M.measure(WAVE, flux, snr))
     return rec
 
@@ -74,7 +74,7 @@ def population():
         metal = 0.8 + 0.4 * (i % 10) / 9
         tc = {w: 0.25 for w in L.TARGET["Tc"]} if i == 7 else None
         stars.append(star(synth(metal=metal, rv=RNG.uniform(-50, 50), inject=tc, seed=i),
-                          bp_rp=0.8 + 0.01 * i, abs_g=4.5))
+                          bp_rp=0.8 + 0.01 * i, abs_g=4.5, sid=str(i)))
     return stars
 
 
@@ -102,3 +102,14 @@ def test_grouping_keeps_best_spectrum_per_star():
     g = T.group(spec)
     assert list(g.dp_id) == ["b", "c"] and list(g.n_spectra) == [2, 1]
     assert list(g.unit_id) == ["N-0000", "N-0000"]
+
+
+def test_duplicate_gaia_source_keeps_best_spectrum():
+    a = {"dp_id": "a", "snr": 100, "gaia": {"source_id": "5"}}
+    b = {"dp_id": "b", "snr": 300, "gaia": {"source_id": "5"}}
+    c = {"dp_id": "c", "snr": 50, "gaia": None}
+    assert [s["dp_id"] for s in S.dedupe([a, b, c])] == ["b", "c"]
+
+
+def test_solar_system_targets_dropped():
+    assert T.solar_system("SUN") and T.solar_system("4 Vesta") and not T.solar_system("HD-101065")

@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import functools
 import pathlib
+import re
 
 import numpy as np
 import pandas as pd
@@ -21,12 +22,14 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV = ROOT / "work_units" / "track_n_targets.csv"
 GAIA_CSV = ROOT / "work_units" / "track_n_gaia.csv"
-GAIA_R_ARCSEC = 10.0  # pointing coordinates vs Gaia 2016.0; HARPS targets are bright, take the brightest
+GAIA_R_ARCSEC = 30.0  # HARPS pointing coordinates can be ~30" off (seen for HD 101065); take the brightest
+GAIA_G_MAX = 15.0     # HARPS needs bright stars; fainter Gaia sources near the pointing are not the target
 GAIA_XMATCH = """
 SELECT u.cntr, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
-       g.parallax_error AS plx_err, g.ruwe, g.teff_gspphot AS teff, g.logg_gspphot AS logg, g.mh_gspphot AS feh
+       g.parallax_error AS plx_err, g.ruwe, g.radial_velocity AS gaia_rv, g.teff_gspphot AS teff, g.logg_gspphot AS logg, g.mh_gspphot AS feh
 FROM gaia_dr3_source AS g, TAP_UPLOAD.t AS u
 WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.ra, u.dec, {r_deg:.6f})) = 1
+  AND g.phot_g_mean_mag < {g_max}
 """
 DONE = ROOT / "results" / "track_n" / "units"
 MIN_SNR = 50
@@ -39,6 +42,18 @@ def unitvec(ra, dec):
     return np.c_[np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)]
 
 
+SOLAR_SYSTEM = {"SUN", "SUNLIGHT", "SOLAR", "MOON", "SKY", "TWILIGHT", "MERCURY", "VENUS", "MARS", "JUPITER",
+                "SATURN", "URANUS", "NEPTUNE", "IO", "EUROPA", "GANYMEDE", "CALLISTO", "TITAN", "ENCELADUS",
+                "RHEA", "DIONE", "TETHYS", "IAPETUS", "CERES", "VESTA", "PALLAS", "JUNO", "HEBE", "IRIS", "FLORA",
+                "METIS", "HYGIEA", "PARTHENOPE", "EUNOMIA", "MELPOMENE", "MASSALIA", "LUTETIA", "PSYCHE", "ASTEROID"}
+
+
+def solar_system(name) -> bool:
+    """Sunlight reflected by solar-system bodies (HARPS observes the Sun via asteroids and its solar feed)."""
+    n = re.sub(r"[^A-Z]", " ", str(name).upper()).split()
+    return bool(n) and (n[0] in SOLAR_SYSTEM or n[-1] in SOLAR_SYSTEM)
+
+
 def group(spec: pd.DataFrame) -> pd.DataFrame:
     """One row per star.  Spectra are first collapsed into ~3.6" cells (a planet-search star can have
     thousands of spectra, which would make all-pairs grouping quadratic), then cells within
@@ -46,7 +61,8 @@ def group(spec: pd.DataFrame) -> pd.DataFrame:
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
-    spec = spec.dropna(subset=["s_ra", "s_dec", "snr"]).reset_index(drop=True)
+    spec = spec.dropna(subset=["s_ra", "s_dec", "snr"])
+    spec = spec[~spec.target_name.map(solar_system)].reset_index(drop=True)
     cell = (spec.s_ra.round(3).astype(str) + "_" + spec.s_dec.round(3).astype(str)).values
     spec["cell"] = pd.factorize(cell)[0]
     cells = spec.groupby("cell")[["s_ra", "s_dec"]].mean()
@@ -87,7 +103,7 @@ def gaia_build(chunk: int = 4000):
     for a in range(0, len(tb), chunk):
         up = tb.iloc[a:a + chunk][["ra", "dec"]].reset_index(drop=True)
         up.insert(0, "cntr", np.arange(a, a + len(up), dtype=np.int64))  # IRSA rejects unicode upload columns
-        g = tap.query(GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600), upload=up)
+        g = tap.query(GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600, g_max=GAIA_G_MAX), upload=up)
         g["dp_id"] = tb.dp_id.values[g.cntr.astype(int).values]
         g = g.drop(columns="cntr")
         print(f"targets {a}-{a + len(up)}: {len(g)} Gaia rows", flush=True)
