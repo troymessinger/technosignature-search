@@ -37,7 +37,7 @@ def test_each_rule_fails():
         "known_object": _ev(milliquas=[{"name": "Q", "type": "Q", "sep": 2.0}]),
         "agn_colour": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 9.0, "w2mpro": 8.0, "nb": 1}]),
         "poor_psf_fit": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 8, "w2mpro": 8, "w3rchi2": 5.0, "nb": 1}]),
-        "ir_position": _ev(ir_motion={"verdict": "mismatch"}),
+        "ir_position": _ev(ir_motion={"verdict": "mismatch", "catwise_offset_arcsec": 3.0}),
     }
     for rule, ev in cases.items():
         v = A.assess(T, ev)
@@ -54,7 +54,7 @@ def test_outage_means_pending_not_pass():
     assert A.assess(T, _ev(milliquas="error: timeout"))["status"] == "pending"
     assert A.assess(T, _ev(gaia_labels_checked=False))["status"] == "pending"
     # a clear failure is still recorded even if another check is missing
-    assert A.assess(T, _ev(milliquas="error: x", ir_motion={"verdict": "mismatch"}))["status"] == "fail"
+    assert A.assess(T, _ev(milliquas="error: x", ir_motion={"verdict": "mismatch", "catwise_offset_arcsec": 3.0}))["status"] == "fail"
 
 
 def test_no_optical_coverage_is_not_missing():
@@ -100,3 +100,13 @@ def test_units_without_checked_controls_add_no_sensitivity():
     r = L.compute(units, checks)
     assert r["units_with_checked_controls"] == 1
     assert r["n_detectable_before_vetting_by_Trad_and_f"][0] == [1000, 2000]
+
+
+def test_ir_position_needs_offset_or_stationary_source():
+    # a pm difference alone (CatWISE systematics on a bright star at the same position) is not a failure
+    same = {"verdict": "mismatch", "catwise_offset_arcsec": 0.09, "kappa": 1.5, "stationary_rejected_sigma": 4.7}
+    assert A.assess(T, _ev(ir_motion=same))["status"] == "pass"
+    off = dict(same, catwise_offset_arcsec=2.4)
+    assert "ir_position" in A.assess(T, _ev(ir_motion=off))["failed"]
+    still = dict(same, kappa=0.1)
+    assert "ir_position" in A.assess(T, _ev(ir_motion=still))["failed"]

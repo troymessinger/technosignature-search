@@ -14,7 +14,8 @@ Rules (a target fails if any applies; every reason names the source and separati
   known_object      Gaia DR3 variability class YSO for the target, or a Milliquas AGN/QSO within 6"
   agn_colour        AllWISE W1 - W2 >= 0.8 (AGN-like; stellar photospheres are near 0)
   poor_psf_fit      AllWISE W3 or W4 profile-fit reduced chi2 > 3 (extended or blended in the band)
-  ir_position       the CatWISE2020 source does not move with the Gaia star (pipeline/track_a/ir_motion.py)
+  ir_position       the CatWISE2020 source sits > 1.5" from the star's position at the CatWISE epoch, or shares
+                    less than half of its proper motion (pipeline/track_a/ir_motion.py)
 
 Optical catalogue: Legacy Survey DR10 Tractor (the viewer's catalogue service) where it covers the target,
 otherwise Pan-STARRS1 DR2 (dec > -30, MAST TAP), otherwise none (recorded as "no_optical_catalogue").
@@ -49,7 +50,7 @@ import requests
 from pipeline.track_a import analysis, ir_motion, query
 from pipeline.track_d import tap as irsa_tap
 
-VERSION = 1
+VERSION = 2
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "vetting_auto"
 CHECKS = OUT / "bulk_checks.jsonl"
@@ -100,16 +101,11 @@ def sync_votable(url: str, q: str, retries: int = 3) -> pd.DataFrame:
     raise RuntimeError(f"{url}: {last}")
 
 
-GAIA_Q = """
-SELECT t.source_id AS target_id, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g_mag, g.pmra, g.pmdec,
-       g.pmra_error, g.pmdec_error, gc.classlabel_dsc_joint AS gal_label, qc.classlabel_dsc_joint AS qso_label,
-       v.best_class_name AS vari_class
-FROM tap_upload.t AS t
-JOIN gaiadr3.gaia_source AS g ON 1 = CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', t.ra, t.dec, {r:.6f}))
-LEFT OUTER JOIN gaiadr3.galaxy_candidates AS gc ON gc.source_id = g.source_id
-LEFT OUTER JOIN gaiadr3.qso_candidates AS qc ON qc.source_id = g.source_id
-LEFT OUTER JOIN gaiadr3.vari_classifier_result AS v ON v.source_id = g.source_id
-"""
+LABEL_Q = {
+    "gal_label": "SELECT source_id, classlabel_dsc_joint AS v FROM gaiadr3.galaxy_candidates WHERE source_id IN ({ids})",
+    "qso_label": "SELECT source_id, classlabel_dsc_joint AS v FROM gaiadr3.qso_candidates WHERE source_id IN ({ids})",
+    "vari_class": "SELECT source_id, best_class_name AS v FROM gaiadr3.vari_classifier_result WHERE source_id IN ({ids})",
+}
 # IRSA rejects JOIN ... ON CONTAINS and arithmetic inside CIRCLE (see track_d/query.py): WHERE join, literal radius.
 IRSA_Q = {
     "allwise": "SELECT t.source_id AS target_id, a.designation, a.ra, a.dec, a.w1mpro, a.w2mpro, a.w3snr, a.w4snr, "
@@ -135,17 +131,40 @@ def _with_sep(df: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
     return df.assign(sep=_sep(t["ra"].to_numpy(), t["dec"].to_numpy(), df["ra"].to_numpy(), df["dec"].to_numpy()))
 
 
+def gaia_sync(q: str, retries: int = 4) -> pd.DataFrame:
+    last = None
+    for attempt in range(retries):
+        try:
+            r = requests.post(f"{GAIA_TAP}/sync", data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+                                                       "QUERY": q}, timeout=300)
+            if r.ok and not r.text.lstrip().startswith("<"):
+                return pd.read_csv(io.StringIO(r.text))
+            last = f"HTTP {r.status_code}"
+        except requests.RequestException as e:
+            last = str(e)
+        time.sleep(30 * (attempt + 1))
+    raise RuntimeError(f"Gaia archive: {last}")
+
+
 def fetch_gaia(targets: pd.DataFrame) -> pd.DataFrame:
-    """Gaia neighbours plus class labels from the ESA archive, falling back to IRSA's copy of gaia_source
-    for the neighbours alone (labels then come back empty and the targets stay pending)."""
+    """Gaia DR3 sources within 12" from IRSA's copy of gaia_source (one upload query; the ESA archive aborts
+    anonymous upload joins after 60 s), then galaxy/quasar/variability labels for all of them from the ESA
+    archive by source_id.  If ESA is down the labels are marked unchecked and those targets stay pending."""
     up = targets[["source_id", "ra", "dec"]].reset_index(drop=True)
+    df = irsa_tap.query(IRSA_Q["gaia_irsa"].format(r=R_W4 / 3600), upload=up, timeout_s=1800)
+    df = _with_sep(df, targets)
+    ids = sorted(set(df["source_id"].astype(np.int64)) | set(targets["source_id"].astype(np.int64)))
     try:
-        df = irsa_tap.query(GAIA_Q.format(r=R_W4 / 3600), upload=up, url=GAIA_TAP, timeout_s=1200)
-        return _with_sep(df, targets).assign(labels_checked=True)
+        for col, q in LABEL_Q.items():
+            got = {}
+            for i in range(0, len(ids), 400):
+                lab = gaia_sync(q.format(ids=",".join(str(x) for x in ids[i:i + 400])))
+                got.update(zip(lab["source_id"].astype(np.int64), lab["v"]))
+            df[col] = [got.get(int(x)) for x in df["source_id"]]
+        return df.assign(labels_checked=True)
     except Exception as e:
-        print(f"ESA Gaia archive failed ({e}); using IRSA gaia_dr3_source for neighbours only", flush=True)
-        df = irsa_tap.query(IRSA_Q["gaia_irsa"].format(r=R_W4 / 3600), upload=up, timeout_s=1200)
-        return _with_sep(df, targets).assign(gal_label=None, qso_label=None, vari_class=None, labels_checked=False)
+        print(f"ESA Gaia archive failed for labels ({e}); targets stay pending", flush=True)
+        return df.assign(gal_label=None, qso_label=None, vari_class=None, labels_checked=False)
 
 
 def fetch_irsa(name: str, targets: pd.DataFrame) -> pd.DataFrame:
@@ -161,9 +180,12 @@ def legacy_sources(ra: float, dec: float, r: float = R_W4) -> list[dict] | None:
     dr = dd / max(math.cos(math.radians(dec)), 1e-3)
     resp = requests.get(LEGACY_CAT, params={"ralo": ra - dr, "rahi": ra + dr, "declo": dec - dd, "dechi": dec + dd},
                         timeout=60)
-    if not resp.ok or not resp.headers.get("content-type", "").startswith("application/json"):
+    if not resp.ok:
         raise RuntimeError(f"legacysurvey cat.json: HTTP {resp.status_code}")
-    j = resp.json()
+    try:
+        j = resp.json()
+    except ValueError:
+        raise RuntimeError(f"legacysurvey cat.json: not JSON ({resp.headers.get('content-type')}): {resp.text[:80]!r}")
     rd, types = j.get("rd"), j.get("type")
     if rd is None or types is None:
         raise RuntimeError(f"legacysurvey cat.json: unexpected keys {sorted(j)[:10]}")
@@ -198,19 +220,26 @@ def ps1_sources(ra: float, dec: float, r: float = R_W4) -> list[dict] | None:
 
 
 def optical(ra: float, dec: float) -> dict:
-    src = legacy_sources(ra, dec)
-    if src is not None:
-        return {"catalogue": "ls_dr10", "sources": src}
+    """Legacy DR10 where it answers and covers the target, else Pan-STARRS1, else none."""
+    note = None
+    try:
+        src = legacy_sources(ra, dec)
+        if src is not None:
+            return {"catalogue": "ls_dr10", "sources": src}
+    except Exception as e:
+        note = str(e)[:120]
     src = ps1_sources(ra, dec)
     if src is not None:
-        return {"catalogue": "ps1_dr2", "sources": src}
-    return {"catalogue": "none", "sources": []}
+        return {"catalogue": "ps1_dr2", "sources": src, "ls_dr10_note": note}
+    return {"catalogue": "none", "sources": [], "ls_dr10_note": note}
 
 
 def milliquas(ra: float, dec: float) -> list[dict]:
-    df = sync_votable(HEASARC_TAP, "SELECT name, ra, dec, type FROM milliquas WHERE CONTAINS(POINT('ICRS', ra, dec), "
+    df = sync_votable(HEASARC_TAP, "SELECT * FROM milliquas WHERE CONTAINS(POINT('ICRS', ra, dec), "
                                    f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {6.0 / 3600:.6f})) = 1")
-    return [{"name": str(s["name"]).strip(), "type": str(s["type"]).strip(),
+    df.columns = [c.lower() for c in df.columns]
+    typ = next((c for c in ("broad_type", "type", "class", "classification") if c in df.columns), None)
+    return [{"name": str(s.get("name")).strip(), "type": str(s[typ]).strip() if typ else "?",
              "sep": round(float(_sep(ra, dec, s["ra"], s["dec"])), 2)} for _, s in df.iterrows()]
 
 
@@ -292,7 +321,11 @@ def assess(t: dict, ev: dict) -> dict:
     if mq:
         fail("known_object", f"Milliquas {mq[0]['name']} (type {mq[0]['type']}) at {mq[0]['sep']:.1f}\"")
     im = ev.get("ir_motion") if isinstance(ev.get("ir_motion"), dict) else {}
-    if im.get("verdict") == "mismatch":
+    # CatWISE proper motions of bright stars carry systematics, so a pm difference alone is not enough: fail
+    # only when the W1/W2 source is off the star or is clearly more stationary than it.
+    off = im.get("catwise_offset_arcsec") or 0.0
+    stationary = (im.get("kappa") is not None and im["kappa"] < 0.5 and (im.get("stationary_rejected_sigma") or 0) >= 3)
+    if im.get("verdict") == "mismatch" and (off > R_MATCH or stationary):
         fail("ir_position", f"CatWISE2020 {im.get('catwise_source')} does not move with the star "
                             f"(offset {im.get('catwise_offset_arcsec')}\", pm difference {im.get('pm_difference_sigma')} sigma)")
     status = "fail" if failed else ("pending" if missing else "pass")
@@ -504,10 +537,13 @@ def write_vetting(done: dict[int, dict]):
     vetting = json.loads(vpath.read_text()) if vpath.exists() else {}
     n = 0
     for sid, r in done.items():
-        if r["kind"] != "candidate" or r["status"] == "pending":
+        if r["kind"] != "candidate":
             continue
         cur = vetting.get(str(sid))
         if cur and not str(cur.get("checked_by", "")).startswith("pipeline.track_a.autovet"):
+            continue
+        if r["status"] == "pending":  # drop an entry from an older rule version until the re-check completes
+            vetting.pop(str(sid), None)
             continue
         opt = r["evidence"].get("optical")
         vetting[str(sid)] = {"status": "rejected" if r["status"] == "fail" else "needs_followup",
