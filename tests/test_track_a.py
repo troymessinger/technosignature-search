@@ -170,3 +170,14 @@ def test_candidates_report_chi_w2():
     df.loc[0, "w3mpro"] -= 1.5
     res = analysis.run(df, "A-TEST")
     assert res["candidates"] and all("chi_W2" in c for c in res["candidates"])
+
+
+def test_next_unit_skips_failed_units(monkeypatch, capsys):
+    """A unit that failed earlier in a run is skipped, so `next` moves on instead of retrying it."""
+    from pipeline import next_unit
+    monkeypatch.setattr(next_unit, "claimed", lambda: set())
+    next_unit.main(["--list", "1"])
+    first = capsys.readouterr().out.split()[0]
+    next_unit.main(["--list", "1", "--skip", first])
+    second = capsys.readouterr().out.split()[0]
+    assert second != first and second.startswith("A-")

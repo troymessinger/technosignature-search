@@ -188,7 +188,8 @@ def main(argv=None):
         old = json.loads(prev.read_text())
         summary.update({k: v for k, v in old.items() if k in ("pma", "gaia_accel", "hvs")})
         rerun = set(a.only.split(","))  # keep errors of streams not re-run now
-        summary["errors"] = [e for e in old.get("errors", []) if e.split(":")[0].split(" ")[0] not in rerun]
+        summary["errors"] = [e for e in old.get("errors", []) if (e.split(":")[0].split(" ")[0] in STREAM_VERSIONS
+                              and e.split(":")[0].split(" ")[0] not in rerun)]
     for name, fn in (("pma", run_pma), ("gaia_accel", run_gaia_accel), ("hvs", run_hvs)):
         if name not in a.only.split(","):
             continue
