@@ -50,10 +50,15 @@ jobs:
           import json, sys
           r = json.load(open(f"results/track_n/units/{sys.argv[1]}.json"))
           print(json.dumps(r["counts"]))
+          for s in r["stars"]:
+              print(json.dumps({k: s.get(k) for k in ("target_name", "ra", "dec", "snr", "rv_kms", "ccf_fwhm_kms", "fe_index", "gaia", "error")}))
+          from pipeline.track_d import tap
+          for s in [s for s in r["stars"] if not s.get("gaia")][:4]:
+              q = ("SELECT TOP 3 source_id, ra, dec, phot_g_mean_mag FROM gaia_dr3_source WHERE "
+                   f"CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {s['ra']}, {s['dec']}, 0.02)) = 1")
+              print(s["target_name"], tap.query(q, timeout_s=300).to_dict("records"))
           c = r["counts"]
           assert c["measured"] >= 0.7 * c["stars"] and c["gaia_matched"] >= 0.5 * c["stars"], "smoke unit: too few spectra or Gaia matches"
-          for s in r["stars"]:
-              print(json.dumps({k: s.get(k) for k in ("target_name", "snr", "rv_kms", "ccf_fwhm_kms", "fe_index", "gaia", "error", "gaia_error")}))
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: "track-n-smoke", path: results/track_n/units/*.json}
