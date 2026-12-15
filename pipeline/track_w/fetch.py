@@ -13,7 +13,10 @@ import requests
 from pipeline.track_d import tap
 
 UA = {"User-Agent": "technosignature-search/track-w"}
-VIZIER_MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.cds.unistra.fr"]
+# CDS itself answers 404 from GitHub Actions and the CfA mirror's database drops out for hours, so try the
+# other official VizieR mirrors too.
+VIZIER_MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.iucaa.in", "https://vizier.nao.ac.jp",
+                  "https://vizier.idia.ac.za", "http://vizier.china-vo.org", "https://vizier.cds.unistra.fr"]
 WD_CAT = "J/MNRAS/508/3877/maincat"  # Gentile Fusillo et al. 2021, Gaia EDR3 white dwarfs
 P_WD_MIN = 0.75                      # the authors' recommended high-confidence cut (~359k objects)
 WD_COLS = ["GaiaEDR3", "WDJname", "RAdeg", "DEdeg", "Plx", "e_Plx", "pmRA", "pmDE", "Pwd", "Gmag", "e_Gmag",
@@ -61,10 +64,10 @@ def white_dwarfs(u: dict, catalogue: str | None = None) -> tuple[pd.DataFrame, s
     params = {"-source": WD_CAT, "-out": ",".join(WD_COLS + ["RA_ICRS", "DE_ICRS"]), "-out.max": "unlimited",
               "-c": f"{ra_c:.4f} {de_c:+.4f}", "-c.rd": f"{r_deg:.4f}", "Pwd": f">={P_WD_MIN}"}
     last = None
-    for attempt in range(3):
+    for attempt in range(4):
         for m in VIZIER_MIRRORS:
             try:
-                r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=600, headers=UA)
+                r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=300, headers=UA)
                 r.raise_for_status()
                 bad = [ln for ln in r.text.splitlines() if ln.startswith("#INFO") and "Error" in ln]
                 if bad:
@@ -91,7 +94,7 @@ def white_dwarfs(u: dict, catalogue: str | None = None) -> tuple[pd.DataFrame, s
             except Exception as e:
                 last = f"{m}: {e}"
                 print(f"VizieR retry: {last[-300:]}")
-        time.sleep(30 * (attempt + 1))
+        time.sleep(120 * (attempt + 1))
     raise RuntimeError(last)
 
 
