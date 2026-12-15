@@ -12,7 +12,7 @@ def _ev(**kw):
           "gaia_labels_checked": True,
           "allwise": [{"designation": "J0", "sep": 0.2, "w1mpro": 8.0, "w2mpro": 7.9, "w3rchi2": 1.0, "w4rchi2": 0.9, "nb": 1}],
           "xsc": [], "catwise": [], "milliquas": [],
-          "optical": {"catalogue": "ls_dr10", "sources": [{"sep": 0.1, "type": "PSF"}]},
+          "optical": {"catalogue": "ps1_dr2", "sources": []},
           "ir_motion": {"verdict": "comoving"}}
     ev.update(kw)
     return ev
@@ -32,7 +32,7 @@ def test_each_rule_fails():
         "gaia_neighbour": _ev(gaia=gaia + [{"source_id": 9, "sep": 4.4, "g_mag": 20.5}]),
         "crowded": _ev(gaia=gaia + [{"source_id": i, "sep": 8.0 + i, "g_mag": 19.0} for i in range(3)]),
         "ir_neighbour": _ev(allwise=_ev()["allwise"] + [{"designation": "J1", "sep": 9.0}]),
-        "galaxy_in_beam": _ev(optical={"catalogue": "ls_dr10", "sources": [{"sep": 0.1, "type": "PSF"},
+        "galaxy_in_beam": _ev(optical={"catalogue": "ps1_dr2", "sources": [
                                                                             {"sep": 7.0, "type": "EXP"}]}),
         "known_object": _ev(milliquas=[{"name": "Q", "type": "Q", "sep": 2.0}]),
         "agn_colour": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 9.0, "w2mpro": 8.0, "nb": 1}]),

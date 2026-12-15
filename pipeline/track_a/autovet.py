@@ -9,7 +9,7 @@ Rules (a target fails if any applies; every reason names the source and separati
   crowded           >= 3 other Gaia sources within 12" (the W4 beam), or >= 6 optical catalogue sources
   gaia_neighbour    another Gaia source within 6.5" (the W3 beam), any brightness
   ir_neighbour      another AllWISE source within 12", or AllWISE says the profile fit used > 1 component
-  galaxy_in_beam    an extended Legacy Survey DR10 or Pan-STARRS source, a 2MASS extended source, or a
+  galaxy_in_beam    an extended Pan-STARRS1 source (i < 21.5, iPSF - iKron > 0.05), a 2MASS extended source, or a
                     Gaia DR3 galaxy/quasar classification (classlabel_dsc_joint) within 12"
   known_object      Gaia DR3 variability class YSO for the target, or a Milliquas AGN/QSO within 6"
   agn_colour        AllWISE W1 - W2 >= 0.8 (AGN-like; stellar photospheres are near 0)
@@ -17,9 +17,13 @@ Rules (a target fails if any applies; every reason names the source and separati
   ir_position       the CatWISE2020 source sits > 1.5" from the star's position at the CatWISE epoch, or shares
                     less than half of its proper motion (pipeline/track_a/ir_motion.py)
 
-Optical catalogue: Legacy Survey DR10 Tractor (the viewer's catalogue service) where it covers the target,
-otherwise Pan-STARRS1 DR2 (dec > -30, MAST TAP), otherwise none (recorded as "no_optical_catalogue").
-That is the Galactic-plane fallback: DR10 has almost no coverage at |b| < 20 deg in the north.
+Pan-STARRS objects brighter than i = 16 within 6" are treated as fragments of the (bright, nearby) target star.
+
+Optical catalogue: Pan-STARRS1 DR2 (MAST TAP) for dec > -30, otherwise none (recorded as catalogue "none"; the
+Gaia, AllWISE and 2MASS rules still apply).  Pan-STARRS covers the Galactic plane, where Legacy Survey DR10 has
+almost no coverage.  The DR10 catalogue was not usable from Actions on 2026-12-15 (NOIRLab Data Lab TAP returned
+database pool errors and the viewer's cat.json returned an HTML page), so it is not used at all, which keeps the
+rules identical for every target.
 
 A target whose required checks failed (archive down, HTML error page) is saved as "pending" with no
 verdict and is retried on the next run, so an outage never leaves an error-only record behind.  SIMBAD is
@@ -50,7 +54,7 @@ import requests
 from pipeline.track_a import analysis, ir_motion, query
 from pipeline.track_d import tap as irsa_tap
 
-VERSION = 2
+VERSION = 3
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "vetting_auto"
 CHECKS = OUT / "bulk_checks.jsonl"
@@ -59,7 +63,6 @@ GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 PS1_TAP = "https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr2/sync"
 HEASARC_TAP = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync"
 SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
-LEGACY_CAT = "https://www.legacysurvey.org/viewer/ls-dr10/cat.json"
 
 R_W4, R_W3, R_MATCH = 12.0, 6.5, 1.5  # arcsec
 N_GAIA_CROWDED, N_OPT_CROWDED = 3, 6
@@ -173,30 +176,7 @@ def fetch_irsa(name: str, targets: pd.DataFrame) -> pd.DataFrame:
     return _with_sep(df, targets)
 
 
-def legacy_sources(ra: float, dec: float, r: float = R_W4) -> list[dict] | None:
-    """Tractor sources within r from the Legacy Survey viewer; None when DR10 does not cover the position
-    (no source at all within the box, which cannot happen for a G < 19 star inside the footprint)."""
-    dd = r / 3600.0
-    dr = dd / max(math.cos(math.radians(dec)), 1e-3)
-    resp = requests.get(LEGACY_CAT, params={"ralo": ra - dr, "rahi": ra + dr, "declo": dec - dd, "dechi": dec + dd},
-                        timeout=60)
-    if not resp.ok:
-        raise RuntimeError(f"legacysurvey cat.json: HTTP {resp.status_code}")
-    try:
-        j = resp.json()
-    except ValueError:
-        raise RuntimeError(f"legacysurvey cat.json: not JSON ({resp.headers.get('content-type')}): {resp.text[:80]!r}")
-    rd, types = j.get("rd"), j.get("type")
-    if rd is None or types is None:
-        raise RuntimeError(f"legacysurvey cat.json: unexpected keys {sorted(j)[:10]}")
-    out = []
-    for (sra, sdec), ty in zip(rd, types):
-        s = float(_sep(ra, dec, sra, sdec))
-        if s <= r:
-            out.append({"sep": round(s, 2), "type": str(ty)})
-    return out or None
-
-
+PS1_FRAGMENT_R, PS1_FRAGMENT_MAG = 6.0, 16.0
 PS1_Q = ("SELECT objID, raMean, decMean, nDetections, iMeanPSFMag, iMeanKronMag FROM dbo.MeanObjectView "
          "WHERE CONTAINS(POINT('ICRS', raMean, decMean), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r:.6f})) = 1 "
          "AND nDetections > 2")
@@ -214,24 +194,21 @@ def ps1_sources(ra: float, dec: float, r: float = R_W4) -> list[dict] | None:
         psf, kron = s.get("imeanpsfmag"), s.get("imeankronmag")
         ok = psf is not None and kron is not None and np.isfinite(psf) and np.isfinite(kron) and psf > 0 and kron > 0
         ext = bool(ok and psf < 21.5 and psf - kron > 0.05)  # the usual PS1 star/galaxy separation
-        out.append({"sep": round(float(_sep(ra, dec, s["ramean"], s["decmean"])), 2),
-                    "type": "EXT" if ext else "PSF", "i_psf": round(float(psf), 2) if ok else None})
+        sep = float(_sep(ra, dec, s["ramean"], s["decmean"]))
+        # PS1 splits saturated stars into several bright "objects" within a few arcsec (often with extended
+        # PSF-Kron colours); drop those fragments of the target instead of counting them as neighbours.
+        if sep < PS1_FRAGMENT_R and (not ok or psf < PS1_FRAGMENT_MAG):
+            continue
+        out.append({"sep": round(sep, 2), "type": "EXT" if ext else "PSF", "i_psf": round(float(psf), 2) if ok else None})
     return out
 
 
 def optical(ra: float, dec: float) -> dict:
-    """Legacy DR10 where it answers and covers the target, else Pan-STARRS1, else none."""
-    note = None
-    try:
-        src = legacy_sources(ra, dec)
-        if src is not None:
-            return {"catalogue": "ls_dr10", "sources": src}
-    except Exception as e:
-        note = str(e)[:120]
+    """Pan-STARRS1 DR2 where it covers the target (dec > -30), else none."""
     src = ps1_sources(ra, dec)
     if src is not None:
-        return {"catalogue": "ps1_dr2", "sources": src, "ls_dr10_note": note}
-    return {"catalogue": "none", "sources": [], "ls_dr10_note": note}
+        return {"catalogue": "ps1_dr2", "sources": src}
+    return {"catalogue": "none", "sources": []}
 
 
 def milliquas(ra: float, dec: float) -> list[dict]:
@@ -335,8 +312,7 @@ def assess(t: dict, ev: dict) -> dict:
 def reason_text(v: dict, opt_cat: str | None) -> str:
     if v["status"] == "fail":
         return "Automated bulk vetting: " + "; ".join(v["reasons"]) + ". The excess cannot be assigned to the star."
-    cat = {"ls_dr10": "Legacy DR10", "ps1_dr2": "Pan-STARRS1 (no DR10 coverage)",
-           "none": "no optical catalogue (no DR10 or Pan-STARRS1 coverage)"}.get(opt_cat, str(opt_cat))
+    cat = {"ps1_dr2": "Pan-STARRS1", "none": "Pan-STARRS1 (not covered south of dec -30)"}.get(opt_cat, str(opt_cat))
     return ("Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other "
             f"AllWISE source within 12\", no extended source in {cat} or 2MASS XSC, no Gaia galaxy/quasar/YSO class, "
             "no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs "
