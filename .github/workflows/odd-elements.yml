@@ -108,7 +108,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {name: "track-n-targets", path: work_units}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: {pattern: "track-n-*", path: incoming, merge-multiple: true}
+        with: {pattern: "track-n-[0-9]*", path: incoming, merge-multiple: true}  # not the smoke artifact: a shard reruns that unit, and two copies of one file corrupt the merge
       - run: |
           mkdir -p results/track_n/units
           cp incoming/*.json results/track_n/units/ 2>/dev/null || true
