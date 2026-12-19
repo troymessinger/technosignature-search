@@ -1814,9 +1814,12 @@
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W42_2A_0698_2/D1"
    ],
    "n_images": 150,
-   "n_points": 149,
-   "n_errors": 0,
-   "first_errors": [],
+   "n_points": 147,
+   "n_errors": 2,
+   "first_errors": [
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=120) @ 742",
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180) @ 742"
+   ],
    "binned": [
     {
      "lo": 0.75,
@@ -1856,9 +1859,9 @@
     {
      "lo": 2.0,
      "hi": 2.25,
-     "n": 10,
-     "flux_mJy_raw": 2.115,
-     "err_mJy_raw": 0.0229
+     "n": 9,
+     "flux_mJy_raw": 2.103,
+     "err_mJy_raw": 0.0241
     },
     {
      "lo": 2.25,
@@ -1870,9 +1873,9 @@
     {
      "lo": 2.5,
      "hi": 2.75,
-     "n": 3,
-     "flux_mJy_raw": 1.6047,
-     "err_mJy_raw": 0.0365
+     "n": 2,
+     "flux_mJy_raw": 1.626,
+     "err_mJy_raw": 0.0444
     },
     {
      "lo": 2.75,
@@ -3123,8 +3126,24 @@
     "what": "NVSS 1.4 GHz",
     "radius_arcsec": 30,
     "mirror": "https://vizier.cfa.harvard.edu",
-    "n": 0,
-    "rows": []
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 8.94",
+      "NVSS": "210826-054906 ",
+      "RAJ2000": "21 08 26.95",
+      "DEJ2000": "-05 49 06.3",
+      "e_RAJ2000": " 0.19",
+      "e_DEJ2000": " 3.1",
+      "S1.4": "     5.9",
+      "e_S1.4": "    0.5",
+      "l_MajAxis": "<",
+      "MajAxis": " 47.9",
+      "l_MinAxis": "<",
+      "MinAxis": " 32.4",
+      "f_resFlux": ""
+     }
+    ]
    },
    "VIII/92/first14": {
     "what": "FIRST 1.4 GHz",
@@ -4798,8 +4817,98 @@
   "dec": 16.249,
   "z": 0.068928,
   "legacy": {
-   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
-   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
+   "n_within_15": 5,
+   "n_others_within_12": 2,
+   "self_sep": 9.03,
+   "self_type": "DEV",
+   "self_w3_vega": 11.534354528288574,
+   "self_w4_vega": 8.572262160426284,
+   "self_w3_snr": 5.156596047768096,
+   "self_w4_snr": 1.269677336244573,
+   "self_w12_vega": 0.43405398042542487,
+   "self_share_of_w3_within_12": 0.08,
+   "rows": [
+    {
+     "ra": 176.7812427065,
+     "dec": 16.2512071097,
+     "type": "DEV",
+     "flux_r": 16.41371,
+     "flux_w1": 43.15685,
+     "flux_w2": 35.700256,
+     "flux_w3": 207.32811,
+     "flux_ivar_w3": 0.0006185999,
+     "flux_w4": 837.71277,
+     "flux_ivar_w4": 2.2972e-06,
+     "shape_r": 1.5894816,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 9.0321439591
+    },
+    {
+     "ra": 176.7833936411,
+     "dec": 16.2488179571,
+     "type": "DUP",
+     "flux_r": 0.0,
+     "flux_w1": 0.0,
+     "flux_w2": 0.0,
+     "flux_w3": 0.0,
+     "flux_ivar_w3": 0.0,
+     "flux_w4": 0.0,
+     "flux_ivar_w4": 0.0,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 11.7473927362
+    },
+    {
+     "ra": 176.783400101,
+     "dec": 16.2487862736,
+     "type": "SER",
+     "flux_r": 1608.8657,
+     "flux_w1": 2866.9624,
+     "flux_w2": 1770.3951,
+     "flux_w3": 2397.2998,
+     "flux_ivar_w3": 0.0001950831,
+     "flux_w4": 3128.363,
+     "flux_ivar_w4": 1.0267e-06,
+     "shape_r": 12.750304,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 11.7765873109
+    },
+    {
+     "ra": 176.778296691,
+     "dec": 16.2460762037,
+     "type": "PSF",
+     "flux_r": 0.80154645,
+     "flux_w1": 7.420876,
+     "flux_w2": 7.078804,
+     "flux_w3": 43.18784,
+     "flux_ivar_w3": 0.0007697008,
+     "flux_w4": -144.69083,
+     "flux_ivar_w4": 2.5041e-06,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 12.0601249239
+    },
+    {
+     "ra": 176.7770570222,
+     "dec": 16.2461827285,
+     "type": "EXP",
+     "flux_r": 28.102884,
+     "flux_w1": -5.350736,
+     "flux_w2": -7.929564,
+     "flux_w3": 571.56085,
+     "flux_ivar_w3": 0.0003240935,
+     "flux_w4": -1832.0424,
+     "flux_ivar_w4": 1.5527e-06,
+     "shape_r": 8.1744,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 14.3640139564
+    }
+   ]
   },
   "allwise": {
    "n": 0,
@@ -5033,8 +5142,114 @@
   "dec": 48.629,
   "z": 0.065089,
   "legacy": {
-   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
-   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
+   "n_within_15": 6,
+   "n_others_within_12": 4,
+   "self_sep": 3.27,
+   "self_type": "PSF",
+   "self_w3_vega": 8.204313891385649,
+   "self_w4_vega": 4.3202726211092175,
+   "self_w3_snr": 145.46437762767502,
+   "self_w4_snr": 151.65705830369384,
+   "self_w12_vega": 0.6369603435085835,
+   "self_share_of_w3_within_12": 0.179,
+   "rows": [
+    {
+     "ra": 151.6913664028,
+     "dec": 48.6289012827,
+     "type": "PSF",
+     "flux_r": 17.079815,
+     "flux_w1": 509.21558,
+     "flux_w2": 507.79196,
+     "flux_w3": 4453.223,
+     "flux_ivar_w3": 0.001067,
+     "flux_w4": 42062.1,
+     "flux_ivar_w4": 1.3e-05,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 3.2705256631
+    },
+    {
+     "ra": 151.6911546478,
+     "dec": 48.6284041528,
+     "type": "SER",
+     "flux_r": 523.809,
+     "flux_w1": 620.1487,
+     "flux_w2": 521.20667,
+     "flux_w3": 5678.9385,
+     "flux_ivar_w3": 0.000402,
+     "flux_w4": -15436.8955,
+     "flux_ivar_w4": 7e-06,
+     "shape_r": 8.1744,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 3.4855539475
+    },
+    {
+     "ra": 151.6883854604,
+     "dec": 48.6293079946,
+     "type": "SER",
+     "flux_r": 78.3188,
+     "flux_w1": 56.85238,
+     "flux_w2": 36.822063,
+     "flux_w3": 144.31679,
+     "flux_ivar_w3": 0.000484,
+     "flux_w4": -3208.6938,
+     "flux_ivar_w4": 9e-06,
+     "shape_r": 8.866398,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 3.9983645046
+    },
+    {
+     "ra": 151.6887983368,
+     "dec": 48.6303156437,
+     "type": "PSF",
+     "flux_r": 5.264648,
+     "flux_w1": -12.73503,
+     "flux_w2": -40.334953,
+     "flux_w3": -886.5567,
+     "flux_ivar_w3": 0.00107,
+     "flux_w4": -6819.4497,
+     "flux_ivar_w4": 1.3e-05,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 5.5323968785
+    },
+    {
+     "ra": 151.6932942106,
+     "dec": 48.6305249911,
+     "type": "SER",
+     "flux_r": 1581.6038,
+     "flux_w1": 1419.4458,
+     "flux_w2": 1365.9203,
+     "flux_w3": 14577.656,
+     "flux_ivar_w3": 0.000142,
+     "flux_w4": 107521.445,
+     "flux_ivar_w4": 3e-06,
+     "shape_r": 18.556618,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 9.5694136796
+    },
+    {
+     "ra": 151.6851056091,
+     "dec": 48.6312694037,
+     "type": "PSF",
+     "flux_r": 0.466115,
+     "flux_w1": -13.891969,
+     "flux_w2": -12.486625,
+     "flux_w3": -148.74762,
+     "flux_ivar_w3": 0.00107,
+     "flux_w4": -2298.7842,
+     "flux_ivar_w4": 1.3e-05,
+     "shape_r": 0.0,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 14.2252585831
+    }
+   ]
   },
   "allwise": {
    "n": 1,
@@ -5636,8 +5851,146 @@
   "dec": 1.0201,
   "z": 0.048144,
   "legacy": {
-   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
-   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
+   "n_within_15": 9,
+   "n_others_within_12": 0,
+   "self_sep": 7.04,
+   "self_type": "PSF",
+   "self_w3_vega": null,
+   "self_w4_vega": null,
+   "self_w3_snr": -5.984614561609722,
+   "self_w4_snr": -1.2718491923525057,
+   "self_w12_vega": null,
+   "self_share_of_w3_within_12": null,
+   "rows": [
+    {
+     "ra": 143.6094296721,
+     "dec": 1.0219697713,
+     "type": "PSF",
+     "flux_r": 0.35338733,
+     "flux_w1": -8.885268,
+     "flux_w2": -7.189545,
+     "flux_w3": -179.74213,
+     "flux_ivar_w3": 0.0011085942,
+     "flux_w4": -662.50696,
+     "flux_ivar_w4": 3.6854e-06,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 7.0372535503
+    },
+    {
+     "ra": 143.6132500245,
+     "dec": 1.0208509128,
+     "type": "PSF",
+     "flux_r": 0.12005088,
+     "flux_w1": -2.4649463,
+     "flux_w2": -1.4230571,
+     "flux_w3": 36.313393,
+     "flux_ivar_w3": 0.001122118,
+     "flux_w4": 188.62837,
+     "flux_ivar_w4": 3.6788e-06,
+     "shape_r": 0.0,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 12.0065148701
+    },
+    {
+     "ra": 143.6123016131,
+     "dec": 1.0175702251,
+     "type": "REX",
+     "flux_r": 0.4481106,
+     "flux_w1": -3.098447,
+     "flux_w2": 2.720032,
+     "flux_w3": -59.13107,
+     "flux_ivar_w3": 0.0010903364,
+     "flux_w4": -3266.2998,
+     "flux_ivar_w4": 3.6235e-06,
+     "shape_r": 0.6571249,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 12.3115305777
+    },
+    {
+     "ra": 143.6125599774,
+     "dec": 1.0230300828,
+     "type": "PSF",
+     "flux_r": 0.03026662,
+     "flux_w1": -0.82903105,
+     "flux_w2": 5.0976443,
+     "flux_w3": -11.900428,
+     "flux_ivar_w3": 0.0011193937,
+     "flux_w4": -2807.2124,
+     "flux_ivar_w4": 3.6671e-06,
+     "shape_r": 0.0,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 14.0061685843
+    },
+    {
+     "ra": 143.6119253483,
+     "dec": 1.0235457153,
+     "type": "REX",
+     "flux_r": 0.31561658,
+     "flux_w1": 4.166596,
+     "flux_w2": 1.6102232,
+     "flux_w3": -23.940088,
+     "flux_ivar_w3": 0.0011228118,
+     "flux_w4": 972.1769,
+     "flux_ivar_w4": 3.6614e-06,
+     "shape_r": 0.26716483,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 14.2091690836
+    },
+    {
+     "ra": 143.6111238285,
+     "dec": 1.0161755799,
+     "type": "REX",
+     "flux_r": 0.07080453,
+     "flux_w1": -0.4093762,
+     "flux_w2": 1.0489422,
+     "flux_w3": -49.523113,
+     "flux_ivar_w3": 0.0011267574,
+     "flux_w4": 2986.322,
+     "flux_ivar_w4": 3.6351e-06,
+     "shape_r": 0.26517192,
+     "maskbits": 0,
+     "brick_primary": 1,
+     "sep": 14.6956150289
+    },
+    {
+     "ra": 143.6059859593,
+     "dec": 1.0191828287,
+     "type": "PSF",
+     "flux_r": 8.389409,
+     "flux_w1": 60.334057,
+     "flux_w2": 50.09991,
+     "flux_w3": 410.71988,
+     "flux_ivar_w3": 0.0011308283,
+     "flux_w4": 5627.2095,
+     "flux_ivar_w4": 3.6841e-06,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 14.8207341025
+    },
+    {
+     "ra": 143.6058787615,
+     "dec": 1.0201113605,
+     "type": "DUP",
+     "flux_r": 0.0,
+     "flux_w1": 0.0,
+     "flux_w2": 0.0,
+     "flux_w3": 0.0,
+     "flux_ivar_w3": 0.0,
+     "flux_w4": 0.0,
+     "flux_ivar_w4": 0.0,
+     "shape_r": 0.0,
+     "maskbits": 4096,
+     "brick_primary": 1,
+     "sep": 14.8341637236
+    }
+   ]
   },
   "allwise": {
    "n": 0,
@@ -5847,8 +6200,8 @@
   "dec": 41.811,
   "z": 0.039367,
   "legacy": {
-   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
-   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
+   "error": "RuntimeError: Data Lab: HTTP 200 JDBC Connection; nested exception is org.postgresql.util.PSQLException: FATAL: sorry, too many clients already PSQLException: FATAL: sorry, too many clients already</INFO>\r\n  </RESOURCE>\r\n</VOTABLE>\r\n",
+   "trace": "ature-search/technosignature-search/pipeline/track_g/followup.py\", line 52, in check_legacy\n    raise RuntimeError(f\"Data Lab: HTTP {r.status_code} {r.text[-200:]}\")\nRuntimeError: Data Lab: HTTP 200 JDBC Connection; nested exception is org.postgresql.util.PSQLException: FATAL: sorry, too many clients already PSQLException: FATAL: sorry, too many clients already</INFO>\r\n  </RESOURCE>\r\n</VOTABLE>\r\n\n"
   },
   "allwise": {
    "n": 1,
@@ -5920,26 +6273,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 2,
-   "rows": [
-    {
-     "main_id": "Z 209-26",
-     "otype": "G",
-     "ra": 136.6692783304,
-     "dec": 41.810558855,
-     "nbref": 9,
-     "sep": 2.5043737161
-    },
-    {
-     "main_id": "MCG+07-19-026",
-     "otype": "GiP",
-     "ra": 136.6734166667,
-     "dec": 41.8142555556,
-     "nbref": 5,
-     "sep": 14.8795944338
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -6429,18 +6764,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 1,
-   "rows": [
-    {
-     "main_id": "LEDA 3837224",
-     "otype": "G",
-     "ra": 224.2431130097,
-     "dec": 10.4249453937,
-     "nbref": 2,
-     "sep": 11.0235931208
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -6906,58 +7231,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 6,
-   "rows": [
-    {
-     "main_id": "MCG+00-01-040",
-     "otype": "EmG",
-     "ra": 3.1435375393,
-     "dec": 0.0498534086,
-     "nbref": 23,
-     "sep": 2.0336287669
-    },
-    {
-     "main_id": "SDSSCGB 29477",
-     "otype": "CGG",
-     "ra": 3.1391666667,
-     "dec": 0.0483333333,
-     "nbref": 1,
-     "sep": 18.5292686747
-    },
-    {
-     "main_id": "SDSS J001233.30+000305.5",
-     "otype": "G",
-     "ra": 3.1387541667,
-     "dec": 0.0515444444,
-     "nbref": 1,
-     "sep": 20.2426019137
-    },
-    {
-     "main_id": "SDSS-II SN 21388",
-     "otype": "SN*",
-     "ra": 3.1387083333,
-     "dec": 0.0516111111,
-     "nbref": 2,
-     "sep": 20.4746495418
-    },
-    {
-     "main_id": "SDSSCGB 29477.3",
-     "otype": "G",
-     "ra": 3.1471497758,
-     "dec": 0.0569882163,
-     "nbref": 1,
-     "sep": 28.1070337037
-    },
-    {
-     "main_id": "SDSS J001231.45+000302.3",
-     "otype": "G",
-     "ra": 3.131031,
-     "dec": 0.050667,
-     "nbref": 4,
-     "sep": 47.1515606396
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -7535,9 +7810,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 0,
-   "rows": []
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -7774,26 +8048,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 2,
-   "rows": [
-    {
-     "main_id": "NGC  4999",
-     "otype": "Sy2",
-     "ra": 197.3880416393,
-     "dec": 1.6730504011,
-     "nbref": 70,
-     "sep": 7.0493546863
-    },
-    {
-     "main_id": "2dFGRS TGN396Z134",
-     "otype": "G",
-     "ra": 197.3929166667,
-     "dec": 1.6866666667,
-     "nbref": 2,
-     "sep": 49.9549882606
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -8387,18 +8643,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 1,
-   "rows": [
-    {
-     "main_id": "SDSS J080811.14+064511.8",
-     "otype": "G",
-     "ra": 122.046438,
-     "dec": 6.753283,
-     "nbref": 4,
-     "sep": 12.734375892
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -8640,18 +8886,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 1,
-   "rows": [
-    {
-     "main_id": "LEDA 1124449",
-     "otype": "rG",
-     "ra": 341.3472151661,
-     "dec": -1.1996949328,
-     "nbref": 5,
-     "sep": 10.0303385546
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -8885,34 +9121,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 3,
-   "rows": [
-    {
-     "main_id": "SDSS J162013.19+424436.2",
-     "otype": "EmG",
-     "ra": 245.0549651563,
-     "dec": 42.7434104726,
-     "nbref": 5,
-     "sep": 13.3931445222
-    },
-    {
-     "main_id": "SDSS J162014.26+424406.6",
-     "otype": "G",
-     "ra": 245.059422,
-     "dec": 42.73518,
-     "nbref": 2,
-     "sep": 28.1934503653
-    },
-    {
-     "main_id": "SDSS J162015.67+424343.8",
-     "otype": "QSO",
-     "ra": 245.065328,
-     "dec": 42.72884,
-     "nbref": 5,
-     "sep": 52.8869257701
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",

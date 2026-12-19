@@ -533,18 +533,19 @@
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W42_2A_0213_2/D4"
    ],
    "n_images": 150,
-   "n_points": 148,
-   "n_errors": 1,
+   "n_points": 146,
+   "n_errors": 3,
    "first_errors": [
-    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180) @ 742"
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180) @ 742",
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=120) @ 742"
    ],
    "binned": [
     {
      "lo": 0.75,
      "hi": 1.0,
-     "n": 8,
-     "flux_mJy_raw": 3.9239,
-     "err_mJy_raw": 0.0371
+     "n": 7,
+     "flux_mJy_raw": 3.7665,
+     "err_mJy_raw": 0.0392
     },
     {
      "lo": 1.0,
@@ -563,9 +564,9 @@
     {
      "lo": 1.5,
      "hi": 1.75,
-     "n": 15,
-     "flux_mJy_raw": 8.9903,
-     "err_mJy_raw": 0.031
+     "n": 14,
+     "flux_mJy_raw": 8.977,
+     "err_mJy_raw": 0.032
     },
     {
      "lo": 1.75,
@@ -675,16 +676,16 @@
     {
      "lo": 4.6,
      "hi": 4.8,
-     "n": 8,
-     "flux_mJy_raw": 15.2848,
-     "err_mJy_raw": 0.1182
+     "n": 7,
+     "flux_mJy_raw": 15.0415,
+     "err_mJy_raw": 0.1245
     },
     {
      "lo": 4.8,
      "hi": 5.0,
-     "n": 9,
-     "flux_mJy_raw": 18.2342,
-     "err_mJy_raw": 0.1291
+     "n": 10,
+     "flux_mJy_raw": 18.2482,
+     "err_mJy_raw": 0.1233
     }
    ]
   }
@@ -1134,7 +1135,7 @@
    ]
   },
   "spherex": {
-   "n_obscore_rows": 269,
+   "n_obscore_rows": 277,
    "columns": [
     "obs_id",
     "obs_collection",
@@ -1201,13 +1202,13 @@
    ],
    "counts_obs_collection": {
     "spherex_dr1": 259,
-    "spherex_qr3": 10
+    "spherex_qr3": 18
    },
    "counts_obs_intent": {
-    "science": 269
+    "science": 277
    },
    "counts_dataproduct_type": {
-    "image": 269
+    "image": 277
    },
    "example_urls": [
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W17_4B_0012_2/D3",
@@ -1215,9 +1216,12 @@
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W17_4B_0012_3/D3"
    ],
    "n_images": 150,
-   "n_points": 149,
-   "n_errors": 0,
-   "first_errors": [],
+   "n_points": 147,
+   "n_errors": 2,
+   "first_errors": [
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=120) @ 742",
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180) @ 742"
+   ],
    "binned": [
     {
      "lo": 0.75,
@@ -1930,9 +1934,9 @@
     {
      "lo": 1.0,
      "hi": 1.25,
-     "n": 17,
-     "flux_mJy_raw": 0.4919,
-     "err_mJy_raw": 0.0182
+     "n": 16,
+     "flux_mJy_raw": 0.4893,
+     "err_mJy_raw": 0.0187
     },
     {
      "lo": 1.25,
@@ -2049,9 +2053,9 @@
     {
      "lo": 4.35,
      "hi": 4.6,
-     "n": 7,
-     "flux_mJy_raw": 0.9034,
-     "err_mJy_raw": 0.0567
+     "n": 8,
+     "flux_mJy_raw": 0.9011,
+     "err_mJy_raw": 0.0532
     },
     {
      "lo": 4.6,
