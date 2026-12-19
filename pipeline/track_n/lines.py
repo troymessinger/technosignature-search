@@ -31,6 +31,12 @@ TRACER = {
 FE_I = [4383.55, 4404.75, 4415.12, 5225.53, 5247.05, 5250.21, 5269.54, 5328.04, 5434.52, 5446.92,
         5615.64, 5956.69, 6082.71, 6151.62, 6173.33, 6252.56, 6297.79, 6430.85]
 
+# Strong lines present in almost every FGK/A star, including chemically peculiar ones (H, Ca II, Na D,
+# Mg b, Ca I): a wide-window first pass of the velocity fit, so an odd metal-line pattern cannot pull it
+# onto a wrong peak (v1 put Przybylski's star at -249 km/s from Fe I alone).
+STRONG = [3933.66, 3968.47, 4101.74, 4226.73, 4340.47, 4861.33, 5167.32, 5172.68, 5183.60, 5889.95,
+          5895.92, 6562.80]
+
 # Elements whose excess makes a candidate (need >= MIN_LINES lines each above Z_LINE).
 CANDIDATE_ELEMENTS = ("Tc", "Pm", "Th", "U")
 

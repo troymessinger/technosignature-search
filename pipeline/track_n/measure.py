@@ -75,23 +75,25 @@ def coarse_continuum(wave, flux, bin_a=5.0, q=95):
     return np.interp(wave, xs, ys)
 
 
-def ccf_rv(wave, norm, lines=L.FE_I, vmax=400.0):
-    """Radial velocity (km/s), CCF FWHM (km/s) and CCF depth from a box mask of Fe I lines."""
-    lines = [w for w in lines if wave[0] + 10 < w < wave[-1] - 10]
-    off = np.linspace(-0.04, 0.04, 9)
+def _ccf(wave, norm, lines, off, vs):
+    lines = np.asarray([w for w in lines if wave[0] + 10 < w < wave[-1] - 10])
+    out = np.empty(len(vs))
+    for i, v in enumerate(vs):
+        pos = (lines[:, None] * (1 + v / C_KMS) + off[None, :]).ravel()
+        out[i] = 1 - np.interp(pos, wave, norm).mean()
+    return out
 
-    def ccf(vs):
-        out = np.empty(len(vs))
-        for i, v in enumerate(vs):
-            pos = (np.asarray(lines)[:, None] * (1 + v / C_KMS) + off[None, :]).ravel()
-            out[i] = 1 - np.interp(pos, wave, norm).mean()
-        return out
+
+def ccf_rv(wave, norm, lines=L.FE_I, vmax=400.0):
+    """Radial velocity (km/s), CCF FWHM (km/s) and CCF depth.  Pass 1: strong lines plus Fe I with a wide
+    (+-0.25 A) box over +-vmax; pass 2: Fe I with a narrow box within 30 km/s of pass 1."""
     v1 = np.arange(-vmax, vmax + 1, 2.0)
-    c1 = ccf(v1)
+    c1 = _ccf(wave, norm, list(L.STRONG) + list(lines), np.linspace(-0.25, 0.25, 11), v1)
     v0 = v1[np.argmax(c1)]
-    v2 = np.arange(v0 - 40, v0 + 40.01, 0.25)
-    c2 = ccf(v2)
-    base = np.median(c1)
+    off = np.linspace(-0.04, 0.04, 9)
+    v2 = np.arange(v0 - 30, v0 + 30.01, 0.25)
+    c2 = _ccf(wave, norm, lines, off, v2)
+    base = float(np.median(_ccf(wave, norm, lines, off, v1)))
     i = int(np.argmax(c2))
     rv = v2[i]
     if 0 < i < len(v2) - 1:

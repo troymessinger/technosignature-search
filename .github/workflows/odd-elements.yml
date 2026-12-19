@@ -56,6 +56,14 @@ jobs:
           for s in px:
               print("HD 101065:", s["dp_id"], "rv", s["rv_kms"], "ccf", s.get("rv_ccf_kms"), "drs", s.get("drs_rv_kms"),
                     "source", s.get("rv_source"), "gaia", (s.get("gaia") or {}).get("source_id"))
+          from astropy.io import fits
+          import pathlib, tempfile
+          from pipeline.track_n import fetch
+          if px:
+              f = pathlib.Path(tempfile.mkdtemp()) / "s.fits"
+              fetch.download(px[0]["dp_id"], f)
+              h = fits.getheader(f)
+              print("header RV-like keys:", [(k, h[k]) for k in h if any(x in k for x in ("RV", "BERV", "RADVEL", "CCF"))][:30])
           assert px and all(abs(s["rv_kms"] - 12.5) < 10 for s in px), "HD 101065 rest frame is wrong"
           c = r["counts"]
           assert c["measured"] >= 0.7 * c["stars"] and c["gaia_matched"] >= 0.5 * c["stars"], "smoke unit: too few spectra or Gaia matches"
