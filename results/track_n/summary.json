@@ -1,134 +1,170 @@
 {
  "track": "N",
- "track_version": 1,
+ "track_version": 2,
  "units_done": 96,
  "units_total": 96,
  "stars": 4800,
- "stars_scored": 4687,
+ "stars_scored": 4591,
  "spectrum_errors": 0,
  "tiers": {
-  "none": 4680,
-  "natural_or_unreliable": 7
+  "none": 4580,
+  "natural_or_unreliable": 11
  },
  "element_passes": {
-  "Tc": 5,
+  "Tc": 8,
   "Pm": 0,
-  "Th": 2,
-  "U": 0
+  "Th": 3,
+  "U": 1
  },
  "flag_counts": {
-  "low_snr": 1044,
+  "rv_unchecked": 1129,
+  "low_snr": 1013,
   "rv_from_gaia": 631,
-  "hot_star": 584,
-  "no_gaia": 461,
-  "odd_everywhere": 289,
-  "luminous_cool_giant": 162,
+  "hot_star": 586,
+  "no_gaia": 350,
+  "odd_everywhere": 256,
+  "luminous_cool_giant": 166,
   "cp_star": 152,
-  "sparse_peers": 21,
-  "s_process_enhanced": 14,
-  "r_process_enhanced": 5,
+  "sparse_peers": 40,
+  "s_process_enhanced": 21,
+  "r_process_enhanced": 7,
   "carbon_star": 3
  },
  "upper_limits_5sigma": {
   "Tc": {
-   "stars": 3796,
-   "ew5_mA_median": 15.9,
-   "ew5_mA_p10": 9.5,
-   "ew5_mA_p90": 67.8
+   "stars": 3816,
+   "ew5_mA_median": 15.5,
+   "ew5_mA_p10": 8.7,
+   "ew5_mA_p90": 66.2
   },
   "Pm": {
-   "stars": 3397,
+   "stars": 3409,
    "ew5_mA_median": 12.4,
-   "ew5_mA_p10": 7.1,
-   "ew5_mA_p90": 49.9
+   "ew5_mA_p10": 7.3,
+   "ew5_mA_p90": 50.1
   },
   "Th": {
-   "stars": 3397,
+   "stars": 3409,
    "ew5_mA_median": 14.0,
-   "ew5_mA_p10": 6.4,
-   "ew5_mA_p90": 66.0
+   "ew5_mA_p10": 6.3,
+   "ew5_mA_p90": 63.7
   },
   "U": {
-   "stars": 3397,
-   "ew5_mA_median": 16.5,
-   "ew5_mA_p10": 6.5,
-   "ew5_mA_p90": 63.7
+   "stars": 3409,
+   "ew5_mA_median": 16.6,
+   "ew5_mA_p10": 6.4,
+   "ew5_mA_p90": 61.6
+  }
+ },
+ "injection_recovery": {
+  "Tc": {
+   "stars": 3816,
+   "recovered_10mA": 0.061,
+   "recovered_20mA": 0.459,
+   "recovered_40mA": 0.691
+  },
+  "Pm": {
+   "stars": 3409,
+   "recovered_10mA": 0.005,
+   "recovered_20mA": 0.05,
+   "recovered_40mA": 0.404
+  },
+  "Th": {
+   "stars": 3409,
+   "recovered_10mA": 0.122,
+   "recovered_20mA": 0.517,
+   "recovered_40mA": 0.734
+  },
+  "U": {
+   "stars": 3409,
+   "recovered_10mA": 0.005,
+   "recovered_20mA": 0.065,
+   "recovered_40mA": 0.441
   }
  },
  "natural_catalogues": {
-  "cp_star": {
-   "catalogue": "VizieR III/260",
-   "description": "Renson & Manfroid 2009 catalogue of Ap, HgMn and Am stars",
-   "rows": 8205,
-   "mirror": "https://vizier.cfa.harvard.edu"
-  },
-  "s_star": {
-   "catalogue": "VizieR III/168",
-   "description": "Stephenson 1984 General Catalogue of Galactic S stars",
-   "rows": 1348,
-   "mirror": "https://vizier.cfa.harvard.edu"
-  },
-  "carbon_star": {
-   "catalogue": "VizieR III/227",
-   "description": "Alksnis et al. 2001 General Catalog of Galactic Carbon Stars",
-   "rows": 6891,
-   "mirror": "https://vizier.cfa.harvard.edu"
-  }
+  "cache": "work_units/track_n_natural.csv"
  },
  "controls": {
   "HD 101065 (Przybylski's star)": {
    "elements": {
     "Tc": {
      "n_lines": 4,
-     "n_hit": 2,
-     "z_mean": 19.32,
-     "z_max": 46.11,
-     "pass": true,
-     "ew5_mA_best": 7.7
+     "n_hit": 1,
+     "z_mean": 10.52,
+     "z_max": 23.11,
+     "pass": false,
+     "ew5_mA_best": 56.3
     },
     "Pm": {
      "n_lines": 2,
      "n_hit": 0,
-     "z_mean": 4.34,
-     "z_max": 10.07,
+     "z_mean": 10.84,
+     "z_max": 21.68,
      "pass": false,
-     "ew5_mA_best": 8.5
+     "ew5_mA_best": 52.0
     },
     "Th": {
      "n_lines": 3,
      "n_hit": 0,
-     "z_mean": 11.78,
-     "z_max": 12.36,
+     "z_mean": 10.05,
+     "z_max": 12.14,
      "pass": false,
-     "ew5_mA_best": 6.1
+     "ew5_mA_best": 63.8
     },
     "U": {
      "n_lines": 3,
      "n_hit": 0,
-     "z_mean": 2.89,
-     "z_max": 4.94,
+     "z_mean": 5.4,
+     "z_max": 13.2,
      "pass": false,
-     "ew5_mA_best": 9.4
+     "ew5_mA_best": 64.7
     },
     "Eu": {
      "n_lines": 3,
      "n_hit": 0,
-     "z_mean": -0.23,
-     "z_max": 0.94,
+     "z_mean": 22.93,
+     "z_max": 51.73,
      "pass": false,
-     "ew5_mA_best": 12.0
+     "ew5_mA_best": 32.2
     },
     "Ba": {
      "n_lines": 3,
-     "n_hit": 0,
-     "z_mean": -0.8,
-     "z_max": 1.04,
+     "n_hit": 1,
+     "z_mean": 5.26,
+     "z_max": 6.87,
      "pass": false,
-     "ew5_mA_best": 112.8
+     "ew5_mA_best": 118.8
     }
    },
-   "flags": "odd_everywhere;cp_star",
-   "tier": "natural_or_unreliable"
+   "flags": "odd_everywhere;rv_unchecked;cp_star",
+   "tier": "none",
+   "rv_kms": 7.545,
+   "rv_source": "ccf",
+   "drs_rv_kms": null,
+   "injection": {
+    "Tc": [
+     false,
+     false,
+     false
+    ],
+    "Pm": [
+     false,
+     false,
+     false
+    ],
+    "Th": [
+     false,
+     false,
+     false
+    ],
+    "U": [
+     false,
+     false,
+     false
+    ]
+   },
+   "gaia_source_id": "5372587514128271232"
   }
  },
  "thresholds": {
