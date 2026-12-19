@@ -39,9 +39,28 @@ def load_fits(path):
         d = h[1].data
         wave = np.asarray(d["WAVE"][0], dtype=float)
         flux = np.asarray(d["FLUX"][0], dtype=float)
-        hdr = {k: h[0].header.get(k) for k in ("OBJECT", "SNR", "SPEC_RES", "SPECSYS", "MJD-OBS", "EXPTIME")}
+        h0 = h[0].header
+        hdr = {k: h0.get(k) for k in ("OBJECT", "SNR", "SPEC_RES", "SPECSYS", "MJD-OBS", "EXPTIME")}
+        hdr["DRS_RV"] = drs_rv(h0)
     ok = np.isfinite(wave) & np.isfinite(flux)
     return wave[ok], flux[ok], hdr
+
+
+def drs_rv(header):
+    """Barycentric RV (km/s) from the HARPS pipeline's own CCF, when the Phase 3 header carries it."""
+    for k in ("HIERARCH ESO DRS CCF RVC", "HIERARCH ESO DRS CCF RV", "ESO DRS CCF RVC", "ESO DRS CCF RV"):
+        try:
+            v = header.get(k)
+        except Exception:  # noqa: BLE001
+            v = None
+        if v is not None:
+            try:
+                v = float(v)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(v) and abs(v) < 1000:
+                return v
+    return None
 
 
 def coarse_continuum(wave, flux, bin_a=5.0, q=95):
@@ -160,6 +179,7 @@ def measure(wave, flux, snr, rv_force=None):
         r = measure_line(wr, flux, w, half_window(w, fwhm), sigma_ref, ref)
         if r is not None:
             res["lines"][L.key(el, w)] = r
+    res["injected"] = injection(wr, flux, fwhm, sigma_ref, ref)
     for w in L.FE_I:
         r = measure_line(wr, flux, w, half_window(w, fwhm), sigma_ref, ref, sides=False)
         if r is not None:
@@ -171,6 +191,36 @@ def measure(wave, flux, snr, rv_force=None):
     fe = [v for v in res["fe"].values() if math.isfinite(v)]
     res["fe_index"] = round(float(np.median(fe)), 4) if fe else None
     return res
+
+
+INJECT_EW_MA = (10.0, 20.0, 40.0)
+
+
+def inject_line(wave_rest, flux, w0, ew_mA, fwhm_kms):
+    """Copy of flux with one Gaussian absorption line of equivalent width ew_mA at w0 (rest frame)."""
+    f = (fwhm_kms if math.isfinite(fwhm_kms) and fwhm_kms > 0 else 5.0) / C_KMS * w0
+    s = f / 2.3548
+    depth = ew_mA / 1000.0 / (s * math.sqrt(2 * math.pi))
+    a, b = np.searchsorted(wave_rest, [w0 - 6 * s, w0 + 6 * s])
+    out = flux.copy()
+    out[a:b] *= 1 - min(depth, 0.95) * np.exp(-0.5 * ((wave_rest[a:b] - w0) / s) ** 2)
+    return out
+
+
+def injection(wave_rest, flux, fwhm, sigma_ref, ref):
+    """Depths after injecting a line of each strength at every target line, one line at a time, so
+    score.py can ask whether the search would have found it in this very spectrum."""
+    out = {}
+    for el, ws in L.TARGET.items():
+        for w in ws:
+            k = L.key(el, w)
+            row = []
+            for ew in INJECT_EW_MA:
+                r = measure_line(wave_rest, inject_line(wave_rest, flux, w, ew, fwhm), w, half_window(w, fwhm),
+                                 sigma_ref, ref)
+                row.append(None if r is None else [r[0], r[2], r[3]])
+            out[k] = row
+    return out
 
 
 def ew_limit_mA(mean_depth_limit, w0, fwhm_kms, half):

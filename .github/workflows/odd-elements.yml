@@ -57,6 +57,11 @@ jobs:
               q = ("SELECT TOP 3 source_id, ra, dec, phot_g_mean_mag FROM gaia_dr3_source WHERE "
                    f"CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {s['ra']}, {s['dec']}, 0.02)) = 1")
               print(s["target_name"], tap.query(q, timeout_s=300).to_dict("records"))
+          px = [s for s in r["stars"] if "101065" in s["target_name"] and "error" not in s]
+          for s in px:
+              print("HD 101065:", s["dp_id"], "rv", s["rv_kms"], "ccf", s.get("rv_ccf_kms"), "drs", s.get("drs_rv_kms"),
+                    "source", s.get("rv_source"), "gaia", (s.get("gaia") or {}).get("source_id"))
+          assert px and all(abs(s["rv_kms"] - 12.5) < 10 for s in px), "HD 101065 rest frame is wrong"
           c = r["counts"]
           assert c["measured"] >= 0.7 * c["stars"] and c["gaia_matched"] >= 0.5 * c["stars"], "smoke unit: too few spectra or Gaia matches"
           PY

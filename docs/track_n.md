@@ -8,7 +8,7 @@ blended).
 
 **Data.** Every public HARPS Phase 3 1D spectrum in the ESO archive with S/N ≥ 50 (R = 115,000,
 378–691 nm), one spectrum per star (the highest S/N), about 9,700 stars. Gaia DR3 colour and parallax
-come from IRSA (Gaia DR3 cross-match within 10″, brightest source). HARPS mostly observed nearby FGK and M dwarfs for planet searches, the stars where these
+come from IRSA (Gaia DR3 cross-match within 60″, brightest source with G < 15; HARPS pointings can be ~40″ off). HARPS mostly observed nearby FGK and M dwarfs for planet searches, the stars where these
 lines have no natural source at all.
 
 **Method: spectral twins, not models.** Abundance analyses need a complete line list and a model
@@ -38,6 +38,16 @@ blocking flags is set):
 | Pm, Th, U | Mis-identified rare-earth lines in Ap, HgMn and Am stars | BP−RP < 0.35; Renson & Manfroid Ap/Am/HgMn catalogue |
 | Th, U | r-process-enhanced metal-poor stars | Eu II excess passes the same test |
 | all | Binaries, peculiar stars, bad twins | control-wavelength oddity, twin distance, missing Gaia match |
+
+**Rest frame (v2).** Line windows sit at the star's rest wavelength, so the radial velocity matters to
+±1 km/s. Our Fe I cross-correlation is used unless it is more than 5 km/s from the HARPS pipeline's own
+CCF velocity in the file header (or, failing that, Gaia DR3); then the reference velocity is used and the
+star is flagged `rv_from_harps_drs` / `rv_from_gaia`. v1 put Przybylski's star at −249 km/s this way.
+
+**Injection-recovery (v2).** In every spectrum, a Gaussian line of 10, 20 and 40 mÅ (width from the
+star's own CCF) is added at each Tc, Pm, Th and U line, one at a time, and the depths re-measured. The
+element test is then re-run on the injected depths against the same, un-injected twins. The fraction of
+stars where the element would have passed is the search's completeness at that strength.
 
 **Limits.** For stars with no blocking flag, the 5σ equivalent-width limit of each element's best line
 is reported (the twin scatter, not photon noise, usually sets it). Turning these into abundances needs

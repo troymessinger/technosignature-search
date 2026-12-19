@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV = ROOT / "work_units" / "track_n_targets.csv"
 GAIA_CSV = ROOT / "work_units" / "track_n_gaia.csv"
-GAIA_R_ARCSEC = 30.0  # HARPS pointing coordinates can be ~30" off (seen for HD 101065); take the brightest
+GAIA_R_ARCSEC = 60.0  # HARPS pointing coordinates can be ~40" off (HD 101065); take the brightest
 GAIA_G_MAX = 15.0     # HARPS needs bright stars; fainter Gaia sources near the pointing are not the target
 GAIA_XMATCH = """
 SELECT u.cntr, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
@@ -150,7 +150,9 @@ def find(ra: float, dec: float) -> str:
 
 
 def todo(n: int, shard: int, of: int) -> list[str]:
-    done = {p.stem for p in DONE.glob("N-*.json")}
+    import json
+    from pipeline.track_n import VERSION
+    done = {p.stem for p in DONE.glob("N-*.json") if json.loads(p.read_text()).get("track_version") == VERSION}
     ids = [u for u in sorted(table().unit_id.unique()) if u not in done][:n]
     return ids[shard::of]
 

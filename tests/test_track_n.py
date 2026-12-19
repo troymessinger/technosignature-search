@@ -113,3 +113,19 @@ def test_duplicate_gaia_source_keeps_best_spectrum():
 
 def test_solar_system_targets_dropped():
     assert T.solar_system("SUN") and T.solar_system("4 Vesta") and not T.solar_system("HD-101065")
+
+
+def test_injection_recovery_grows_with_strength(population):
+    scored = S.score_all(population)
+    rec = np.array([sc["injection"]["Tc"] for i, (_, sc) in enumerate(scored) if i != 7])
+    frac = rec.mean(axis=0)  # 10, 20, 40 mA
+    assert frac[2] >= 0.9 and frac[2] >= frac[0]
+
+
+def test_reference_rv_prefers_harps_pipeline():
+    from pipeline.track_n.run import choose_reference_rv
+    assert choose_reference_rv(12.3, 19.5) == (12.3, "harps_drs")
+    assert choose_reference_rv(None, 19.5) == (19.5, "gaia")
+    assert choose_reference_rv(None, None) == (None, None)
+    hdr = {"HIERARCH ESO DRS CCF RVC": "12.41"}
+    assert M.drs_rv(hdr) == pytest.approx(12.41)

@@ -36,6 +36,15 @@ def abs_g(g, plx):
     return round(g + 5 * math.log10(plx / 100.0), 3)
 
 
+def choose_reference_rv(drs_rv, gaia_rv):
+    """The HARPS pipeline's CCF velocity (same spectrum, same epoch) first, Gaia DR3 second."""
+    if drs_rv is not None:
+        return float(drs_rv), "harps_drs"
+    if gaia_rv is not None:
+        return float(gaia_rv), "gaia"
+    return None, None
+
+
 def process_star(row, spectra_dir, tmp, offline):
     rec = {"target_name": row.target_name, "ra": round(float(row.ra), 6), "dec": round(float(row.dec), 6),
            "dp_id": row.dp_id, "snr": float(row.snr), "n_spectra": int(row.n_spectra)}
@@ -53,10 +62,11 @@ def process_star(row, spectra_dir, tmp, offline):
             gm = dict(gm, abs_g=abs_g(gm.get("g"), gm.get("plx")))
         rec["gaia"] = gm
         m = measure.measure(wave, flux, row.snr)
-        grv = (gm or {}).get("gaia_rv")
-        if grv is not None and abs(grv - m["rv_kms"]) > RV_TOL_KMS:
-            m = measure.measure(wave, flux, row.snr, rv_force=grv)  # CCF locked on the wrong peak
-            m["rv_source"] = "gaia"
+        ref_rv, ref_src = choose_reference_rv(hdr.get("DRS_RV"), (gm or {}).get("gaia_rv"))
+        rec["drs_rv_kms"] = hdr.get("DRS_RV")
+        if ref_rv is not None and abs(ref_rv - m["rv_kms"]) > RV_TOL_KMS:
+            m = measure.measure(wave, flux, row.snr, rv_force=ref_rv)  # our CCF locked on the wrong peak
+            m["rv_source"] = ref_src
         rec.update(m)
     except Exception as e:  # noqa: BLE001 - one bad file must not stop the unit
         rec["error"] = f"spectrum: {str(e)[:300]}"
