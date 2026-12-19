@@ -122,8 +122,8 @@ def cuts():
         gal = galaxies(uid)
         print(f"{uid}: {len(gal)} HyperLEDA galaxies with D25 (first at {gal.ra.iloc[0] if len(gal) else None})", flush=True)
         for s in cands:
-            if vet.get(s["usno_id"], {}).get("checked_by", "").startswith("person"):
-                continue
+            if not vet.get(s["usno_id"], {}).get("checked_by", "auto").startswith("auto"):
+                continue  # keep verdicts from an image check
             reasons, status = [], "rejected"
             if s["R1"] is not None and s["R1"] < 14:
                 reasons.append(f"too_bright: R1 = {s['R1']} would be far inside Gaia's range; no Gaia or PS1 source "

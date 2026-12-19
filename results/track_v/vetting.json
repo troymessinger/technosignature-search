@@ -1,58 +1,63 @@
 {
  "0613-0008108": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.490553,
   "dec": -28.663134,
   "R1": 18.63,
-  "B1": 20.52
+  "B1": 20.52,
+  "image_verdict": "no_plate_image"
  },
  "0613-0008202": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.6334,
   "dec": -28.617264,
   "R1": 17.07,
-  "B1": 20.36
+  "B1": 20.36,
+  "image_verdict": "no_plate_image"
  },
  "0613-0008208": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.650534,
   "dec": -28.681512,
   "R1": 16.76,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "no_plate_image"
  },
  "0613-0008596": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00325",
   "ra": 12.49565,
   "dec": -28.680206,
   "R1": 18.93,
-  "B1": 19.96
+  "B1": 19.96,
+  "image_verdict": "no_plate_image"
  },
  "0613-0009895": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00326",
   "ra": 14.652803,
   "dec": -28.632114,
   "R1": 17.52,
-  "B1": 20.18
+  "B1": 20.18,
+  "image_verdict": "no_plate_image"
  },
  "0614-0008349": {
   "status": "unvetted",
@@ -66,213 +71,232 @@
   "B1": 20.43
  },
  "0614-0008624": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.815542,
   "dec": -28.553067,
   "R1": 17.92,
-  "B1": 19.05
+  "B1": 19.05,
+  "image_verdict": "no_plate_image"
  },
  "0614-0009122": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_020.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00325",
   "ra": 12.763323,
   "dec": -28.58817,
   "R1": 18.33,
-  "B1": 20.79
+  "B1": 20.79,
+  "image_verdict": "no_plate_image"
  },
  "0614-0009335": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00325",
   "ra": 12.981989,
   "dec": -28.591117,
   "R1": 16.76,
-  "B1": 20.18
+  "B1": 20.18,
+  "image_verdict": "present_now"
  },
  "0615-0007778": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.548317,
   "dec": -28.454031,
   "R1": 18.74,
-  "B1": 22.23
+  "B1": 22.23,
+  "image_verdict": "plate_defect"
  },
  "0616-0009283": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00325",
   "ra": 12.636548,
   "dec": -28.382014,
   "R1": 18.54,
-  "B1": 21.02
+  "B1": 21.02,
+  "image_verdict": "no_plate_image"
  },
  "0617-0008471": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.392181,
   "dec": -28.261189,
   "R1": 18.46,
-  "B1": 17.4
+  "B1": 17.4,
+  "image_verdict": "no_plate_image"
  },
  "0617-0009093": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 12.447003,
   "dec": -28.213187,
   "R1": 17.03,
-  "B1": 21.52
+  "B1": 21.52,
+  "image_verdict": "no_plate_image"
  },
  "0617-0009893": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_038.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00326",
   "ra": 14.069314,
   "dec": -28.200575,
   "R1": 18.89,
-  "B1": 20.8
+  "B1": 20.8,
+  "image_verdict": "no_plate_image"
  },
  "0618-0008559": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 11.503123,
   "dec": -28.148431,
   "R1": 18.62,
-  "B1": 20.12
+  "B1": 20.12,
+  "image_verdict": "no_plate_image"
  },
  "0618-0009116": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00324",
   "ra": 12.41752,
   "dec": -28.117042,
   "R1": 17.23,
-  "B1": 20.48
+  "B1": 20.48,
+  "image_verdict": "no_plate_image"
  },
  "0619-0008957": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00325",
   "ra": 13.421209,
   "dec": -28.018064,
   "R1": 18.95,
-  "B1": 20.84
+  "B1": 20.84,
+  "image_verdict": "no_plate_image"
  },
  "0620-0008078": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 11.162256,
   "dec": -27.936964,
   "R1": 16.76,
-  "B1": 20.35
+  "B1": 20.35,
+  "image_verdict": "no_plate_image"
  },
  "0623-0012118": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.250845,
   "dec": -27.650998,
   "R1": 18.52,
-  "B1": 19.44
+  "B1": 19.44,
+  "image_verdict": "no_plate_image"
  },
  "0623-0012141": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_015.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.278809,
   "dec": -27.690414,
   "R1": 18.04,
-  "B1": 20.39
+  "B1": 20.39,
+  "image_verdict": "no_plate_image"
  },
  "0624-0012150": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 10.950917,
   "dec": -27.547806,
   "R1": 16.98,
-  "B1": 20.41
+  "B1": 20.41,
+  "image_verdict": "no_plate_image"
  },
  "0624-0012151": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 10.951287,
   "dec": -27.553753,
   "R1": 15.56,
-  "B1": 20.64
+  "B1": 20.64,
+  "image_verdict": "no_plate_image"
  },
  "0624-0012337": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 11.154303,
   "dec": -27.547989,
   "R1": 16.98,
-  "B1": 20.63
+  "B1": 20.63,
+  "image_verdict": "no_plate_image"
  },
  "0624-0012540": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.331712,
   "dec": -27.539389,
   "R1": 18.51,
-  "B1": 20.7
+  "B1": 20.7,
+  "image_verdict": "no_plate_image"
  },
  "0624-0012580": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.385923,
   "dec": -27.574339,
   "R1": 18.91,
-  "B1": 21.17
+  "B1": 21.17,
+  "image_verdict": "no_plate_image"
  },
  "0626-0013654": {
   "status": "rejected",
@@ -286,224 +310,244 @@
   "B1": 17.92
  },
  "0627-0012348": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 10.754103,
   "dec": -27.214395,
   "R1": 18.97,
-  "B1": 21.04
+  "B1": 21.04,
+  "image_verdict": "no_plate_image"
  },
  "0627-0012627": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 11.133817,
   "dec": -27.282353,
   "R1": 18.87,
-  "B1": 20.66
+  "B1": 20.66,
+  "image_verdict": "red_plate_only"
  },
  "0627-0014996": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00643",
   "ra": 14.101756,
   "dec": -27.225798,
   "R1": 18.09,
-  "B1": 20.93
+  "B1": 20.93,
+  "image_verdict": "no_plate_image"
  },
  "0628-0011867": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_031.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 10.46297,
   "dec": -27.183875,
   "R1": 18.72,
-  "B1": 20.7
+  "B1": 20.7,
+  "image_verdict": "no_plate_image"
  },
  "0628-0012257": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 10.959462,
   "dec": -27.121709,
   "R1": 18.21,
-  "B1": 20.67
+  "B1": 20.67,
+  "image_verdict": "no_plate_image"
  },
  "0628-0012454": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_015.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 11.153103,
   "dec": -27.135525,
   "R1": 18.02,
-  "B1": 20.38
+  "B1": 20.38,
+  "image_verdict": "blue_plate_only"
  },
  "0628-0012715": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.381217,
   "dec": -27.120745,
   "R1": 17.21,
-  "B1": 21.14
+  "B1": 21.14,
+  "image_verdict": "no_plate_image"
  },
  "0629-0012456": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00640",
   "ra": 11.203728,
   "dec": -27.063509,
   "R1": 18.64,
-  "B1": 18.86
+  "B1": 18.86,
+  "image_verdict": "no_plate_image"
  },
  "0629-0012563": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 11.305009,
   "dec": -27.037967,
   "R1": 16.93,
-  "B1": 20.82
+  "B1": 20.82,
+  "image_verdict": "no_plate_image"
  },
  "0629-0013536": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_020.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00641",
   "ra": 12.3318,
   "dec": -27.067853,
   "R1": 18.33,
-  "B1": 20.72
+  "B1": 20.72,
+  "image_verdict": "plate_defect"
  },
  "0629-0014725": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00643",
   "ra": 13.943287,
   "dec": -27.061553,
   "R1": 18.81,
-  "B1": 21.06
+  "B1": 21.06,
+  "image_verdict": "no_plate_image"
  },
  "0631-0014574": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_012.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.410642,
   "dec": -26.8148,
   "R1": 17.88,
-  "B1": 19.48
+  "B1": 19.48,
+  "image_verdict": "red_plate_only"
  },
  "0631-0014682": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_015.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.546864,
   "dec": -26.867395,
   "R1": 18.07,
-  "B1": 20.76
+  "B1": 20.76,
+  "image_verdict": "no_plate_image"
  },
  "0631-0014710": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.575575,
   "dec": -26.854853,
   "R1": 17.92,
-  "B1": 18.96
+  "B1": 18.96,
+  "image_verdict": "no_plate_image"
  },
  "0631-0014737": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.608328,
   "dec": -26.874187,
   "R1": 18.15,
-  "B1": 20.44
+  "B1": 20.44,
+  "image_verdict": "no_plate_image"
  },
  "0632-0015344": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.518673,
   "dec": -26.777589,
   "R1": 18.1,
-  "B1": 19.95
+  "B1": 19.95,
+  "image_verdict": "no_plate_image"
  },
  "0632-0016428": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_038.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.924106,
   "dec": -26.733767,
   "R1": 18.88,
-  "B1": 20.62
+  "B1": 20.62,
+  "image_verdict": "no_plate_image"
  },
  "0632-0017144": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.593364,
   "dec": -26.724889,
   "R1": 18.26,
-  "B1": 20.79
+  "B1": 20.79,
+  "image_verdict": "no_plate_image"
  },
  "0634-0013048": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.182167,
   "dec": -26.508048,
   "R1": 18.94,
-  "B1": 21.84
+  "B1": 21.84,
+  "image_verdict": "no_plate_image"
  },
  "0634-0014234": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.584712,
   "dec": -26.570939,
   "R1": 18.62,
-  "B1": 20.87
+  "B1": 20.87,
+  "image_verdict": "no_plate_image"
  },
  "0635-0010128": {
   "status": "rejected",
@@ -517,70 +561,76 @@
   "B1": 20.3
  },
  "0635-0010159": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.311831,
   "dec": -26.411845,
   "R1": 18.98,
-  "B1": 20.43
+  "B1": 20.43,
+  "image_verdict": "blue_plate_only"
  },
  "0635-0010302": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.446975,
   "dec": -26.424059,
   "R1": 18.99,
-  "B1": 19.71
+  "B1": 19.71,
+  "image_verdict": "no_plate_image"
  },
  "0635-0010309": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.449309,
   "dec": -26.400853,
   "R1": 18.74,
-  "B1": 21.06
+  "B1": 21.06,
+  "image_verdict": "no_plate_image"
  },
  "0635-0010313": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.45182,
   "dec": -26.40252,
   "R1": 18.62,
-  "B1": 19.44
+  "B1": 19.44,
+  "image_verdict": "no_plate_image"
  },
  "0635-0012984": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 14.463978,
   "dec": -26.440639,
   "R1": 18.09,
-  "B1": 20.73
+  "B1": 20.73,
+  "image_verdict": "no_plate_image"
  },
  "0636-0011307": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.215862,
   "dec": -26.306534,
   "R1": 18.54,
-  "B1": 20.35
+  "B1": 20.35,
+  "image_verdict": "no_plate_image"
  },
  "0636-0011386": {
   "status": "rejected",
@@ -638,15 +688,16 @@
   "B1": 23.16
  },
  "0636-0011605": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.331856,
   "dec": -26.36607,
   "R1": 18.11,
-  "B1": 20.83
+  "B1": 20.83,
+  "image_verdict": "present_now"
  },
  "0636-0012006": {
   "status": "unvetted",
@@ -660,26 +711,28 @@
   "B1": 20.67
  },
  "0636-0012020": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.451187,
   "dec": -26.398259,
   "R1": 19.0,
-  "B1": 23.51
+  "B1": 23.51,
+  "image_verdict": "no_plate_image"
  },
  "0636-0012042": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_006.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.4569,
   "dec": -26.355298,
   "R1": 17.27,
-  "B1": 23.95
+  "B1": 23.95,
+  "image_verdict": "present_now"
  },
  "0636-0012108": {
   "status": "rejected",
@@ -693,48 +746,52 @@
   "B1": 20.55
  },
  "0636-0012249": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.533317,
   "dec": -26.392153,
   "R1": 18.22,
-  "B1": 20.87
+  "B1": 20.87,
+  "image_verdict": "no_plate_image"
  },
  "0636-0012334": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_031.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.562456,
   "dec": -26.342128,
   "R1": 18.72,
-  "B1": 24.51
+  "B1": 24.51,
+  "image_verdict": "red_plate_only"
  },
  "0636-0012390": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.583206,
   "dec": -26.389156,
   "R1": 18.75,
-  "B1": 20.68
+  "B1": 20.68,
+  "image_verdict": "no_plate_image"
  },
  "0636-0012429": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.596437,
   "dec": -26.32212,
   "R1": 18.43,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "0636-0012449": {
   "status": "unvetted",
@@ -759,26 +816,28 @@
   "B1": 23.95
  },
  "0636-0012520": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.695364,
   "dec": -26.31475,
   "R1": 18.14,
-  "B1": 19.96
+  "B1": 19.96,
+  "image_verdict": "no_plate_image"
  },
  "0636-0012738": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_009.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 12.005359,
   "dec": -26.397353,
   "R1": 17.6,
-  "B1": 17.09
+  "B1": 17.09,
+  "image_verdict": "no_plate_image"
  },
  "0636-0013145": {
   "status": "unvetted",
@@ -792,48 +851,52 @@
   "B1": 20.38
  },
  "0636-0013335": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.789325,
   "dec": -26.353425,
   "R1": 18.94,
-  "B1": 20.99
+  "B1": 20.99,
+  "image_verdict": "no_plate_image"
  },
  "0636-0013690": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.263542,
   "dec": -26.347492,
   "R1": 18.61,
-  "B1": 19.45
+  "B1": 19.45,
+  "image_verdict": "no_plate_image"
  },
  "0636-0013702": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.281159,
   "dec": -26.300145,
   "R1": 18.85,
-  "B1": 20.68
+  "B1": 20.68,
+  "image_verdict": "no_plate_image"
  },
  "0636-0013799": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.392548,
   "dec": -26.365637,
   "R1": 17.89,
-  "B1": 19.96
+  "B1": 19.96,
+  "image_verdict": "no_plate_image"
  },
  "0637-0013832": {
   "status": "rejected",
@@ -913,15 +976,16 @@
   "B1": 20.75
  },
  "0637-0014075": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_010.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.300981,
   "dec": -26.264803,
   "R1": 17.74,
-  "B1": 19.41
+  "B1": 19.41,
+  "image_verdict": "blue_plate_only"
  },
  "0637-0014084": {
   "status": "rejected",
@@ -946,15 +1010,16 @@
   "B1": 20.08
  },
  "0637-0014361": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.4046,
   "dec": -26.243664,
   "R1": 18.23,
-  "B1": 16.97
+  "B1": 16.97,
+  "image_verdict": "red_plate_only"
  },
  "0637-0014437": {
   "status": "rejected",
@@ -979,92 +1044,100 @@
   "B1": 21.05
  },
  "0637-0015751": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.825809,
   "dec": -26.243987,
   "R1": 18.68,
-  "B1": 19.71
+  "B1": 19.71,
+  "image_verdict": "no_plate_image"
  },
  "0637-0015871": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.008117,
   "dec": -26.237767,
   "R1": 18.81,
-  "B1": 20.74
+  "B1": 20.74,
+  "image_verdict": "no_plate_image"
  },
  "0637-0015920": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.077948,
   "dec": -26.217989,
   "R1": 18.8,
-  "B1": 19.6
+  "B1": 19.6,
+  "image_verdict": "no_plate_image"
  },
  "0637-0015957": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.139928,
   "dec": -26.284073,
   "R1": 18.24,
-  "B1": 18.34
+  "B1": 18.34,
+  "image_verdict": "red_plate_only"
  },
  "0637-0016480": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.785317,
   "dec": -26.293512,
   "R1": 17.88,
-  "B1": 20.85
+  "B1": 20.85,
+  "image_verdict": "no_plate_image"
  },
  "0637-0016926": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 14.219662,
   "dec": -26.243303,
   "R1": 16.08,
-  "B1": 20.53
+  "B1": 20.53,
+  "image_verdict": "no_plate_image"
  },
  "0637-0017069": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_015.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 14.328362,
   "dec": -26.23355,
   "R1": 18.07,
-  "B1": 20.03
+  "B1": 20.03,
+  "image_verdict": "no_plate_image"
  },
  "0637-0017311": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 14.437117,
   "dec": -26.202339,
   "R1": 16.3,
-  "B1": 17.66
+  "B1": 17.66,
+  "image_verdict": "red_plate_only"
  },
  "0638-0012413": {
   "status": "rejected",
@@ -1078,15 +1151,16 @@
   "B1": 18.24
  },
  "0638-0012722": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.506995,
   "dec": -26.163114,
   "R1": 18.37,
-  "B1": 20.53
+  "B1": 20.53,
+  "image_verdict": "present_now"
  },
  "0638-0012751": {
   "status": "rejected",
@@ -1100,15 +1174,16 @@
   "B1": 17.02
  },
  "0638-0012761": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.539717,
   "dec": -26.132937,
   "R1": 16.97,
-  "B1": 19.55
+  "B1": 19.55,
+  "image_verdict": "no_plate_image"
  },
  "0638-0012836": {
   "status": "rejected",
@@ -1122,59 +1197,64 @@
   "B1": 19.97
  },
  "0638-0012928": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_030.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.671345,
   "dec": -26.114984,
   "R1": 18.71,
-  "B1": 21.93
+  "B1": 21.93,
+  "image_verdict": "red_plate_only"
  },
  "0638-0013266": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 12.104253,
   "dec": -26.129225,
   "R1": 18.09,
-  "B1": 20.43
+  "B1": 20.43,
+  "image_verdict": "no_plate_image"
  },
  "0638-0013716": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.657692,
   "dec": -26.136331,
   "R1": 18.6,
-  "B1": 21.6
+  "B1": 21.6,
+  "image_verdict": "no_plate_image"
  },
  "0638-0013780": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.74017,
   "dec": -26.133945,
   "R1": 18.54,
-  "B1": 20.32
+  "B1": 20.32,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014031": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.028612,
   "dec": -26.1482,
   "R1": 18.52,
-  "B1": 18.45
+  "B1": 18.45,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014053": {
   "status": "rejected",
@@ -1188,26 +1268,28 @@
   "B1": 19.98
  },
  "0638-0014077": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.077181,
   "dec": -26.154812,
   "R1": 17.18,
-  "B1": 20.03
+  "B1": 20.03,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014292": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 13.336492,
   "dec": -26.132609,
   "R1": 18.8,
-  "B1": 21.82
+  "B1": 21.82,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014363": {
   "status": "rejected",
@@ -1221,26 +1303,28 @@
   "B1": 21.38
  },
  "0638-0014371": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_022.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.442575,
   "dec": -26.131448,
   "R1": 18.39,
-  "B1": 20.54
+  "B1": 20.54,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014414": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.492267,
   "dec": -26.178142,
   "R1": 17.46,
-  "B1": 20.64
+  "B1": 20.64,
+  "image_verdict": "no_plate_image"
  },
  "0638-0014719": {
   "status": "rejected",
@@ -1254,15 +1338,16 @@
   "B1": 16.14
  },
  "0638-0014957": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 13.900084,
   "dec": -26.108553,
   "R1": 15.62,
-  "B1": 16.96
+  "B1": 16.96,
+  "image_verdict": "no_plate_image"
  },
  "0638-0015074": {
   "status": "rejected",
@@ -1298,15 +1383,16 @@
   "B1": 20.3
  },
  "0638-0015155": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00963",
   "ra": 14.025984,
   "dec": -26.154431,
   "R1": 18.89,
-  "B1": 20.58
+  "B1": 20.58,
+  "image_verdict": "present_now"
  },
  "0638-0015257": {
   "status": "rejected",
@@ -1342,15 +1428,16 @@
   "B1": 22.24
  },
  "0639-0009904": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00961",
   "ra": 11.337045,
   "dec": -26.009853,
   "R1": 18.37,
-  "B1": 20.55
+  "B1": 20.55,
+  "image_verdict": "no_plate_image"
  },
  "0639-0009968": {
   "status": "rejected",
@@ -1364,268 +1451,292 @@
   "B1": 19.37
  },
  "0639-0010597": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_034.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-00962",
   "ra": 12.402914,
   "dec": -26.023387,
   "R1": 18.78,
-  "B1": 19.53
+  "B1": 19.53,
+  "image_verdict": "no_plate_image"
  },
  "0640-0009653": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_043.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-01285",
   "ra": 13.082659,
   "dec": -25.986059,
   "R1": 18.95,
-  "B1": 20.74
+  "B1": 20.74,
+  "image_verdict": "present_now"
  },
  "0640-0009981": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-01286",
   "ra": 13.542123,
   "dec": -25.972823,
   "R1": 17.06,
-  "B1": 21.03
+  "B1": 21.03,
+  "image_verdict": "blue_plate_only"
  },
  "0643-0009667": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-01285",
   "ra": 13.224025,
   "dec": -25.629409,
   "R1": 19.0,
-  "B1": 20.9
+  "B1": 20.9,
+  "image_verdict": "no_plate_image"
  },
  "0646-0011208": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-01286",
   "ra": 14.103784,
   "dec": -25.32482,
   "R1": 18.99,
-  "B1": 20.83
+  "B1": 20.83,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197037": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 191.969875,
   "dec": 25.106959,
   "R1": 19.0,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197410": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_022.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 192.778245,
   "dec": 25.106,
   "R1": 18.42,
-  "B1": 20.5
+  "B1": 20.5,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197552": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.099273,
   "dec": 25.108456,
   "R1": 18.8,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197758": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.418581,
   "dec": 25.114406,
   "R1": 17.55,
-  "B1": 20.5
+  "B1": 20.5,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197762": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.425712,
   "dec": 25.187839,
   "R1": 18.15,
-  "B1": 20.51
+  "B1": 20.51,
+  "image_verdict": "no_plate_image"
  },
  "1151-0197880": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.601631,
   "dec": 25.178364,
   "R1": 18.97,
-  "B1": 20.44
+  "B1": 20.44,
+  "image_verdict": "no_plate_image"
  },
  "1152-0200058": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.340056,
   "dec": 25.256242,
   "R1": 18.67,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1152-0200157": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_020.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.511162,
   "dec": 25.266925,
   "R1": 18.29,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1152-0200235": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.589534,
   "dec": 25.200334,
   "R1": 18.83,
-  "B1": 20.5
+  "B1": 20.5,
+  "image_verdict": "no_plate_image"
  },
  "1153-0197505": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 192.762142,
   "dec": 25.33832,
   "R1": 18.74,
-  "B1": 20.38
+  "B1": 20.38,
+  "image_verdict": "no_plate_image"
  },
  "1153-0197777": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.349984,
   "dec": 25.384128,
   "R1": 16.28,
-  "B1": 20.54
+  "B1": 20.54,
+  "image_verdict": "no_plate_image"
  },
  "1154-0198112": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 192.270603,
   "dec": 25.402203,
   "R1": 18.42,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "no_plate_image"
  },
  "1154-0198645": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.101284,
   "dec": 25.410692,
   "R1": 18.98,
-  "B1": 20.85
+  "B1": 20.85,
+  "image_verdict": "no_plate_image"
  },
  "1154-0198707": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_043.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.207942,
   "dec": 25.470223,
   "R1": 18.96,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1154-0198734": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.265078,
   "dec": 25.465828,
   "R1": 18.97,
-  "B1": 20.9
+  "B1": 20.9,
+  "image_verdict": "present_now"
  },
  "1154-0198743": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.276478,
   "dec": 25.46167,
   "R1": 18.92,
-  "B1": 20.43
+  "B1": 20.43,
+  "image_verdict": "no_plate_image"
  },
  "1154-0198782": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.367895,
   "dec": 25.462675,
   "R1": 17.46,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1155-0197880": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_022.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.254964,
   "dec": 25.514464,
   "R1": 18.38,
-  "B1": 19.99
+  "B1": 19.99,
+  "image_verdict": "red_plate_only"
  },
  "1155-0198008": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.441781,
   "dec": 25.595056,
   "R1": 18.23,
-  "B1": 20.3
+  "B1": 20.3,
+  "image_verdict": "no_plate_image"
  },
  "1155-0198013": {
   "status": "unvetted",
@@ -1639,81 +1750,88 @@
   "B1": 20.85
  },
  "1156-0195896": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 192.741103,
   "dec": 25.676325,
   "R1": 18.94,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "no_plate_image"
  },
  "1156-0196144": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.172339,
   "dec": 25.681064,
   "R1": 18.54,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1156-0196358": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.454839,
   "dec": 25.6751,
   "R1": 18.67,
-  "B1": 20.66
+  "B1": 20.66,
+  "image_verdict": "no_plate_image"
  },
  "1156-0196436": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_038.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.548364,
   "dec": 25.6144,
   "R1": 18.88,
-  "B1": 20.46
+  "B1": 20.46,
+  "image_verdict": "present_now"
  },
  "1156-0196443": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_046.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.565837,
   "dec": 25.678339,
   "R1": 19.0,
-  "B1": 20.44
+  "B1": 20.44,
+  "image_verdict": "no_plate_image"
  },
  "1157-0196963": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 192.505217,
   "dec": 25.770756,
   "R1": 18.97,
-  "B1": 20.65
+  "B1": 20.65,
+  "image_verdict": "blue_plate_only"
  },
  "1157-0197344": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_031.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.339659,
   "dec": 25.706531,
   "R1": 18.73,
-  "B1": 20.24
+  "B1": 20.24,
+  "image_verdict": "no_plate_image"
  },
  "1157-0197410": {
   "status": "rejected",
@@ -1727,169 +1845,184 @@
   "B1": 20.47
  },
  "1158-0196308": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 191.721923,
   "dec": 25.876837,
   "R1": 18.92,
-  "B1": 20.57
+  "B1": 20.57,
+  "image_verdict": "no_plate_image"
  },
  "1158-0196365": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 191.845648,
   "dec": 25.899028,
   "R1": 18.86,
-  "B1": 20.84
+  "B1": 20.84,
+  "image_verdict": "no_plate_image"
  },
  "1158-0196909": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_031.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.004259,
   "dec": 25.871212,
   "R1": 18.71,
-  "B1": 19.73
+  "B1": 19.73,
+  "image_verdict": "present_now"
  },
  "1159-0197515": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_038.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 192.316531,
   "dec": 25.9457,
   "R1": 18.88,
-  "B1": 20.63
+  "B1": 20.63,
+  "image_verdict": "present_now"
  },
  "1159-0197666": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_043.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19230",
   "ra": 192.561067,
   "dec": 25.941584,
   "R1": 18.96,
-  "B1": 20.86
+  "B1": 20.86,
+  "image_verdict": "no_plate_image"
  },
  "1159-0198128": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.489592,
   "dec": 25.957392,
   "R1": 18.1,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1159-0198132": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.495434,
   "dec": 25.902906,
   "R1": 18.36,
-  "B1": 20.48
+  "B1": 20.48,
+  "image_verdict": "no_plate_image"
  },
  "1159-0198134": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.498609,
   "dec": 25.946562,
   "R1": 18.17,
-  "B1": 20.7
+  "B1": 20.7,
+  "image_verdict": "red_plate_only"
  },
  "1159-0198188": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19231",
   "ra": 193.561148,
   "dec": 25.906323,
   "R1": 18.84,
-  "B1": 20.24
+  "B1": 20.24,
+  "image_verdict": "no_plate_image"
  },
  "1160-0199559": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_015.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.451964,
   "dec": 26.085192,
   "R1": 18.05,
-  "B1": 20.65
+  "B1": 20.65,
+  "image_verdict": "no_plate_image"
  },
  "1160-0199753": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 191.763598,
   "dec": 26.060142,
   "R1": 18.13,
-  "B1": 20.89
+  "B1": 20.89,
+  "image_verdict": "red_plate_only"
  },
  "1160-0199928": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.104353,
   "dec": 26.094395,
   "R1": 18.94,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1160-0199995": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_016.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.257234,
   "dec": 26.049128,
   "R1": 18.1,
-  "B1": 19.57
+  "B1": 19.57,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200011": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.287214,
   "dec": 26.084531,
   "R1": 18.86,
-  "B1": 20.93
+  "B1": 20.93,
+  "image_verdict": "red_plate_only"
  },
  "1160-0200117": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_030.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.455673,
   "dec": 26.038262,
   "R1": 18.7,
-  "B1": 20.75
+  "B1": 20.75,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200387": {
   "status": "rejected",
@@ -1903,70 +2036,76 @@
   "B1": 19.22
  },
  "1160-0200470": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_043.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.081145,
   "dec": 26.056117,
   "R1": 18.95,
-  "B1": 20.79
+  "B1": 20.79,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200579": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_009.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.223017,
   "dec": 26.067975,
   "R1": 17.63,
-  "B1": 20.44
+  "B1": 20.44,
+  "image_verdict": "plate_defect"
  },
  "1160-0200644": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.271906,
   "dec": 26.09217,
   "R1": 18.56,
-  "B1": 20.44
+  "B1": 20.44,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200645": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.27317,
   "dec": 26.092473,
   "R1": 18.74,
-  "B1": 20.35
+  "B1": 20.35,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200713": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_043.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.357717,
   "dec": 26.079728,
   "R1": 18.96,
-  "B1": 20.97
+  "B1": 20.97,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200766": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_034.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.41087,
   "dec": 26.053795,
   "R1": 18.79,
-  "B1": 20.3
+  "B1": 20.3,
+  "image_verdict": "present_now"
  },
  "1160-0200770": {
   "status": "rejected",
@@ -1991,114 +2130,124 @@
   "B1": 20.46
  },
  "1160-0200972": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.677531,
   "dec": 26.035773,
   "R1": 18.64,
-  "B1": 19.86
+  "B1": 19.86,
+  "image_verdict": "no_plate_image"
  },
  "1160-0200973": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.679562,
   "dec": 26.035334,
   "R1": 17.44,
-  "B1": 20.64
+  "B1": 20.64,
+  "image_verdict": "no_plate_image"
  },
  "1160-0201714": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.973731,
   "dec": 26.051775,
   "R1": 18.47,
-  "B1": 20.52
+  "B1": 20.52,
+  "image_verdict": "no_plate_image"
  },
  "1161-0206867": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.283056,
   "dec": 26.12957,
   "R1": 18.94,
-  "B1": 20.78
+  "B1": 20.78,
+  "image_verdict": "no_plate_image"
  },
  "1161-0206996": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_037.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.472012,
   "dec": 26.171495,
   "R1": 18.86,
-  "B1": 20.93
+  "B1": 20.93,
+  "image_verdict": "no_plate_image"
  },
  "1161-0207409": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_006.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.04682,
   "dec": 26.182314,
   "R1": 17.23,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1161-0207518": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_014.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.189295,
   "dec": 26.142667,
   "R1": 17.96,
-  "B1": 20.93
+  "B1": 20.93,
+  "image_verdict": "red_plate_only"
  },
  "1161-0207541": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_014.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.228942,
   "dec": 26.195381,
   "R1": 17.96,
-  "B1": 20.76
+  "B1": 20.76,
+  "image_verdict": "no_plate_image"
  },
  "1161-0207645": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_031.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.400609,
   "dec": 26.183134,
   "R1": 18.73,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1161-0207905": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.709853,
   "dec": 26.113514,
   "R1": 16.68,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208294": {
   "status": "rejected",
@@ -2123,26 +2272,28 @@
   "B1": 20.53
  },
  "1161-0208363": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_047.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.211478,
   "dec": 26.175837,
   "R1": 19.0,
-  "B1": 20.15
+  "B1": 20.15,
+  "image_verdict": "red_plate_only"
  },
  "1161-0208374": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_014.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.222028,
   "dec": 26.104225,
   "R1": 17.99,
-  "B1": 20.52
+  "B1": 20.52,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208432": {
   "status": "rejected",
@@ -2178,48 +2329,52 @@
   "B1": 20.42
  },
  "1161-0208498": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_014.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.325273,
   "dec": 26.103517,
   "R1": 17.96,
-  "B1": 20.97
+  "B1": 20.97,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208607": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.401517,
   "dec": 26.102731,
   "R1": 18.2,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208618": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_011.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.407245,
   "dec": 26.126873,
   "R1": 17.78,
-  "B1": 18.85
+  "B1": 18.85,
+  "image_verdict": "plate_defect"
  },
  "1161-0208622": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.408556,
   "dec": 26.150978,
   "R1": 18.48,
-  "B1": 20.82
+  "B1": 20.82,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208773": {
   "status": "rejected",
@@ -2233,15 +2388,16 @@
   "B1": 21.0
  },
  "1161-0208787": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.4806,
   "dec": 26.134595,
   "R1": 18.44,
-  "B1": 20.73
+  "B1": 20.73,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208801": {
   "status": "rejected",
@@ -2255,15 +2411,16 @@
   "B1": 18.26
  },
  "1161-0208882": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.517014,
   "dec": 26.17175,
   "R1": 16.51,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1161-0208958": {
   "status": "rejected",
@@ -2277,37 +2434,40 @@
   "B1": 20.06
  },
  "1161-0209081": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_030.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.584628,
   "dec": 26.120331,
   "R1": 18.69,
-  "B1": 20.07
+  "B1": 20.07,
+  "image_verdict": "blue_plate_only"
  },
  "1161-0209082": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_012.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.58545,
   "dec": 26.120425,
   "R1": 17.85,
-  "B1": 19.31
+  "B1": 19.31,
+  "image_verdict": "blue_plate_only"
  },
  "1161-0209258": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_011.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.63507,
   "dec": 26.142892,
   "R1": 17.78,
-  "B1": 20.93
+  "B1": 20.93,
+  "image_verdict": "no_plate_image"
  },
  "1161-0209336": {
   "status": "unvetted",
@@ -2321,15 +2481,16 @@
   "B1": 21.0
  },
  "1161-0209494": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.721698,
   "dec": 26.18677,
   "R1": 18.44,
-  "B1": 20.72
+  "B1": 20.72,
+  "image_verdict": "no_plate_image"
  },
  "1161-0209500": {
   "status": "rejected",
@@ -2343,103 +2504,112 @@
   "B1": 20.15
  },
  "1161-0209570": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.743337,
   "dec": 26.138834,
   "R1": 18.65,
-  "B1": 20.96
+  "B1": 20.96,
+  "image_verdict": "no_plate_image"
  },
  "1161-0209632": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_012.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.782148,
   "dec": 26.140206,
   "R1": 17.87,
-  "B1": 20.12
+  "B1": 20.12,
+  "image_verdict": "no_plate_image"
  },
  "1161-0210093": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.331292,
   "dec": 26.150312,
   "R1": 18.98,
-  "B1": 20.2
+  "B1": 20.2,
+  "image_verdict": "no_plate_image"
  },
  "1161-0210305": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.615362,
   "dec": 26.144612,
   "R1": 18.74,
-  "B1": 20.35
+  "B1": 20.35,
+  "image_verdict": "no_plate_image"
  },
  "1162-0209360": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.411106,
   "dec": 26.283078,
   "R1": 18.98,
-  "B1": 20.9
+  "B1": 20.9,
+  "image_verdict": "no_plate_image"
  },
  "1162-0209451": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.545887,
   "dec": 26.203178,
   "R1": 18.64,
-  "B1": 20.97
+  "B1": 20.97,
+  "image_verdict": "no_plate_image"
  },
  "1162-0209614": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 191.853337,
   "dec": 26.26265,
   "R1": 18.89,
-  "B1": 17.39
+  "B1": 17.39,
+  "image_verdict": "no_plate_image"
  },
  "1162-0209932": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_020.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.2581,
   "dec": 26.294203,
   "R1": 18.28,
-  "B1": 20.83
+  "B1": 20.83,
+  "image_verdict": "no_plate_image"
  },
  "1162-0210238": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.682125,
   "dec": 26.20907,
   "R1": 16.38,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "no_plate_image"
  },
  "1162-0210316": {
   "status": "rejected",
@@ -2464,26 +2634,28 @@
   "B1": 20.46
  },
  "1162-0210670": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.19725,
   "dec": 26.243312,
   "R1": 18.16,
-  "B1": 18.3
+  "B1": 18.3,
+  "image_verdict": "present_now"
  },
  "1162-0210745": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_047.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.262009,
   "dec": 26.209275,
   "R1": 19.0,
-  "B1": 20.46
+  "B1": 20.46,
+  "image_verdict": "no_plate_image"
  },
  "1162-0210772": {
   "status": "rejected",
@@ -2508,26 +2680,28 @@
   "B1": 20.27
  },
  "1162-0210809": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.318853,
   "dec": 26.249545,
   "R1": 18.37,
-  "B1": 20.4
+  "B1": 20.4,
+  "image_verdict": "no_plate_image"
  },
  "1162-0210848": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.349903,
   "dec": 26.239342,
   "R1": 17.41,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1162-0210875": {
   "status": "rejected",
@@ -2541,37 +2715,40 @@
   "B1": 20.37
  },
  "1162-0211333": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.545395,
   "dec": 26.201025,
   "R1": 16.96,
-  "B1": 20.43
+  "B1": 20.43,
+  "image_verdict": "no_plate_image"
  },
  "1162-0211342": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.548273,
   "dec": 26.220425,
   "R1": 18.92,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1162-0211388": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.560178,
   "dec": 26.237584,
   "R1": 18.94,
-  "B1": 21.15
+  "B1": 21.15,
+  "image_verdict": "no_plate_image"
  },
  "1162-0211414": {
   "status": "rejected",
@@ -2585,15 +2762,16 @@
   "B1": 20.56
  },
  "1162-0211560": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 blue scan only, not on DSS1 red or any later image: single-plate event or plate flaw [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.619064,
   "dec": 26.226587,
   "R1": 18.67,
-  "B1": 19.24
+  "B1": 19.24,
+  "image_verdict": "blue_plate_only"
  },
  "1162-0211726": {
   "status": "rejected",
@@ -2607,169 +2785,184 @@
   "B1": 20.92
  },
  "1162-0211747": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.683684,
   "dec": 26.204095,
   "R1": 18.92,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1162-0211869": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_006.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.731792,
   "dec": 26.297053,
   "R1": 17.23,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1162-0212151": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 193.983939,
   "dec": 26.242206,
   "R1": 17.07,
-  "B1": 20.06
+  "B1": 20.06,
+  "image_verdict": "no_plate_image"
  },
  "1162-0212229": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.116978,
   "dec": 26.222695,
   "R1": 18.48,
-  "B1": 20.59
+  "B1": 20.59,
+  "image_verdict": "no_plate_image"
  },
  "1162-0212279": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "survives",
+  "reason": "point source at the position on the DSS1 red plate and a faint one on DSS1 blue; nothing on DSS2 red, PS1 or Legacy DR10. Two brighter sources ~30\" east on the same DSS1 red scan are also absent from the blue plate and all later images, so a red-plate defect or plate-copy flaw is the most likely explanation. Needs an expert look at the original plate scans (SuperCOSMOS/APS) before anything else [image check: results/track_v/followup/sheet_003.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.191217,
   "dec": 26.210839,
   "R1": 16.82,
-  "B1": 19.82
+  "B1": 19.82,
+  "image_verdict": "survives_first_look"
  },
  "1163-0210284": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 190.92547,
   "dec": 26.383559,
   "R1": 18.81,
-  "B1": 20.82
+  "B1": 20.82,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210293": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_034.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 190.929339,
   "dec": 26.346225,
   "R1": 18.76,
-  "B1": 20.6
+  "B1": 20.6,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210327": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 190.957,
   "dec": 26.324606,
   "R1": 18.9,
-  "B1": 20.99
+  "B1": 20.99,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210369": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 190.989167,
   "dec": 26.397931,
   "R1": 17.92,
-  "B1": 20.95
+  "B1": 20.95,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210408": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.026937,
   "dec": 26.332453,
   "R1": 16.21,
-  "B1": 20.71
+  "B1": 20.71,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210411": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.028281,
   "dec": 26.333012,
   "R1": 18.66,
-  "B1": 19.91
+  "B1": 19.91,
+  "image_verdict": "no_plate_image"
  },
  "1163-0210515": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_014.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.153503,
   "dec": 26.383595,
   "R1": 17.92,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "no_plate_image"
  },
  "1163-0211134": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 191.93872,
   "dec": 26.355387,
   "R1": 18.91,
-  "B1": 20.6
+  "B1": 20.6,
+  "image_verdict": "no_plate_image"
  },
  "1163-0211370": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_011.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.2721,
   "dec": 26.323473,
   "R1": 17.82,
-  "B1": 20.04
+  "B1": 20.04,
+  "image_verdict": "present_now"
  },
  "1163-0211380": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.287825,
   "dec": 26.348189,
   "R1": 18.98,
-  "B1": 20.89
+  "B1": 20.89,
+  "image_verdict": "present_now"
  },
  "1163-0211735": {
   "status": "rejected",
@@ -2915,37 +3108,40 @@
   "B1": 21.19
  },
  "1163-0213049": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_010.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.75722,
   "dec": 26.302109,
   "R1": 17.67,
-  "B1": 20.2
+  "B1": 20.2,
+  "image_verdict": "no_plate_image"
  },
  "1163-0213158": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.818034,
   "dec": 26.316084,
   "R1": 18.35,
-  "B1": 20.75
+  "B1": 20.75,
+  "image_verdict": "no_plate_image"
  },
  "1163-0213653": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.311548,
   "dec": 26.325362,
   "R1": 18.44,
-  "B1": 21.15
+  "B1": 21.15,
+  "image_verdict": "no_plate_image"
  },
  "1164-0206337": {
   "status": "rejected",
@@ -2959,15 +3155,16 @@
   "B1": 20.7
  },
  "1164-0207700": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_012.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.368073,
   "dec": 26.452495,
   "R1": 17.84,
-  "B1": 21.11
+  "B1": 21.11,
+  "image_verdict": "no_plate_image"
  },
  "1164-0207760": {
   "status": "rejected",
@@ -2981,114 +3178,124 @@
   "B1": 19.89
  },
  "1164-0208169": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 193.981662,
   "dec": 26.421417,
   "R1": 18.6,
-  "B1": 20.52
+  "B1": 20.52,
+  "image_verdict": "red_plate_only"
  },
  "1165-0206329": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 191.803437,
   "dec": 26.54257,
   "R1": 18.27,
-  "B1": 19.01
+  "B1": 19.01,
+  "image_verdict": "no_plate_image"
  },
  "1165-0207386": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.522509,
   "dec": 26.530589,
   "R1": 18.82,
-  "B1": 19.7
+  "B1": 19.7,
+  "image_verdict": "no_plate_image"
  },
  "1166-0212526": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 192.948456,
   "dec": 26.613684,
   "R1": 18.9,
-  "B1": 20.99
+  "B1": 20.99,
+  "image_verdict": "no_plate_image"
  },
  "1166-0212795": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_041.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.218531,
   "dec": 26.674456,
   "R1": 18.92,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1166-0213169": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.641437,
   "dec": 26.695873,
   "R1": 17.46,
-  "B1": 20.73
+  "B1": 20.73,
+  "image_verdict": "no_plate_image"
  },
  "1167-0219225": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_009.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
   "ra": 191.531837,
   "dec": 26.757917,
   "R1": 17.59,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1167-0219370": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 191.724414,
   "dec": 26.721525,
   "R1": 18.74,
-  "B1": 20.96
+  "B1": 20.96,
+  "image_verdict": "no_plate_image"
  },
  "1167-0219767": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_043.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19554",
   "ra": 192.228317,
   "dec": 26.740609,
   "R1": 18.95,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1167-0222430": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.834937,
   "dec": 26.768864,
   "R1": 18.65,
-  "B1": 20.7
+  "B1": 20.7,
+  "image_verdict": "red_plate_only"
  },
  "1168-0225686": {
   "status": "rejected",
@@ -3102,37 +3309,40 @@
   "B1": 16.35
  },
  "1168-0227623": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.513087,
   "dec": 26.843417,
   "R1": 18.74,
-  "B1": 20.73
+  "B1": 20.73,
+  "image_verdict": "present_now"
  },
  "1168-0227624": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_034.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.51395,
   "dec": 26.844695,
   "R1": 18.77,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "present_now"
  },
  "1168-0228136": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_010.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.799723,
   "dec": 26.872514,
   "R1": 17.75,
-  "B1": 20.41
+  "B1": 20.41,
+  "image_verdict": "no_plate_image"
  },
  "1169-0233368": {
   "status": "rejected",
@@ -3146,15 +3356,16 @@
   "B1": 20.56
  },
  "1169-0234175": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_020.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19555",
   "ra": 193.478439,
   "dec": 26.935531,
   "R1": 18.3,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1169-0235898": {
   "status": "rejected",
@@ -3179,741 +3390,808 @@
   "B1": 19.17
  },
  "1171-0242967": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_019.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19875",
   "ra": 191.942456,
   "dec": 27.194787,
   "R1": 18.26,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1171-0244666": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.753317,
   "dec": 27.110634,
   "R1": 16.58,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1172-0254065": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_010.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 192.812173,
   "dec": 27.273703,
   "R1": 17.65,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1172-0254077": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_012.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 192.829842,
   "dec": 27.224125,
   "R1": 17.85,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1172-0254551": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_004.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 193.39505,
   "dec": 27.247425,
   "R1": 17.04,
-  "B1": 20.46
+  "B1": 20.46,
+  "image_verdict": "no_plate_image"
  },
  "1172-0254654": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_014.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 193.47275,
   "dec": 27.270506,
   "R1": 17.93,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1172-0255105": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_030.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.703281,
   "dec": 27.229392,
   "R1": 18.69,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1173-0254500": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_009.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.7539,
   "dec": 27.395928,
   "R1": 17.63,
-  "B1": 20.86
+  "B1": 20.86,
+  "image_verdict": "plate_defect"
  },
  "1173-0254602": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_028.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.825098,
   "dec": 27.380395,
   "R1": 18.65,
-  "B1": 20.64
+  "B1": 20.64,
+  "image_verdict": "no_plate_image"
  },
  "1173-0255352": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_038.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 194.578803,
   "dec": 27.321025,
   "R1": 18.87,
-  "B1": 20.55
+  "B1": 20.55,
+  "image_verdict": "no_plate_image"
  },
  "1174-0256377": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_027.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19875",
   "ra": 191.921414,
   "dec": 27.49537,
   "R1": 18.6,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1174-0256450": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_015.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19875",
   "ra": 192.025464,
   "dec": 27.436209,
   "R1": 18.07,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1174-0257835": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_006.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 193.362862,
   "dec": 27.44395,
   "R1": 17.34,
-  "B1": 20.63
+  "B1": 20.63,
+  "image_verdict": "no_plate_image"
  },
  "1174-0258333": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.656792,
   "dec": 27.492764,
   "R1": 17.43,
-  "B1": 20.98
+  "B1": 20.98,
+  "image_verdict": "no_plate_image"
  },
  "1175-0256204": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_045.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 192.749764,
   "dec": 27.532942,
   "R1": 18.97,
-  "B1": 19.11
+  "B1": 19.11,
+  "image_verdict": "no_plate_image"
  },
  "1175-0257520": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_011.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.830589,
   "dec": 27.500287,
   "R1": 17.77,
-  "B1": 20.88
+  "B1": 20.88,
+  "image_verdict": "present_now"
  },
  "1176-0262910": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19875",
   "ra": 191.527289,
   "dec": 27.625862,
   "R1": 18.82,
-  "B1": 20.87
+  "B1": 20.87,
+  "image_verdict": "no_plate_image"
  },
  "1176-0265357": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_013.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.770656,
   "dec": 27.608875,
   "R1": 17.9,
-  "B1": 20.87
+  "B1": 20.87,
+  "image_verdict": "no_plate_image"
  },
  "1176-0265474": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_035.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.853539,
   "dec": 27.689475,
   "R1": 18.79,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1177-0277685": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.647762,
   "dec": 27.710987,
   "R1": 18.94,
-  "B1": 20.56
+  "B1": 20.56,
+  "image_verdict": "no_plate_image"
  },
  "1177-0277731": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_022.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.676781,
   "dec": 27.759164,
   "R1": 18.39,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "present_now"
  },
  "1179-0252965": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_032.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19875",
   "ra": 191.256109,
   "dec": 27.982034,
   "R1": 18.73,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1179-0253866": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19876",
   "ra": 192.490398,
   "dec": 27.974323,
   "R1": 18.74,
-  "B1": 20.01
+  "B1": 20.01,
+  "image_verdict": "no_plate_image"
  },
  "1179-0255293": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-19877",
   "ra": 193.765384,
   "dec": 27.958059,
   "R1": 18.75,
-  "B1": 20.99
+  "B1": 20.99,
+  "image_verdict": "no_plate_image"
  },
  "1180-0241262": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.348681,
   "dec": 28.002614,
   "R1": 18.89,
-  "B1": 19.76
+  "B1": 19.76,
+  "image_verdict": "no_plate_image"
  },
  "1180-0241625": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_047.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.849589,
   "dec": 28.051587,
   "R1": 19.0,
-  "B1": 18.72
+  "B1": 18.72,
+  "image_verdict": "no_plate_image"
  },
  "1180-0242012": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_047.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.331931,
   "dec": 28.057353,
   "R1": 19.0,
-  "B1": 20.91
+  "B1": 20.91,
+  "image_verdict": "no_plate_image"
  },
  "1180-0242304": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_034.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.647737,
   "dec": 28.025031,
   "R1": 18.77,
-  "B1": 19.04
+  "B1": 19.04,
+  "image_verdict": "no_plate_image"
  },
  "1180-0242306": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.649078,
   "dec": 28.023992,
   "R1": 18.43,
-  "B1": 18.78
+  "B1": 18.78,
+  "image_verdict": "no_plate_image"
  },
  "1180-0242359": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_009.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.680631,
   "dec": 28.021895,
   "R1": 17.59,
-  "B1": 20.82
+  "B1": 20.82,
+  "image_verdict": "no_plate_image"
  },
  "1180-0242441": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.753773,
   "dec": 28.088792,
   "R1": 18.83,
-  "B1": 20.34
+  "B1": 20.34,
+  "image_verdict": "no_plate_image"
  },
  "1181-0233601": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_022.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 191.931356,
   "dec": 28.172839,
   "R1": 18.41,
-  "B1": 20.54
+  "B1": 20.54,
+  "image_verdict": "no_plate_image"
  },
  "1181-0234754": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_023.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.399278,
   "dec": 28.17962,
   "R1": 18.42,
-  "B1": 20.92
+  "B1": 20.92,
+  "image_verdict": "no_plate_image"
  },
  "1181-0235160": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_001.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.827467,
   "dec": 28.156989,
   "R1": 15.91,
-  "B1": 20.75
+  "B1": 20.75,
+  "image_verdict": "present_now"
  },
  "1181-0235181": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "plate defect (scratch, bubble or emulsion blemish) at the position on the DSS1 scan [image check: results/track_v/followup/sheet_022.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.853539,
   "dec": 28.127623,
   "R1": 18.38,
-  "B1": 21.03
+  "B1": 21.03,
+  "image_verdict": "plate_defect"
  },
  "1182-0228110": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_026.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.264728,
   "dec": 28.23085,
   "R1": 18.55,
-  "B1": 19.1
+  "B1": 19.1,
+  "image_verdict": "no_plate_image"
  },
  "1182-0228547": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.806675,
   "dec": 28.288709,
   "R1": 17.57,
-  "B1": 20.65
+  "B1": 20.65,
+  "image_verdict": "no_plate_image"
  },
  "1182-0229486": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_009.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.768164,
   "dec": 28.289148,
   "R1": 17.63,
-  "B1": 19.2
+  "B1": 19.2,
+  "image_verdict": "no_plate_image"
  },
  "1183-0218291": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_042.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.169289,
   "dec": 28.310287,
   "R1": 18.94,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1183-0218875": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_010.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.729573,
   "dec": 28.305178,
   "R1": 17.71,
-  "B1": 20.9
+  "B1": 20.9,
+  "image_verdict": "no_plate_image"
  },
  "1184-0205993": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20193",
   "ra": 191.197345,
   "dec": 28.498648,
   "R1": 18.96,
-  "B1": 20.25
+  "B1": 20.25,
+  "image_verdict": "present_now"
  },
  "1184-0208110": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_030.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.770275,
   "dec": 28.431684,
   "R1": 18.7,
-  "B1": 20.46
+  "B1": 20.46,
+  "image_verdict": "no_plate_image"
  },
  "1184-0208167": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_029.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.818512,
   "dec": 28.459889,
   "R1": 18.68,
-  "B1": 20.86
+  "B1": 20.86,
+  "image_verdict": "no_plate_image"
  },
  "1185-0198811": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_007.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20193",
   "ra": 190.950706,
   "dec": 28.545537,
   "R1": 17.37,
-  "B1": 20.76
+  "B1": 20.76,
+  "image_verdict": "no_plate_image"
  },
  "1185-0198812": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20193",
   "ra": 190.950823,
   "dec": 28.544825,
   "R1": 17.56,
-  "B1": 20.43
+  "B1": 20.43,
+  "image_verdict": "no_plate_image"
  },
  "1185-0200144": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_005.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.813867,
   "dec": 28.589195,
   "R1": 17.2,
-  "B1": 18.88
+  "B1": 18.88,
+  "image_verdict": "red_plate_only"
  },
  "1185-0200145": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "seen on the DSS1 red scan only, not on DSS1 blue or any later image: a single-plate event (emulsion flaw or VASCO-type transient), not a source that was steady on both 1950s plates [image check: results/track_v/followup/sheet_012.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.814973,
   "dec": 28.588767,
   "R1": 17.86,
-  "B1": 19.7
+  "B1": 19.7,
+  "image_verdict": "red_plate_only"
  },
  "1185-0200782": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_033.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.565756,
   "dec": 28.55885,
   "R1": 18.75,
-  "B1": 20.56
+  "B1": 20.56,
+  "image_verdict": "no_plate_image"
  },
  "1185-0200786": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_008.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.56652,
   "dec": 28.559542,
   "R1": 17.47,
-  "B1": 20.58
+  "B1": 20.58,
+  "image_verdict": "no_plate_image"
  },
  "1185-0200960": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_006.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.698667,
   "dec": 28.578728,
   "R1": 17.3,
-  "B1": 20.64
+  "B1": 20.64,
+  "image_verdict": "no_plate_image"
  },
  "1186-0200078": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_018.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20193",
   "ra": 191.091798,
   "dec": 28.654903,
   "R1": 18.18,
-  "B1": 20.61
+  "B1": 20.61,
+  "image_verdict": "no_plate_image"
  },
  "1186-0201028": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_039.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.557756,
   "dec": 28.659781,
   "R1": 18.89,
-  "B1": 20.98
+  "B1": 20.98,
+  "image_verdict": "no_plate_image"
  },
  "1186-0202189": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_036.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.654709,
   "dec": 28.638514,
   "R1": 18.83,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "no_plate_image"
  },
  "1186-0202221": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_010.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.696931,
   "dec": 28.667131,
   "R1": 17.68,
-  "B1": 20.63
+  "B1": 20.63,
+  "image_verdict": "no_plate_image"
  },
  "1187-0203182": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_024.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.39372,
   "dec": 28.793059,
   "R1": 18.47,
-  "B1": 18.27
+  "B1": 18.27,
+  "image_verdict": "no_plate_image"
  },
  "1187-0203299": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_002.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.552537,
   "dec": 28.7818,
   "R1": 16.6,
-  "B1": 18.22
+  "B1": 18.22,
+  "image_verdict": "present_now"
  },
  "1187-0203349": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_021.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.595292,
   "dec": 28.791109,
   "R1": 18.34,
-  "B1": 20.53
+  "B1": 20.53,
+  "image_verdict": "no_plate_image"
  },
  "1187-0203385": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_020.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.630206,
   "dec": 28.795973,
   "R1": 18.33,
-  "B1": 19.52
+  "B1": 19.52,
+  "image_verdict": "no_plate_image"
  },
  "1187-0203387": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_034.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.631239,
   "dec": 28.764917,
   "R1": 18.77,
-  "B1": 20.06
+  "B1": 20.06,
+  "image_verdict": "no_plate_image"
  },
  "1187-0204673": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_040.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.751203,
   "dec": 28.77192,
   "R1": 18.91,
-  "B1": 20.16
+  "B1": 20.16,
+  "image_verdict": "present_now"
  },
  "1187-0204941": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_031.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.908575,
   "dec": 28.7875,
   "R1": 18.72,
-  "B1": 20.72
+  "B1": 20.72,
+  "image_verdict": "no_plate_image"
  },
  "1188-0202358": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_030.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.261939,
   "dec": 28.865045,
   "R1": 18.68,
-  "B1": 20.94
+  "B1": 20.94,
+  "image_verdict": "no_plate_image"
  },
  "1188-0202561": {
-  "status": "unvetted",
-  "reason": "b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "the same source is visible within ~10\" in the 1950s, 1990 and modern images: a catalogue position offset or galaxy centroid, not a disappearance [image check: results/track_v/followup/sheet_038.jpg]; auto: b1_is_21: B1 = 21.0 exactly (suspect USNO-B photometry); needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.51212,
   "dec": 28.834934,
   "R1": 18.88,
-  "B1": 21.0
+  "B1": 21.0,
+  "image_verdict": "present_now"
  },
  "1188-0202639": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_025.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20194",
   "ra": 192.577992,
   "dec": 28.803223,
   "R1": 18.52,
-  "B1": 17.55
+  "B1": 17.55,
+  "image_verdict": "no_plate_image"
  },
  "1188-0203339": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_044.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.18785,
   "dec": 28.819981,
   "R1": 18.96,
-  "B1": 18.36
+  "B1": 18.36,
+  "image_verdict": "no_plate_image"
  },
  "1188-0203964": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_017.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.760184,
   "dec": 28.834803,
   "R1": 18.1,
-  "B1": 20.9
+  "B1": 20.9,
+  "image_verdict": "no_plate_image"
  },
  "1189-0205174": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
-  "checked_by": "auto (pipeline.track_v.vet cuts)",
+  "status": "rejected",
+  "reason": "nothing at the position on the DSS1 red or blue scans of the POSS-I plates (nor later): a spurious USNO-B1.0 entry [image check: results/track_v/followup/sheet_011.jpg]; auto: passed automatic cuts; needs image check",
+  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
   "date": "2026-12-19",
   "unit_id": "V-20195",
   "ra": 193.0642,
   "dec": 28.935089,
   "R1": 17.78,
-  "B1": 20.76
+  "B1": 20.76,
+  "image_verdict": "no_plate_image"
  },
  "1189-0205701": {
   "status": "unvetted",
