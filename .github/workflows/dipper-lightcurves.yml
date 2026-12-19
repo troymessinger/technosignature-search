@@ -1,6 +1,8 @@
 # Track C stage 2: download DR4 light curves of unclassified dippers and keep only repeated, real dips.
 name: dipper-lightcurves
 on:
+  schedule:
+    - cron: "41 9 * * *"   # daily resume until every unclassified dipper is checked
   workflow_dispatch:
     inputs:
       probe: {description: "A DR4 source_id to print columns for (leave empty to run)", default: ""}
@@ -17,7 +19,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - env: {PROBE: "${{ inputs.probe }}", MAX: "${{ inputs.max }}"}
+      - env: {PROBE: "${{ inputs.probe }}", MAX: "${{ inputs.max || '5000' }}"}
         run: |
           if [ -n "$PROBE" ]; then python -m pipeline.track_c.lightcurves --probe "$PROBE"; exit 0; fi
           python -m pipeline.track_c.lightcurves --max "$MAX" --time-limit 14400

@@ -1,11 +1,13 @@
 # Processes many sky units on several machines at once, then commits all results in one go.
 name: run-batch
 on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, ~8 PM Edmonton: finish re-runs first, then new units
   workflow_dispatch:
     inputs:
       total: {description: "Units to process", default: "150"}
       shards: {description: "Parallel machines (keep <= 8 to be kind to the Gaia Archive)", default: "6"}
-      rerun: {description: "yes = re-run every unit already done (after a pipeline change) instead of new ones", default: "no"}
+      rerun: {description: "yes = re-run units on an older pipeline version; no = new units; auto = re-runs if any remain, else new", default: "auto"}
 concurrency: {group: run-units, cancel-in-progress: false}
 permissions:
   contents: write
@@ -20,8 +22,11 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - id: p
-        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TOTAL: "${{ inputs.total }}", SHARDS: "${{ inputs.shards }}", RERUN: "${{ inputs.rerun }}"}
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", TOTAL: "${{ inputs.total || '60' }}", SHARDS: "${{ inputs.shards || '3' }}", RERUN: "${{ inputs.rerun || 'auto' }}"}
         run: |
+          OLD=$(python -c "import json,glob,pipeline as p; print(sum(json.load(open(f))['provenance']['pipeline_version'] != p.__version__ for f in glob.glob('results/units/A-*.json')))")
+          if [ "$RERUN" = "auto" ]; then if [ "$OLD" -gt 0 ]; then RERUN=yes; else RERUN=no; fi; fi
+          echo "units on an older pipeline: $OLD; rerun=$RERUN"
           if [ "$RERUN" = "yes" ]; then python -c "import json,glob,pipeline as p; [print(f.split('/')[-1][:-5]) for f in sorted(glob.glob('results/units/A-*.json')) if json.load(open(f))['provenance']['pipeline_version'] != p.__version__]" | head -n "$TOTAL" > units.txt
           else python -m pipeline.next_unit --list "$TOTAL" > units.txt; fi
           wc -l units.txt
@@ -43,7 +48,7 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {name: units}
-      - env: {SHARD: "${{ matrix.shard }}", N: "${{ inputs.shards }}", ACTOR: "${{ github.actor }}"}
+      - env: {SHARD: "${{ matrix.shard }}", N: "${{ inputs.shards || '3' }}", ACTOR: "${{ github.actor }}"}
         run: |
           awk -v s="$SHARD" -v n="$N" '(NR-1) % n == s' units.txt > mine.txt
           start=$(date +%s)
