@@ -96,6 +96,7 @@ def in_galaxy(ra, dec, gal: pd.DataFrame, scale: float = 1.5) -> str | None:
 
 def galaxies(uid: str) -> pd.DataFrame:
     raw, _ = fetch.vizier_box("VII/237/pgc", units.unit(uid), 0.3, ["PGC", "RAJ2000", "DEJ2000", "logD25", "logR25", "PA"])
+    print(f"  VII/237 rows {len(raw)} columns {list(raw.columns)[:10]}", flush=True)
     if not len(raw):
         return pd.DataFrame(columns=["PGC", "ra", "dec", "logD25", "logR25", "PA"])
     df = raw.rename(columns={"RAJ2000": "ra", "DEJ2000": "dec"})
@@ -114,6 +115,8 @@ def cuts():
             continue
         on_line = stripes(srcs)
         gal = galaxies(uid)
+        print(f"{uid}: {len(gal)} HyperLEDA galaxies with D25, largest logD25 "
+              f"{gal.logD25.max() if len(gal) else None}", flush=True)
         for s in cands:
             if vet.get(s["usno_id"], {}).get("checked_by", "").startswith("person"):
                 continue
