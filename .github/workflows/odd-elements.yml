@@ -52,11 +52,6 @@ jobs:
           print(json.dumps(r["counts"]))
           for s in r["stars"]:
               print(json.dumps({k: s.get(k) for k in ("target_name", "ra", "dec", "snr", "rv_kms", "ccf_fwhm_kms", "fe_index", "gaia", "error")}))
-          from pipeline.track_d import tap
-          for s in [s for s in r["stars"] if not s.get("gaia")][:4]:
-              q = ("SELECT TOP 3 source_id, ra, dec, phot_g_mean_mag FROM gaia_dr3_source WHERE "
-                   f"CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {s['ra']}, {s['dec']}, 0.02)) = 1")
-              print(s["target_name"], tap.query(q, timeout_s=300).to_dict("records"))
           px = [s for s in r["stars"] if "101065" in s["target_name"] and "error" not in s]
           for s in px:
               print("HD 101065:", s["dp_id"], "rv", s["rv_kms"], "ccf", s.get("rv_ccf_kms"), "drs", s.get("drs_rv_kms"),
