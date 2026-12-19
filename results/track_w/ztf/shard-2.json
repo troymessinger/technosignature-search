@@ -1,0 +1,351 @@
+{
+ "shard": 2,
+ "of": 8,
+ "n_targets": 1701,
+ "done": 663,
+ "errors": 16,
+ "no_data": 41,
+ "flagged": [
+  {
+   "gaia_id": "2934162403544715648",
+   "ra": 107.128236,
+   "dec": -18.681245,
+   "G": 17.07,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips",
+    "dips_in_two_filters"
+   ],
+   "objects": [
+    {
+     "oid": 309107400017877,
+     "filter": "zg",
+     "n": 250,
+     "median_mag": 16.902,
+     "mad_mag": 0.0644,
+     "n_dip": 7,
+     "dip_nights": 6,
+     "max_depth_frac": 0.317,
+     "dip_mjd": [
+      58206.1353,
+      58206.1507,
+      58430.4371,
+      58439.5118,
+      58476.2869,
+      58539.2108,
+      58799.5263
+     ]
+    },
+    {
+     "oid": 309207400024563,
+     "filter": "zr",
+     "n": 457,
+     "median_mag": 16.592,
+     "mad_mag": 0.0601,
+     "n_dip": 19,
+     "dip_nights": 9,
+     "max_depth_frac": 0.383,
+     "dip_mjd": [
+      58390.5296,
+      58426.4363,
+      58464.4204,
+      58464.4314,
+      58464.4332,
+      58464.435,
+      58464.4405,
+      58464.4423,
+      58464.4442,
+      58464.446,
+      58464.457,
+      58464.4588,
+      58464.4597,
+      58466.3409,
+      58560.1193,
+      58764.4989,
+      58799.4596,
+      60635.4187,
+      60648.4411
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "2541707185587555584",
+   "ra": 3.926311,
+   "dec": -1.48058,
+   "G": 18.36,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips"
+   ],
+   "objects": [
+    {
+     "oid": 396209200005866,
+     "filter": "zr",
+     "n": 348,
+     "median_mag": 18.308,
+     "mad_mag": 0.0346,
+     "n_dip": 4,
+     "dip_nights": 4,
+     "max_depth_frac": 0.469,
+     "dip_mjd": [
+      58670.4635,
+      59253.1093,
+      60887.359,
+      60961.1773
+     ]
+    },
+    {
+     "oid": 396309200006623,
+     "filter": "zi",
+     "n": 103,
+     "median_mag": 18.218,
+     "mad_mag": 0.0382,
+     "n_dip": 1,
+     "dip_nights": 1,
+     "max_depth_frac": 0.395,
+     "dip_mjd": [
+      58732.3732
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "5168944835239726080",
+   "ra": 51.666946,
+   "dec": -6.601897,
+   "G": 15.76,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips",
+    "dips_in_two_filters"
+   ],
+   "objects": [
+    {
+     "oid": 352116200002515,
+     "filter": "zg",
+     "n": 411,
+     "median_mag": 15.639,
+     "mad_mag": 0.0155,
+     "n_dip": 6,
+     "dip_nights": 6,
+     "max_depth_frac": 0.4,
+     "dip_mjd": [
+      58713.483,
+      58714.5046,
+      58871.1496,
+      59092.4407,
+      59182.2259,
+      60596.4449
+     ]
+    },
+    {
+     "oid": 352216200003003,
+     "filter": "zr",
+     "n": 411,
+     "median_mag": 15.941,
+     "mad_mag": 0.0139,
+     "n_dip": 5,
+     "dip_nights": 5,
+     "max_depth_frac": 0.315,
+     "dip_mjd": [
+      58862.1941,
+      60576.4135,
+      60591.4711,
+      60925.4381,
+      60942.4981
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "3195473019892503552",
+   "ra": 62.570054,
+   "dec": -8.572133,
+   "G": 17.428,
+   "sample": "ir_excess",
+   "flags": [
+    "repeated_deep_dips",
+    "dips_in_two_filters"
+   ],
+   "objects": [
+    {
+     "oid": 353110100002966,
+     "filter": "zg",
+     "n": 440,
+     "median_mag": 17.407,
+     "mad_mag": 0.0299,
+     "n_dip": 6,
+     "dip_nights": 6,
+     "max_depth_frac": 0.921,
+     "dip_mjd": [
+      59164.338,
+      59198.3228,
+      59199.2906,
+      59211.2141,
+      59248.2087,
+      60287.2093
+     ]
+    },
+    {
+     "oid": 353210100021482,
+     "filter": "zr",
+     "n": 447,
+     "median_mag": 17.644,
+     "mad_mag": 0.0624,
+     "n_dip": 6,
+     "dip_nights": 6,
+     "max_depth_frac": 0.965,
+     "dip_mjd": [
+      58367.5175,
+      58913.1484,
+      59477.4197,
+      60211.4595,
+      60632.2478,
+      60650.2601
+     ]
+    },
+    {
+     "oid": 353310100005516,
+     "filter": "zi",
+     "n": 67,
+     "median_mag": 17.664,
+     "mad_mag": 0.063,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.806,
+     "dip_mjd": [
+      59623.1727,
+      60262.2327,
+      60285.1845
+     ]
+    },
+    {
+     "oid": 1398103200001421,
+     "filter": "zg",
+     "n": 64,
+     "median_mag": 17.399,
+     "mad_mag": 0.035,
+     "n_dip": 1,
+     "dip_nights": 1,
+     "max_depth_frac": 0.515,
+     "dip_mjd": [
+      58749.4661
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "6407197852445440",
+   "ra": 42.551779,
+   "dec": 5.835389,
+   "G": 16.94,
+   "sample": "100pc",
+   "flags": [
+    "repeated_deep_dips",
+    "dips_in_two_filters"
+   ],
+   "objects": [
+    {
+     "oid": 452109200002097,
+     "filter": "zg",
+     "n": 497,
+     "median_mag": 16.908,
+     "mad_mag": 0.0155,
+     "n_dip": 2,
+     "dip_nights": 2,
+     "max_depth_frac": 0.419,
+     "dip_mjd": [
+      59829.4865,
+      60153.4323
+     ]
+    },
+    {
+     "oid": 452209200005116,
+     "filter": "zr",
+     "n": 542,
+     "median_mag": 17.094,
+     "mad_mag": 0.0161,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.461,
+     "dip_mjd": [
+      59815.4742,
+      59826.4441,
+      59851.4202
+     ]
+    },
+    {
+     "oid": 452309200004273,
+     "filter": "zi",
+     "n": 113,
+     "median_mag": 17.318,
+     "mad_mag": 0.0252,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.386,
+     "dip_mjd": [
+      59465.3854,
+      59815.4057,
+      60185.4075
+     ]
+    }
+   ]
+  },
+  {
+   "gaia_id": "3137060403815299584",
+   "ra": 114.490726,
+   "dec": 3.316845,
+   "G": 19.086,
+   "sample": "ir_excess",
+   "flags": [
+    "repeated_deep_dips",
+    "high_scatter"
+   ],
+   "objects": [
+    {
+     "oid": 463108400003463,
+     "filter": "zg",
+     "n": 257,
+     "median_mag": 19.001,
+     "mad_mag": 0.0593,
+     "n_dip": 3,
+     "dip_nights": 3,
+     "max_depth_frac": 0.702,
+     "dip_mjd": [
+      59155.4138,
+      60649.3909,
+      60694.2504
+     ]
+    },
+    {
+     "oid": 463208400020294,
+     "filter": "zr",
+     "n": 523,
+     "median_mag": 19.338,
+     "mad_mag": 0.0793,
+     "n_dip": 1,
+     "dip_nights": 1,
+     "max_depth_frac": 0.633,
+     "dip_mjd": [
+      59509.4451
+     ]
+    },
+    {
+     "oid": 463308400005965,
+     "filter": "zi",
+     "n": 64,
+     "median_mag": 19.377,
+     "mad_mag": 0.101,
+     "n_dip": 2,
+     "dip_nights": 2,
+     "max_depth_frac": 0.713,
+     "dip_mjd": [
+      59257.2747,
+      59877.4764
+     ]
+    }
+   ]
+  }
+ ]
+}

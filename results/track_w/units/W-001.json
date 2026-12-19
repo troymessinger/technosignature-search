@@ -1,0 +1,127 @@
+{
+ "unit_id": "W-001",
+ "track": "W",
+ "box": {
+  "id": "W-001",
+  "ra0": 0.0,
+  "ra1": 120.0,
+  "dec0": -80.0,
+  "dec1": -70.0
+ },
+ "area_deg2": 310.19,
+ "counts": {
+  "white_dwarfs": 3522,
+  "no_teff": 590,
+  "allwise_matched": 176,
+  "excess": 36,
+  "rejected": 14,
+  "flagged": 21,
+  "clean": 1
+ },
+ "class_counts": {
+  "companion_like|clean": 1,
+  "companion_like|flagged": 10,
+  "companion_like|rejected": 9,
+  "warm_dust_like|flagged": 10,
+  "warm_dust_like|rejected": 5,
+  "waste_heat_compatible|flagged": 1
+ },
+ "flag_counts": {
+  "chance_alignment_possible": 13,
+  "cool_wd_model_uncertain": 1,
+  "gaia_neighbour_within_6arcsec": 9,
+  "parallax_snr_below_5": 6,
+  "photosphere_below_wise_limit": 31,
+  "pwd_below_0.9": 7,
+  "wise_artefact_flag": 7,
+  "wise_blended": 2
+ },
+ "sensitivity": {
+  "300K": {
+   "f<=0.01": 39,
+   "f<=0.1": 527,
+   "f<=0.5": 2421,
+   "f<=0.9": 2932
+  },
+  "500K": {
+   "f<=0.01": 101,
+   "f<=0.1": 1187,
+   "f<=0.5": 2932,
+   "f<=0.9": 2932
+  },
+  "700K": {
+   "f<=0.01": 162,
+   "f<=0.1": 1555,
+   "f<=0.5": 2932,
+   "f<=0.9": 2932
+  },
+  "1000K": {
+   "f<=0.01": 158,
+   "f<=0.1": 1524,
+   "f<=0.5": 2932,
+   "f<=0.9": 2932
+  }
+ },
+ "control": {
+  "offset_arcsec": 60.0,
+  "wise_per_arcmin2": 6.489,
+  "excess_not_rejected_by_class": {
+   "companion_like": 21,
+   "warm_dust_like": 6
+  },
+  "note": "AllWISE matched at positions 60 arcsec north of each WD: every 'excess' here is a chance alignment"
+ },
+ "ztf_targets": [],
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "git_commit": "7bd937b5289d6d250e46c16f17d5ed17c8614a02",
+  "archives": {
+   "white_dwarfs": "J/MNRAS/508/3877/maincat Pwd>=0.75 via https://vizier.idia.ac.za",
+   "infrared": "IRSA allwise_p3as_psd (6 arcsec, positions moved to epoch 2010.5)",
+   "neighbours": "IRSA gaia_dr3_source (8 arcsec, excess sources only)"
+  },
+  "input_rows": 3522,
+  "input_sha256": "dc09521cf5819c5274327cdcb18dc8b47ec05cbd148f2b4014160bfd9fd89042",
+  "allwise_rows": 804,
+  "run_utc": "2026-12-15T07:45:45+00:00",
+  "contributor": "github-actions"
+ },
+ "sources": [
+{"gaia_id":"4635348028348773120","wdj":"WDJ000114.58-792952.72 ","ra":0.310941,"dec":-79.497972,"pmra":8.984,"pmdec":0.701,"glat":-37.35,"G":19.467,"plx_mas":1.995,"dist_pc":501.228,"pwd":0.981,"teff_K":13821,"atm":"H","allwise":"J000114.52-792952.2","wise_sep_arcsec":0.505,"p_chance":0.0014,"ph_qual":"AABU","excess_bands":["W1","W2","W3"],"obs_over_pred":{"W1":28.298,"W2":50.12,"W3":2095.395},"chi":{"W1":14.804,"W2":11.288,"W3":6.352},"excess_fit":{"chi2":35.71,"T_K":1203.0,"F_bol_wm2":1.275e-16},"L_ex_over_L_wd":0.144,"class":"warm_dust_like","flags":["wise_artefact_flag","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"4689797145532072192","wdj":"WDJ001631.97-721529.08 ","ra":4.133608,"dec":-72.258052,"pmra":27.667,"pmdec":5.983,"glat":-44.617,"G":18.738,"plx_mas":3.882,"dist_pc":257.579,"pwd":0.921,"teff_K":9131,"atm":"H","allwise":"J001632.08-721528.4","wise_sep_arcsec":0.656,"p_chance":0.0024,"ph_qual":"ABCU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":5.544,"W2":7.909},"chi":{"W1":10.338,"W2":6.836},"excess_fit":{"chi2":0.0,"T_K":1631.0,"F_bol_wm2":9.75e-17},"L_ex_over_L_wd":0.099,"class":"warm_dust_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4702419951335684224","wdj":"WDJ003142.08-700303.96 ","ra":7.925361,"dec":-70.051075,"pmra":3.014,"pmdec":5.702,"glat":-46.983,"G":20.417,"plx_mas":3.148,"dist_pc":317.642,"pwd":0.996,"teff_K":13025,"atm":"H","allwise":"J003141.81-700305.0","wise_sep_arcsec":1.759,"p_chance":0.0174,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":51.744,"W2":107.278},"chi":{"W1":14.152,"W2":11.03},"excess_fit":{"chi2":0.0,"T_K":1087.0,"F_bol_wm2":9.913e-17},"L_ex_over_L_wd":0.316,"class":"warm_dust_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"4689188467065450496","wdj":"WDJ003354.28-722151.47 ","ra":8.476325,"dec":-72.364315,"pmra":11.377,"pmdec":-4.225,"glat":-44.7,"G":19.802,"plx_mas":0.724,"dist_pc":1380.453,"pwd":0.864,"teff_K":13107,"atm":"He","allwise":"J003353.87-722151.6","wise_sep_arcsec":1.968,"p_chance":0.0217,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":17.695,"W2":17.743},"chi":{"W1":10.199,"W2":3.772},"excess_fit":{"chi2":0.47,"T_K":3000.0,"F_bol_wm2":2.1e-16},"L_ex_over_L_wd":0.365,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag","parallax_snr_below_5","pwd_below_0.9","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"4689195884477186944","wdj":"WDJ003609.09-720633.43 ","ra":9.038093,"dec":-72.109032,"pmra":14.288,"pmdec":57.4,"glat":-44.97,"G":19.993,"plx_mas":8.286,"dist_pc":120.68,"pwd":0.997,"teff_K":5588,"atm":"H","allwise":"J003609.38-720632.1","wise_sep_arcsec":1.381,"p_chance":0.0107,"ph_qual":"BBUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":2.563,"W2":4.48},"chi":{"W1":4.307,"W2":3.216},"excess_fit":{"chi2":0.0,"T_K":982.0,"F_bol_wm2":2.265e-17},"L_ex_over_L_wd":0.1,"class":"warm_dust_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"4634696254176527616","wdj":"WDJ004606.62-784133.07 ","ra":11.527851,"dec":-78.692494,"pmra":12.134,"pmdec":6.016,"glat":-38.432,"G":19.492,"plx_mas":2.482,"dist_pc":402.901,"pwd":0.998,"teff_K":16335,"atm":"H","allwise":"J004606.33-784132.9","wise_sep_arcsec":0.958,"p_chance":0.0052,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":16.684,"W2":36.441},"chi":{"W1":11.155,"W2":8.418},"excess_fit":{"chi2":0.01,"T_K":1033.0,"F_bol_wm2":5.989e-17},"L_ex_over_L_wd":0.052,"class":"warm_dust_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4685672984798346880","wdj":"WDJ005547.37-734127.40 ","ra":13.947352,"dec":-73.690976,"pmra":-2.572,"pmdec":-7.208,"glat":-43.434,"G":20.268,"plx_mas":1.4,"dist_pc":714.286,"pwd":0.92,"teff_K":11350,"atm":"H","allwise":"J005546.91-734127.7","wise_sep_arcsec":1.918,"p_chance":0.0206,"ph_qual":"AAUU","excess_bands":["J","W1","W2"],"obs_over_pred":{"J":26.473,"W1":72.334,"W2":65.714},"chi":{"J":6.622,"W1":15.591,"W2":10.253},"excess_fit":{"chi2":11.04,"T_K":3000.0,"F_bol_wm2":6.9e-16},"L_ex_over_L_wd":2.215,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_blended","parallax_snr_below_5","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"4634865548902444416","wdj":"WDJ005601.47-785312.93 ","ra":14.006514,"dec":-78.886813,"pmra":15.84,"pmdec":25.323,"glat":-38.239,"G":19.001,"plx_mas":3.595,"dist_pc":278.133,"pwd":0.798,"teff_K":9210,"atm":"H","allwise":"J005602.16-785312.3","wise_sep_arcsec":1.861,"p_chance":0.0194,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":22.064,"W2":27.431},"chi":{"W1":16.337,"W2":14.001},"excess_fit":{"chi2":0.0,"T_K":2449.0,"F_bol_wm2":6.443e-16},"L_ex_over_L_wd":0.843,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","pwd_below_0.9","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"4687960621811310976","wdj":"WDJ014611.80-702019.78 ","ra":26.551054,"dec":-70.338771,"pmra":143.787,"pmdec":12.657,"glat":-46.082,"G":15.463,"plx_mas":8.178,"dist_pc":122.284,"pwd":0.995,"teff_K":13109,"atm":"H","allwise":"J014612.11-702019.6","wise_sep_arcsec":0.088,"p_chance":0.0,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":1.909,"H":2.886,"Ks":3.365,"W1":4.251,"W2":5.021},"chi":{"J":4.74,"H":7.06,"Ks":7.205,"W1":11.637,"W2":12.269},"excess_fit":{"chi2":2.28,"T_K":3000.0,"F_bol_wm2":2.403e-15},"L_ex_over_L_wd":0.077,"class":"companion_like","flags":[],"tier":"clean"},
+{"gaia_id":"4643595155832009088","wdj":"WDJ021405.30-734034.24 ","ra":33.522646,"dec":-73.676135,"pmra":35.075,"pmdec":9.719,"glat":-42.195,"G":20.078,"plx_mas":4.573,"dist_pc":218.68,"pwd":0.941,"teff_K":6163,"atm":"H","allwise":"J021405.31-734034.5","wise_sep_arcsec":0.531,"p_chance":0.0016,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":9.171,"W2":7.511},"chi":{"W1":12.854,"W2":5.435},"excess_fit":{"chi2":3.94,"T_K":3000.0,"F_bol_wm2":2.795e-16},"L_ex_over_L_wd":1.331,"class":"companion_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4644553478998732672","wdj":"WDJ021749.54-723411.10 ","ra":34.462066,"dec":-72.56989,"pmra":381.388,"pmdec":-31.492,"glat":-43.071,"G":19.029,"plx_mas":17.294,"dist_pc":57.822,"pwd":0.997,"teff_K":4570,"atm":"H","allwise":"J021750.52-723410.9","wise_sep_arcsec":0.648,"p_chance":0.0024,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":1.633,"W2":2.636},"chi":{"W1":3.427,"W2":5.908},"excess_fit":{"chi2":0.0,"T_K":843.0,"F_bol_wm2":5.017e-17},"L_ex_over_L_wd":0.076,"class":"warm_dust_like","flags":["wise_artefact_flag","cool_wd_model_uncertain"],"tier":"rejected"},
+{"gaia_id":"4643553614907039360","wdj":"WDJ022100.04-734513.57 ","ra":35.251304,"dec":-73.753583,"pmra":70.472,"pmdec":41.361,"glat":-41.912,"G":19.726,"plx_mas":4.524,"dist_pc":221.068,"pwd":0.992,"teff_K":9567,"atm":"H","allwise":"J022100.48-734513.5","wise_sep_arcsec":1.176,"p_chance":0.0078,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":12.091,"W2":14.079},"chi":{"W1":12.36,"W2":6.126},"excess_fit":{"chi2":0.0,"T_K":3000.0,"F_bol_wm2":2.337e-16},"L_ex_over_L_wd":0.601,"class":"companion_like","flags":["wise_artefact_flag","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"4633814067894044288","wdj":"WDJ022725.04-765929.42 ","ra":36.854599,"dec":-76.991426,"pmra":14.235,"pmdec":18.016,"glat":-38.851,"G":17.876,"plx_mas":2.463,"dist_pc":405.927,"pwd":0.884,"teff_K":10164,"atm":"H","allwise":"J022725.05-765929.2","wise_sep_arcsec":0.096,"p_chance":0.0001,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":3.739,"H":5.116,"Ks":7.869,"W1":8.152,"W2":8.886},"chi":{"J":6.528,"H":4.448,"Ks":3.899,"W1":14.089,"W2":11.024},"excess_fit":{"chi2":6.05,"T_K":3000.0,"F_bol_wm2":7.733e-16},"L_ex_over_L_wd":0.332,"class":"companion_like","flags":["pwd_below_0.9","photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4638792416026567552","wdj":"WDJ025544.98-773328.92 ","ra":43.938267,"dec":-77.557922,"pmra":40.273,"pmdec":25.062,"glat":-37.553,"G":20.341,"plx_mas":4.527,"dist_pc":220.911,"pwd":0.991,"teff_K":7448,"atm":"H","allwise":"J025544.85-773327.5","wise_sep_arcsec":1.369,"p_chance":0.0106,"ph_qual":"BBUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":3.366,"W2":9.512},"chi":{"W1":3.349,"W2":3.4},"excess_fit":{"chi2":0.0,"T_K":688.0,"F_bol_wm2":1.931e-17},"L_ex_over_L_wd":0.11,"class":"waste_heat_compatible","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"4642473928849521536","wdj":"WDJ030651.48-721607.10 ","ra":46.714496,"dec":-72.268626,"pmra":-1.771,"pmdec":2.384,"glat":-41.255,"G":19.341,"plx_mas":0.751,"dist_pc":1331.026,"pwd":0.963,"teff_K":28439,"atm":"H","allwise":"J030651.76-721605.6","wise_sep_arcsec":1.903,"p_chance":0.0203,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":15.265,"W2":16.777},"chi":{"W1":9.016,"W2":3.988},"excess_fit":{"chi2":0.17,"T_K":3000.0,"F_bol_wm2":1.582e-16},"L_ex_over_L_wd":0.034,"class":"companion_like","flags":["wise_blended","parallax_snr_below_5","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"4627181057840966400","wdj":"WDJ033319.97-771117.69 ","ra":53.333295,"dec":-77.188112,"pmra":5.62,"pmdec":30.564,"glat":-36.496,"G":18.634,"plx_mas":5.162,"dist_pc":193.723,"pwd":0.996,"teff_K":11344,"atm":"H","allwise":"J033319.92-771117.3","wise_sep_arcsec":0.194,"p_chance":0.0002,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.025,"W2":9.339},"chi":{"W1":11.061,"W2":7.449},"excess_fit":{"chi2":0.01,"T_K":1401.0,"F_bol_wm2":6.713e-17},"L_ex_over_L_wd":0.051,"class":"warm_dust_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4641836791925232768","wdj":"WDJ033649.12-722957.06 ","ra":54.204835,"dec":-72.499168,"pmra":10.856,"pmdec":3.177,"glat":-39.48,"G":20.225,"plx_mas":1.412,"dist_pc":708.115,"pwd":0.982,"teff_K":17012,"atm":"H","allwise":"J033649.31-722955.5","wise_sep_arcsec":1.679,"p_chance":0.0158,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":23.045,"W2":27.959},"chi":{"W1":10.446,"W2":4.541},"excess_fit":{"chi2":0.0,"T_K":3000.0,"F_bol_wm2":1.551e-16},"L_ex_over_L_wd":0.236,"class":"companion_like","flags":["parallax_snr_below_5","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"4641960005946996096","wdj":"WDJ034557.15-715911.74 ","ra":56.488246,"dec":-71.986445,"pmra":7.703,"pmdec":33.979,"glat":-39.26,"G":19.151,"plx_mas":3.204,"dist_pc":312.159,"pwd":0.985,"teff_K":10686,"atm":"H","allwise":"J034557.12-715911.6","wise_sep_arcsec":0.329,"p_chance":0.0006,"ph_qual":"ABUU","excess_bands":["J","W1","W2"],"obs_over_pred":{"J":14.365,"W1":7.674,"W2":10.72},"chi":{"J":8.571,"W1":11.096,"W2":6.645},"excess_fit":{"chi2":55.22,"T_K":3000.0,"F_bol_wm2":2.211e-16},"L_ex_over_L_wd":0.292,"class":"companion_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4626283826288824704","wdj":"WDJ035709.98-772242.03 ","ra":59.292421,"dec":-77.378398,"pmra":40.424,"pmdec":-12.319,"glat":-35.38,"G":17.426,"plx_mas":9.509,"dist_pc":105.162,"pwd":0.922,"teff_K":8669,"atm":"H","allwise":"J035709.73-772241.4","wise_sep_arcsec":1.413,"p_chance":0.0113,"ph_qual":"AACU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":5.792,"H":9.684,"Ks":12.652,"W1":14.568,"W2":17.015},"chi":{"J":11.012,"H":12.096,"Ks":11.673,"W1":16.742,"W2":16.529},"excess_fit":{"chi2":9.95,"T_K":3000.0,"F_bol_wm2":3.158e-15},"L_ex_over_L_wd":1.039,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"rejected"},
+{"gaia_id":"4625852847794229120","wdj":"WDJ040241.10-790050.12 ","ra":60.670659,"dec":-79.013963,"pmra":-26.041,"pmdec":-9.544,"glat":-34.162,"G":20.332,"plx_mas":4.154,"dist_pc":240.755,"pwd":0.965,"teff_K":6433,"atm":"H","allwise":"J040241.18-790051.0","wise_sep_arcsec":0.977,"p_chance":0.0054,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.227,"W2":8.339},"chi":{"W1":8.956,"W2":4.33},"excess_fit":{"chi2":0.0,"T_K":1716.0,"F_bol_wm2":5.258e-17},"L_ex_over_L_wd":0.31,"class":"warm_dust_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4653404070862114176","wdj":"WDJ041937.77-730344.51 ","ra":64.907696,"dec":-73.062302,"pmra":21.777,"pmdec":14.002,"glat":-36.56,"G":15.543,"plx_mas":11.8,"dist_pc":84.746,"pwd":1.0,"teff_K":17792,"atm":"H","allwise":"J041937.83-730344.3","wise_sep_arcsec":0.074,"p_chance":0.0,"ph_qual":"AABU","excess_bands":["W1","W2","W3"],"obs_over_pred":{"J":0.79,"H":1.068,"W1":3.848,"W2":6.741,"W3":66.225},"chi":{"J":-1.229,"H":0.286,"W1":10.921,"W2":13.985,"W3":6.548},"excess_fit":{"chi2":21.97,"T_K":887.0,"F_bol_wm2":3.515e-16},"L_ex_over_L_wd":0.007,"class":"warm_dust_like","flags":["wise_artefact_flag"],"tier":"rejected"},
+{"gaia_id":"4624604425357135360","wdj":"WDJ044241.06-772113.18 ","ra":70.671083,"dec":-77.353895,"pmra":-0.502,"pmdec":-52.815,"glat":-33.279,"G":19.196,"plx_mas":8.143,"dist_pc":122.806,"pwd":0.981,"teff_K":5940,"atm":"H","allwise":"J044241.00-772112.5","wise_sep_arcsec":1.2,"p_chance":0.0081,"ph_qual":"AAUC","excess_bands":["W1","W2"],"obs_over_pred":{"W1":5.402,"W2":5.577},"chi":{"W1":12.327,"W2":8.552},"excess_fit":{"chi2":0.37,"T_K":3000.0,"F_bol_wm2":4.115e-16},"L_ex_over_L_wd":0.833,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"4624391493762056448","wdj":"WDJ044931.36-782629.39 ","ra":72.381042,"dec":-78.441253,"pmra":15.907,"pmdec":55.287,"glat":-32.492,"G":18.518,"plx_mas":3.034,"dist_pc":329.598,"pwd":0.934,"teff_K":10342,"atm":"H","allwise":"J044931.38-782628.8","wise_sep_arcsec":0.108,"p_chance":0.0001,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":5.116,"W2":6.339},"chi":{"W1":10.7,"W2":6.86},"excess_fit":{"chi2":0.0,"T_K":2327.0,"F_bol_wm2":1.39e-16},"L_ex_over_L_wd":0.109,"class":"companion_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"4652407054340122496","wdj":"WDJ045315.85-735049.75 ","ra":73.317318,"dec":-73.847287,"pmra":79.389,"pmdec":-30.27,"glat":-34.06,"G":17.506,"plx_mas":13.173,"dist_pc":75.911,"pwd":0.992,"teff_K":7507,"atm":"H","allwise":"J045315.87-735050.9","wise_sep_arcsec":1.195,"p_chance":0.0081,"ph_qual":"AAUC","excess_bands":["W1","W2"],"obs_over_pred":{"W1":1.796,"W2":2.217},"chi":{"W1":4.218,"W2":4.803},"excess_fit":{"chi2":0.0,"T_K":1550.0,"F_bol_wm2":6.619e-17},"L_ex_over_L_wd":0.028,"class":"warm_dust_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag"],"tier":"rejected"},
+{"gaia_id":"4651451510016932352","wdj":"WDJ050501.13-723041.62 ","ra":76.258707,"dec":-72.511058,"pmra":269.372,"pmdec":113.697,"glat":-33.688,"G":19.392,"plx_mas":13.986,"dist_pc":71.498,"pwd":1.0,"teff_K":5168,"atm":"H","allwise":"J050501.52-723040.5","wise_sep_arcsec":1.087,"p_chance":0.0067,"ph_qual":"AAUU","excess_bands":["J","H","Ks","W1","W2"],"obs_over_pred":{"J":5.667,"H":7.781,"Ks":12.607,"W1":12.016,"W2":11.789},"chi":{"J":5.645,"H":4.855,"Ks":5.739,"W1":15.442,"W2":13.469},"excess_fit":{"chi2":4.53,"T_K":3000.0,"F_bol_wm2":1.241e-15},"L_ex_over_L_wd":2.938,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","wise_artefact_flag","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"4624697540248663552","wdj":"WDJ051050.81-772339.83 ","ra":77.711568,"dec":-77.394427,"pmra":-5.917,"pmdec":-6.823,"glat":-31.839,"G":19.817,"plx_mas":1.649,"dist_pc":606.428,"pwd":0.973,"teff_K":14536,"atm":"H","allwise":"J051050.58-772338.7","wise_sep_arcsec":1.364,"p_chance":0.0105,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":11.779,"W2":15.401},"chi":{"W1":9.224,"W2":3.891},"excess_fit":{"chi2":0.0,"T_K":2212.0,"F_bol_wm2":6.753e-17},"L_ex_over_L_wd":0.1,"class":"companion_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"4648957675903258240","wdj":"WDJ051256.83-754427.80 ","ra":78.236616,"dec":-75.741009,"pmra":-12.454,"pmdec":9.182,"glat":-32.227,"G":19.331,"plx_mas":3.166,"dist_pc":315.886,"pwd":0.989,"teff_K":11232,"atm":"H","allwise":"J051256.93-754428.7","wise_sep_arcsec":1.183,"p_chance":0.0079,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":14.619,"W2":19.186},"chi":{"W1":13.19,"W2":8.191},"excess_fit":{"chi2":0.0,"T_K":2103.0,"F_bol_wm2":1.666e-16},"L_ex_over_L_wd":0.239,"class":"companion_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5261637887413671168","wdj":"WDJ060350.49-753417.45 ","ra":90.960475,"dec":-75.571504,"pmra":4.488,"pmdec":1.997,"glat":-29.165,"G":19.619,"plx_mas":1.141,"dist_pc":876.501,"pwd":0.996,"teff_K":36759,"atm":"He","allwise":"J060350.43-753415.6","wise_sep_arcsec":1.825,"p_chance":0.0187,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":14.839,"W2":18.936},"chi":{"W1":8.724,"W2":3.592},"excess_fit":{"chi2":0.0,"T_K":2576.0,"F_bol_wm2":8.25e-17},"L_ex_over_L_wd":0.012,"class":"companion_like","flags":["parallax_snr_below_5","photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"5260275523787158400","wdj":"WDJ060222.95-774912.07 ","ra":90.595292,"dec":-77.819822,"pmra":-15.348,"pmdec":44.955,"glat":-29.052,"G":18.863,"plx_mas":6.222,"dist_pc":160.717,"pwd":0.985,"teff_K":8126,"atm":"H","allwise":"J060223.19-774910.5","wise_sep_arcsec":1.426,"p_chance":0.0115,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.132,"W2":13.342},"chi":{"W1":12.06,"W2":12.609},"excess_fit":{"chi2":0.0,"T_K":933.0,"F_bol_wm2":8.925e-17},"L_ex_over_L_wd":0.125,"class":"warm_dust_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"},
+{"gaia_id":"5278272020890141056","wdj":"WDJ060751.06-714531.85 ","ra":91.962984,"dec":-71.758596,"pmra":18.003,"pmdec":63.092,"glat":-29.06,"G":17.299,"plx_mas":7.108,"dist_pc":140.683,"pwd":0.832,"teff_K":8186,"atm":"H","allwise":"J060751.12-714531.3","wise_sep_arcsec":0.158,"p_chance":0.0001,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"J":1.24,"W1":1.848,"W2":1.693},"chi":{"J":1.001,"W1":4.547,"W2":3.286},"excess_fit":{"chi2":4.39,"T_K":1474.0,"F_bol_wm2":5.33e-17},"L_ex_over_L_wd":0.015,"class":"warm_dust_like","flags":["gaia_neighbour_within_6arcsec","pwd_below_0.9"],"tier":"rejected"},
+{"gaia_id":"5261765778656763904","wdj":"WDJ062226.47-750157.69 ","ra":95.610285,"dec":-75.032384,"pmra":-0.208,"pmdec":68.423,"glat":-28.003,"G":18.643,"plx_mas":4.609,"dist_pc":216.99,"pwd":0.891,"teff_K":8269,"atm":"H","allwise":"J062226.44-750156.5","wise_sep_arcsec":0.455,"p_chance":0.0012,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.946,"W2":6.058},"chi":{"W1":12.712,"W2":6.974},"excess_fit":{"chi2":4.34,"T_K":3000.0,"F_bol_wm2":4.052e-16},"L_ex_over_L_wd":0.433,"class":"companion_like","flags":["pwd_below_0.9","photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5265301322718737920","wdj":"WDJ063917.10-731541.39 ","ra":99.821219,"dec":-73.261342,"pmra":-1.023,"pmdec":36.487,"glat":-26.76,"G":18.611,"plx_mas":3.776,"dist_pc":264.831,"pwd":0.861,"teff_K":8718,"atm":"H","allwise":"J063917.16-731540.9","wise_sep_arcsec":0.328,"p_chance":0.0006,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":6.852,"W2":7.846},"chi":{"W1":12.766,"W2":8.706},"excess_fit":{"chi2":0.0,"T_K":3000.0,"F_bol_wm2":4.124e-16},"L_ex_over_L_wd":0.409,"class":"companion_like","flags":["pwd_below_0.9","photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5262208469525842432","wdj":"WDJ064056.98-735700.78 ","ra":100.237379,"dec":-73.950095,"pmra":-2.237,"pmdec":27.648,"glat":-26.709,"G":18.407,"plx_mas":2.415,"dist_pc":414.147,"pwd":0.982,"teff_K":15463,"atm":"H","allwise":"J064056.89-735659.4","wise_sep_arcsec":1.118,"p_chance":0.0071,"ph_qual":"AAUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":15.036,"W2":15.034},"chi":{"W1":15.095,"W2":9.992},"excess_fit":{"chi2":2.74,"T_K":3000.0,"F_bol_wm2":5.454e-16},"L_ex_over_L_wd":0.184,"class":"companion_like","flags":["gaia_neighbour_within_6arcsec","photosphere_below_wise_limit"],"tier":"rejected"},
+{"gaia_id":"5212764251961409664","wdj":"WDJ064935.06-762500.02 ","ra":102.39519,"dec":-76.416124,"pmra":-48.278,"pmdec":123.257,"glat":-26.418,"G":16.537,"plx_mas":6.947,"dist_pc":143.951,"pwd":1.0,"teff_K":22322,"atm":"H","allwise":"J064934.92-762458.7","wise_sep_arcsec":0.017,"p_chance":0.0,"ph_qual":"AABU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":3.006,"W2":4.485},"chi":{"W1":8.332,"W2":8.419},"excess_fit":{"chi2":0.0,"T_K":1401.0,"F_bol_wm2":1.033e-16},"L_ex_over_L_wd":0.003,"class":"warm_dust_like","flags":["photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5262094700135196416","wdj":"WDJ065913.46-734638.10 ","ra":104.806074,"dec":-73.777214,"pmra":-1.741,"pmdec":8.203,"glat":-25.428,"G":19.703,"plx_mas":0.988,"dist_pc":1012.146,"pwd":0.762,"teff_K":11245,"atm":"H","allwise":"J065913.49-734638.0","wise_sep_arcsec":0.139,"p_chance":0.0001,"ph_qual":"ABUU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":7.551,"W2":12.204},"chi":{"W1":8.073,"W2":4.628},"excess_fit":{"chi2":0.0,"T_K":1401.0,"F_bol_wm2":3.576e-17},"L_ex_over_L_wd":0.069,"class":"warm_dust_like","flags":["parallax_snr_below_5","pwd_below_0.9","photosphere_below_wise_limit"],"tier":"flagged"},
+{"gaia_id":"5214406686110499200","wdj":"WDJ071857.20-752126.83 ","ra":109.738985,"dec":-75.357716,"pmra":36.382,"pmdec":-58.127,"glat":-24.471,"G":19.934,"plx_mas":4.484,"dist_pc":222.995,"pwd":0.992,"teff_K":9178,"atm":"H","allwise":"J071856.96-752127.0","wise_sep_arcsec":1.356,"p_chance":0.0104,"ph_qual":"AABU","excess_bands":["W1","W2"],"obs_over_pred":{"W1":16.818,"W2":37.551},"chi":{"W1":13.473,"W2":11.706},"excess_fit":{"chi2":0.01,"T_K":982.0,"F_bol_wm2":7.937e-17},"L_ex_over_L_wd":0.269,"class":"warm_dust_like","flags":["photosphere_below_wise_limit","chance_alignment_possible"],"tier":"flagged"}
+ ]
+}
