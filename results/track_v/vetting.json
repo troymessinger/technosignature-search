@@ -275,8 +275,8 @@
   "B1": 21.17
  },
  "0626-0013654": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
+  "status": "rejected",
+  "reason": "galaxy: inside 1.5 x D25 ellipse of PGC 3061 (HyperLEDA)",
   "checked_by": "auto (pipeline.track_v.vet cuts)",
   "date": "2026-12-19",
   "unit_id": "V-00642",
@@ -3091,8 +3091,8 @@
   "B1": 20.7
  },
  "1168-0225686": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
+  "status": "rejected",
+  "reason": "galaxy: inside 1.5 x D25 ellipse of PGC 1789878 (HyperLEDA)",
   "checked_by": "auto (pipeline.track_v.vet cuts)",
   "date": "2026-12-19",
   "unit_id": "V-19553",
@@ -3157,8 +3157,8 @@
   "B1": 21.0
  },
  "1169-0235898": {
-  "status": "unvetted",
-  "reason": "passed automatic cuts; needs image check",
+  "status": "rejected",
+  "reason": "galaxy: inside 1.5 x D25 ellipse of PGC 1793539 (HyperLEDA)",
   "checked_by": "auto (pipeline.track_v.vet cuts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
@@ -3169,7 +3169,7 @@
  },
  "1169-0235909": {
   "status": "rejected",
-  "reason": "stripe: one of >= 4 unmatched USNO-B entries on a line of constant RA or Dec in this unit",
+  "reason": "stripe: one of >= 4 unmatched USNO-B entries on a line of constant RA or Dec in this unit; galaxy: inside 1.5 x D25 ellipse of PGC 44697 (HyperLEDA)",
   "checked_by": "auto (pipeline.track_v.vet cuts)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
