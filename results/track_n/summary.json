@@ -1,0 +1,142 @@
+{
+ "track": "N",
+ "track_version": 1,
+ "units_done": 96,
+ "units_total": 96,
+ "stars": 4800,
+ "stars_scored": 4687,
+ "spectrum_errors": 0,
+ "tiers": {
+  "none": 4680,
+  "natural_or_unreliable": 7
+ },
+ "element_passes": {
+  "Tc": 5,
+  "Pm": 0,
+  "Th": 2,
+  "U": 0
+ },
+ "flag_counts": {
+  "low_snr": 1044,
+  "rv_from_gaia": 631,
+  "hot_star": 584,
+  "no_gaia": 461,
+  "odd_everywhere": 289,
+  "luminous_cool_giant": 162,
+  "cp_star": 152,
+  "sparse_peers": 21,
+  "s_process_enhanced": 14,
+  "r_process_enhanced": 5,
+  "carbon_star": 3
+ },
+ "upper_limits_5sigma": {
+  "Tc": {
+   "stars": 3796,
+   "ew5_mA_median": 15.9,
+   "ew5_mA_p10": 9.5,
+   "ew5_mA_p90": 67.8
+  },
+  "Pm": {
+   "stars": 3397,
+   "ew5_mA_median": 12.4,
+   "ew5_mA_p10": 7.1,
+   "ew5_mA_p90": 49.9
+  },
+  "Th": {
+   "stars": 3397,
+   "ew5_mA_median": 14.0,
+   "ew5_mA_p10": 6.4,
+   "ew5_mA_p90": 66.0
+  },
+  "U": {
+   "stars": 3397,
+   "ew5_mA_median": 16.5,
+   "ew5_mA_p10": 6.5,
+   "ew5_mA_p90": 63.7
+  }
+ },
+ "natural_catalogues": {
+  "cp_star": {
+   "catalogue": "VizieR III/260",
+   "description": "Renson & Manfroid 2009 catalogue of Ap, HgMn and Am stars",
+   "rows": 8205,
+   "mirror": "https://vizier.cfa.harvard.edu"
+  },
+  "s_star": {
+   "catalogue": "VizieR III/168",
+   "description": "Stephenson 1984 General Catalogue of Galactic S stars",
+   "rows": 1348,
+   "mirror": "https://vizier.cfa.harvard.edu"
+  },
+  "carbon_star": {
+   "catalogue": "VizieR III/227",
+   "description": "Alksnis et al. 2001 General Catalog of Galactic Carbon Stars",
+   "rows": 6891,
+   "mirror": "https://vizier.cfa.harvard.edu"
+  }
+ },
+ "controls": {
+  "HD 101065 (Przybylski's star)": {
+   "elements": {
+    "Tc": {
+     "n_lines": 4,
+     "n_hit": 2,
+     "z_mean": 19.32,
+     "z_max": 46.11,
+     "pass": true,
+     "ew5_mA_best": 7.7
+    },
+    "Pm": {
+     "n_lines": 2,
+     "n_hit": 0,
+     "z_mean": 4.34,
+     "z_max": 10.07,
+     "pass": false,
+     "ew5_mA_best": 8.5
+    },
+    "Th": {
+     "n_lines": 3,
+     "n_hit": 0,
+     "z_mean": 11.78,
+     "z_max": 12.36,
+     "pass": false,
+     "ew5_mA_best": 6.1
+    },
+    "U": {
+     "n_lines": 3,
+     "n_hit": 0,
+     "z_mean": 2.89,
+     "z_max": 4.94,
+     "pass": false,
+     "ew5_mA_best": 9.4
+    },
+    "Eu": {
+     "n_lines": 3,
+     "n_hit": 0,
+     "z_mean": -0.23,
+     "z_max": 0.94,
+     "pass": false,
+     "ew5_mA_best": 12.0
+    },
+    "Ba": {
+     "n_lines": 3,
+     "n_hit": 0,
+     "z_mean": -0.8,
+     "z_max": 1.04,
+     "pass": false,
+     "ew5_mA_best": 112.8
+    }
+   },
+   "flags": "odd_everywhere;cp_star",
+   "tier": "natural_or_unreliable"
+  }
+ },
+ "thresholds": {
+  "k_peers": 30,
+  "z_line": 4.0,
+  "z_element": 4.0,
+  "min_lines": 2,
+  "control_odd_max": 0.1
+ },
+ "notes": "A candidate is a star whose spectrum is deeper than its spectral twins at >= 2 lines of Tc, Pm, Th or U, with no natural explanation flagged. Most will be unrecognised blends, binaries or peculiar stars. Nothing here is a detection."
+}
