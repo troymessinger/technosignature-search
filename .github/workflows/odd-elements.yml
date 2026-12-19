@@ -92,10 +92,10 @@ jobs:
           start=$(date +%s)
           for u in $(python -m pipeline.track_n.targets --next "$N" --shard "$SHARD" --of 16); do
             [ $(( $(date +%s) - start )) -gt 18000 ] && break
-            python -m pipeline.track_n.run "$u" --contributor github-actions || echo "FAILED $u"
+            python -m pipeline.track_n.run "$u" --contributor github-actions && mkdir -p out && cp "results/track_n/units/$u.json" out/ || echo "FAILED $u"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: {name: "track-n-${{ matrix.shard }}", path: results/track_n/units/*.json, if-no-files-found: ignore}
+        with: {name: "track-n-${{ matrix.shard }}", path: out/*.json, if-no-files-found: ignore}  # only this shard's new units
   commit:
     needs: [targets, smoke, run]
     if: always() && needs.smoke.result == 'success'
