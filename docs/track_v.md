@@ -88,17 +88,20 @@ image row in `results/track_v/followup/rows/`. Verdicts and reasons are in `resu
 | automatic: galaxy | 4 | inside 1.5 × D25 of a HyperLEDA galaxy |
 | no plate image | 227 | nothing on the DSS1 red or blue scans: spurious USNO-B1.0 entries |
 | present now | 26 | the same source is visible a few arcsec away in every epoch (position offsets, galaxies) |
-| red plate only | 18 | on the DSS1 red scan only: single-plate events (flaws or VASCO-type transients) |
+| red plate only | 19 | on the DSS1 red scan only: single-plate events (flaws or VASCO-type transients) |
 | blue plate only | 8 | on the DSS1 blue scan only |
 | plate defect | 6 | scratch, bubble or emulsion blemish |
-| survives first look | 1 | USNO-B1.0 1162-0212279 (RA 194.19122, Dec +26.21084) |
 
-The survivor is on the DSS1 red scan and faintly on DSS1 blue, and on nothing later. Two brighter sources
-~30″ east on the same red scan are also missing from the blue plate and all later images, which points to a
-red-plate defect; it needs a look at the original plate scans (SuperCOSMOS, APS) by someone who knows them.
-It is not a detection.
+The one source that survived a first look, USNO-B1.0 1162-0212279 (RA 194.19122, Dec +26.21084), was
+vetted in depth on 2026-12-19 and moved to "red plate only". It appears on only one exposure,
+POSS-I red plate E1393 (1955-04-15, 50 min). USNO-B1.0's "blue" detection lies 3.3″ from the red one and
+looks like a grain-noise peak on the 12-minute blue plate O1393. On the DSS1 red scan its profile is
+narrower than stars of the same brightness (second-moment σ 0.99 px against 1.2–1.5 px), the usual mark of
+an emulsion flaw. It lies 0.24° from the plate edge, beside two other red-only sources 25–30″ west (one is
+in the SVO `vanish-bruehl26` list), and is absent from DSS2, PS1 and Legacy DR10. No candidate is left
+open. Nothing here is a detection.
 
 Lessons: in these fields almost every USNO-B1.0 "two-plate" source missing from Gaia and PS1 is a catalogue
 artefact. The next version should require the source on the DSS1 (or SuperCOSMOS) scans of both plates
-automatically, before a person looks. The 18 red-only events are VASCO-type single-plate transients, which this
+automatically, before a person looks. The 19 red-only events are VASCO-type single-plate transients, which this
 track leaves out by design.
