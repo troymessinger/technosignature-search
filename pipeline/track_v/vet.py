@@ -100,6 +100,11 @@ def galaxies(uid: str) -> pd.DataFrame:
     if not len(raw):
         return pd.DataFrame(columns=["PGC", "ra", "dec", "logD25", "logR25", "PA"])
     df = raw.rename(columns={"RAJ2000": "ra", "DEJ2000": "dec"})
+    if df["ra"].astype(str).str.contains(" ").any():  # VII/237 stores sexagesimal positions
+        from astropy.coordinates import SkyCoord
+        import astropy.units as au
+        c = SkyCoord(df["ra"].to_numpy(), df["dec"].to_numpy(), unit=(au.hourangle, au.deg))
+        df["ra"], df["dec"] = c.ra.deg, c.dec.deg
     for c in ("ra", "dec", "logD25", "logR25", "PA"):
         df[c] = pd.to_numeric(df[c].replace("", np.nan), errors="coerce")
     return df[np.isfinite(df.logD25)].reset_index(drop=True)
@@ -115,8 +120,7 @@ def cuts():
             continue
         on_line = stripes(srcs)
         gal = galaxies(uid)
-        print(f"{uid}: {len(gal)} HyperLEDA galaxies with D25, largest logD25 "
-              f"{gal.logD25.max() if len(gal) else None}", flush=True)
+        print(f"{uid}: {len(gal)} HyperLEDA galaxies with D25 (first at {gal.ra.iloc[0] if len(gal) else None})", flush=True)
         for s in cands:
             if vet.get(s["usno_id"], {}).get("checked_by", "").startswith("person"):
                 continue
