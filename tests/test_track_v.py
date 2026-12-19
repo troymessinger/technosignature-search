@@ -152,3 +152,15 @@ def test_ps1_loose_needs_a_bright_neighbour():
     rows, _ = analysis.analyse(us, pd.DataFrame([gaia_row(RA + 0.5, DEC)]), ps)
     by = {r["usno_id"]: r for r in rows}
     assert by["1175-0000001"]["flags"] == ["ps1_loose"] and by["1175-0000002"]["tier"] == "candidate"
+
+
+def test_vet_stripes_and_galaxy_ellipse():
+    from pipeline.track_v import vet
+    a = 1 / 3600.0
+    line = [{"usno_id": f"L{i}", "ra": 14.0 + 0.05 * i, "dec": -26.13 + (i % 2) * 2 * a} for i in range(5)]
+    loose = [{"usno_id": f"X{i}", "ra": 14.0 + 0.1 * i, "dec": -26.5 + 0.1 * i} for i in range(4)]
+    assert vet.stripes(line + loose) == {f"L{i}" for i in range(5)}
+    gal = pd.DataFrame([{"PGC": 1, "ra": 10.0, "dec": 0.0, "logD25": 2.0, "logR25": 1.0, "PA": 90.0}])
+    # D25 = 10', 1.5 x semi-major = 7.5' along PA 90 (east-west), minor 0.75'
+    assert vet.in_galaxy(10.0 + 7.0 / 60, 0.0, gal) == "PGC 1"
+    assert vet.in_galaxy(10.0, 0.0 + 2.0 / 60, gal) is None
