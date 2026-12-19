@@ -75,3 +75,30 @@ latitude first (`python -m pipeline.track_v.units --next N`), where crowding and
 - Villarroel et al. 2020, AJ 159, 8 (VASCO: USNO-B1.0 vs Pan-STARRS1), arXiv:1911.05068
 - Solano et al. 2022, MNRAS 515, 1380 (POSS-I red vanishing objects with the Virtual Observatory), arXiv:2206.00907
 - Hambly & Blair 2024, RAS Techniques & Instruments (copy-plate emulsion defects)
+
+## First vetting (2026-12-19, 24 units around the Galactic poles)
+
+`python -m pipeline.track_v.vet cuts` then `images` (workflow `track-v-vet`) and a visual check of every
+image row in `results/track_v/followup/rows/`. Verdicts and reasons are in `results/track_v/vetting.json`.
+
+| Verdict | Count | Meaning |
+|---|---|---|
+| automatic: stripe | 63 | one of ≥ 4 entries on a line of constant RA or Dec (most at Dec ≈ −26.13°) |
+| automatic: too bright | 10 | R1 < 14 with no Gaia/PS1 source |
+| automatic: galaxy | 4 | inside 1.5 × D25 of a HyperLEDA galaxy |
+| no plate image | 227 | nothing on the DSS1 red or blue scans: spurious USNO-B1.0 entries |
+| present now | 26 | the same source is visible a few arcsec away in every epoch (position offsets, galaxies) |
+| red plate only | 18 | on the DSS1 red scan only: single-plate events (flaws or VASCO-type transients) |
+| blue plate only | 8 | on the DSS1 blue scan only |
+| plate defect | 6 | scratch, bubble or emulsion blemish |
+| survives first look | 1 | USNO-B1.0 1162-0212279 (RA 194.19122, Dec +26.21084) |
+
+The survivor is on the DSS1 red scan and faintly on DSS1 blue, and on nothing later. Two brighter sources
+~30″ east on the same red scan are also missing from the blue plate and all later images, which points to a
+red-plate defect; it needs a look at the original plate scans (SuperCOSMOS, APS) by someone who knows them.
+It is not a detection.
+
+Lessons: in these fields almost every USNO-B1.0 "two-plate" source missing from Gaia and PS1 is a catalogue
+artefact. The next version should require the source on the DSS1 (or SuperCOSMOS) scans of both plates
+automatically, before a person looks. The 18 red-only events are VASCO-type single-plate transients, which this
+track leaves out by design.

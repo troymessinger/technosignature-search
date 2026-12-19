@@ -197,7 +197,7 @@
   "allwise_ext": 5,
   "milliquas": 0,
   "assef_agn": 0,
-  "nvss": 0,
+  "nvss": 1,
   "first": 0,
   "simbad": [
    [
@@ -343,11 +343,11 @@
   "ra": 176.78,
   "dec": 16.249,
   "z": 0.0689,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
+  "ls_others12": 2,
+  "ls_w3_share": 0.08,
+  "ls_w3": 11.534354528288574,
+  "ls_w3_snr": 5.156596047768096,
+  "ls_w12": 0.43405398042542487,
   "allwise_w3": null,
   "allwise_w12": null,
   "allwise_ext": null,
@@ -371,20 +371,18 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "981896908194736128",
   "ra": 151.69,
   "dec": 48.629,
   "z": 0.0651,
-  "ls_others12": null,
-  "ls_w3_share": null,
-  "ls_w3": null,
-  "ls_w3_snr": null,
-  "ls_w12": null,
+  "ls_others12": 4,
+  "ls_w3_share": 0.179,
+  "ls_w3": 8.204313891385649,
+  "ls_w3_snr": 145.46437762767502,
+  "ls_w12": 0.6369603435085835,
   "allwise_w3": 7.29,
   "allwise_w12": 0.532,
   "allwise_ext": 5,
@@ -412,19 +410,17 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "534807711397734400",
   "ra": 143.61,
   "dec": 1.0201,
   "z": 0.0481,
-  "ls_others12": null,
+  "ls_others12": 0,
   "ls_w3_share": null,
   "ls_w3": null,
-  "ls_w3_snr": null,
+  "ls_w3_snr": -5.984614561609722,
   "ls_w12": null,
   "allwise_w3": null,
   "allwise_w12": null,
@@ -449,9 +445,7 @@
     null
    ]
   ],
-  "errors": [
-   "legacy"
-  ]
+  "errors": []
  },
  {
   "specObjID": "1351173116583241728",
@@ -470,16 +464,7 @@
   "assef_agn": 0,
   "nvss": 1,
   "first": 0,
-  "simbad": [
-   [
-    "Z 209-26",
-    "G"
-   ],
-   [
-    "MCG+07-19-026",
-    "GiP"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "2MASS J09064087+4148387",
@@ -491,7 +476,8 @@
    ]
   ],
   "errors": [
-   "legacy"
+   "legacy",
+   "simbad"
   ]
  },
  {
@@ -511,12 +497,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "LEDA 3837224",
-    "G"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J145658.34+102529.7",
@@ -527,7 +508,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "772538077536086016",
@@ -546,16 +529,7 @@
   "assef_agn": 0,
   "nvss": 1,
   "first": 1,
-  "simbad": [
-   [
-    "MCG+00-01-040",
-    "EmG"
-   ],
-   [
-    "SDSSCGB 29477",
-    "CGG"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "MCG +00-01-040",
@@ -566,7 +540,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "953654853983299584",
@@ -596,7 +572,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "589974059094140928",
@@ -615,16 +593,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "NGC  4999",
-    "Sy2"
-   ],
-   [
-    "2dFGRS TGN396Z134",
-    "G"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "NGC 4999",
@@ -635,7 +604,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "1977131965136005120",
@@ -654,12 +625,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "SDSS J080811.14+064511.8",
-    "G"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J080811.16+064512.0",
@@ -670,7 +636,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "425624835406718976",
@@ -689,12 +657,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "LEDA 1124449",
-    "rG"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J224523.34-011158.8",
@@ -705,7 +668,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "917672785336100864",
@@ -724,16 +689,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "SDSS J162013.19+424436.2",
-    "EmG"
-   ],
-   [
-    "SDSS J162014.26+424406.6",
-    "G"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J162013.18+424436.3",
@@ -744,7 +700,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "2984768425236129792",
