@@ -140,10 +140,10 @@ def cuts():
     print(json.dumps({"reasons": n, "status": st}))
 
 
-def _get(url, params=None, tries=3):
+def _get(url, params=None, tries=2):
     for k in range(tries):
         try:
-            r = requests.get(url, params=params, timeout=120, headers=UA)
+            r = requests.get(url, params=params, timeout=40, headers=UA)
             r.raise_for_status()
             return r
         except Exception:  # noqa: BLE001
@@ -203,33 +203,42 @@ def _row(label: str, ims: dict, cell: int = 170):
     return row
 
 
-def images(per_sheet: int = 6):
+def images(per_sheet: int = 6, budget_s: float = 6000):
+    """One row image per candidate in followup/rows/ (kept between runs, so a re-run resumes), then contact sheets."""
+    from concurrent.futures import ThreadPoolExecutor
     from PIL import Image
     vet = load_vetting()
-    todo = sorted((k for k, v in vet.items() if v["status"] == "unvetted"), key=lambda k: (vet[k]["R1"] or 99))
-    FOLLOW.mkdir(parents=True, exist_ok=True)
+    todo = sorted((k for k, v in vet.items() if v["status"] == "unvetted"), key=lambda k: (vet[k]["R1"] or 99, k))
+    rows_dir = FOLLOW / "rows"
+    rows_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+
+    def one(k):
+        if (rows_dir / f"{k}.jpg").exists() or time.time() - t0 > budget_s:
+            return
+        v = vet[k]
+        ims = cutouts(v["ra"], v["dec"])
+        lab = f"USNO-B1.0 {k}  RA {v['ra']:.5f} Dec {v['dec']:+.5f}  B1={v['B1']} R1={v['R1']}  {v['unit_id']}"
+        _row(lab, ims).save(rows_dir / f"{k}.jpg", quality=80)
+        (rows_dir / f"{k}.json").write_text(json.dumps({"missing": [n for n, im in ims.items() if im is None]}))
+        print(f"row {k}", flush=True)
+
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(one, todo))
+    done = [k for k in todo if (rows_dir / f"{k}.jpg").exists()]
     index = []
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(4) as ex:  # four candidates at a time; archives are polite at this rate
-        fetched = ex.map(lambda k: cutouts(vet[k]["ra"], vet[k]["dec"]), todo)
-        got = dict(zip(todo, fetched))
-    for s0 in range(0, len(todo), per_sheet):
-        rows = []
-        for k in todo[s0:s0 + per_sheet]:
-            v = vet[k]
-            ims = got[k]
-            lab = f"#{len(index)}  USNO-B1.0 {k}  RA {v['ra']:.5f} Dec {v['dec']:+.5f}  B1={v['B1']} R1={v['R1']}  {v['unit_id']}"
-            rows.append(_row(lab, ims))
-            index.append({"n": len(index), "usno_id": k, "sheet": s0 // per_sheet,
-                          "missing": [n for n, im in ims.items() if im is None]})
-        sheet = Image.new("RGB", (rows[0].width, sum(r.height for r in rows)), "white")
+    for s0 in range(0, len(done), per_sheet):
+        rows = [Image.open(rows_dir / f"{k}.jpg") for k in done[s0:s0 + per_sheet]]
+        sheet = Image.new("RGB", (max(r.width for r in rows), sum(r.height for r in rows)), "white")
         y = 0
-        for r in rows:
+        for k, r in zip(done[s0:s0 + per_sheet], rows):
             sheet.paste(r, (0, y))
             y += r.height
+            index.append({"n": len(index), "usno_id": k, "sheet": s0 // per_sheet,
+                          **json.loads((rows_dir / f"{k}.json").read_text())})
         sheet.save(FOLLOW / f"sheet_{s0 // per_sheet:03d}.jpg", quality=80)
-        print(f"sheet {s0 // per_sheet}: {len(rows)} candidates", flush=True)
     (FOLLOW / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    print(f"{len(done)} of {len(todo)} candidates have images; {len(todo) - len(done)} left for a re-run")
 
 
 def main(argv=None):
