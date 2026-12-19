@@ -232,7 +232,8 @@ def images(per_sheet: int = 6, budget_s: float = 6000):
 
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(one, todo))
-    done = [k for k in todo if (rows_dir / f"{k}.jpg").exists()]
+    # sheets show every candidate with an image row (checked or not), in a fixed order, so sheet numbers stay put
+    done = sorted((k for k in vet if (rows_dir / f"{k}.jpg").exists()), key=lambda k: (vet[k]["R1"] or 99, k))
     index = []
     for s0 in range(0, len(done), per_sheet):
         rows = [Image.open(rows_dir / f"{k}.jpg") for k in done[s0:s0 + per_sheet]]
@@ -245,7 +246,8 @@ def images(per_sheet: int = 6, budget_s: float = 6000):
                           **json.loads((rows_dir / f"{k}.json").read_text())})
         sheet.save(FOLLOW / f"sheet_{s0 // per_sheet:03d}.jpg", quality=80)
     (FOLLOW / "index.json").write_text(json.dumps(index, indent=1) + "\n")
-    print(f"{len(done)} of {len(todo)} candidates have images; {len(todo) - len(done)} left for a re-run")
+    left = [k for k in todo if not (rows_dir / f"{k}.jpg").exists()]
+    print(f"{len(done)} candidates have images; {len(left)} unvetted ones left for a re-run")
 
 
 def main(argv=None):
