@@ -1,3 +1,20 @@
 {
- "6625468025993283200": {"status": "rejected", "reason": "Not a white dwarf: SIMBAD lists EC 22211-2525 as a He-rich hot subdwarf (sdBHe). Its W1/W2 excess (T_ex ~690 K fit) is the usual sign of a cool companion to an sdB star.", "checked_by": "Claude (Track W thread)", "date": "2026-12-15"}
+ "6625468025993283200": {
+  "status": "rejected",
+  "reason": "Not a white dwarf: SIMBAD lists EC 22211-2525 as a He-rich hot subdwarf (sdBHe). Its W1/W2 excess (T_ex ~690 K fit) is the usual sign of a cool companion to an sdB star.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-15"
+ },
+ "1281989124439286912": {
+  "status": "rejected",
+  "reason": "EGGR 298: the W3 excess comes from a background galaxy, not the white dwarf. Legacy Survey DR10 shows a red extended source (type REX, g-z 2.1) at RA 224.528994 Dec 29.624000, 7.5\" from the white dwarf and 4.6\" from the AllWISE position, inside the ~6.5\" W3 beam. Legacy DR10 forced photometry gives that galaxy W3 = 16.53 AB, as bright as the whole AllWISE W3 flux (11.77 Vega = 16.94 AB), while the white dwarf itself gets W3 = 19.21 AB, about 12% of it and consistent with its photosphere. The galaxy also adds W1/W2 flux, which explains the small W2 excess. Data and cutout: results/track_d/followup/EGGR298_WDJ145806.49+293729.52.json and _ls-dr10.jpg.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "3875651975353757440": {
+  "status": "rejected",
+  "reason": "LP 549-32: the W3 excess comes from a knot of background galaxies, not the white dwarf. Legacy Survey DR10 lists three extended sources (REX, SER, DEV) 3.6-4.0\" from the white dwarf and 1.5-4.0\" from the AllWISE position, plus a faint point source, all inside the ~6.5\" W3 beam; the ls-dr10 cutout shows them touching the star. Their Legacy forced W3 fluxes (16.94-17.81 AB each) add up to more than the AllWISE W3 total (11.46 Vega = 16.63 AB); the white dwarf gets no W3 measurement. The same galaxies add W1/W2 flux. Faint W3 forced photometry is uncertain, but nothing is left over for the star. Data and cutout: results/track_d/followup/LP549-32_WDJ101501.75+080611.24.json and _ls-dr10.jpg.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ }
 }

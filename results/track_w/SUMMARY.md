@@ -15,7 +15,7 @@ Units 112/112, 41253 deg². **Nothing here is a detection.** See docs/track_w.md
 
 | class | n |
 |---|---|
-| waste_heat_compatible | 50 |
+| waste_heat_compatible | 48 |
 | warm_dust_like | 893 |
 | companion_like | 1114 |
 | unfit | 0 |
@@ -36,14 +36,14 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 
 | T (K) | f | WDs sensitive | unexplained | fraction < |
 |---|---|---|---|---|
-| 300 | f<=0.01 | 5068 | 50 | 0.012 |
-| 300 | f<=0.1 | 51174 | 50 | 0.0012 |
-| 300 | f<=0.5 | 239575 | 50 | 0.00026 |
-| 300 | f<=0.9 | 301434 | 50 | 0.00021 |
-| 500 | f<=0.01 | 11615 | 50 | 0.0054 |
-| 500 | f<=0.1 | 104524 | 50 | 0.00061 |
-| 500 | f<=0.5 | 301389 | 50 | 0.00021 |
-| 500 | f<=0.9 | 301434 | 50 | 0.00021 |
+| 300 | f<=0.01 | 5068 | 48 | 0.012 |
+| 300 | f<=0.1 | 51174 | 48 | 0.0012 |
+| 300 | f<=0.5 | 239575 | 48 | 0.00025 |
+| 300 | f<=0.9 | 301434 | 48 | 0.0002 |
+| 500 | f<=0.01 | 11615 | 48 | 0.0053 |
+| 500 | f<=0.1 | 104524 | 48 | 0.00058 |
+| 500 | f<=0.5 | 301389 | 48 | 0.0002 |
+| 500 | f<=0.9 | 301434 | 48 | 0.0002 |
 | 700 | f<=0.01 | 18209 | 893 | 0.052 |
 | 700 | f<=0.1 | 142237 | 893 | 0.0066 |
 | 700 | f<=0.5 | 301428 | 893 | 0.0031 |
@@ -91,10 +91,8 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 | Gaia id | G | d (pc) | Teff | bands | T_ex | L_ex/L | flags |
 |---|---|---|---|---|---|---|---|
 | 254092090595748096 | 12.608 | 127.559 | 64925 | W4 | 150.0 | 0.0 | single_band_excess;galactic_plane |
-| 1281989124439286912 | 15.498 | 28.573 | 7342 | W2,W3 | 436.0 | 0.016 |  |
 | 692795546450243456 | 17.286 | 196.928 | 18908 | W1,W2 | 688.0 | 0.005 | moon_contamination_possible;photosphere_below_wise_limit;chance_alignment_possible |
 | 1490684952605683456 | 17.388 | 293.204 | 14881 | W1,W2 | 622.0 | 0.01 | photosphere_below_wise_limit;chance_alignment_possible |
-| 3875651975353757440 | 17.491 | 29.484 | 4558 | W1,W2,W3 | 436.0 | 0.112 | cool_wd_model_uncertain |
 | 3467515118846864896 | 17.561 | 220.42 | 19155 | W1,W2 | 688.0 | 0.007 | photosphere_below_wise_limit |
 | 3351822508211529216 | 17.611 | 91.438 | 7899 | W1,W3 | 203.0 | 0.747 | galactic_plane;photosphere_below_wise_limit |
 | 4523749036947612928 | 17.795 | 248.546 | 19555 | W1,W2 | 654.0 | 0.008 | photosphere_below_wise_limit |
