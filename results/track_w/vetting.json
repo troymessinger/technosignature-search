@@ -16,5 +16,239 @@
   "reason": "LP 549-32: the W3 excess comes from a knot of background galaxies, not the white dwarf. Legacy Survey DR10 lists three extended sources (REX, SER, DEV) 3.6-4.0\" from the white dwarf and 1.5-4.0\" from the AllWISE position, plus a faint point source, all inside the ~6.5\" W3 beam; the ls-dr10 cutout shows them touching the star. Their Legacy forced W3 fluxes (16.94-17.81 AB each) add up to more than the AllWISE W3 total (11.46 Vega = 16.63 AB); the white dwarf gets no W3 measurement. The same galaxies add W1/W2 flux. Faint W3 forced photometry is uncertain, but nothing is left over for the star. Data and cutout: results/track_d/followup/LP549-32_WDJ101501.75+080611.24.json and _ls-dr10.jpg.",
   "checked_by": "Claude (Track W thread)",
   "date": "2026-12-21"
+ },
+ "692795546450243456": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.3x the photosphere, Legacy forced flux on the white dwarf 2.0x, neighbours within 6.5\" carry 53% of the AllWISE flux; W2: AllWISE 6.3x the photosphere, Legacy forced flux on the white dwarf 2.3x, neighbours within 6.5\" carry 10% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_692795546450243456.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1490684952605683456": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 2.1x the photosphere, Legacy forced flux on the white dwarf 0.8x, neighbours within 6.5\" carry 88% of the AllWISE flux; W2: AllWISE 5.9x the photosphere, Legacy forced flux on the white dwarf 1.1x, neighbours within 6.5\" carry 85% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_1490684952605683456.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "3467515118846864896": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.1x the photosphere, Legacy forced flux on the white dwarf 3.0x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.8x the photosphere, Legacy forced flux on the white dwarf 6.9x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_3467515118846864896.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "2360301132943373056": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.1x the photosphere, Legacy forced flux on the white dwarf 2.8x, neighbours within 6.5\" carry 70% of the AllWISE flux; W2: AllWISE 10.7x the photosphere, Legacy forced flux on the white dwarf 5.9x, neighbours within 6.5\" carry 15% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_2360301132943373056.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "5082928219533826560": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.4x the photosphere, Legacy forced flux on the white dwarf 2.6x, neighbours within 6.5\" carry 24% of the AllWISE flux; W2: AllWISE 7.0x the photosphere, Legacy forced flux on the white dwarf 5.0x, neighbours within 6.5\" carry 9% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_5082928219533826560.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1325886915722917632": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.4x the photosphere, Legacy forced flux on the white dwarf 3.0x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.5x the photosphere, Legacy forced flux on the white dwarf 5.5x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1325886915722917632.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6847311363233161088": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.9x the photosphere, Legacy forced flux on the white dwarf 4.4x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.4x the photosphere, Legacy forced flux on the white dwarf 7.9x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_6847311363233161088.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1096942618857945856": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 4.1x the photosphere, Legacy forced flux on the white dwarf 4.2x, neighbours within 6.5\" carry 51% of the AllWISE flux; W2: AllWISE 13.2x the photosphere, Legacy forced flux on the white dwarf 10.2x, neighbours within 6.5\" carry 28% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1096942618857945856.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "5494270977073182080": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W3: AllWISE 1660.9x the photosphere, Legacy forced flux on the white dwarf 1701.4x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_5494270977073182080.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "5474610437855169664": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.0x the photosphere, Legacy forced flux on the white dwarf 3.3x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.4x the photosphere, Legacy forced flux on the white dwarf 6.0x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_5474610437855169664.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "5081407075259752448": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.4x the photosphere, Legacy forced flux on the white dwarf 2.1x, neighbours within 6.5\" carry 106% of the AllWISE flux; W2: AllWISE 11.2x the photosphere, Legacy forced flux on the white dwarf 6.3x, neighbours within 6.5\" carry 70% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_5081407075259752448.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4456274108589161472": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.7x the photosphere, Legacy forced flux on the white dwarf 3.1x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.4x the photosphere, Legacy forced flux on the white dwarf 4.1x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4456274108589161472.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "5035105644181794304": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.2x the photosphere, Legacy forced flux on the white dwarf 2.5x, neighbours within 6.5\" carry 37% of the AllWISE flux; W2: AllWISE 14.2x the photosphere, Legacy forced flux on the white dwarf 9.8x, neighbours within 6.5\" carry 76% of the AllWISE flux; W3: AllWISE 1045.0x the photosphere, Legacy forced flux on the white dwarf 1019.0x, neighbours within 6.5\" carry 32% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_5035105644181794304.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4838454587940090240": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.7x the photosphere, Legacy forced flux on the white dwarf 2.0x, neighbours within 6.5\" carry 21% of the AllWISE flux; W2: AllWISE 4.1x the photosphere, Legacy forced flux on the white dwarf 4.4x, neighbours within 6.5\" carry 0% of the AllWISE flux; W3: AllWISE 609.9x the photosphere, Legacy forced flux on the white dwarf 451.5x, neighbours within 6.5\" carry 34% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4838454587940090240.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "3088151717130952704": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.2x the photosphere, Legacy forced flux on the white dwarf 3.3x, neighbours within 6.5\" carry 47% of the AllWISE flux; W2: AllWISE 9.2x the photosphere, Legacy forced flux on the white dwarf 8.4x, neighbours within 6.5\" carry 35% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_3088151717130952704.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6515017921160316416": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 3.9x the photosphere, Legacy forced flux on the white dwarf 1.4x, neighbours within 6.5\" carry 77% of the AllWISE flux; W2: AllWISE 13.6x the photosphere, Legacy forced flux on the white dwarf 1.4x, neighbours within 6.5\" carry 59% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_6515017921160316416.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "2971117775323543552": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 3.6x the photosphere, Legacy forced flux on the white dwarf 1.8x, neighbours within 6.5\" carry 65% of the AllWISE flux; W2: AllWISE 11.1x the photosphere, Legacy forced flux on the white dwarf 1.6x, neighbours within 6.5\" carry 84% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_2971117775323543552.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4940192570656521856": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 5.6x the photosphere, Legacy forced flux on the white dwarf 6.3x, neighbours within 6.5\" carry 43% of the AllWISE flux; W2: AllWISE 20.8x the photosphere, Legacy forced flux on the white dwarf 14.5x, neighbours within 6.5\" carry 11% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4940192570656521856.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1520396982307524224": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 5.6x the photosphere, Legacy forced flux on the white dwarf 7.7x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 22.9x the photosphere, Legacy forced flux on the white dwarf 22.8x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1520396982307524224.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "3996458685152308352": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 3.3x the photosphere, Legacy forced flux on the white dwarf 1.1x, neighbours within 6.5\" carry 78% of the AllWISE flux; W2: AllWISE 9.2x the photosphere, Legacy forced flux on the white dwarf 1.6x, neighbours within 6.5\" carry 26% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_3996458685152308352.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "2664672683388182912": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.9x the photosphere, Legacy forced flux on the white dwarf 3.7x, neighbours within 6.5\" carry 41% of the AllWISE flux; W2: AllWISE 11.8x the photosphere, Legacy forced flux on the white dwarf 7.0x, neighbours within 6.5\" carry 29% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_2664672683388182912.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "771252328224314368": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.1x the photosphere, Legacy forced flux on the white dwarf 2.3x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.7x the photosphere, Legacy forced flux on the white dwarf 6.1x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_771252328224314368.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "2318275049750676736": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 7.0x the photosphere, Legacy forced flux on the white dwarf 11.9x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 28.6x the photosphere, Legacy forced flux on the white dwarf 29.4x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_2318275049750676736.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6803355499694830976": {
+  "status": "rejected",
+  "reason": "Excess not confirmed by deeper data. W1: AllWISE 3.6x the photosphere, Legacy forced flux on the white dwarf 0.9x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 14.0x the photosphere, Legacy forced flux on the white dwarf 0.0x, neighbours within 6.5\" carry 0% of the AllWISE flux. The deeper unWISE (NEOWISE-included) forced photometry puts the white dwarf within about 2x of its photosphere, so the AllWISE flux at the survey limit was boosted by noise (Eddington bias). Data: results/track_d/followup/WD_6803355499694830976.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1302890801827295360": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 7.3x the photosphere, Legacy forced flux on the white dwarf 7.6x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 27.1x the photosphere, Legacy forced flux on the white dwarf 19.7x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1302890801827295360.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1078563388646763264": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.3x the photosphere, Legacy forced flux on the white dwarf 4.6x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 10.9x the photosphere, Legacy forced flux on the white dwarf 9.0x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1078563388646763264.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1625051041659756672": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.8x the photosphere, Legacy forced flux on the white dwarf 3.4x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 8.7x the photosphere, Legacy forced flux on the white dwarf 8.6x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1625051041659756672.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "770304171246738432": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 2.2x the photosphere, Legacy forced flux on the white dwarf 0.6x, neighbours within 6.5\" carry 78% of the AllWISE flux; W2: AllWISE 2.5x the photosphere, Legacy forced flux on the white dwarf 1.2x, neighbours within 6.5\" carry 84% of the AllWISE flux; W3: AllWISE 163.8x the photosphere, Legacy forced flux on the white dwarf 25.1x, neighbours within 6.5\" carry 73% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_770304171246738432.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6269449489519005184": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 3.4x the photosphere, Legacy forced flux on the white dwarf 0.0x, neighbours within 6.5\" carry 146% of the AllWISE flux; W2: AllWISE 12.3x the photosphere, Legacy forced flux on the white dwarf 0.0x, neighbours within 6.5\" carry 185% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_6269449489519005184.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "3953539321776133632": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 2.5x the photosphere, Legacy forced flux on the white dwarf 0.6x, neighbours within 6.5\" carry 92% of the AllWISE flux; W2: AllWISE 5.5x the photosphere, Legacy forced flux on the white dwarf 1.0x, neighbours within 6.5\" carry 94% of the AllWISE flux; W3: AllWISE 301.5x the photosphere, Legacy forced flux on the white dwarf 0.0x, neighbours within 6.5\" carry 143% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_3953539321776133632.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "772814115772115712": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.1x the photosphere, Legacy forced flux on the white dwarf 5.2x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 10.4x the photosphere, Legacy forced flux on the white dwarf 9.8x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_772814115772115712.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6530199913291698560": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 2.5x the photosphere, Legacy forced flux on the white dwarf 0.5x, neighbours within 6.5\" carry 102% of the AllWISE flux; W2: AllWISE 8.0x the photosphere, Legacy forced flux on the white dwarf 1.7x, neighbours within 6.5\" carry 67% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_6530199913291698560.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4856194074182554240": {
+  "status": "rejected",
+  "reason": "Excess comes from neighbouring sources, not the white dwarf. W1: AllWISE 2.5x the photosphere, Legacy forced flux on the white dwarf 0.1x, neighbours within 6.5\" carry 134% of the AllWISE flux; W2: AllWISE 7.1x the photosphere, Legacy forced flux on the white dwarf 1.8x, neighbours within 6.5\" carry 62% of the AllWISE flux. With the neighbours modelled separately, the white dwarf is within about 2x of its photosphere, which is inside the model and WISE calibration uncertainty for a source this faint. Data: results/track_d/followup/WD_4856194074182554240.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "6325778535361768320": {
+  "status": "rejected",
+  "reason": "Excess not confirmed by deeper data. W1: AllWISE 2.4x the photosphere, Legacy forced flux on the white dwarf 1.2x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 7.6x the photosphere, Legacy forced flux on the white dwarf 1.9x, neighbours within 6.5\" carry 0% of the AllWISE flux. The deeper unWISE (NEOWISE-included) forced photometry puts the white dwarf within about 2x of its photosphere, so the AllWISE flux at the survey limit was boosted by noise (Eddington bias). Data: results/track_d/followup/WD_6325778535361768320.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "710407141449584512": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 31.9x the photosphere, Legacy forced flux on the white dwarf 33.2x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 142.9x the photosphere, Legacy forced flux on the white dwarf 140.4x, neighbours within 6.5\" carry 0% of the AllWISE flux; W3: AllWISE 3519.4x the photosphere, Legacy forced flux on the white dwarf 2583.8x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_710407141449584512.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4839381854199347328": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 15.9x the photosphere, Legacy forced flux on the white dwarf 13.2x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 56.8x the photosphere, Legacy forced flux on the white dwarf 46.1x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4839381854199347328.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4638792416026567552": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 3.4x the photosphere, Legacy forced flux on the white dwarf 4.1x, neighbours within 6.5\" carry 78% of the AllWISE flux; W2: AllWISE 9.5x the photosphere, Legacy forced flux on the white dwarf 6.7x, neighbours within 6.5\" carry 22% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4638792416026567552.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "4942988010251289984": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 21.2x the photosphere, Legacy forced flux on the white dwarf 22.1x, neighbours within 6.5\" carry 0% of the AllWISE flux; W2: AllWISE 78.9x the photosphere, Legacy forced flux on the white dwarf 74.9x, neighbours within 6.5\" carry 0% of the AllWISE flux. No optical neighbour within 6.5\". Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_4942988010251289984.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
+ },
+ "1910373248212796544": {
+  "status": "open",
+  "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 4.2x the photosphere, Legacy forced flux on the white dwarf 5.2x, neighbours within 6.5\" carry 21% of the AllWISE flux; W2: AllWISE 13.9x the photosphere, Legacy forced flux on the white dwarf 15.6x, neighbours within 6.5\" carry 0% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1910373248212796544.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
+  "checked_by": "Claude (Track W thread)",
+  "date": "2026-12-21"
  }
 }

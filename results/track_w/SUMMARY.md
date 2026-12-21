@@ -15,7 +15,7 @@ Units 112/112, 41253 deg². **Nothing here is a detection.** See docs/track_w.md
 
 | class | n |
 |---|---|
-| waste_heat_compatible | 48 |
+| waste_heat_compatible | 38 |
 | warm_dust_like | 893 |
 | companion_like | 1114 |
 | unfit | 0 |
@@ -36,14 +36,14 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 
 | T (K) | f | WDs sensitive | unexplained | fraction < |
 |---|---|---|---|---|
-| 300 | f<=0.01 | 5068 | 48 | 0.012 |
-| 300 | f<=0.1 | 51174 | 48 | 0.0012 |
-| 300 | f<=0.5 | 239575 | 48 | 0.00025 |
-| 300 | f<=0.9 | 301434 | 48 | 0.0002 |
-| 500 | f<=0.01 | 11615 | 48 | 0.0053 |
-| 500 | f<=0.1 | 104524 | 48 | 0.00058 |
-| 500 | f<=0.5 | 301389 | 48 | 0.0002 |
-| 500 | f<=0.9 | 301434 | 48 | 0.0002 |
+| 300 | f<=0.01 | 5068 | 38 | 0.0098 |
+| 300 | f<=0.1 | 51174 | 38 | 0.00097 |
+| 300 | f<=0.5 | 239575 | 38 | 0.00021 |
+| 300 | f<=0.9 | 301434 | 38 | 0.00017 |
+| 500 | f<=0.01 | 11615 | 38 | 0.0043 |
+| 500 | f<=0.1 | 104524 | 38 | 0.00048 |
+| 500 | f<=0.5 | 301389 | 38 | 0.00017 |
+| 500 | f<=0.9 | 301434 | 38 | 0.00017 |
 | 700 | f<=0.01 | 18209 | 893 | 0.052 |
 | 700 | f<=0.1 | 142237 | 893 | 0.0066 |
 | 700 | f<=0.5 | 301428 | 893 | 0.0031 |
@@ -91,11 +91,16 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 | Gaia id | G | d (pc) | Teff | bands | T_ex | L_ex/L | flags |
 |---|---|---|---|---|---|---|---|
 | 254092090595748096 | 12.608 | 127.559 | 64925 | W4 | 150.0 | 0.0 | single_band_excess;galactic_plane |
-| 692795546450243456 | 17.286 | 196.928 | 18908 | W1,W2 | 688.0 | 0.005 | moon_contamination_possible;photosphere_below_wise_limit;chance_alignment_possible |
-| 1490684952605683456 | 17.388 | 293.204 | 14881 | W1,W2 | 622.0 | 0.01 | photosphere_below_wise_limit;chance_alignment_possible |
-| 3467515118846864896 | 17.561 | 220.42 | 19155 | W1,W2 | 688.0 | 0.007 | photosphere_below_wise_limit |
 | 3351822508211529216 | 17.611 | 91.438 | 7899 | W1,W3 | 203.0 | 0.747 | galactic_plane;photosphere_below_wise_limit |
 | 4523749036947612928 | 17.795 | 248.546 | 19555 | W1,W2 | 654.0 | 0.008 | photosphere_below_wise_limit |
+| 280135805908017920 | 19.532 | 72.914 | 5536 | W1,W2 | 688.0 | 0.119 | photosphere_below_wise_limit |
+| 6131648350046165376 | 19.572 | 444.741 | 9586 | W1,W2 | 622.0 | 0.759 | pwd_below_0.9;photosphere_below_wise_limit |
+| 1859440674157056128 | 19.811 | 99.53 | 5183 | W3 | 214.0 | 0.936 | single_band_excess;galactic_plane;photosphere_below_wise_limit;chance_alignment_possible |
+| 537986542641963648 | 20.21 | 92.5 | 4289 | W1,W2 | 688.0 | 0.45 | cool_wd_model_uncertain;photosphere_below_wise_limit |
+| 1118298712378330752 | 20.357 | 450.187 | 9768 | W1,W2 | 688.0 | 0.209 | parallax_snr_below_5;photosphere_below_wise_limit;chance_alignment_possible |
+| 1471823273011448064 | 20.404 | 240.801 | 7559 | W1,W2 | 654.0 | 0.338 | photosphere_below_wise_limit;chance_alignment_possible |
+| 692795546450243456 | 17.286 | 196.928 | 18908 | W1,W2 | 688.0 | 0.005 | moon_contamination_possible;photosphere_below_wise_limit;chance_alignment_possible |
+| 3467515118846864896 | 17.561 | 220.42 | 19155 | W1,W2 | 688.0 | 0.007 | photosphere_below_wise_limit |
 | 2360301132943373056 | 17.846 | 503.499 | 33624 | W1,W2 | 622.0 | 0.002 | photosphere_below_wise_limit |
 | 5082928219533826560 | 17.856 | 237.124 | 17330 | W1,W2 | 654.0 | 0.007 | photosphere_below_wise_limit |
 | 1325886915722917632 | 17.881 | 287.175 | 22363 | W1,W2 | 591.0 | 0.005 | photosphere_below_wise_limit;chance_alignment_possible |
@@ -108,33 +113,18 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 | 5035105644181794304 | 19.067 | 253.981 | 10170 | W1,W2,W3 | 374.0 | 0.32 | photosphere_below_wise_limit |
 | 4838454587940090240 | 19.085 | 120.521 | 8156 | W1,W2,W3 | 321.0 | 0.352 | photosphere_below_wise_limit |
 | 3088151717130952704 | 19.105 | 200.751 | 8722 | W1,W2 | 688.0 | 0.067 | photosphere_below_wise_limit |
-| 6515017921160316416 | 19.113 | 233.94 | 11236 | W1,W2 | 622.0 | 0.056 | photosphere_below_wise_limit |
-| 2971117775323543552 | 19.115 | 241.057 | 9126 | W1,W2 | 654.0 | 0.077 | photosphere_below_wise_limit;chance_alignment_possible |
 | 4940192570656521856 | 19.152 | 411.98 | 16959 | W1,W2 | 622.0 | 0.027 | photosphere_below_wise_limit |
 | 1520396982307524224 | 19.208 | 305.951 | 10572 | W1,W2 | 591.0 | 0.122 | photosphere_below_wise_limit |
-| 3996458685152308352 | 19.232 | 153.822 | 8752 | W1,W2 | 688.0 | 0.069 | photosphere_below_wise_limit |
 | 2664672683388182912 | 19.259 | 213.424 | 9744 | W1,W2 | 688.0 | 0.065 | photosphere_below_wise_limit |
 | 771252328224314368 | 19.275 | 136.864 | 8082 | W1,W2 | 688.0 | 0.079 | photosphere_below_wise_limit;chance_alignment_possible |
 | 2318275049750676736 | 19.412 | 519.076 | 18208 | W1,W2 | 622.0 | 0.03 | parallax_snr_below_5;photosphere_below_wise_limit |
-| 6803355499694830976 | 19.418 | 203.174 | 8205 | W1,W2 | 591.0 | 0.145 | photosphere_below_wise_limit;chance_alignment_possible |
 | 1302890801827295360 | 19.504 | 571.167 | 14906 | W1,W2 | 654.0 | 0.048 | photosphere_below_wise_limit |
-| 280135805908017920 | 19.532 | 72.914 | 5536 | W1,W2 | 688.0 | 0.119 | photosphere_below_wise_limit |
-| 6131648350046165376 | 19.572 | 444.741 | 9586 | W1,W2 | 622.0 | 0.759 | pwd_below_0.9;photosphere_below_wise_limit |
 | 1078563388646763264 | 19.667 | 163.455 | 8884 | W1,W2 | 622.0 | 0.084 | photosphere_below_wise_limit |
 | 1625051041659756672 | 19.759 | 276.014 | 9176 | W1,W2 | 622.0 | 0.06 | photosphere_below_wise_limit |
 | 770304171246738432 | 19.76 | 105.68 | 4662 | W1,W2,W3 | 356.0 | 0.473 | cool_wd_model_uncertain;photosphere_below_wise_limit;chance_alignment_possible |
-| 1859440674157056128 | 19.811 | 99.53 | 5183 | W3 | 214.0 | 0.936 | single_band_excess;galactic_plane;photosphere_below_wise_limit;chance_alignment_possible |
-| 6269449489519005184 | 19.816 | 223.125 | 7141 | W1,W2 | 591.0 | 0.187 | photosphere_below_wise_limit;chance_alignment_possible |
-| 3953539321776133632 | 19.857 | 99.175 | 4485 | W1,W2,W3 | 374.0 | 1.047 | cool_wd_model_uncertain;photosphere_below_wise_limit |
 | 772814115772115712 | 20.084 | 289.059 | 7040 | W1,W2 | 622.0 | 0.15 | pwd_below_0.9;photosphere_below_wise_limit |
-| 6530199913291698560 | 20.09 | 146.774 | 5178 | W1,W2 | 591.0 | 0.277 | photosphere_below_wise_limit;chance_alignment_possible |
-| 4856194074182554240 | 20.095 | 252.468 | 6347 | W1,W2 | 654.0 | 0.125 | photosphere_below_wise_limit |
-| 6325778535361768320 | 20.119 | 116.7 | 5155 | W1,W2 | 591.0 | 0.264 | photosphere_below_wise_limit;chance_alignment_possible |
 | 710407141449584512 | 20.142 | 244.182 | 11799 | W1,W2,W3 | 562.0 | 0.669 | photosphere_below_wise_limit |
-| 537986542641963648 | 20.21 | 92.5 | 4289 | W1,W2 | 688.0 | 0.45 | cool_wd_model_uncertain;photosphere_below_wise_limit |
 | 4839381854199347328 | 20.251 | 353.895 | 7903 | W1,W2 | 688.0 | 0.599 | photosphere_below_wise_limit |
 | 4638792416026567552 | 20.341 | 220.911 | 7448 | W1,W2 | 688.0 | 0.11 | photosphere_below_wise_limit;chance_alignment_possible |
-| 1118298712378330752 | 20.357 | 450.187 | 9768 | W1,W2 | 688.0 | 0.209 | parallax_snr_below_5;photosphere_below_wise_limit;chance_alignment_possible |
-| 1471823273011448064 | 20.404 | 240.801 | 7559 | W1,W2 | 654.0 | 0.338 | photosphere_below_wise_limit;chance_alignment_possible |
 | 4942988010251289984 | 20.539 | 375.799 | 10912 | W1,W2 | 688.0 | 0.336 | parallax_snr_below_5;photosphere_below_wise_limit |
 | 1910373248212796544 | 20.556 | 267.201 | 5669 | W1,W2 | 622.0 | 0.385 | parallax_snr_below_5;pwd_below_0.9;photosphere_below_wise_limit |
