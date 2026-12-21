@@ -1,0 +1,59 @@
+{
+ "source_id": 2068467485390063872,
+ "ra": 306.3198944246816,
+ "dec": 41.77265409524433,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 2068467485390849664,
+   "phot_g_mean_mag": 20.178,
+   "parallax": 0.928,
+   "sep": 9.749
+  },
+  {
+   "source_id": 2068467485391720576,
+   "phot_g_mean_mag": 20.674,
+   "parallax": -1.177,
+   "sep": 10.606
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "ir_motion": {
+  "chi_W2": 4.5041,
+  "catwise_offset_arcsec": 0.73,
+  "catwise_pm_masyr": [
+   -57.3,
+   38.9
+  ],
+  "catwise_pm_err_masyr": [
+   11.1,
+   10.2
+  ],
+  "gaia_pm_masyr": [
+   -24.23,
+   -26.86
+  ],
+  "pm_difference_sigma": 5.11,
+  "kappa": 0.263,
+  "stationary_rejected_sigma": 2.48,
+  "verdict": "mismatch",
+  "tests_excess": true,
+  "catwise_source": "J202516.79+414622.2",
+  "catwise_n_within_5arcsec": 1,
+  "allwise_profile": [
+   {
+    "designation": "J202516.77+414621.9",
+    "ra": 306.32,
+    "dec": 41.773,
+    "w1rchi2": 2.923,
+    "w2rchi2": 1.027,
+    "w3rchi2": 2.596,
+    "w4rchi2": 0.484,
+    "nb": 2,
+    "na": 0,
+    "ext_flg": 0
+   }
+  ]
+ },
+ "cutouts": [],
+ "auto_verdict": null
+}

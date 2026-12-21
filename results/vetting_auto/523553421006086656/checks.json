@@ -1,0 +1,47 @@
+{
+ "source_id": 523553421006086656,
+ "ra": 14.136302721690555,
+ "dec": 62.198293405057036,
+ "gaia_neighbours_12arcsec": [],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "ir_motion": {
+  "chi_W2": 2.1054,
+  "catwise_offset_arcsec": 0.355,
+  "catwise_pm_masyr": [
+   9.9,
+   -21.0
+  ],
+  "catwise_pm_err_masyr": [
+   8.5,
+   7.2
+  ],
+  "gaia_pm_masyr": [
+   -17.26,
+   -34.6
+  ],
+  "pm_difference_sigma": 2.35,
+  "kappa": 0.372,
+  "stationary_rejected_sigma": 3.1,
+  "verdict": "comoving",
+  "tests_excess": false,
+  "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4.",
+  "catwise_source": "J005632.68+621154.1",
+  "catwise_n_within_5arcsec": 1,
+  "allwise_profile": [
+   {
+    "designation": "J005632.72+621154.1",
+    "ra": 14.136,
+    "dec": 62.198,
+    "w1rchi2": 1.61,
+    "w2rchi2": 0.982,
+    "w3rchi2": 1.278,
+    "w4rchi2": 0.985,
+    "nb": 2,
+    "na": 1,
+    "ext_flg": 0
+   }
+  ]
+ },
+ "cutouts": [],
+ "auto_verdict": null
+}
