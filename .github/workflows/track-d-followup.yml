@@ -7,13 +7,14 @@ on:
       ra: {description: "RA (deg)", default: "144.376889"}
       dec: {description: "Dec (deg)", default: "75.754386"}
       only: {description: "Comma-separated checks to (re)run; empty = all", default: ""}
+      targets: {description: "Optional batch: designation,ra,dec;designation,ra,dec;... (overrides the three fields above)", default: ""}
 concurrency: {group: "track-d-followup-${{ github.ref }}", cancel-in-progress: false}
 permissions:
   contents: write
 jobs:
   followup:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -24,12 +25,25 @@ jobs:
           RA: "${{ inputs.ra || '144.376889' }}"
           DEC: "${{ inputs.dec || '75.754386' }}"
           ONLY: "${{ inputs.only || '' }}"
-        run: python -m pipeline.track_d.followup "$DESIG" --ra "$RA" --dec "$DEC" --only "$ONLY"
+          TARGETS: "${{ inputs.targets || '' }}"
+        run: |
+          if [ -z "$TARGETS" ]; then
+            python -m pipeline.track_d.followup "$DESIG" --ra "$RA" --dec "$DEC" --only "$ONLY"
+            exit
+          fi
+          IFS=';' read -ra ITEMS <<< "$TARGETS"
+          for item in "${ITEMS[@]}"; do
+            IFS=',' read -r d r c <<< "$item"
+            [[ "$d" =~ ^[A-Za-z0-9_.+-]+$ && "$r" =~ ^[0-9.+-]+$ && "$c" =~ ^[0-9.+-]+$ ]] || { echo "skip bad target: $item"; continue; }
+            echo "::group::$d"
+            python -m pipeline.track_d.followup "$d" --ra "$r" --dec "$c" --only "$ONLY" || echo "failed: $d"
+            echo "::endgroup::"
+          done
       - if: always()
-        env: {DESIG: "${{ inputs.designation || 'J093730.45+754515.7' }}"}
+        env: {DESIG: "${{ inputs.designation || 'J093730.45+754515.7' }}", TARGETS: "${{ inputs.targets != '' && 'batch' || '' }}"}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/track_d/followup
-          git diff --cached --quiet || git commit -m "Track D follow-up: $DESIG"
+          git diff --cached --quiet || git commit -m "Track D follow-up: ${TARGETS:+batch}${TARGETS:-$DESIG}"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
