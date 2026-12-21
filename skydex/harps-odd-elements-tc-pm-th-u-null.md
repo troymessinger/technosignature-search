@@ -5,8 +5,8 @@ batch_count: 4591
 short_description: Twin-comparison search of public HARPS spectra finds no star with unexplained Tc, Pm, Th or U lines
 claim: 'A search of the best public HARPS spectrum of 4,800 stars (4,591 scored) for excess absorption at lines of technetium,
   promethium, thorium and uranium, each star compared with its 30 nearest spectral twins rather than with a model atmosphere,
-  finds no candidate: the 12 element-level excesses are all in stars that are also anomalous at random control wavelengths
-  (chemically peculiar, r-process-rich or poorly matched stars). Injecting synthetic lines into every real spectrum shows that
+  finds no candidate: the 12 element-level excesses are all in 11 stars that are also anomalous at more than 10 % of random
+  control wavelengths, so none is isolated to these elements. Injecting synthetic lines into every real spectrum shows that
   a 40 mÅ line at each listed line would have been found in 69 % (Tc) and 73 % (Th) of 3,816 and 3,409 unflagged stars, and
   in about 40 % for Pm and U; 20 mÅ lines are found about half the time for Tc and Th.'
 claim_type: null-result
@@ -79,9 +79,9 @@ data:
   usage_rules: "Public archive data (proprietary spectra excluded)."
 
 known_check:
-  date: "2026-12-19"
+  date: "2026-12-21"
   sources:
-    - "Skydex findings: no entry searches stellar spectra for short-lived or artificial elements"
+    - "Skydex findings (main at c301e218, text search for technetium, promethium, fissile, nuclear waste, Przybylski, HD 101065): no entry searches stellar spectra for Tc, Pm, Th or U as a technosignature. Related: rare-earth-rich Ap stars in GALAH (galah-dr4-four-przybylski-star-analogs, galah-dr4-seven-przybylski-star-analogs, bps-cs-22959-0126-and-ree-ap-r2-survey), which are natural look-alikes, and laser-line searches of ESO spectra (eso-espresso-harps-40star-laser-limits, eso-keplerian-orbital-laser-1001-spectra), which look for emission rather than absorption"
     - "Literature known to us: Tc in AGB/S stars (e.g. Little, Little-Marenin & Bauer 1987; Uttenthaler et al. 2007); Przybylski's star Pm/actinide claims (Cowley et al. 2004; Fivet et al. 2007) and the 2023 re-analysis (arXiv:2304.13623) finding every tested Pm line blended; Whitmire & Wright (1980) proposed fissile-waste dumping into stars as a technosignature"
   result: "We know of no published survey-scale search of high-resolution archival spectra for unexplained Tc, Pm or actinide lines. This was a quick literature check, not a full review."
 
