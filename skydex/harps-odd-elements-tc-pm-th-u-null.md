@@ -98,7 +98,7 @@ reported_to: "not yet"
 
 ## Measured
 - Element passes: Tc 8, Th 3, U 1, Pm 0, in 11 stars; every one also flagged odd at random wavelengths. Several are known chemically peculiar stars (for example HD 217522, a roAp star).
-- Control, Przybylski's star (HD 101065): velocity +7.5 km/s (the proposal's target velocity in the file header is +10.2 km/s); strongly anomalous at Eu (mean z 23), Tc, Pm and Th (mean z ≈ 10) and at 59 % of control wavelengths, so it is flagged as peculiar everywhere rather than isolated at any one element. This matches published analyses in which its rare-earth lines blend every Pm and Tc line.
+- Control, Przybylski's star (HD 101065): velocity +7.5 km/s (the proposal's target velocity in the file header is +10.2 km/s); strongly anomalous at Eu (mean z 23), Tc, Pm and Th (mean z ≈ 10) and at 68 % of control wavelengths, so it is flagged as peculiar everywhere rather than isolated at any one element. This matches published analyses in which its rare-earth lines blend every Pm and Tc line.
 - Median 5σ single-line equivalent-width limits: Tc 15.5, Pm 12.4, Th 14.0, U 16.6 mÅ (10th–90th percentile about 7–66 mÅ).
 
 ## Inferred
