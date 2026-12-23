@@ -247,23 +247,37 @@ def reassess(done: dict) -> None:
         grade(done[k])
 
 
-def fetch_and_assess(ids, attempts=3) -> dict:
-    """Assess a batch.  Stars missing from a successful answer have no light curve; stars whose download
-    failed are absent.  A failed batch is halved, so one star that breaks the server can't take 19 with it."""
+def _assess_batch(ids, attempts=1) -> dict | None:
+    """Verdicts for one request, or None if it failed.  A star missing from an answer that does hold other
+    stars has no light curve; an empty answer is a failure, because every dipper has epoch photometry."""
     try:
-        got = {str(int(ids[0]) if sid is None and len(ids) == 1 else sid): assess(tab)
+        got = {str(int(ids[0]) if sid is None else sid): assess(tab)
                for sid, tab in _tables(_load([int(x) for x in ids], attempts)) if sid is not None or len(ids) == 1}
-        if not got:     # every dipper has epoch photometry, so an empty answer is a failure, not a result
+        if not got:
             raise RuntimeError("the archive returned no light curves")
     except Exception as e:
         print(f"::warning::download of {len(ids)} stars failed: {e}")
-        if len(ids) == 1:
-            return {}
-        h = len(ids) // 2
-        first = fetch_and_assess(ids[:h], 1)
-        second = fetch_and_assess(ids[h:], 1)
-        return {**first, **second}
+        return None
     return {str(x): got.get(str(x), {"verdict": "no_light_curve", "archive_answered": True}) for x in ids}
+
+
+def fetch_and_assess(ids) -> dict:
+    """Assess a batch; stars whose download failed are absent from the answer.
+
+    A failed batch is halved for as long as one half works, so a single star that breaks the server can't take
+    the others with it.  If both halves fail the archive is probably down, and the whole batch is left for later."""
+    got = _assess_batch(ids, attempts=3)
+    todo, out = ids, got or {}
+    while got is None and len(todo) > 1:
+        h = len(todo) // 2
+        halves = [(part, _assess_batch(part)) for part in (todo[:h], todo[h:])]
+        failed = [part for part, res in halves if res is None]
+        for _, res in halves:
+            out.update(res or {})
+        if len(failed) != 1:
+            break
+        todo = failed[0]
+    return out
 
 
 def main(argv=None):
@@ -301,7 +315,7 @@ def main(argv=None):
     for i in range(0, len(todo), BATCH):
         if failed == MAX_FAILED_BATCHES:
             print(f"::error::{failed} batches in a row failed, so the archive looks down; "
-                  f"{len(todo) - i} stars not reached and the failed ones will be retried next run")
+                  f"{len(todo) - i} stars not reached; they and the failed ones are retried next run")
             break
         if time.time() - t0 > a.time_limit:
             print(f"time limit reached after {i} stars; progress saved, run again to resume")
