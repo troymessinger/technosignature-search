@@ -41,3 +41,8 @@ units.
 Limits: every quarter or sector is divided by its own median, so a star that fades over months is not searched for or
 planted. An object that looks exactly like a planet can't be told from one and is not planted. Dips are added after the
 Kepler and TESS pipelines have run, so what those pipelines do to a dip is not tested.
+
+Result of `transits-1` (1,920 fakes in 12 Kepler and 4 TESS units, 1,280 of them strong): 61 % of the strong ones survived the
+search and rules, against 44 % under the older rules (17 more could not be finished by the old period search). The blind
+reviewer kept all 13 fakes in the pack, and rejected all 19 real flagged stars and 7 of 8 known binaries. The fakes there had
+already passed the rules, and the reviewer had written the planting code, so this says little about a fresh reviewer.
