@@ -1,0 +1,3350 @@
+{
+ "BT1-01": {
+  "galactic_l_deg": 127,
+  "galactic_b_deg": -26,
+  "dist_pc": 148.7274278509879,
+  "bp_rp": 2.604416,
+  "teff_K": 3455.9963,
+  "chi_W2": 2.0578,
+  "chi_W3": 5.198131362544432,
+  "chi_W4": 1.0365262044531334,
+  "swarm_fit": {
+   "f": 0.016826764694367977,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 0.2834046508187005,
+   "compute_TW": 20005344616.679615,
+   "mass_kg": 3.400908584835535e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.016550104054660793,
+   "T_dust_K": 434.9326639891764,
+   "chi2": 0.2577838332852796
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.2723,
+  "energy_balance": {
+   "f_opt": 0.2218,
+   "f_ir": 0.0168,
+   "ratio": 13.183,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.21637690016745356,
+     "w1mpro": 12.68,
+     "w2mpro": 12.496,
+     "w3snr": 8.1,
+     "w4snr": 2.3,
+     "w3rchi2": 0.9533,
+     "w4rchi2": 0.9476,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.049560071002452244
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.038,
+    "catwise_pm_masyr": [
+     56.0,
+     -37.6
+    ],
+    "catwise_pm_err_masyr": [
+     5.0,
+     4.6
+    ],
+    "gaia_pm_masyr": [
+     39.38,
+     -30.55
+    ],
+    "pm_difference_sigma": 1.62,
+    "kappa": 1.35,
+    "stationary_rejected_sigma": 4.48,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-02": {
+  "galactic_l_deg": 106,
+  "galactic_b_deg": 12,
+  "dist_pc": 277.3107535163001,
+  "bp_rp": 2.7048187,
+  "teff_K": 3450.0933,
+  "chi_W2": 1.6053,
+  "chi_W3": 5.896981699310491,
+  "chi_W4": NaN,
+  "swarm_fit": {
+   "f": 0.04870811932133677,
+   "T_rad_K": 300.0,
+   "T_arr_K": 350.0,
+   "chi2": 0.0002064177273412122,
+   "compute_TW": 49764625514.0806,
+   "mass_kg": 8.459986337393702e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.05098296374823254,
+   "T_dust_K": 339.5378373458363,
+   "chi2": 0.00023631428378931074
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.1571,
+  "energy_balance": {
+   "f_opt": 0.1347,
+   "f_ir": 0.0487,
+   "ratio": 2.766,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.24131068970555422,
+     "w1mpro": 14.134,
+     "w2mpro": 14.04,
+     "w3snr": 8.4,
+     "w4snr": 1.8,
+     "w3rchi2": 1.064,
+     "w4rchi2": 1.023,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.12,
+      "type": "PSF",
+      "i_psf": 17.25
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.15063703104736983
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.13,
+    "catwise_pm_masyr": [
+     20.0,
+     14.4
+    ],
+    "catwise_pm_err_masyr": [
+     7.1,
+     6.2
+    ],
+    "gaia_pm_masyr": [
+     19.3,
+     31.44
+    ],
+    "pm_difference_sigma": 1.45,
+    "kappa": 0.616,
+    "stationary_rejected_sigma": 3.1,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-03": {
+  "galactic_l_deg": 223,
+  "galactic_b_deg": -23,
+  "dist_pc": 70.68655757347163,
+  "bp_rp": -0.03360033,
+  "teff_K": 10100.16,
+  "chi_W2": 0.0744,
+  "chi_W3": 3.0387625038881154,
+  "chi_W4": 26.13986586509796,
+  "swarm_fit": {
+   "f": 0.0001618655674020827,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 2.5559821398456215,
+   "compute_TW": 348696770481.38007,
+   "mass_kg": 5.927845098183461e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0001447214105460206,
+   "T_dust_K": 161.54243974680645,
+   "chi2": 0.13313726950254368
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 2.119,
+  "energy_balance": {
+   "f_opt": 0.858,
+   "f_ir": 0.0002,
+   "ratio": 5300.429,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.07115864026254491,
+     "w1mpro": 5.806,
+     "w2mpro": 5.728,
+     "w3snr": 68.4,
+     "w4snr": 38.0,
+     "w3rchi2": 1.177,
+     "w4rchi2": 0.8344,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.21431507629251734
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.201,
+    "catwise_pm_masyr": [
+     -30.9,
+     8.6
+    ],
+    "catwise_pm_err_masyr": [
+     7.7,
+     5.5
+    ],
+    "gaia_pm_masyr": [
+     19.37,
+     -13.42
+    ],
+    "pm_difference_sigma": 4.43,
+    "kappa": -1.286,
+    "stationary_rejected_sigma": 1.93,
+    "verdict": "mismatch",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-04": {
+  "galactic_l_deg": 210,
+  "galactic_b_deg": -17,
+  "dist_pc": 224.52732111531571,
+  "bp_rp": 2.6499748,
+  "teff_K": 3440.1921,
+  "chi_W2": 0.919,
+  "chi_W3": 7.898211688905334,
+  "chi_W4": 3.6525183776898675,
+  "swarm_fit": {
+   "f": 0.08436198791030919,
+   "T_rad_K": 340.0,
+   "T_arr_K": 150.0,
+   "chi2": 0.14076770334175184,
+   "compute_TW": 124994456693.65382,
+   "mass_kg": 2.124905763792115e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.08480294883120834,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 0.8464267588693263
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.069,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0844,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.17634987622439074,
+     "w1mpro": 13.433,
+     "w2mpro": 13.274,
+     "w3snr": 9.3,
+     "w4snr": 4.2,
+     "w3rchi2": 1.002,
+     "w4rchi2": 1.19,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.09,
+      "type": "PSF",
+      "i_psf": 16.52
+     },
+     {
+      "sep": 10.1,
+      "type": "PSF",
+      "i_psf": 21.14
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.048791651268727206
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.045,
+    "catwise_pm_masyr": [
+     20.5,
+     8.4
+    ],
+    "catwise_pm_err_masyr": [
+     6.4,
+     5.9
+    ],
+    "gaia_pm_masyr": [
+     20.67,
+     20.89
+    ],
+    "pm_difference_sigma": 1.08,
+    "kappa": 0.693,
+    "stationary_rejected_sigma": 2.5,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-05": {
+  "galactic_l_deg": 121,
+  "galactic_b_deg": -7,
+  "dist_pc": 290.48040588628197,
+  "bp_rp": 1.0187302,
+  "teff_K": 5388.38,
+  "chi_W2": 1.1117,
+  "chi_W3": 5.251610740742,
+  "chi_W4": 1.5645669308929668,
+  "swarm_fit": {
+   "f": 0.001878551291323442,
+   "T_rad_K": 380.0,
+   "T_arr_K": 150.0,
+   "chi2": 1.2460089000071162,
+   "compute_TW": 108039017205.52008,
+   "mass_kg": 1.8366632924938416e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0012174491587712642,
+   "T_dust_K": 206.9285833225892,
+   "chi2": 1.2281728749224357
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0489,
+  "energy_balance": {
+   "f_opt": 0.044,
+   "f_ir": 0.0019,
+   "ratio": 23.437,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 11.872286626785714,
+     "g_mag": 18.915306
+    },
+    {
+     "sep": 10.876133191813818,
+     "g_mag": 19.150303
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.0823583179190298,
+     "w1mpro": 11.004,
+     "w2mpro": 11.069,
+     "w3snr": 18.1,
+     "w4snr": 4.5,
+     "w3rchi2": 0.9905,
+     "w4rchi2": 0.9646,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.87,
+      "type": "PSF",
+      "i_psf": 18.71
+     },
+     {
+      "sep": 11.88,
+      "type": "PSF",
+      "i_psf": 18.45
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.04123647166499479
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.036,
+    "catwise_pm_masyr": [
+     14.3,
+     4.3
+    ],
+    "catwise_pm_err_masyr": [
+     3.6,
+     3.1
+    ],
+    "gaia_pm_masyr": [
+     4.86,
+     7.57
+    ],
+    "pm_difference_sigma": 0.94,
+    "kappa": 1.263,
+    "stationary_rejected_sigma": 0.86,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-06": {
+  "galactic_l_deg": 89,
+  "galactic_b_deg": -31,
+  "dist_pc": 186.70020904218867,
+  "bp_rp": 2.772459,
+  "teff_K": 3416.641,
+  "chi_W2": 14.5927,
+  "chi_W3": 65.23781722023327,
+  "chi_W4": 7.0404619148059435,
+  "swarm_fit": {
+   "f": 0.23789168953070602,
+   "T_rad_K": 380.0,
+   "T_arr_K": 350.0,
+   "chi2": 2.4365333242701985,
+   "compute_TW": 331821884609.34784,
+   "mass_kg": 5.640972038358913e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.3155758781472888,
+   "T_dust_K": 368.7506493339142,
+   "chi2": 0.5020374993334359
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.0482,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.2379,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.6551424383481853,
+     "w1mpro": 13.244,
+     "w2mpro": 12.483,
+     "w3snr": 67.8,
+     "w4snr": 7.8,
+     "w3rchi2": 1.05,
+     "w4rchi2": 0.8378,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.38,
+      "type": "PSF",
+      "i_psf": 16.2
+     },
+     {
+      "sep": 6.13,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [],
+   "ir_motion": {
+    "verdict": "no_catwise_source"
+   }
+  }
+ },
+ "BT1-07": {
+  "galactic_l_deg": 97,
+  "galactic_b_deg": -21,
+  "dist_pc": 214.50039766025333,
+  "bp_rp": 0.15470314,
+  "teff_K": 10081.248,
+  "chi_W2": -1.0572,
+  "chi_W3": 0.38278613925871685,
+  "chi_W4": 5.448238863264688,
+  "swarm_fit": {
+   "f": 5.27380404468961e-05,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 4.169383300632712,
+   "compute_TW": 120284277093.02266,
+   "mass_kg": 2.0448327105813852e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 6.930035297392916e-05,
+   "T_dust_K": 116.1203069696008,
+   "chi2": 1.1222610699196154
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 1.7677,
+  "energy_balance": {
+   "f_opt": 0.8037,
+   "f_ir": 0.0001,
+   "ratio": 15239.521,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": "ACV|CP|MCP|ROAM|ROAP|SXARI",
+   "allwise": [
+    {
+     "sep": 0.1049529188152343,
+     "w1mpro": 8.105,
+     "w2mpro": 8.124,
+     "w3snr": 50.8,
+     "w4snr": 6.4,
+     "w3rchi2": 0.9877,
+     "w4rchi2": 1.052,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 6.62,
+      "type": "PSF",
+      "i_psf": 13.62
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.06845199093393252
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.062,
+    "catwise_pm_masyr": [
+     29.5,
+     -0.6
+    ],
+    "catwise_pm_err_masyr": [
+     4.0,
+     3.7
+    ],
+    "gaia_pm_masyr": [
+     18.28,
+     -2.96
+    ],
+    "pm_difference_sigma": 1.06,
+    "kappa": 1.575,
+    "stationary_rejected_sigma": 1.72,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-08": {
+  "galactic_l_deg": 308,
+  "galactic_b_deg": 65,
+  "dist_pc": 264.11861884892545,
+  "bp_rp": 1.9540911,
+  "teff_K": 3834.431675,
+  "chi_W2": 0.6932,
+  "chi_W3": 52.060137709522245,
+  "chi_W4": 17.880005441468995,
+  "swarm_fit": {
+   "f": 0.13419127088448718,
+   "T_rad_K": 340.0,
+   "T_arr_K": 150.0,
+   "chi2": 35.745758111042186,
+   "compute_TW": 1176453567258.6084,
+   "mass_kg": 1.9999710643396345e+22
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.10495857340621122,
+   "T_dust_K": 206.9285833225892,
+   "chi2": 1.6028335747321076
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.0906,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.1342,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.20606778073440293,
+     "w1mpro": 12.191,
+     "w2mpro": 12.151,
+     "w3snr": 57.8,
+     "w4snr": 21.7,
+     "w3rchi2": 1.031,
+     "w4rchi2": 0.9853,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 8.02,
+      "type": "PSF",
+      "i_psf": 20.96
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.11748173559813925
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.1,
+    "catwise_pm_masyr": [
+     -40.3,
+     -32.9
+    ],
+    "catwise_pm_err_masyr": [
+     4.0,
+     4.7
+    ],
+    "gaia_pm_masyr": [
+     -10.61,
+     -27.07
+    ],
+    "pm_difference_sigma": 2.81,
+    "kappa": 1.559,
+    "stationary_rejected_sigma": 2.64,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-09": {
+  "galactic_l_deg": 217,
+  "galactic_b_deg": -15,
+  "dist_pc": 265.5868018162799,
+  "bp_rp": 0.9440088,
+  "teff_K": 5240.011,
+  "chi_W2": 3.0633,
+  "chi_W3": 64.58816976074718,
+  "chi_W4": 37.772528551043074,
+  "swarm_fit": {
+   "f": 0.04622964924184015,
+   "T_rad_K": 360.0,
+   "T_arr_K": 150.0,
+   "chi2": 86.58834481956238,
+   "compute_TW": 3010088438482.9614,
+   "mass_kg": 5.117150345421035e+22
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.03435244771683224,
+   "T_dust_K": 206.9285833225892,
+   "chi2": 20.04354278530043
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "elevated_ruwe_possible_binary"
+  ],
+  "optical_dM": 0.0924,
+  "energy_balance": {
+   "f_opt": 0.0816,
+   "f_ir": 0.0462,
+   "ratio": 1.765,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.03463754526946763,
+     "w1mpro": 10.692,
+     "w2mpro": 10.649,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 1.012,
+     "w4rchi2": 1.028,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.050969643129182965
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.052,
+    "catwise_pm_masyr": [
+     -5.9,
+     -13.4
+    ],
+    "catwise_pm_err_masyr": [
+     4.0,
+     3.9
+    ],
+    "gaia_pm_masyr": [
+     -4.46,
+     0.53
+    ],
+    "pm_difference_sigma": 1.3,
+    "kappa": 0.951,
+    "stationary_rejected_sigma": 0.42,
+    "verdict": "star_too_slow",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-10": {
+  "galactic_l_deg": 90,
+  "galactic_b_deg": -30,
+  "dist_pc": 153.91647263295962,
+  "bp_rp": 1.6567554,
+  "teff_K": 4146.961325,
+  "chi_W2": 0.9396,
+  "chi_W3": 13.039123932142806,
+  "chi_W4": 2.258423471009644,
+  "swarm_fit": {
+   "f": 0.008144554229723648,
+   "T_rad_K": 380.0,
+   "T_arr_K": 250.0,
+   "chi2": 0.362024050910425,
+   "compute_TW": 97099826623.70058,
+   "mass_kg": 1.6506970526029099e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.007869877077206273,
+   "T_dust_K": 265.06618733137117,
+   "chi2": 0.6845063334638918
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.1195,
+  "energy_balance": {
+   "f_opt": 0.1042,
+   "f_ir": 0.0081,
+   "ratio": 12.797,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.20110268072158535,
+     "w1mpro": 10.733,
+     "w2mpro": 10.763,
+     "w3snr": 35.1,
+     "w4snr": 9.8,
+     "w3rchi2": 0.9039,
+     "w4rchi2": 0.8804,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.04281008704495006
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.019,
+    "catwise_pm_masyr": [
+     31.3,
+     -43.1
+    ],
+    "catwise_pm_err_masyr": [
+     4.2,
+     3.7
+    ],
+    "gaia_pm_masyr": [
+     26.18,
+     -32.92
+    ],
+    "pm_difference_sigma": 1.07,
+    "kappa": 1.265,
+    "stationary_rejected_sigma": 3.92,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-11": {
+  "galactic_l_deg": 205,
+  "galactic_b_deg": 1,
+  "dist_pc": 299.8834660489504,
+  "bp_rp": 1.800025,
+  "teff_K": 4199.7466,
+  "chi_W2": 22.8759,
+  "chi_W3": 26.733741621271637,
+  "chi_W4": 2.6918361482055335,
+  "swarm_fit": {
+   "f": 0.055080704373702744,
+   "T_rad_K": 380.0,
+   "T_arr_K": 500.0,
+   "chi2": 200.74964517684052,
+   "compute_TW": 712285273077.6177,
+   "mass_kg": 1.2108849642319502e+22
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0838828039489486,
+   "T_dust_K": 657.1206316732146,
+   "chi2": 1.345290250238802
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.0504,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0551,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.15120039610498406,
+     "w1mpro": 11.786,
+     "w2mpro": 11.107,
+     "w3snr": 31.4,
+     "w4snr": 4.1,
+     "w3rchi2": 0.7852,
+     "w4rchi2": 1.106,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.77,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.1136811071588963
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.109,
+    "catwise_pm_masyr": [
+     12.6,
+     -4.0
+    ],
+    "catwise_pm_err_masyr": [
+     5.0,
+     4.9
+    ],
+    "gaia_pm_masyr": [
+     -3.0,
+     -6.95
+    ],
+    "pm_difference_sigma": 1.42,
+    "kappa": -0.167,
+    "stationary_rejected_sigma": 0.68,
+    "verdict": "star_too_slow",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-12": {
+  "galactic_l_deg": 215,
+  "galactic_b_deg": -10,
+  "dist_pc": 141.97727435774294,
+  "bp_rp": 2.9092045,
+  "teff_K": 3326.8755,
+  "chi_W2": 14.8751,
+  "chi_W3": 5.728222187686467,
+  "chi_W4": NaN,
+  "swarm_fit": {
+   "f": 0.03934020305426123,
+   "T_rad_K": 380.0,
+   "T_arr_K": 500.0,
+   "chi2": 130.53734968937795,
+   "compute_TW": 39915565181.02976,
+   "mass_kg": 6.78564608077506e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.07653983829921497,
+   "T_dust_K": 914.1628438533451,
+   "chi2": 0.0026150466195066953
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "elevated_ruwe_possible_binary"
+  ],
+  "optical_dM": -0.3335,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0393,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.18250988854949618,
+     "w1mpro": 12.444,
+     "w2mpro": 11.912,
+     "w3snr": 8.5,
+     "w4snr": -0.0,
+     "w3rchi2": 1.134,
+     "w4rchi2": 1.04,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.1,
+      "type": "PSF",
+      "i_psf": 16.02
+     },
+     {
+      "sep": 7.77,
+      "type": "PSF",
+      "i_psf": 20.92
+     },
+     {
+      "sep": 10.98,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.07726873193525644
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.068,
+    "catwise_pm_masyr": [
+     -12.9,
+     4.7
+    ],
+    "catwise_pm_err_masyr": [
+     5.0,
+     5.1
+    ],
+    "gaia_pm_masyr": [
+     -22.91,
+     4.07
+    ],
+    "pm_difference_sigma": 0.9,
+    "kappa": 0.581,
+    "stationary_rejected_sigma": 2.08,
+    "verdict": "star_too_slow",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-13": {
+  "galactic_l_deg": 173,
+  "galactic_b_deg": -3,
+  "dist_pc": 141.2008060594959,
+  "bp_rp": 0.09691334,
+  "teff_K": 8778.811,
+  "chi_W2": -0.8118,
+  "chi_W3": -0.07515478040944784,
+  "chi_W4": 6.556151589842021,
+  "swarm_fit": {
+   "f": 9.277667068257725e-05,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 7.28923884595716,
+   "compute_TW": 107131915939.66597,
+   "mass_kg": 1.8212425709743214e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.001668489163463354,
+   "T_dust_K": 60.0,
+   "chi2": 0.6657956003287557
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "elevated_ruwe_possible_binary",
+   "wise_variability_w3w4"
+  ],
+  "optical_dM": 2.6809,
+  "energy_balance": {
+   "f_opt": 0.9154,
+   "f_ir": 0.0001,
+   "ratio": 9866.179,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.15367925632529048,
+     "w1mpro": 7.511,
+     "w2mpro": 7.562,
+     "w3snr": 55.5,
+     "w4snr": 7.9,
+     "w3rchi2": 0.9827,
+     "w4rchi2": 0.95,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.04538094055342241
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.031,
+    "catwise_pm_masyr": [
+     10.5,
+     -35.0
+    ],
+    "catwise_pm_err_masyr": [
+     4.6,
+     4.5
+    ],
+    "gaia_pm_masyr": [
+     13.41,
+     -25.91
+    ],
+    "pm_difference_sigma": 0.87,
+    "kappa": 1.231,
+    "stationary_rejected_sigma": 2.66,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-14": {
+  "galactic_l_deg": 62,
+  "galactic_b_deg": 1,
+  "dist_pc": 252.2507329513263,
+  "bp_rp": 2.6895409,
+  "teff_K": 3426.0889,
+  "chi_W2": -0.0986,
+  "chi_W3": 6.295236416201088,
+  "chi_W4": 5.765708693635612,
+  "swarm_fit": {
+   "f": 0.136971157767006,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 3.601425446046321,
+   "compute_TW": 195661459993.9694,
+   "mass_kg": 3.3262448198974796e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.17868088501348678,
+   "T_dust_K": 161.54243974680645,
+   "chi2": 0.34718767685143914
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.1288,
+  "energy_balance": {
+   "f_opt": 0.1119,
+   "f_ir": 0.137,
+   "ratio": 0.817,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.4076876350500653,
+     "w1mpro": 13.817,
+     "w2mpro": 13.694,
+     "w3snr": 7.0,
+     "w4snr": 6.2,
+     "w3rchi2": 1.178,
+     "w4rchi2": 1.147,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.05,
+      "type": "PSF",
+      "i_psf": 16.84
+     },
+     {
+      "sep": 4.88,
+      "type": "PSF",
+      "i_psf": 21.57
+     },
+     {
+      "sep": 7.31,
+      "type": "PSF",
+      "i_psf": 21.42
+     },
+     {
+      "sep": 8.62,
+      "type": "PSF",
+      "i_psf": null
+     },
+     {
+      "sep": 9.94,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.2985968572356338
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.291,
+    "catwise_pm_masyr": [
+     4.1,
+     3.0
+    ],
+    "catwise_pm_err_masyr": [
+     16.0,
+     16.1
+    ],
+    "gaia_pm_masyr": [
+     1.09,
+     12.06
+    ],
+    "pm_difference_sigma": 0.5,
+    "kappa": 0.28,
+    "stationary_rejected_sigma": 0.64,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-15": {
+  "galactic_l_deg": 189,
+  "galactic_b_deg": -18,
+  "dist_pc": 160.7545674472929,
+  "bp_rp": 2.3124714,
+  "teff_K": 3593.7643,
+  "chi_W2": -0.2144,
+  "chi_W3": 66.62334943300499,
+  "chi_W4": 51.01197678614201,
+  "swarm_fit": {
+   "f": 0.24734709147030604,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 368.2781572735878,
+   "compute_TW": 1002981897796.3063,
+   "mass_kg": 1.7050692262537208e+22
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.47112600303044344,
+   "T_dust_K": 148.74487876910203,
+   "chi2": 8.353390395793186
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.2833,
+  "energy_balance": {
+   "f_opt": 0.2297,
+   "f_ir": 0.2473,
+   "ratio": 0.929,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.07616043773078464,
+     "w1mpro": 11.988,
+     "w2mpro": 11.892,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 0.9723,
+     "w4rchi2": 0.9756,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.08310055693158978
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.081,
+    "catwise_pm_masyr": [
+     -7.9,
+     -13.6
+    ],
+    "catwise_pm_err_masyr": [
+     4.8,
+     4.3
+    ],
+    "gaia_pm_masyr": [
+     -3.18,
+     -9.88
+    ],
+    "pm_difference_sigma": 0.54,
+    "kappa": 1.479,
+    "stationary_rejected_sigma": 0.95,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-16": {
+  "galactic_l_deg": 75,
+  "galactic_b_deg": 19,
+  "dist_pc": 241.43672417985678,
+  "bp_rp": 2.5883331,
+  "teff_K": 3436.2378,
+  "chi_W2": 2.5268,
+  "chi_W3": 23.665582007099424,
+  "chi_W4": 4.518450028351897,
+  "swarm_fit": {
+   "f": 0.13461162133261467,
+   "T_rad_K": 360.0,
+   "T_arr_K": 250.0,
+   "chi2": 0.16573626135353914,
+   "compute_TW": 147742739530.87692,
+   "mass_kg": 2.511626572024908e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.14668662226864934,
+   "T_dust_K": 287.8716830470696,
+   "chi2": 0.9881768081096922
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.509,
+  "energy_balance": {
+   "f_opt": 0.3742,
+   "f_ir": 0.1346,
+   "ratio": 2.78,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 9.392436622502512,
+     "g_mag": 19.130274
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.17551758929785846,
+     "w1mpro": 13.954,
+     "w2mpro": 13.744,
+     "w3snr": 24.9,
+     "w4snr": 5.0,
+     "w3rchi2": 0.9931,
+     "w4rchi2": 0.9893,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.08,
+      "type": "PSF",
+      "i_psf": 16.82
+     },
+     {
+      "sep": 8.57,
+      "type": "PSF",
+      "i_psf": null
+     },
+     {
+      "sep": 9.41,
+      "type": "PSF",
+      "i_psf": 18.67
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.03223603276283396
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.043,
+    "catwise_pm_masyr": [
+     -0.0,
+     24.9
+    ],
+    "catwise_pm_err_masyr": [
+     6.0,
+     5.9
+    ],
+    "gaia_pm_masyr": [
+     3.04,
+     20.58
+    ],
+    "pm_difference_sigma": 0.46,
+    "kappa": 1.185,
+    "stationary_rejected_sigma": 1.79,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-17": {
+  "galactic_l_deg": 150,
+  "galactic_b_deg": 0,
+  "dist_pc": 229.35262182257023,
+  "bp_rp": 3.2037315,
+  "teff_K": 3232.0895,
+  "chi_W2": -0.1066,
+  "chi_W3": 10.631860929239194,
+  "chi_W4": 4.784713849249847,
+  "swarm_fit": {
+   "f": 0.21244637116220655,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 0.9267544201832649,
+   "compute_TW": 177394025472.2185,
+   "mass_kg": 3.0156984330277146e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.25336270973840025,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 0.04660897875775234
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.2117,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.2124,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 9.712575687912238,
+     "g_mag": 20.278875
+    }
+   ],
+   "gaia_vari_class": "SOLAR_LIKE",
+   "allwise": [
+    {
+     "sep": 0.19011558872778708,
+     "w1mpro": 14.259,
+     "w2mpro": 13.948,
+     "w3snr": 11.8,
+     "w4snr": 6.5,
+     "w3rchi2": 1.065,
+     "w4rchi2": 1.064,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.07,
+      "type": "PSF",
+      "i_psf": 17.56
+     },
+     {
+      "sep": 9.71,
+      "type": "PSF",
+      "i_psf": 19.74
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.1474360052505784
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.138,
+    "catwise_pm_masyr": [
+     -2.2,
+     -3.1
+    ],
+    "catwise_pm_err_masyr": [
+     7.9,
+     7.0
+    ],
+    "gaia_pm_masyr": [
+     9.31,
+     -13.76
+    ],
+    "pm_difference_sigma": 1.26,
+    "kappa": 0.08,
+    "stationary_rejected_sigma": 1.34,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-18": {
+  "galactic_l_deg": 205,
+  "galactic_b_deg": -16,
+  "dist_pc": 249.87250735549418,
+  "bp_rp": 0.8467026,
+  "teff_K": 5724.8276,
+  "chi_W2": 0.3966,
+  "chi_W3": 9.550654531542925,
+  "chi_W4": 5.630754753138879,
+  "swarm_fit": {
+   "f": 0.0033458085187358035,
+   "T_rad_K": 380.0,
+   "T_arr_K": 150.0,
+   "chi2": 0.1898307810055901,
+   "compute_TW": 420480637059.7629,
+   "mass_kg": 7.148170830015969e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0029788010799095305,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 0.16605242967984155
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "elevated_ruwe_possible_binary"
+  ],
+  "optical_dM": -0.1709,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0033,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.24123238021470242,
+     "w1mpro": 10.011,
+     "w2mpro": 10.055,
+     "w3snr": 27.0,
+     "w4snr": 11.4,
+     "w3rchi2": 1.298,
+     "w4rchi2": 1.327,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.07129127530823133
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.05,
+    "catwise_pm_masyr": [
+     13.2,
+     -35.5
+    ],
+    "catwise_pm_err_masyr": [
+     4.0,
+     3.8
+    ],
+    "gaia_pm_masyr": [
+     14.68,
+     -31.78
+    ],
+    "pm_difference_sigma": 0.37,
+    "kappa": 1.079,
+    "stationary_rejected_sigma": 3.27,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-19": {
+  "galactic_l_deg": 146,
+  "galactic_b_deg": 45,
+  "dist_pc": 123.822524044281,
+  "bp_rp": 3.1583538,
+  "teff_K": 3264.1768,
+  "chi_W2": 1.9243,
+  "chi_W3": 5.661742125925242,
+  "chi_W4": 0.5597654611010944,
+  "swarm_fit": {
+   "f": 0.020224050186870377,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 0.7116763058564657,
+   "compute_TW": 18723721879.197224,
+   "mass_kg": 3.1830327194635285e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.01941111596728565,
+   "T_dust_K": 400.4768436033948,
+   "chi2": 0.09811630377714724
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.8359,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0202,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.22531706060031415,
+     "w1mpro": 12.373,
+     "w2mpro": 12.18,
+     "w3snr": 10.8,
+     "w4snr": 2.5,
+     "w3rchi2": 1.147,
+     "w4rchi2": 1.045,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.18,
+      "type": "PSF",
+      "i_psf": 16.03
+     },
+     {
+      "sep": 5.75,
+      "type": "PSF",
+      "i_psf": 20.51
+     },
+     {
+      "sep": 7.28,
+      "type": "PSF",
+      "i_psf": 20.95
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.1927066793288451
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.209,
+    "catwise_pm_masyr": [
+     -11.1,
+     -63.0
+    ],
+    "catwise_pm_err_masyr": [
+     4.1,
+     4.5
+    ],
+    "gaia_pm_masyr": [
+     4.0,
+     -46.22
+    ],
+    "pm_difference_sigma": 2.07,
+    "kappa": 1.331,
+    "stationary_rejected_sigma": 4.23,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-20": {
+  "galactic_l_deg": 276,
+  "galactic_b_deg": 31,
+  "dist_pc": 226.47397723585044,
+  "bp_rp": 2.7734985,
+  "teff_K": 3332.3208,
+  "chi_W2": 4.3775,
+  "chi_W3": 13.079067911764417,
+  "chi_W4": NaN,
+  "swarm_fit": {
+   "f": 0.1005759313949784,
+   "T_rad_K": 380.0,
+   "T_arr_K": 350.0,
+   "chi2": 0.01505776445922567,
+   "compute_TW": 100355108415.42018,
+   "mass_kg": 1.7060368430621432e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.11144087847310245,
+   "T_dust_K": 368.7506493339142,
+   "chi2": 0.6639401822283834
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0992,
+  "energy_balance": {
+   "f_opt": 0.0873,
+   "f_ir": 0.1006,
+   "ratio": 0.868,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 11.04744239516888,
+     "g_mag": 20.146606
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.22367592093525634,
+     "w1mpro": 13.922,
+     "w2mpro": 13.472,
+     "w3snr": 14.1,
+     "w4snr": -0.1,
+     "w3rchi2": 0.9355,
+     "w4rchi2": 1.16,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.09,
+      "type": "PSF",
+      "i_psf": 17.05
+     },
+     {
+      "sep": 11.05,
+      "type": "PSF",
+      "i_psf": 19.48
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.05234126864783112
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.039,
+    "catwise_pm_masyr": [
+     -12.6,
+     -25.9
+    ],
+    "catwise_pm_err_masyr": [
+     7.5,
+     8.4
+    ],
+    "gaia_pm_masyr": [
+     6.97,
+     -26.46
+    ],
+    "pm_difference_sigma": 1.56,
+    "kappa": 0.797,
+    "stationary_rejected_sigma": 2.1,
+    "verdict": "star_too_slow",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-21": {
+  "galactic_l_deg": 119,
+  "galactic_b_deg": 3,
+  "dist_pc": 264.22378823224756,
+  "bp_rp": 0.8277626,
+  "teff_K": 5716.5586,
+  "chi_W2": 1.2,
+  "chi_W3": 6.388961513120353,
+  "chi_W4": 3.9641142642898664,
+  "swarm_fit": {
+   "f": 0.0019800976481162197,
+   "T_rad_K": 380.0,
+   "T_arr_K": 150.0,
+   "chi2": 1.0316681113699773,
+   "compute_TW": 176520648962.61993,
+   "mass_kg": 3.000851032364538e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0017501648835028495,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 1.4373951643495824
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "wise_variability_w3w4"
+  ],
+  "optical_dM": 0.4615,
+  "energy_balance": {
+   "f_opt": 0.3462,
+   "f_ir": 0.002,
+   "ratio": 174.861,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 10.825988851793543,
+     "g_mag": 20.958576
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.10598299134778348,
+     "w1mpro": 10.436,
+     "w2mpro": 10.521,
+     "w3snr": 21.2,
+     "w4snr": 7.0,
+     "w3rchi2": 0.9774,
+     "w4rchi2": 1.141,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.8,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.07338083913413715
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.069,
+    "catwise_pm_masyr": [
+     13.9,
+     4.1
+    ],
+    "catwise_pm_err_masyr": [
+     3.0,
+     2.8
+    ],
+    "gaia_pm_masyr": [
+     17.4,
+     -9.78
+    ],
+    "pm_difference_sigma": 1.38,
+    "kappa": 0.505,
+    "stationary_rejected_sigma": 1.91,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-22": {
+  "galactic_l_deg": 73,
+  "galactic_b_deg": 15,
+  "dist_pc": 284.7113073460516,
+  "bp_rp": 0.765975,
+  "teff_K": 5807.1714,
+  "chi_W2": 0.4647,
+  "chi_W3": 67.89922778512874,
+  "chi_W4": 52.52239495732656,
+  "swarm_fit": {
+   "f": 0.053458150128082485,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 33.575009935088445,
+   "compute_TW": 8998893703219.473,
+   "mass_kg": 1.5298119295473103e+23
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.05233669813312524,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 11.417863591821423
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0503,
+  "energy_balance": {
+   "f_opt": 0.0453,
+   "f_ir": 0.0535,
+   "ratio": 0.847,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.18796675632074814,
+     "w1mpro": 10.088,
+     "w2mpro": 10.116,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 0.9033,
+     "w4rchi2": 0.8983,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.01818357482855628
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.017,
+    "catwise_pm_masyr": [
+     -23.1,
+     -31.0
+    ],
+    "catwise_pm_err_masyr": [
+     3.7,
+     3.4
+    ],
+    "gaia_pm_masyr": [
+     -25.34,
+     -22.05
+    ],
+    "pm_difference_sigma": 0.87,
+    "kappa": 1.125,
+    "stationary_rejected_sigma": 3.16,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-23": {
+  "galactic_l_deg": 174,
+  "galactic_b_deg": 1,
+  "dist_pc": 158.86740188925768,
+  "bp_rp": 3.125784,
+  "teff_K": 3258.072,
+  "chi_W2": 0.7458,
+  "chi_W3": 5.163895098557977,
+  "chi_W4": NaN,
+  "swarm_fit": {
+   "f": 0.07717919427591699,
+   "T_rad_K": 360.0,
+   "T_arr_K": 150.0,
+   "chi2": 0.0037199061460610407,
+   "compute_TW": 50068047008.20956,
+   "mass_kg": 8.511567991395624e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.03861312739036501,
+   "T_dust_K": 312.63929486695696,
+   "chi2": 0.02173150491484744
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0347,
+  "energy_balance": {
+   "f_opt": 0.0315,
+   "f_ir": 0.0772,
+   "ratio": 0.408,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 7.343419464560784,
+     "g_mag": 21.010262
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.11508514062592227,
+     "w1mpro": 13.428,
+     "w2mpro": 13.23,
+     "w3snr": 6.5,
+     "w4snr": 1.9,
+     "w3rchi2": 1.053,
+     "w4rchi2": 1.065,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.07,
+      "type": "PSF",
+      "i_psf": 17.15
+     },
+     {
+      "sep": 7.34,
+      "type": "PSF",
+      "i_psf": 20.23
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.04721731065034359
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.047,
+    "catwise_pm_masyr": [
+     -8.1,
+     -23.0
+    ],
+    "catwise_pm_err_masyr": [
+     6.9,
+     6.8
+    ],
+    "gaia_pm_masyr": [
+     -18.27,
+     -5.86
+    ],
+    "pm_difference_sigma": 1.65,
+    "kappa": 0.766,
+    "stationary_rejected_sigma": 1.58,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-24": {
+  "galactic_l_deg": 153,
+  "galactic_b_deg": 7,
+  "dist_pc": 203.72548372250816,
+  "bp_rp": 2.414342,
+  "teff_K": 3642.6511,
+  "chi_W2": 10.6685,
+  "chi_W3": 43.14617474395509,
+  "chi_W4": 9.775159682388987,
+  "swarm_fit": {
+   "f": 0.10916996493510839,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 32.41443326558113,
+   "compute_TW": 396443075485.4928,
+   "mass_kg": 6.739532283253377e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.1166142080895089,
+   "T_dust_K": 434.9326639891764,
+   "chi2": 33.75701863510795
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0771,
+  "energy_balance": {
+   "f_opt": 0.0685,
+   "f_ir": 0.1092,
+   "ratio": 0.628,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.2765372708413247,
+     "w1mpro": 12.267,
+     "w2mpro": 11.723,
+     "w3snr": 59.2,
+     "w4snr": 13.2,
+     "w3rchi2": 0.9729,
+     "w4rchi2": 0.9384,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.09403362322044864
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.073,
+    "catwise_pm_masyr": [
+     19.1,
+     -30.8
+    ],
+    "catwise_pm_err_masyr": [
+     4.8,
+     4.7
+    ],
+    "gaia_pm_masyr": [
+     19.86,
+     -33.54
+    ],
+    "pm_difference_sigma": 0.26,
+    "kappa": 0.929,
+    "stationary_rejected_sigma": 3.52,
+    "verdict": "comoving",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-25": {
+  "galactic_l_deg": 151,
+  "galactic_b_deg": 0,
+  "dist_pc": 278.698715291263,
+  "bp_rp": 1.202281,
+  "teff_K": 4848.1836,
+  "chi_W2": -0.5605,
+  "chi_W3": 70.24076861442289,
+  "chi_W4": 52.38640332495484,
+  "swarm_fit": {
+   "f": 0.1671814341298706,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 23.805285088593752,
+   "compute_TW": 5916119192962.103,
+   "mass_kg": 1.0057402628035575e+23
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.18544278928318275,
+   "T_dust_K": 175.44106429277193,
+   "chi2": 12.508757736881936
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.4367,
+  "energy_balance": {
+   "f_opt": 0.3312,
+   "f_ir": 0.1672,
+   "ratio": 1.981,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 7.621156218578234,
+     "g_mag": 18.001762
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.3580429854646884,
+     "w1mpro": 11.429,
+     "w2mpro": 11.486,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 0.9245,
+     "w4rchi2": 1.106,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 7.61,
+      "type": "PSF",
+      "i_psf": 17.52
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.10175377329979327
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.072,
+    "catwise_pm_masyr": [
+     66.9,
+     -15.6
+    ],
+    "catwise_pm_err_masyr": [
+     4.1,
+     4.0
+    ],
+    "gaia_pm_masyr": [
+     51.51,
+     -15.23
+    ],
+    "pm_difference_sigma": 1.42,
+    "kappa": 1.276,
+    "stationary_rejected_sigma": 4.97,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-26": {
+  "galactic_l_deg": 190,
+  "galactic_b_deg": 1,
+  "dist_pc": 170.5154878689542,
+  "bp_rp": 3.091341,
+  "teff_K": 3118.891,
+  "chi_W2": 1.5671,
+  "chi_W3": 5.840277144195486,
+  "chi_W4": 2.5409756559128236,
+  "swarm_fit": {
+   "f": 0.3950356387563015,
+   "T_rad_K": 320.0,
+   "T_arr_K": 150.0,
+   "chi2": 0.34997668639740365,
+   "compute_TW": 152241366367.13315,
+   "mass_kg": 2.588103228241263e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.3565169147804156,
+   "T_dust_K": 265.06618733137117,
+   "chi2": 1.8057842407506466
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "wise_variability_w3w4"
+  ],
+  "optical_dM": 0.6982,
+  "energy_balance": {
+   "f_opt": 0.4743,
+   "f_ir": 0.395,
+   "ratio": 1.201,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.24894142177629372,
+     "w1mpro": 14.402,
+     "w2mpro": 14.213,
+     "w3snr": 6.0,
+     "w4snr": 2.7,
+     "w3rchi2": 0.7245,
+     "w4rchi2": 0.6307,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.08,
+      "type": "PSF",
+      "i_psf": 17.96
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.01765640230867973
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.008,
+    "catwise_pm_masyr": [
+     -24.2,
+     -31.9
+    ],
+    "catwise_pm_err_masyr": [
+     18.3,
+     20.3
+    ],
+    "gaia_pm_masyr": [
+     -0.68,
+     -19.67
+    ],
+    "pm_difference_sigma": 1.25,
+    "kappa": 1.662,
+    "stationary_rejected_sigma": 0.87,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-27": {
+  "galactic_l_deg": 98,
+  "galactic_b_deg": -26,
+  "dist_pc": 118.54610950550952,
+  "bp_rp": 0.16300964,
+  "teff_K": 8291.024,
+  "chi_W2": -0.9617,
+  "chi_W3": 0.35620368037754524,
+  "chi_W4": 13.652182360692676,
+  "swarm_fit": {
+   "f": 0.0001251822499358802,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 8.405482576453068,
+   "compute_TW": 127703548727.72308,
+   "mass_kg": 2.1709603283712926e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.00017593442834454645,
+   "T_dust_K": 106.92113484169192,
+   "chi2": 0.9290531607395142
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 2.0303,
+  "energy_balance": {
+   "f_opt": 0.8459,
+   "f_ir": 0.0001,
+   "ratio": 6757.109,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [
+    {
+     "sep": 10.261693190074404,
+     "g_mag": 17.774073
+    }
+   ],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.2082793365487806,
+     "w1mpro": 7.052,
+     "w2mpro": 7.157,
+     "w3snr": 64.0,
+     "w4snr": 16.5,
+     "w3rchi2": 1.086,
+     "w4rchi2": 0.9028,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.28,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.09081390855801226
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.074,
+    "catwise_pm_masyr": [
+     29.1,
+     -24.2
+    ],
+    "catwise_pm_err_masyr": [
+     4.2,
+     3.8
+    ],
+    "gaia_pm_masyr": [
+     24.63,
+     -24.7
+    ],
+    "pm_difference_sigma": 0.42,
+    "kappa": 1.082,
+    "stationary_rejected_sigma": 3.24,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-28": {
+  "galactic_l_deg": 92,
+  "galactic_b_deg": -24,
+  "dist_pc": 154.0987143852092,
+  "bp_rp": 0.1368599,
+  "teff_K": 9786.239,
+  "chi_W2": -1.3315,
+  "chi_W3": -0.08506968955302004,
+  "chi_W4": 9.067469747194746,
+  "swarm_fit": {
+   "f": 6.01217655583211e-05,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 7.399198466695573,
+   "compute_TW": 136764584519.05269,
+   "mass_kg": 2.3249979368238953e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0009839336668715666,
+   "T_dust_K": 60.0,
+   "chi2": 1.7812280814050472
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "wise_variability_w3w4"
+  ],
+  "optical_dM": 1.7777,
+  "energy_balance": {
+   "f_opt": 0.8055,
+   "f_ir": 0.0001,
+   "ratio": 13397.776,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.1882680657682074,
+     "w1mpro": 7.228,
+     "w2mpro": 7.331,
+     "w3snr": 61.4,
+     "w4snr": 10.9,
+     "w3rchi2": 0.9657,
+     "w4rchi2": 1.014,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.05608766532357322
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.054,
+    "catwise_pm_masyr": [
+     -22.6,
+     -32.4
+    ],
+    "catwise_pm_err_masyr": [
+     4.1,
+     4.1
+    ],
+    "gaia_pm_masyr": [
+     -26.65,
+     -16.14
+    ],
+    "pm_difference_sigma": 1.55,
+    "kappa": 1.157,
+    "stationary_rejected_sigma": 2.88,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-29": {
+  "galactic_l_deg": 174,
+  "galactic_b_deg": -41,
+  "dist_pc": 82.62583901221556,
+  "bp_rp": 0.32030106,
+  "teff_K": 7528.716,
+  "chi_W2": -0.2712,
+  "chi_W3": -0.1701456361071113,
+  "chi_W4": 7.590827406938832,
+  "swarm_fit": {
+   "f": 0.00010581257561272744,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 3.254841544881022,
+   "compute_TW": 84589228193.82613,
+   "mass_kg": 1.4380168792950443e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0017028066856652848,
+   "T_dust_K": 60.0,
+   "chi2": 0.10392881214947591
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 1.4012,
+  "energy_balance": {
+   "f_opt": 0.7249,
+   "f_ir": 0.0001,
+   "ratio": 6850.693,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.4009821349119711,
+     "w1mpro": 6.418,
+     "w2mpro": 6.352,
+     "w3snr": 69.1,
+     "w4snr": 20.1,
+     "w3rchi2": 1.24,
+     "w4rchi2": 0.9752,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 6.26,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.09758330253745509
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.064,
+    "catwise_pm_masyr": [
+     83.3,
+     -32.6
+    ],
+    "catwise_pm_err_masyr": [
+     5.8,
+     5.5
+    ],
+    "gaia_pm_masyr": [
+     50.95,
+     -29.7
+    ],
+    "pm_difference_sigma": 2.81,
+    "kappa": 1.498,
+    "stationary_rejected_sigma": 5.12,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-30": {
+  "galactic_l_deg": 125,
+  "galactic_b_deg": -3,
+  "dist_pc": 290.8515869697467,
+  "bp_rp": 2.2255106,
+  "teff_K": 3637.2447,
+  "chi_W2": -1.3318,
+  "chi_W3": 9.607189496046393,
+  "chi_W4": 1.4664685749610349,
+  "swarm_fit": {
+   "f": 0.018513788948750384,
+   "T_rad_K": 300.0,
+   "T_arr_K": 250.0,
+   "chi2": 2.292874506219841,
+   "compute_TW": 134740113921.33537,
+   "mass_kg": 2.2905819366627011e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.019556711083473777,
+   "T_dust_K": 244.0673668305937,
+   "chi2": 2.212921481726255
+  },
+  "prefers_swarm_template": false,
+  "flags": [
+   "wise_variability_w3w4"
+  ],
+  "optical_dM": -0.347,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0185,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.2546442554566782,
+     "w1mpro": 12.342,
+     "w2mpro": 12.374,
+     "w3snr": 13.4,
+     "w4snr": 2.6,
+     "w3rchi2": 1.206,
+     "w4rchi2": 0.9455,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.73,
+      "type": "PSF",
+      "i_psf": 20.52
+     },
+     {
+      "sep": 11.8,
+      "type": "PSF",
+      "i_psf": 20.61
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.08796040023197724
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.065,
+    "catwise_pm_masyr": [
+     9.5,
+     -50.5
+    ],
+    "catwise_pm_err_masyr": [
+     4.6,
+     3.9
+    ],
+    "gaia_pm_masyr": [
+     -0.57,
+     -38.88
+    ],
+    "pm_difference_sigma": 1.42,
+    "kappa": 1.295,
+    "stationary_rejected_sigma": 3.62,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-31": {
+  "galactic_l_deg": 50,
+  "galactic_b_deg": -80,
+  "dist_pc": 190.4144875152981,
+  "bp_rp": 1.0684357,
+  "teff_K": 5404.229,
+  "chi_W2": 0.7306,
+  "chi_W3": 8.709241187611397,
+  "chi_W4": 0.27372688193181177,
+  "swarm_fit": {
+   "f": 0.0015429591171979592,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 0.19698413792014824,
+   "compute_TW": 126477460732.9215,
+   "mass_kg": 2.1501168324596654e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0013483100504148257,
+   "T_dust_K": 400.4768436033948,
+   "chi2": 0.05348889516975518
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.492,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0015,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.4079887594487036,
+     "w1mpro": 9.742,
+     "w2mpro": 9.789,
+     "w3snr": 33.3,
+     "w4snr": 7.0,
+     "w3rchi2": 2.706,
+     "w4rchi2": 0.9498,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 8.77,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.14794771526700448
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.133,
+    "catwise_pm_masyr": [
+     -6.2,
+     -68.3
+    ],
+    "catwise_pm_err_masyr": [
+     3.6,
+     3.7
+    ],
+    "gaia_pm_masyr": [
+     -16.25,
+     -63.8
+    ],
+    "pm_difference_sigma": 1.04,
+    "kappa": 1.029,
+    "stationary_rejected_sigma": 6.18,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-32": {
+  "galactic_l_deg": 87,
+  "galactic_b_deg": -25,
+  "dist_pc": 296.251986562276,
+  "bp_rp": 2.7797165,
+  "teff_K": 3423.0864,
+  "chi_W2": 11.5032,
+  "chi_W3": 10.164205521716191,
+  "chi_W4": 2.9947833651029865,
+  "swarm_fit": {
+   "f": 0.13867584966453503,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 6.108501305684692,
+   "compute_TW": 143216425449.355,
+   "mass_kg": 2.4346792326390355e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.17039841355350516,
+   "T_dust_K": 434.9326639891764,
+   "chi2": 4.122347968114023
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.2051,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.1387,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.325684018412762,
+     "w1mpro": 14.34,
+     "w2mpro": 13.657,
+     "w3snr": 10.7,
+     "w4snr": 3.2,
+     "w3rchi2": 0.9727,
+     "w4rchi2": 1.07,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.23,
+      "type": "PSF",
+      "i_psf": 17.17
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.08736770472057148
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.048,
+    "catwise_pm_masyr": [
+     44.8,
+     -39.6
+    ],
+    "catwise_pm_err_masyr": [
+     8.3,
+     7.9
+    ],
+    "gaia_pm_masyr": [
+     53.64,
+     -37.59
+    ],
+    "pm_difference_sigma": 0.7,
+    "kappa": 0.907,
+    "stationary_rejected_sigma": 5.07,
+    "verdict": "comoving",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-33": {
+  "galactic_l_deg": 189,
+  "galactic_b_deg": -25,
+  "dist_pc": 126.17725188420911,
+  "bp_rp": 2.8240051,
+  "teff_K": 3283.8867,
+  "chi_W2": 0.8975,
+  "chi_W3": 6.962289142204046,
+  "chi_W4": 2.395895394797657,
+  "swarm_fit": {
+   "f": 0.06267087048010653,
+   "T_rad_K": 340.0,
+   "T_arr_K": 250.0,
+   "chi2": 0.6892285765696372,
+   "compute_TW": 22800425668.470753,
+   "mass_kg": 3.876072363640028e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.07468246443057379,
+   "T_dust_K": 224.732094845239,
+   "chi2": 0.6411954388618326
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 1.0205,
+  "energy_balance": {
+   "f_opt": 0.6093,
+   "f_ir": 0.0627,
+   "ratio": 9.723,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.31371654430437773,
+     "w1mpro": 13.562,
+     "w2mpro": 13.411,
+     "w3snr": 7.8,
+     "w4snr": 2.7,
+     "w3rchi2": 0.7867,
+     "w4rchi2": 1.032,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.2,
+      "type": "PSF",
+      "i_psf": 16.62
+     },
+     {
+      "sep": 6.21,
+      "type": "PSF",
+      "i_psf": 20.48
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.107531562104203
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.105,
+    "catwise_pm_masyr": [
+     7.2,
+     -80.5
+    ],
+    "catwise_pm_err_masyr": [
+     6.6,
+     6.4
+    ],
+    "gaia_pm_masyr": [
+     -12.77,
+     -68.78
+    ],
+    "pm_difference_sigma": 1.94,
+    "kappa": 1.113,
+    "stationary_rejected_sigma": 5.89,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-34": {
+  "galactic_l_deg": 85,
+  "galactic_b_deg": -31,
+  "dist_pc": 245.2194209022819,
+  "bp_rp": 2.5102177,
+  "teff_K": 3491.869,
+  "chi_W2": -0.8355,
+  "chi_W3": 13.288498432959361,
+  "chi_W4": 3.156520948750341,
+  "swarm_fit": {
+   "f": 0.04159290523675384,
+   "T_rad_K": 300.0,
+   "T_arr_K": 250.0,
+   "chi2": 1.7224279388921269,
+   "compute_TW": 122468654141.30792,
+   "mass_kg": 2.081967120402235e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.04892492274565066,
+   "T_dust_K": 224.732094845239,
+   "chi2": 0.9382867271717381
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.3948,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0416,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.03281690890998135,
+     "w1mpro": 12.954,
+     "w2mpro": 12.821,
+     "w3snr": 15.6,
+     "w4snr": 4.1,
+     "w3rchi2": 0.743,
+     "w4rchi2": 0.9239,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.05650717502316449
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.059,
+    "catwise_pm_masyr": [
+     13.6,
+     -18.3
+    ],
+    "catwise_pm_err_masyr": [
+     5.7,
+     4.9
+    ],
+    "gaia_pm_masyr": [
+     3.98,
+     3.72
+    ],
+    "pm_difference_sigma": 2.15,
+    "kappa": -0.476,
+    "stationary_rejected_sigma": 0.48,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-35": {
+  "galactic_l_deg": 102,
+  "galactic_b_deg": -40,
+  "dist_pc": 240.14482428238708,
+  "bp_rp": 0.7926092,
+  "teff_K": 5845.0596,
+  "chi_W2": 0.0034,
+  "chi_W3": 63.91232766935598,
+  "chi_W4": 49.51311679525497,
+  "swarm_fit": {
+   "f": 0.031135587938695253,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 133.65432697471644,
+   "compute_TW": 6234111194662.086,
+   "mass_kg": 1.0597989030925544e+23
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.03579779364703975,
+   "T_dust_K": 161.54243974680645,
+   "chi2": 0.03231049901360065
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.2395,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0311,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.29532019316640384,
+     "w1mpro": 9.524,
+     "w2mpro": 9.572,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 0.9113,
+     "w4rchi2": 1.234,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.09483392380600596
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.102,
+    "catwise_pm_masyr": [
+     69.0,
+     10.1
+    ],
+    "catwise_pm_err_masyr": [
+     3.9,
+     3.7
+    ],
+    "gaia_pm_masyr": [
+     55.82,
+     10.93
+    ],
+    "pm_difference_sigma": 1.23,
+    "kappa": 1.224,
+    "stationary_rejected_sigma": 5.3,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-36": {
+  "galactic_l_deg": 318,
+  "galactic_b_deg": 62,
+  "dist_pc": 118.36072216205876,
+  "bp_rp": 0.83799744,
+  "teff_K": 5710.201,
+  "chi_W2": 2.7655,
+  "chi_W3": 33.915890922756994,
+  "chi_W4": 7.654852872918316,
+  "swarm_fit": {
+   "f": 0.0030216517380575627,
+   "T_rad_K": 380.0,
+   "T_arr_K": 250.0,
+   "chi2": 10.494040314967952,
+   "compute_TW": 243907547199.63174,
+   "mass_kg": 4.1464283023937393e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.003347747733320717,
+   "T_dust_K": 224.732094845239,
+   "chi2": 7.405856014367498
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.2693,
+  "energy_balance": {
+   "f_opt": 0.2197,
+   "f_ir": 0.003,
+   "ratio": 72.693,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.7971258734138966,
+     "w1mpro": 8.882,
+     "w2mpro": 8.848,
+     "w3snr": 72.4,
+     "w4snr": 37.0,
+     "w3rchi2": 0.8275,
+     "w4rchi2": 1.011,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.07708512280779532
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.039,
+    "catwise_pm_masyr": [
+     -43.0,
+     -185.1
+    ],
+    "catwise_pm_err_masyr": [
+     4.2,
+     4.3
+    ],
+    "gaia_pm_masyr": [
+     -30.86,
+     -166.75
+    ],
+    "pm_difference_sigma": 2.02,
+    "kappa": 1.119,
+    "stationary_rejected_sigma": 15.58,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ },
+ "BT1-37": {
+  "galactic_l_deg": 126,
+  "galactic_b_deg": -82,
+  "dist_pc": 85.8385638713416,
+  "bp_rp": 3.0386677,
+  "teff_K": 3287.1107666666667,
+  "chi_W2": 6.5376,
+  "chi_W3": 20.016375789912335,
+  "chi_W4": 5.546454958799019,
+  "swarm_fit": {
+   "f": 0.0736679777967604,
+   "T_rad_K": 300.0,
+   "T_arr_K": 500.0,
+   "chi2": 9.2708350184168,
+   "compute_TW": 34648801310.007744,
+   "mass_kg": 5.8902962227013163e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0760401448473353,
+   "T_dust_K": 434.9326639891764,
+   "chi2": 10.728586820342244
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.0588,
+  "energy_balance": {
+   "f_opt": 0.0527,
+   "f_ir": 0.0737,
+   "ratio": 0.715,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.468406709421945,
+     "w1mpro": 12.386,
+     "w2mpro": 11.965,
+     "w3snr": 23.5,
+     "w4snr": 7.1,
+     "w3rchi2": 0.9128,
+     "w4rchi2": 0.9343,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 8.79,
+      "type": "PSF",
+      "i_psf": 21.6
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.09065773663065595
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.043,
+    "catwise_pm_masyr": [
+     75.4,
+     -47.1
+    ],
+    "catwise_pm_err_masyr": [
+     5.2,
+     4.8
+    ],
+    "gaia_pm_masyr": [
+     62.95,
+     -47.86
+    ],
+    "pm_difference_sigma": 1.1,
+    "kappa": 1.119,
+    "stationary_rejected_sigma": 7.06,
+    "verdict": "comoving",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-38": {
+  "galactic_l_deg": 31,
+  "galactic_b_deg": 71,
+  "dist_pc": 143.81736229424735,
+  "bp_rp": 1.0407076,
+  "teff_K": 5173.8975,
+  "chi_W2": 29.2915,
+  "chi_W3": 71.37358712922362,
+  "chi_W4": 41.488147417243674,
+  "swarm_fit": {
+   "f": 0.1322813909261579,
+   "T_rad_K": 380.0,
+   "T_arr_K": 350.0,
+   "chi2": 12.787876682661569,
+   "compute_TW": 6240495946561.797,
+   "mass_kg": 1.0608843109155055e+23
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.15424344666787512,
+   "T_dust_K": 368.7506493339142,
+   "chi2": 1.5352036993013247
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": 0.1428,
+  "energy_balance": {
+   "f_opt": 0.1233,
+   "f_ir": 0.1323,
+   "ratio": 0.932,
+   "consistent_within_3x": true
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.3701469450905237,
+     "w1mpro": 9.723,
+     "w2mpro": 8.953,
+     "w3snr": 72.4,
+     "w4snr": 54.3,
+     "w3rchi2": 0.9973,
+     "w4rchi2": 0.9986,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": []
+   },
+   "catwise_seps": [
+    0.16801015886926274
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.129,
+    "catwise_pm_masyr": [
+     -70.2,
+     -41.4
+    ],
+    "catwise_pm_err_masyr": [
+     3.4,
+     3.7
+    ],
+    "gaia_pm_masyr": [
+     -60.19,
+     -26.19
+    ],
+    "pm_difference_sigma": 1.71,
+    "kappa": 1.233,
+    "stationary_rejected_sigma": 6.21,
+    "verdict": "comoving",
+    "tests_excess": true
+   }
+  }
+ },
+ "BT1-39": {
+  "galactic_l_deg": 87,
+  "galactic_b_deg": 32,
+  "dist_pc": 267.7030083769173,
+  "bp_rp": 2.7144241,
+  "teff_K": 3400.347,
+  "chi_W2": 0.8178,
+  "chi_W3": 6.797743957720589,
+  "chi_W4": 1.5173020180633858,
+  "swarm_fit": {
+   "f": 0.02923903157181876,
+   "T_rad_K": 380.0,
+   "T_arr_K": 250.0,
+   "chi2": 0.1916776032133009,
+   "compute_TW": 43706397795.74987,
+   "mass_kg": 7.430087625277478e+20
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.028102653216008855,
+   "T_dust_K": 287.8716830470696,
+   "chi2": 0.4373611453999088
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.2442,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0292,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.1042303427959398,
+     "w1mpro": 13.813,
+     "w2mpro": 13.557,
+     "w3snr": 8.7,
+     "w4snr": 2.0,
+     "w3rchi2": 1.343,
+     "w4rchi2": 0.9465,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 0.04,
+      "type": "PSF",
+      "i_psf": 16.91
+     },
+     {
+      "sep": 8.16,
+      "type": "PSF",
+      "i_psf": 21.66
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.012294340506022955
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.006,
+    "catwise_pm_masyr": [
+     -10.2,
+     -5.9
+    ],
+    "catwise_pm_err_masyr": [
+     5.6,
+     5.9
+    ],
+    "gaia_pm_masyr": [
+     -1.74,
+     -9.69
+    ],
+    "pm_difference_sigma": 0.81,
+    "kappa": 0.775,
+    "stationary_rejected_sigma": 0.85,
+    "verdict": "star_too_slow",
+    "tests_excess": false
+   }
+  }
+ },
+ "BT1-40": {
+  "galactic_l_deg": 166,
+  "galactic_b_deg": -59,
+  "dist_pc": 123.65753271693353,
+  "bp_rp": 0.43608284,
+  "teff_K": 7144.298,
+  "chi_W2": 0.9002,
+  "chi_W3": -0.7837568407486564,
+  "chi_W4": 6.926548909600598,
+  "swarm_fit": {
+   "f": 9.599739972725245e-05,
+   "T_rad_K": 300.0,
+   "T_arr_K": 150.0,
+   "chi2": 4.1912825030013785,
+   "compute_TW": 129672020693.34488,
+   "mass_kg": 2.2044243517868632e+21
+  },
+  "dust_fit": {
+   "L_ir_over_L": 0.0015299457398174712,
+   "T_dust_K": 60.0,
+   "chi2": 1.4289759431978577
+  },
+  "prefers_swarm_template": false,
+  "flags": [],
+  "optical_dM": -0.0723,
+  "energy_balance": {
+   "f_opt": 0.0,
+   "f_ir": 0.0001,
+   "ratio": 0.0,
+   "consistent_within_3x": false
+  },
+  "evidence": {
+   "gaia_neighbours": [],
+   "gaia_vari_class": null,
+   "allwise": [
+    {
+     "sep": 0.19692544096725856,
+     "w1mpro": 6.54,
+     "w2mpro": 6.484,
+     "w3snr": 66.7,
+     "w4snr": 14.9,
+     "w3rchi2": 0.9382,
+     "w4rchi2": 0.9037,
+     "nb": 1,
+     "ext_flg": 0
+    }
+   ],
+   "optical": {
+    "catalogue": "ps1_dr2",
+    "sources": [
+     {
+      "sep": 10.22,
+      "type": "PSF",
+      "i_psf": null
+     }
+    ]
+   },
+   "catwise_seps": [
+    0.11397158682575938
+   ],
+   "ir_motion": {
+    "catwise_offset_arcsec": 0.105,
+    "catwise_pm_masyr": [
+     23.3,
+     -47.5
+    ],
+    "catwise_pm_err_masyr": [
+     4.5,
+     4.3
+    ],
+    "gaia_pm_masyr": [
+     25.04,
+     -23.38
+    ],
+    "pm_difference_sigma": 2.22,
+    "kappa": 1.442,
+    "stationary_rejected_sigma": 3.13,
+    "verdict": "comoving",
+    "tests_excess": false,
+    "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4."
+   }
+  }
+ }
+}

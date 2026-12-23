@@ -1,5 +1,9 @@
 # Security: how volunteers can donate compute safely
 
+> **Contributions are closed (since 2026-12-23).** Pull requests are limited to collaborators, so the
+> volunteer routes below are not on offer. They are kept as the design to follow if that ever changes.
+> The rules, above all rule 7, still apply.
+
 Crowd computing has one core risk: someone gets code into the project, and that code then runs on
 other people's machines. This page says how technosignature-search avoids that, what is already
 enforced, and what is still to build. It follows the model BOINC volunteers have relied on for two
@@ -10,9 +14,9 @@ comes back is data that gets checked.**
 
 | Who | Could try to | Stopped by |
 |---|---|---|
-| Anyone with a GitHub account | Open a PR that changes code, workflows or `CLAUDE.md`/`.claude/` and hope it runs somewhere | Fork PRs never run on volunteer machines; GitHub-hosted PR jobs get a read-only token and no secrets; code PRs are merged only after a maintainer reads them; volunteers run releases, not branches |
+| Anyone with a GitHub account | Open a PR that changes code, workflows or `CLAUDE.md`/`.claude/` and hope it runs somewhere | Outside code is never run or merged (rule 7); fork PRs never run on volunteer machines; GitHub-hosted PR jobs get a read-only token and no secrets; volunteers run releases, not branches |
 | A volunteer | Submit fake or edited results | Every submitted unit is re-run by GitHub Actions with the maintainer's pipeline (`verify-results`) and compared; a sample of merged units is re-run again later |
-| A volunteer's Claude Code agent | Write code, or be steered by text it reads (prompt injection) | Donated agents may only produce data PRs; code they propose is an ordinary PR that a person reviews; agents run under a restrictive permission file |
+| A volunteer's Claude Code agent | Write code, or be steered by text it reads (prompt injection) | Donated agents may only produce data PRs; code they propose is never run or merged (rule 7); agents run under a restrictive permission file |
 | A compromised dependency or action | Run code inside CI or on volunteers' machines | Actions pinned to commit SHAs; Dependabot proposes updates as reviewable PRs; releases record exact package versions |
 | Text from archives, issues or PR comments | Inject shell commands into workflows | No `${{ }}` inside `run:` scripts; no workflows triggered by issues or comments |
 
@@ -35,8 +39,17 @@ comes back is data that gets checked.**
 6. **Nothing from a PR, issue or comment is executed by a privileged workflow.** No
    `pull_request_target`, `workflow_run`, `issue_comment` or `issues` triggers; values go through
    `env:`, never pasted into scripts.
+7. **Code from anyone other than Troy or Troy's own Claude is never run or merged**, on Troy's PC, in
+   Claude's cloud sessions or on GitHub. Outside code may be read. A good idea is written again from
+   scratch in Troy's own PR. Outside PRs that contain only Track A result files are data: they are
+   checked with this repository's code. `tests`, `image-check` and `transit-smoke` skip every PR that is
+   not Troy's own; push workflows skip Dependabot's branches, so its updates are read, not test-run,
+   before Troy merges them.
+   **These checks live in files that a fork PR can edit in its own copy**, so they stop accidents, not
+   an attacker. The guarantee comes from repository settings 1 and 2 below, and from never pressing
+   "Approve and run" on a PR that changes anything except `results/units/A-*.json`.
 
-`tests/test_workflow_security.py` enforces rule 6, SHA pinning, explicit token permissions, and "no
+`tests/test_workflow_security.py` enforces rules 6 and 7, SHA pinning, explicit token permissions, and "no
 self-hosted runners on pull-request workflows" on every push.
 
 ## Contributing compute: three ways, safest first
@@ -99,8 +112,8 @@ push work to their machine.
 A volunteer donating Claude Code usage runs `/search-unit` in their own clone. Rules:
 
 - **Agents produce data, not code.** `/search-unit` commits only result files. If an agent thinks the
-  pipeline needs a fix, it opens a separate issue or PR, which is reviewed like any human's PR and is
-  never merged automatically. Other volunteers only run it after it is in a release.
+  pipeline needs a fix, it opens an issue that describes the problem. Code in an outside PR is never
+  run or merged (rule 7).
 - **Treat `CLAUDE.md`, `.claude/` and `docs/` as code.** They steer every volunteer's agent, so a
   change to them needs the same review as a change to `pipeline/`.
 - **Agents do not read untrusted free text.** `/search-unit` does not read issue bodies, PR comments
@@ -128,21 +141,26 @@ A volunteer donating Claude Code usage runs `/search-unit` in their own clone. R
 
 ## Repository settings only the owner can change
 
-1. **Settings → Actions → General → Fork pull request workflows:** "Require approval for all external
-   contributors".
-2. **Settings → Actions → General → Workflow permissions:** "Read repository contents and packages
+1. **Settings → General → Features → Pull requests:** limit who can open pull requests to
+   collaborators. Nobody outside can then open a PR, so no outside PR can start a workflow. This also
+   stops volunteers' result PRs; while it is left open to everyone, setting 2 is the only gate.
+2. **Settings → Actions → General → Fork pull request workflows:** "Require approval for all external
+   contributors", and approve only PRs that change nothing except
+   `results/units/A-*.json` (rule 7).
+3. **Settings → Actions → General → Workflow permissions:** "Read repository contents and packages
    permissions" and untick "Allow GitHub Actions to create and approve pull requests". Every workflow
    already asks for what it needs.
-3. **Settings → Actions → General → Actions permissions:** "Allow troymessinger, and select non-troymessinger,
+4. **Settings → Actions → General → Actions permissions:** "Allow troymessinger, and select non-troymessinger,
    actions" with "Allow actions created by GitHub", and tick "Require actions to be pinned to a
    full-length commit SHA" if offered.
-4. **Settings → Rules → Rulesets → New tag ruleset** for `v*`: restrict creation, update and deletion,
+5. **Settings → Rules → Rulesets → New tag ruleset** for `v*`: restrict creation, update and deletion,
    so only Troy can cut a release.
-5. **Settings → Rules → "main rules":** keep blocking force pushes and deletion. Requiring PRs on
-   `main` would stop the search workflows that commit results, so leave that off; releases (rule 3)
+6. **Settings → Rules → "main rules":** set the target to the default branch (on 2026-12-23 the ruleset
+   was active but named no branch, so it protected nothing). Keep blocking force pushes and
+   deletion. Requiring PRs on `main` would stop the search workflows that commit results, so leave that off; releases (rule 3)
    are the trust boundary instead.
-6. **After the first release:** on the package page
+7. **After the first release:** on the package page
    (github.com/users/troymessinger/packages/container/technosignature-search/settings) set visibility
    to **Public** so volunteers can pull it, and check that only this repository has write access.
-7. **Settings → Code security:** turn on Dependabot alerts and security updates, and Private
+8. **Settings → Code security:** turn on Dependabot alerts and security updates, and Private
    vulnerability reporting.

@@ -6,7 +6,8 @@ per-star upper limits on the swarm covering fraction, aggregated so that results
 can simply be added together.
 
 Approach
-1. Quality cuts on WISE W3/W4 (clean cc_flags, no extended source, ph_qual A/B, S/N > 5 in W3 or W4).
+1. Quality cuts on WISE W3/W4 (clean cc_flags, no extended source, ph_qual A/B, S/N > 5 in W3 or W4)
+   and on 2MASS Ks (ph_qual A/B/C; added 2026-12-23, units run before that lack the count ks_ph_qual_ABC).
 2. Photosphere: the expected Ks-W3 and Ks-W4 colours are calibrated empirically from the unit's own stars
    as a running median in Gaia BP-RP, with a robust scatter added to the error budget.  This avoids
    relying on stellar-atmosphere models for M dwarfs.
@@ -45,6 +46,9 @@ def quality_cuts(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     pq = df["ph_qual"].fillna("XXXX").astype(str).str.pad(4, fillchar="X")
     m &= pq.str[2].isin(["A", "B"])
     counts["w3_ph_qual_AB"] = int(m.sum())
+    if "tmass_ph_qual" in df:  # Ks predicts the star's W3 and W4: a failed Ks (D, E, F, U, X) invents or hides an excess
+        m &= df["tmass_ph_qual"].fillna("XXX").astype(str).str.pad(3, fillchar="X").str[2].isin(["A", "B", "C"])
+        counts["ks_ph_qual_ABC"] = int(m.sum())
     snr3 = 1.0857 / df["w3mpro_error"]
     snr4 = 1.0857 / df["w4mpro_error"]
     m &= (snr3 > 5) | (snr4 > 5)

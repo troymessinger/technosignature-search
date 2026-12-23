@@ -6,6 +6,7 @@ on:
     inputs:
       units: {description: "Space-separated unit ids (blank = a fixed mix of Kepler and TESS units)", default: ""}
   push:
+    branches-ignore: ["dependabot/**"]
     paths: ["pipeline/track_b/**", ".github/workflows/clarke-smoke.yml"]
 permissions:
   contents: read

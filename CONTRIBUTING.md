@@ -1,48 +1,16 @@
 # Contributing
 
-Thank you for helping search. Contributions come through **your own AI agent** (Claude Code or
-another coding agent) using your own plan. AI agents: read [CONTINUE.md](CONTINUE.md), which has the
-exact steps and rules.
+**Contributions are closed.** This project no longer takes outside help: no result files, sky-unit claims,
+candidate reviews or code. Pull requests can be opened by collaborators only, and code from outside is
+never run or merged (rule 7 in [docs/security.md](docs/security.md)).
 
-## 1. Process sky units with your AI agent
+You are welcome to:
 
-The sky is split into 768 units. Each takes a few minutes of computer time.
-
-**With Claude Code** (you choose how much of your own usage to donate):
-
-```bash
-gh repo fork troymessinger/technosignature-search --clone && cd technosignature-search
-claude --settings docs/volunteer-claude-settings.json "/search-unit 3"   # 3 units, then a PR
-```
-
-Processing a unit costs few Claude tokens, because Python does the work. Start with one unit, check
-your plan's usage page to see what it cost, and pick a number that fits the share you want to give. You can stop at any time. Only use your own account.
-
-**With another AI agent:** point it at [CONTINUE.md](CONTINUE.md); it lists the same steps.
-
-Your agent runs the project's Python pipeline on your computer and opens a pull request containing
-only `results/units/A-xxxx.json` files (the summary files are rebuilt on `main`). Please say in the
-pull request which agent you used.
-
-Every pull request is re-run independently by GitHub Actions, using the project's own pipeline, and is
-merged only if the results match. On your first pull request a maintainer has to approve the check
-run before it starts, so it may wait a little. A results pull request may contain result files only; code changes go
-in a separate pull request. See [docs/security.md](docs/security.md) for how volunteer machines are kept safe.
-
-## 2. Review candidates
-
-Infrared-excess candidates are listed in `results/catalogue/ir_excess.csv` (also on the
-[results site](https://troymessinger.github.io/technosignature-search/data/ir_excess.csv)); verdicts so
-far are in `results/vetting.json`. Pick one without a verdict, follow [docs/cautions.md](docs/cautions.md)
-(neighbours in the WISE beam, SIMBAD type, image cutouts) and open a **Candidate review** issue with what
-you saw and a reason someone else can check. A maintainer records the verdict in `results/vetting.json`.
-
-## 3. Improve the method
-
-Issues and pull requests to `pipeline/` are welcome; run `python -m pytest -q` first. Only Track A
-units are open to volunteer result PRs for now; the other tracks (Clarke belts in
-[docs/clarke.md](docs/clarke.md), transits, radio, dark spheres, vanishing stars) run in the project's
-own GitHub Actions, and reviews of their methods are very welcome.
+* **Read and reuse the work.** The code is MIT and the results are CC BY 4.0. You can fork the repository
+  and run the pipeline for your own research; [docs/method.md](docs/method.md) explains the method.
+* **Report a mistake.** Open an [issue](https://github.com/troymessinger/technosignature-search/issues) if a
+  result looks wrong. Describe it in words; please don't post code to be run.
+* **Report a security problem** privately, as described in [.github/SECURITY.md](.github/SECURITY.md).
 
 Please be careful in public: nothing here is a detection, and candidates are almost always ordinary
 astrophysics.

@@ -65,3 +65,38 @@ def test_no_untrusted_expressions_in_scripts(p):
         inline = re.match(r"(- )?run:\s*(\S.*)", s)
         if in_run or inline:
             assert "${{" not in (line if in_run else inline.group(2)), f"{p.name}:{i}: move ${{{{ }}}} into env:"
+
+
+OWN_PR = ("github.event.pull_request.user.login == github.repository_owner && "
+          "github.event.pull_request.head.repo.full_name == github.repository")
+
+
+def _jobs(text):
+    """Text of each job, split on the two-space job keys under jobs:."""
+    body = text[re.search(r"^jobs:.*\n", text, re.M).end():]
+    return [j for j in re.split(r"(?m)^(?=  [\w-]+:)", body) if re.match(r"  [\w-]+:", j)]
+
+
+@pytest.mark.parametrize("p", WF, ids=lambda p: p.name)
+def test_outside_pull_requests_never_run_their_code(p):
+    """Rule 7: a pull_request job runs for Troy's own PRs only, or checks out base code for everyone else."""
+    t = _text(p)
+    if not re.search(r"\bpull_request\b", _on_block(t)):
+        return
+    guard = f"    if: ${{{{ github.event_name != 'pull_request' || ({OWN_PR}) }}}}\n"
+    base = (f"ref: ${{{{ ({OWN_PR}) && github.event.pull_request.head.sha "
+            "|| github.event.pull_request.base.sha }}")
+    for job in _jobs(t):
+        if guard in job:
+            continue
+        checkouts = job.count("uses: actions/checkout@")
+        assert checkouts and job.count(base) == checkouts, f"{p.name}: job can run code from an outside pull request"
+
+
+@pytest.mark.parametrize("p", WF, ids=lambda p: p.name)
+def test_push_triggers_skip_bot_branches(p):
+    """Dependabot pushes branches to this repository, so push workflows must not run on them."""
+    on = _on_block(_text(p))
+    if re.search(r"\bpush\b", on):
+        assert re.search(r'branches: \[(main|"?claude/[^\],]*)\]|tags: \["v\*"\]|branches-ignore: \["dependabot/\*\*"\]', on), \
+            f"{p.name}: push trigger must name main, claude/ branches or v* tags, or skip dependabot/**"

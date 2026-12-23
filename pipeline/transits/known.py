@@ -2,7 +2,7 @@
 
 Sources, each optional (an archive that is down is skipped and recorded):
   * Villanova Kepler Eclipsing Binary Catalog (Kirk et al. 2016), via its CSV export
-  * the same catalogue on VizieR (J/AJ/151/68), via TAPVizieR
+  * the same catalogue on VizieR (J/AJ/151/68), via TAPVizieR or the Harvard mirror
   * Kepler KOIs flagged as stellar eclipses (koi_fpflag_ss = 1) in the NASA Exoplanet Archive
 
   python -m pipeline.transits.known          # refresh the cache (needs network; run in GitHub Actions)
@@ -49,6 +49,13 @@ def vizier():
     return _ids(r.text, 1000)
 
 
+def vizier_mirror():
+    """The same table from VizieR's mirror at Harvard, as tab-separated text."""
+    r = fetch.get("https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+                  params={"-source": "J/AJ/151/68", "-out": "KIC", "-out.max": "unlimited"}, timeout=120, tries=2)
+    return _ids(r.text, 1000)
+
+
 def koi_stellar_eclipses():
     r = fetch.get(fetch.EXOARCHIVE_TAP, params={"query": "select kepid from cumulative where koi_fpflag_ss = 1",
                                                 "format": "csv"}, timeout=300)
@@ -63,14 +70,17 @@ def load() -> set[int]:
 
 def main():
     ids, sources = set(), {}
-    for name, fn in [("villanova_keb", villanova), ("vizier_J/AJ/151/68", vizier), ("koi_fpflag_ss", koi_stellar_eclipses)]:
+    for name, fn in [("villanova_keb", villanova), ("vizier_J/AJ/151/68", vizier),
+                     ("vizier_mirror_J/AJ/151/68", vizier_mirror), ("koi_fpflag_ss", koi_stellar_eclipses)]:
         try:
             got = fn()
-            sources[name] = len(got)
+            sources[name] = len(got) or "unavailable: no usable answer"
             ids |= got
         except Exception as e:
             sources[name] = f"unavailable: {str(e)[:120]}"
         print(name, sources[name])
+    if ids:
+        ids |= load()            # a source that is down today keeps the stars it gave before
     if not ids:
         raise SystemExit("no eclipsing-binary source was reachable; cache left unchanged")
     CACHE.parent.mkdir(parents=True, exist_ok=True)

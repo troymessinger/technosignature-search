@@ -40,7 +40,7 @@ None of the 15 is rarer than chance allows: the best has `expected_by_chance` = 
 The one star odd in all three searches, Gaia DR3 1635581274974672768 (74 pc), is most likely a red dwarf in a close
 pair with a white dwarf. ZTF shows the same 0.0581 d signal in g, r and i (the orbit would be that or
 twice that, about 1.4 or 2.8 h), and with G - Ks it is no longer too faint (5.2 -> 0.9 sigma). Its W3 excess falls from
-9.7 to 7.0 sigma, so part of the infrared excess is not explained yet. A spectrum would settle it. VSX lists it as a
+9.7 to 7.0 sigma, so part of the infrared excess is not explained yet. The next section confirms the white dwarf. VSX lists it as a
 pulsating star (DSCT), which its colour and brightness do not fit.
 
 Checks that the method works: it found the known cataclysmic binaries UX UMa, UU Aqr, DO Dra, MR Ser and WX LMi, and
@@ -48,6 +48,44 @@ the dusty young star IP Per, without being told about them.
 
 Two of the open stars, 1227155036451758208 and 1382999264817481088, were flagged independently as ELG-4 and ELG-1 by
 another project (skydex.org), which now calls them debris-disk candidates.
+
+## A closer look at the open stars (2026-12-23)
+
+The 15 open stars and the star odd in all three searches were examined one by one. Verdict and reason per star are in
+`results/cross/deep_vetting.json` and in the last two columns of `ranked.csv`.
+
+| result | stars |
+|---|---|
+| natural explanation found | 7 |
+| both signals weak, probably noise | 2 |
+| 12 micron excess only, probably a galaxy hidden behind the star, not proven | 2 |
+| also among the 40 stars of the infrared second screen (PR 45), which gives the verdict | 4 |
+
+**The star odd in all three searches is an eclipsing white dwarf binary.** In ZTF, Gaia DR3 1635581274974672768 fades once
+per 2.789 h orbit for about 7 minutes, by 0.92 mag in g, 0.33 in r and 0.09 in i. All 91 points that are more than 0.12 mag
+faint fall in that window. The light lost in eclipse fits a blackbody of about 8,200 K and 1.3 Earth radii, which is a white
+dwarf. VSX lists the star as pulsating with half this period. We found no published eclipse, but the largest catalogue of such
+binaries (van Roestel) is not public, so this is not claimed as new. The 12 micron excess (7 sigma) remains unexplained: SPHEREx
+matches 2MASS and WISE to 5 % up to 5 micron, and the WISE image allows a source up to 3.1" away.
+
+**Chance of a hidden galaxy.** Around the three faint-excess stars AllWISE has about 180 to 210 galaxy-like sources per square
+degree brighter than W3 = 11.5. Within the 3.6" to 4.6" that the images allow, that is a chance of about 1 in 1,000 to 1 in
+1,800 per star, or a few hundred among the 596,752 stars searched.
+
+**Looking for the galaxies.** The star's light was subtracted from Pan-STARRS stack images, using nearby stars as the model.
+In 120 ordinary stars treated the same way, a comparable galaxy within about 3" showed up in only 1 or 2.
+Brightnesses are good to 0.3 mag at best.
+
+* 1088113476063191040: a large galaxy (i about 18.7) centred 2.6" from the star, in all five bands. Now rejected
+  (`results/cross/galaxy_behind_1088113476063191040.png`; g, r, i, z, y, north up, east left).
+* 1708956221381004928: two faint blobs 2.3" and 2.7" away in r, i and z. Not proven to be the source.
+* 1686229006796424960: a hint of a blob 2.2" away, insecure (2 to 3 comparison stars).
+* 1635581274974672768 (the eclipsing binary): nothing beyond about 0.8" down to roughly 6 mag fainter than the star, so its
+  12 micron excess stays unexplained.
+
+**Tools.** `pipeline/spherex.py` measures a 0.75-5 micron spectrum of any star from the public SPHEREx images in about 35 s.
+Against 2MASS and AllWISE it agrees to about 10 % or better for steady stars. One of five control stars seemed
+to disagree, but the WISE catalogue gives it the light of a brighter star 4" away; its own 2MASS K flux agrees to 3 %. Binned spectra: `results/cross/spherex/`.
 
 ## The smaller searches
 
