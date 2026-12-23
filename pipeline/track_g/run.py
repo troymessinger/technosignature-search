@@ -72,6 +72,12 @@ def markdown(s: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def save_table(df: pd.DataFrame, path) -> None:
+    """Write a CSV with 5 significant figures, but positions to 1e-6 deg: "%.5g" moves a source by up to 18 arcsec."""
+    df.assign(**{c: df[c].map("{:.6f}".format) for c in ("ra", "dec") if c in df}).to_csv(
+        path, index=False, float_format="%.5g")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--slices", default="0-71")
@@ -103,10 +109,10 @@ def main(argv=None):
          "failed_slices": {str(k): v for k, v in failed.items()}, "slice_seconds": timing,
          "bol_per_nuLnu_r": analysis.BOL_PER_NU_LNU_R, "twins_k": analysis.K}
     (out / "summary.json").write_text(json.dumps(s, indent=1) + "\n")
-    cand.to_csv(out / "candidates.csv", index=False, float_format="%.5g")
-    analysis.high_fmax(d).to_csv(out / "high_fmax.csv", index=False, float_format="%.5g")
+    save_table(cand, out / "candidates.csv")
+    save_table(analysis.high_fmax(d), out / "high_fmax.csv")
     (out / "SUMMARY.md").write_text(markdown(s))
-    d.to_csv(CACHE / "all_galaxies.csv.gz", index=False, float_format="%.5g")
+    save_table(d, CACHE / "all_galaxies.csv.gz")
     print(json.dumps(s["summary"], indent=1))
     print(cand.head(40).to_string())
     return d

@@ -93,3 +93,11 @@ def test_fmax_is_a_hard_upper_bound():
     df, _ = population(500)
     d = an.derive(df)
     assert ((d.fmax_any >= d.fmax_300K - 1e-12) & (d.fmax_any < 1)).all()
+
+
+def test_saved_positions_keep_full_precision(tmp_path):
+    df = pd.DataFrame({"specObjID": ["1"], "ra": [139.335095], "dec": [-8.391493], "z": [0.1419999]})
+    run.save_table(df, tmp_path / "t.csv")
+    back = pd.read_csv(tmp_path / "t.csv")
+    assert back.ra[0] == pytest.approx(139.335095, abs=1e-6) and back.dec[0] == pytest.approx(-8.391493, abs=1e-6)
+    assert back.z[0] == pytest.approx(0.142)

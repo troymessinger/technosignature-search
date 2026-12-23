@@ -1,71 +1,111 @@
 {
  "327674013755140096": {
   "status": "rejected",
-  "reason": "Blend: Legacy DR10 deblended unWISE W3 for the galaxy itself has S/N -3.8; the AllWISE W3 comes from 8 other sources within 12 arcsec.",
-  "ra": 190.87,
-  "dec": -1.2352,
-  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
-  "date": "2026-12-15"
+  "reason": "Energy balance fails: the extra mid-infrared power is 14% of the starlight missing from the optical (a captured-starlight signal needs about 100%), so dust in the galaxy is the likely cause. The earlier 'blend' reason is withdrawn: the Legacy DR10 check looked 5.7 arcsec from the galaxy because the candidate list had rounded positions. At the right position the AllWISE source is within 2 arcsec of the galaxy.",
+  "ra": 190.868427,
+  "dec": -1.235172,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
  },
  "376122345456166912": {
   "status": "rejected",
-  "reason": "Blend: Legacy DR10 deblended W3 S/N 2.0, only 3% of the W3 flux within 12 arcsec is this galaxy's.",
-  "ra": 186.13,
-  "dec": -2.7074,
-  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
-  "date": "2026-12-15"
+  "reason": "Energy balance fails: the extra mid-infrared power is 23% of the starlight missing from the optical (a captured-starlight signal needs about 100%), so dust in the galaxy is the likely cause. The earlier 'blend' reason is withdrawn: the Legacy DR10 check looked 11.1 arcsec from the galaxy because the candidate list had rounded positions. At the right position the AllWISE source is within 2 arcsec of the galaxy.",
+  "ra": 186.133096,
+  "dec": -2.707365,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
  },
  "1784579989342021632": {
   "status": "rejected",
   "reason": "Energy balance fails: extra mid-IR power is 6% of the starlight missing from the optical (a captured-starlight signal needs ~100%). Deblended W3 is real (85% share); SPHEREx 0.75-5 um is a normal stellar spectrum; extended 2MASS disk. Most likely ordinary dust in an inclined disk.",
-  "ra": 124.77,
-  "dec": 23.983,
+  "ra": 124.770565,
+  "dec": 23.982632,
   "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
   "date": "2026-12-15"
  },
  "716184802323097600": {
   "status": "rejected",
-  "reason": "Blend: Legacy DR10 deblended W3 S/N 0.7 (3% share within 12 arcsec).",
-  "ra": 313.53,
-  "dec": -5.5517,
-  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
-  "date": "2026-12-15"
+  "reason": "Energy balance fails: the extra mid-infrared power is 14% of the starlight missing from the optical (a captured-starlight signal needs about 100%), so dust in the galaxy is the likely cause. The earlier 'blend' reason is withdrawn: the Legacy DR10 check looked 9.9 arcsec from the galaxy because the candidate list had rounded positions. At the right position the AllWISE source is within 2 arcsec of the galaxy.",
+  "ra": 313.527227,
+  "dec": -5.55161,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
  },
  "1826293818329163776": {
   "status": "rejected",
   "reason": "Edge-on disk: listed in the 2MASS flat galaxy catalogue (2MFGC 09294); inclination dust dims the optical and adds IR. Energy balance 0.10.",
-  "ra": 177.63,
-  "dec": 7.1662,
+  "ra": 177.630438,
+  "dec": 7.16622,
   "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
   "date": "2026-12-15"
  },
  "718425330548762624": {
   "status": "rejected",
   "reason": "Known IRAS far-infrared starburst (IRAS 21058-0601 = MCG-01-54-001, SIMBAD EmG/FIR); very red r-W1. Energy balance 0.27.",
-  "ra": 317.11,
-  "dec": -5.8194,
+  "ra": 317.112008,
+  "dec": -5.819377,
   "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
   "date": "2026-12-15"
  },
  "3125564738252072960": {
   "status": "rejected",
   "reason": "Energy balance fails: extra mid-IR power is 15% of the missing starlight; Legacy W1-W2 = 0.36 (mildly AGN-like); group member. No sign of starlight capture.",
-  "ra": 220.32,
-  "dec": 17.279,
+  "ra": 220.321002,
+  "dec": 17.279097,
   "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
   "date": "2026-12-15"
  },
  "1466002264291305472": {
-  "status": "rejected",
-  "reason": "Blend plus radio: Legacy DR10 deblended W3 S/N -2.0 (AllWISE W3 from a neighbour); NVSS radio source (SIMBAD rG). Was the only balance_ok candidate.",
-  "ra": 139.34,
-  "dec": 8.3915,
-  "checked_by": "Claude (Track G thread) from results/track_g/followup_brief.json",
-  "date": "2026-12-15"
+  "status": "needs_followup",
+  "reason": "Reopened. The earlier 'blend' reason is withdrawn: the Legacy DR10 check looked 17.5 arcsec away because the candidate list had rounded positions. At the right position the AllWISE source is 0.4 arcsec from the galaxy, with W3 S/N about 15. Extra infrared is 36% of the missing starlight, so the balance is poor. It is a radio source (FIRST 7.5 mJy, 0.4 arcsec away; about 4e23 W/Hz at z = 0.142), which points to an active nucleus or a starburst. Needs the Legacy and SPHEREx checks repeated at the right position.",
+  "ra": 139.335095,
+  "dec": 8.391493,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
  },
  "_note": {
   "status": "info",
-  "reason": "All 8 flag_both candidates of run 2 (v1.1) are rejected. The top 10 high_fmax galaxies are AGN or starbursts by SIMBAD type (Sy1, Sy2, LINER, FIR), W1-W2 > 0.7 or radio; see followup_high_fmax_brief.json.",
+  "reason": "All 8 flag_both candidates of run 2 (v1.1) were rejected on 2026-12-15; one was reopened on 2026-12-23. The top 10 high_fmax galaxies are AGN or starbursts by SIMBAD type (Sy1, Sy2, LINER, FIR), W1-W2 > 0.7 or radio; see followup_high_fmax_brief.json. 2026-12-23: the follow-up of the first run used positions rounded to 5 significant figures (up to 18 arcsec off), so its Legacy, SIMBAD and AGN-catalogue results are unreliable; see the entries dated 2026-12-23.",
   "date": "2026-12-15"
+ },
+ "846836196897220608": {
+  "status": "rejected",
+  "reason": "Shows both extra heat and missing starlight, but it is IRAS F00134+1539 and an AKARI source: 0.46 Jy at 60 um and 0.47 Jy at 90 um. Its power per octave at 60 um is 7 to 13 times that at 12 um, so most of the infrared comes from dust far colder than the 150-600 K waste heat searched for. SDSS spectrum class STARBURST; W1-W2 = 1.46 also suggests a hidden active nucleus. No FIRST radio source. Dust that hides starlight and re-emits it explains both signs.",
+  "ra": 4.005477,
+  "dec": 15.943002,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
+ },
+ "1605692471679936512": {
+  "status": "rejected",
+  "reason": "Shows both extra heat and missing starlight, but it is IRAS F10080+3830 and AKARI source: 1.48 Jy at 60 um and 1.55 Jy at 100 um. Its power per octave at 60 um is 7 to 13 times that at 12 um, so most of the infrared comes from dust far colder than the 150-600 K waste heat searched for. SDSS class STARFORMING; radio 3.6 mJy against the far-infrared (q = 2.7) is close to the normal value for star formation (about 2.3). Dust that hides starlight and re-emits it explains both signs.",
+  "ra": 152.75455,
+  "dec": 38.255482,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
+ },
+ "2001958676285384704": {
+  "status": "rejected",
+  "reason": "Shows both extra heat and missing starlight, but it is IRAS F13505+1402: 0.46 Jy at 60 um and 0.97 Jy at 100 um. Its power per octave at 60 um is 7 to 13 times that at 12 um, so most of the infrared comes from dust far colder than the 150-600 K waste heat searched for. SDSS class AGN and in the Milliquas list as a narrow-line active galaxy. Dust that hides starlight and re-emits it explains both signs.",
+  "ra": 208.236434,
+  "dec": 13.79558,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
+ },
+ "1495214364481841152": {
+  "status": "rejected",
+  "reason": "Shows both extra heat and missing starlight, but it is IRAS F14534+5106: 0.30 Jy at 60 um and 0.63 Jy at 100 um. Its power per octave at 60 um is 7 to 13 times that at 12 um, so most of the infrared comes from dust far colder than the 150-600 K waste heat searched for. SDSS class STARBURST; radio 2.8 mJy, far-infrared to radio ratio q = 2.2, normal for star formation (about 2.3). Dust that hides starlight and re-emits it explains both signs.",
+  "ra": 223.772403,
+  "dec": 50.901091,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
+ },
+ "1936555601010124800": {
+  "status": "rejected",
+  "reason": "Shows both extra heat and missing starlight, but it is IRAS F15224+1033 and AKARI source: 0.74 Jy at 60 um and 0.72 Jy at 100 um. Its power per octave at 60 um is 7 to 13 times that at 12 um, so most of the infrared comes from dust far colder than the 150-600 K waste heat searched for. in the Assef 2018 list of infrared-selected active galaxies; radio 3.5 mJy, q = 2.4, normal for star formation (about 2.3). Dust that hides starlight and re-emits it explains both signs.",
+  "ra": 231.213305,
+  "dec": 10.380216,
+  "checked_by": "Claude (dimming-star and galaxy vetting thread)",
+  "date": "2026-12-23"
  }
 }
