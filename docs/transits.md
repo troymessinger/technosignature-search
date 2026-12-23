@@ -71,6 +71,10 @@ Four explanations are only likely (KIC 1570026, 1868457, 2161532, 2451643). Two 
 KIC 1430333, which faded once by 0.3 %, and KIC 2155012, with irregular dips of up to 0.6 %. Reasons are in
 `results/vetting.json`. With the full eclipsing-binary catalogue, 178 stars remain on the list.
 
+One rejected star is a check on the search. The three dips of KIC 2162635 (KOI-1032) are the ones that
+[Uehara et al. (2016)](https://arxiv.org/abs/1602.07848) found by eye and suspected of being detector cross-talk. They are: each
+falls in an eclipse of KIC 3644542, a star about 150 times brighter on the same pixels of another output of the same detector module.
+
 ## Known eclipsing binaries
 
 `python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copies,
