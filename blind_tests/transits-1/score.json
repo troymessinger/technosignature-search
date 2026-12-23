@@ -1,0 +1,1529 @@
+{
+ "planted": 1920,
+ "strong": 1280,
+ "all": {
+  "now": {
+   "planted": 1920,
+   "stages": [
+    {
+     "stage": "no_dip_found",
+     "entered": 1920,
+     "lost": 468,
+     "kept": {
+      "k": 1452,
+      "n": 1920,
+      "fraction": 0.7562,
+      "ci95": [
+       0.7365,
+       0.7749
+      ]
+     }
+    },
+    {
+     "stage": "dips_set_aside",
+     "entered": 1452,
+     "lost": 103,
+     "kept": {
+      "k": 1349,
+      "n": 1452,
+      "fraction": 0.9291,
+      "ci95": [
+       0.9147,
+       0.9412
+      ]
+     }
+    },
+    {
+     "stage": "called_ordinary",
+     "entered": 1349,
+     "lost": 534,
+     "kept": {
+      "k": 815,
+      "n": 1349,
+      "fraction": 0.6042,
+      "ci95": [
+       0.5778,
+       0.6299
+      ]
+     }
+    },
+    {
+     "stage": "known_binary_list",
+     "entered": 815,
+     "lost": 7,
+     "kept": {
+      "k": 808,
+      "n": 815,
+      "fraction": 0.9914,
+      "ci95": [
+       0.9824,
+       0.9958
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 808,
+    "n": 1920,
+    "fraction": 0.4208,
+    "ci95": [
+     0.3989,
+     0.4431
+    ]
+   }
+  },
+  "before": {
+   "planted": 1899,
+   "stages": [
+    {
+     "stage": "no_dip_found",
+     "entered": 1899,
+     "lost": 476,
+     "kept": {
+      "k": 1423,
+      "n": 1899,
+      "fraction": 0.7493,
+      "ci95": [
+       0.7294,
+       0.7683
+      ]
+     }
+    },
+    {
+     "stage": "dips_set_aside",
+     "entered": 1423,
+     "lost": 94,
+     "kept": {
+      "k": 1329,
+      "n": 1423,
+      "fraction": 0.9339,
+      "ci95": [
+       0.9198,
+       0.9457
+      ]
+     }
+    },
+    {
+     "stage": "called_ordinary",
+     "entered": 1329,
+     "lost": 749,
+     "kept": {
+      "k": 580,
+      "n": 1329,
+      "fraction": 0.4364,
+      "ci95": [
+       0.41,
+       0.4632
+      ]
+     }
+    },
+    {
+     "stage": "known_binary_list",
+     "entered": 580,
+     "lost": 7,
+     "kept": {
+      "k": 573,
+      "n": 580,
+      "fraction": 0.9879,
+      "ci95": [
+       0.9753,
+       0.9941
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 573,
+    "n": 1899,
+    "fraction": 0.3017,
+    "ci95": [
+     0.2815,
+     0.3228
+    ]
+   },
+   "unfinished": 21
+  }
+ },
+ "strong_only": {
+  "now": {
+   "planted": 1280,
+   "stages": [
+    {
+     "stage": "no_dip_found",
+     "entered": 1280,
+     "lost": 57,
+     "kept": {
+      "k": 1223,
+      "n": 1280,
+      "fraction": 0.9555,
+      "ci95": [
+       0.9427,
+       0.9655
+      ]
+     }
+    },
+    {
+     "stage": "dips_set_aside",
+     "entered": 1223,
+     "lost": 80,
+     "kept": {
+      "k": 1143,
+      "n": 1223,
+      "fraction": 0.9346,
+      "ci95": [
+       0.9193,
+       0.9471
+      ]
+     }
+    },
+    {
+     "stage": "called_ordinary",
+     "entered": 1143,
+     "lost": 354,
+     "kept": {
+      "k": 789,
+      "n": 1143,
+      "fraction": 0.6903,
+      "ci95": [
+       0.6629,
+       0.7164
+      ]
+     }
+    },
+    {
+     "stage": "known_binary_list",
+     "entered": 789,
+     "lost": 7,
+     "kept": {
+      "k": 782,
+      "n": 789,
+      "fraction": 0.9911,
+      "ci95": [
+       0.9818,
+       0.9957
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 782,
+    "n": 1280,
+    "fraction": 0.6109,
+    "ci95": [
+     0.5839,
+     0.6373
+    ]
+   }
+  },
+  "before": {
+   "planted": 1263,
+   "stages": [
+    {
+     "stage": "no_dip_found",
+     "entered": 1263,
+     "lost": 60,
+     "kept": {
+      "k": 1203,
+      "n": 1263,
+      "fraction": 0.9525,
+      "ci95": [
+       0.9393,
+       0.9629
+      ]
+     }
+    },
+    {
+     "stage": "dips_set_aside",
+     "entered": 1203,
+     "lost": 76,
+     "kept": {
+      "k": 1127,
+      "n": 1203,
+      "fraction": 0.9368,
+      "ci95": [
+       0.9216,
+       0.9492
+      ]
+     }
+    },
+    {
+     "stage": "called_ordinary",
+     "entered": 1127,
+     "lost": 561,
+     "kept": {
+      "k": 566,
+      "n": 1127,
+      "fraction": 0.5022,
+      "ci95": [
+       0.4731,
+       0.5314
+      ]
+     }
+    },
+    {
+     "stage": "known_binary_list",
+     "entered": 566,
+     "lost": 7,
+     "kept": {
+      "k": 559,
+      "n": 566,
+      "fraction": 0.9876,
+      "ci95": [
+       0.9747,
+       0.994
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 559,
+    "n": 1263,
+    "fraction": 0.4426,
+    "ci95": [
+     0.4154,
+     0.4701
+    ]
+   },
+   "unfinished": 17
+  }
+ },
+ "strong_by_kind": {
+  "changing": {
+   "now": {
+    "planted": 207,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 207,
+      "lost": 0,
+      "kept": {
+       "k": 207,
+       "n": 207,
+       "fraction": 1.0,
+       "ci95": [
+        0.9818,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 207,
+      "lost": 0,
+      "kept": {
+       "k": 207,
+       "n": 207,
+       "fraction": 1.0,
+       "ci95": [
+        0.9818,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 207,
+      "lost": 31,
+      "kept": {
+       "k": 176,
+       "n": 207,
+       "fraction": 0.8502,
+       "ci95": [
+        0.7953,
+        0.8924
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 176,
+      "lost": 1,
+      "kept": {
+       "k": 175,
+       "n": 176,
+       "fraction": 0.9943,
+       "ci95": [
+        0.9685,
+        0.999
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 175,
+     "n": 207,
+     "fraction": 0.8454,
+     "ci95": [
+      0.7899,
+      0.8883
+     ]
+    }
+   },
+   "before": {
+    "planted": 207,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 207,
+      "lost": 0,
+      "kept": {
+       "k": 207,
+       "n": 207,
+       "fraction": 1.0,
+       "ci95": [
+        0.9818,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 207,
+      "lost": 0,
+      "kept": {
+       "k": 207,
+       "n": 207,
+       "fraction": 1.0,
+       "ci95": [
+        0.9818,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 207,
+      "lost": 58,
+      "kept": {
+       "k": 149,
+       "n": 207,
+       "fraction": 0.7198,
+       "ci95": [
+        0.655,
+        0.7766
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 149,
+      "lost": 1,
+      "kept": {
+       "k": 148,
+       "n": 149,
+       "fraction": 0.9933,
+       "ci95": [
+        0.963,
+        0.9988
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 148,
+     "n": 207,
+     "fraction": 0.715,
+     "ci95": [
+      0.65,
+      0.7721
+     ]
+    },
+    "unfinished": 0
+   }
+  },
+  "slats": {
+   "now": {
+    "planted": 225,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 225,
+      "lost": 0,
+      "kept": {
+       "k": 225,
+       "n": 225,
+       "fraction": 1.0,
+       "ci95": [
+        0.9832,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 225,
+      "lost": 1,
+      "kept": {
+       "k": 224,
+       "n": 225,
+       "fraction": 0.9956,
+       "ci95": [
+        0.9753,
+        0.9992
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 224,
+      "lost": 132,
+      "kept": {
+       "k": 92,
+       "n": 224,
+       "fraction": 0.4107,
+       "ci95": [
+        0.3483,
+        0.4761
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 92,
+      "lost": 1,
+      "kept": {
+       "k": 91,
+       "n": 92,
+       "fraction": 0.9891,
+       "ci95": [
+        0.941,
+        0.9981
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 91,
+     "n": 225,
+     "fraction": 0.4044,
+     "ci95": [
+      0.3424,
+      0.4697
+     ]
+    }
+   },
+   "before": {
+    "planted": 225,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 225,
+      "lost": 0,
+      "kept": {
+       "k": 225,
+       "n": 225,
+       "fraction": 1.0,
+       "ci95": [
+        0.9832,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 225,
+      "lost": 1,
+      "kept": {
+       "k": 224,
+       "n": 225,
+       "fraction": 0.9956,
+       "ci95": [
+        0.9753,
+        0.9992
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 224,
+      "lost": 181,
+      "kept": {
+       "k": 43,
+       "n": 224,
+       "fraction": 0.192,
+       "ci95": [
+        0.1458,
+        0.2486
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 43,
+      "lost": 1,
+      "kept": {
+       "k": 42,
+       "n": 43,
+       "fraction": 0.9767,
+       "ci95": [
+        0.8794,
+        0.9959
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 42,
+     "n": 225,
+     "fraction": 0.1867,
+     "ci95": [
+      0.1412,
+      0.2427
+     ]
+    },
+    "unfinished": 0
+   }
+  },
+  "slow": {
+   "now": {
+    "planted": 219,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 219,
+      "lost": 53,
+      "kept": {
+       "k": 166,
+       "n": 219,
+       "fraction": 0.758,
+       "ci95": [
+        0.6971,
+        0.81
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 166,
+      "lost": 71,
+      "kept": {
+       "k": 95,
+       "n": 166,
+       "fraction": 0.5723,
+       "ci95": [
+        0.4962,
+        0.6451
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 95,
+      "lost": 31,
+      "kept": {
+       "k": 64,
+       "n": 95,
+       "fraction": 0.6737,
+       "ci95": [
+        0.5743,
+        0.7596
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 64,
+      "lost": 1,
+      "kept": {
+       "k": 63,
+       "n": 64,
+       "fraction": 0.9844,
+       "ci95": [
+        0.9167,
+        0.9972
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 63,
+     "n": 219,
+     "fraction": 0.2877,
+     "ci95": [
+      0.2318,
+      0.3509
+     ]
+    }
+   },
+   "before": {
+    "planted": 219,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 219,
+      "lost": 56,
+      "kept": {
+       "k": 163,
+       "n": 219,
+       "fraction": 0.7443,
+       "ci95": [
+        0.6826,
+        0.7975
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 163,
+      "lost": 67,
+      "kept": {
+       "k": 96,
+       "n": 163,
+       "fraction": 0.589,
+       "ci95": [
+        0.5122,
+        0.6616
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 96,
+      "lost": 35,
+      "kept": {
+       "k": 61,
+       "n": 96,
+       "fraction": 0.6354,
+       "ci95": [
+        0.5357,
+        0.7248
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 61,
+      "lost": 1,
+      "kept": {
+       "k": 60,
+       "n": 61,
+       "fraction": 0.9836,
+       "ci95": [
+        0.9128,
+        0.9971
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 60,
+     "n": 219,
+     "fraction": 0.274,
+     "ci95": [
+      0.2192,
+      0.3366
+     ]
+    },
+    "unfinished": 0
+   }
+  },
+  "swarm": {
+   "now": {
+    "planted": 205,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 205,
+      "lost": 4,
+      "kept": {
+       "k": 201,
+       "n": 205,
+       "fraction": 0.9805,
+       "ci95": [
+        0.9509,
+        0.9924
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 201,
+      "lost": 5,
+      "kept": {
+       "k": 196,
+       "n": 201,
+       "fraction": 0.9751,
+       "ci95": [
+        0.9431,
+        0.9893
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 196,
+      "lost": 48,
+      "kept": {
+       "k": 148,
+       "n": 196,
+       "fraction": 0.7551,
+       "ci95": [
+        0.6904,
+        0.81
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 148,
+      "lost": 1,
+      "kept": {
+       "k": 147,
+       "n": 148,
+       "fraction": 0.9932,
+       "ci95": [
+        0.9627,
+        0.9988
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 147,
+     "n": 205,
+     "fraction": 0.7171,
+     "ci95": [
+      0.6519,
+      0.7743
+     ]
+    }
+   },
+   "before": {
+    "planted": 205,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 205,
+      "lost": 4,
+      "kept": {
+       "k": 201,
+       "n": 205,
+       "fraction": 0.9805,
+       "ci95": [
+        0.9509,
+        0.9924
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 201,
+      "lost": 5,
+      "kept": {
+       "k": 196,
+       "n": 201,
+       "fraction": 0.9751,
+       "ci95": [
+        0.9431,
+        0.9893
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 196,
+      "lost": 58,
+      "kept": {
+       "k": 138,
+       "n": 196,
+       "fraction": 0.7041,
+       "ci95": [
+        0.6368,
+        0.7636
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 138,
+      "lost": 1,
+      "kept": {
+       "k": 137,
+       "n": 138,
+       "fraction": 0.9928,
+       "ci95": [
+        0.9601,
+        0.9987
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 137,
+     "n": 205,
+     "fraction": 0.6683,
+     "ci95": [
+      0.6013,
+      0.7291
+     ]
+    },
+    "unfinished": 0
+   }
+  },
+  "timed": {
+   "now": {
+    "planted": 207,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 207,
+      "lost": 0,
+      "kept": {
+       "k": 207,
+       "n": 207,
+       "fraction": 1.0,
+       "ci95": [
+        0.9818,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 207,
+      "lost": 2,
+      "kept": {
+       "k": 205,
+       "n": 207,
+       "fraction": 0.9903,
+       "ci95": [
+        0.9655,
+        0.9973
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 205,
+      "lost": 20,
+      "kept": {
+       "k": 185,
+       "n": 205,
+       "fraction": 0.9024,
+       "ci95": [
+        0.8541,
+        0.936
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 185,
+      "lost": 2,
+      "kept": {
+       "k": 183,
+       "n": 185,
+       "fraction": 0.9892,
+       "ci95": [
+        0.9614,
+        0.997
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 183,
+     "n": 207,
+     "fraction": 0.8841,
+     "ci95": [
+      0.8333,
+      0.9208
+     ]
+    }
+   },
+   "before": {
+    "planted": 190,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 190,
+      "lost": 0,
+      "kept": {
+       "k": 190,
+       "n": 190,
+       "fraction": 1.0,
+       "ci95": [
+        0.9802,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 190,
+      "lost": 2,
+      "kept": {
+       "k": 188,
+       "n": 190,
+       "fraction": 0.9895,
+       "ci95": [
+        0.9624,
+        0.9971
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 188,
+      "lost": 66,
+      "kept": {
+       "k": 122,
+       "n": 188,
+       "fraction": 0.6489,
+       "ci95": [
+        0.5783,
+        0.7136
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 122,
+      "lost": 2,
+      "kept": {
+       "k": 120,
+       "n": 122,
+       "fraction": 0.9836,
+       "ci95": [
+        0.9422,
+        0.9955
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 120,
+     "n": 190,
+     "fraction": 0.6316,
+     "ci95": [
+      0.561,
+      0.6969
+     ]
+    },
+    "unfinished": 17
+   }
+  },
+  "wedge": {
+   "now": {
+    "planted": 217,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 217,
+      "lost": 0,
+      "kept": {
+       "k": 217,
+       "n": 217,
+       "fraction": 1.0,
+       "ci95": [
+        0.9826,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 217,
+      "lost": 1,
+      "kept": {
+       "k": 216,
+       "n": 217,
+       "fraction": 0.9954,
+       "ci95": [
+        0.9744,
+        0.9992
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 216,
+      "lost": 92,
+      "kept": {
+       "k": 124,
+       "n": 216,
+       "fraction": 0.5741,
+       "ci95": [
+        0.5074,
+        0.6382
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 124,
+      "lost": 1,
+      "kept": {
+       "k": 123,
+       "n": 124,
+       "fraction": 0.9919,
+       "ci95": [
+        0.9557,
+        0.9986
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 123,
+     "n": 217,
+     "fraction": 0.5668,
+     "ci95": [
+      0.5003,
+      0.631
+     ]
+    }
+   },
+   "before": {
+    "planted": 217,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 217,
+      "lost": 0,
+      "kept": {
+       "k": 217,
+       "n": 217,
+       "fraction": 1.0,
+       "ci95": [
+        0.9826,
+        1.0
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 217,
+      "lost": 1,
+      "kept": {
+       "k": 216,
+       "n": 217,
+       "fraction": 0.9954,
+       "ci95": [
+        0.9744,
+        0.9992
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 216,
+      "lost": 163,
+      "kept": {
+       "k": 53,
+       "n": 216,
+       "fraction": 0.2454,
+       "ci95": [
+        0.1928,
+        0.3069
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 53,
+      "lost": 1,
+      "kept": {
+       "k": 52,
+       "n": 53,
+       "fraction": 0.9811,
+       "ci95": [
+        0.9006,
+        0.9967
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 52,
+     "n": 217,
+     "fraction": 0.2396,
+     "ci95": [
+      0.1877,
+      0.3006
+     ]
+    },
+    "unfinished": 0
+   }
+  }
+ },
+ "strong_by_mission": {
+  "Kepler": {
+   "now": {
+    "planted": 1094,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 1094,
+      "lost": 47,
+      "kept": {
+       "k": 1047,
+       "n": 1094,
+       "fraction": 0.957,
+       "ci95": [
+        0.9433,
+        0.9675
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 1047,
+      "lost": 58,
+      "kept": {
+       "k": 989,
+       "n": 1047,
+       "fraction": 0.9446,
+       "ci95": [
+        0.9291,
+        0.9569
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 989,
+      "lost": 274,
+      "kept": {
+       "k": 715,
+       "n": 989,
+       "fraction": 0.723,
+       "ci95": [
+        0.6942,
+        0.7499
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 715,
+      "lost": 7,
+      "kept": {
+       "k": 708,
+       "n": 715,
+       "fraction": 0.9902,
+       "ci95": [
+        0.9799,
+        0.9952
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 708,
+     "n": 1094,
+     "fraction": 0.6472,
+     "ci95": [
+      0.6184,
+      0.6749
+     ]
+    }
+   },
+   "before": {
+    "planted": 1077,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 1077,
+      "lost": 46,
+      "kept": {
+       "k": 1031,
+       "n": 1077,
+       "fraction": 0.9573,
+       "ci95": [
+        0.9435,
+        0.9678
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 1031,
+      "lost": 58,
+      "kept": {
+       "k": 973,
+       "n": 1031,
+       "fraction": 0.9437,
+       "ci95": [
+        0.928,
+        0.9562
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 973,
+      "lost": 465,
+      "kept": {
+       "k": 508,
+       "n": 973,
+       "fraction": 0.5221,
+       "ci95": [
+        0.4907,
+        0.5533
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 508,
+      "lost": 7,
+      "kept": {
+       "k": 501,
+       "n": 508,
+       "fraction": 0.9862,
+       "ci95": [
+        0.9718,
+        0.9933
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 501,
+     "n": 1077,
+     "fraction": 0.4652,
+     "ci95": [
+      0.4356,
+      0.495
+     ]
+    },
+    "unfinished": 17
+   }
+  },
+  "TESS": {
+   "now": {
+    "planted": 186,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 186,
+      "lost": 10,
+      "kept": {
+       "k": 176,
+       "n": 186,
+       "fraction": 0.9462,
+       "ci95": [
+        0.9039,
+        0.9705
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 176,
+      "lost": 22,
+      "kept": {
+       "k": 154,
+       "n": 176,
+       "fraction": 0.875,
+       "ci95": [
+        0.818,
+        0.916
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 154,
+      "lost": 80,
+      "kept": {
+       "k": 74,
+       "n": 154,
+       "fraction": 0.4805,
+       "ci95": [
+        0.403,
+        0.5589
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 74,
+      "lost": 0,
+      "kept": {
+       "k": 74,
+       "n": 74,
+       "fraction": 1.0,
+       "ci95": [
+        0.9506,
+        1.0
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 74,
+     "n": 186,
+     "fraction": 0.3978,
+     "ci95": [
+      0.3303,
+      0.4696
+     ]
+    }
+   },
+   "before": {
+    "planted": 186,
+    "stages": [
+     {
+      "stage": "no_dip_found",
+      "entered": 186,
+      "lost": 14,
+      "kept": {
+       "k": 172,
+       "n": 186,
+       "fraction": 0.9247,
+       "ci95": [
+        0.8776,
+        0.9546
+       ]
+      }
+     },
+     {
+      "stage": "dips_set_aside",
+      "entered": 172,
+      "lost": 18,
+      "kept": {
+       "k": 154,
+       "n": 172,
+       "fraction": 0.8953,
+       "ci95": [
+        0.8407,
+        0.9328
+       ]
+      }
+     },
+     {
+      "stage": "called_ordinary",
+      "entered": 154,
+      "lost": 96,
+      "kept": {
+       "k": 58,
+       "n": 154,
+       "fraction": 0.3766,
+       "ci95": [
+        0.304,
+        0.4553
+       ]
+      }
+     },
+     {
+      "stage": "known_binary_list",
+      "entered": 58,
+      "lost": 0,
+      "kept": {
+       "k": 58,
+       "n": 58,
+       "fraction": 1.0,
+       "ci95": [
+        0.9379,
+        1.0
+       ]
+      }
+     }
+    ],
+    "survived": {
+     "k": 58,
+     "n": 186,
+     "fraction": 0.3118,
+     "ci95": [
+      0.2496,
+      0.3816
+     ]
+    },
+    "unfinished": 0
+   }
+  }
+ },
+ "labels_of_strong_signals_called_ordinary": {
+  "strong_stellar_variability": 51,
+  "few_dips": 112,
+  "periodic_regular": 179,
+  "mostly_near_gaps": 9,
+  "odd_even_mismatch_eb_like": 3
+ },
+ "review": {
+  "fake": {
+   "kept": {
+    "k": 13,
+    "n": 13,
+    "fraction": 1.0,
+    "ci95": [
+     0.7719,
+     1.0
+    ]
+   },
+   "rejected": {}
+  },
+  "real": {
+   "kept": {
+    "k": 0,
+    "n": 19,
+    "fraction": 0.0,
+    "ci95": [
+     0.0,
+     0.1682
+    ]
+   },
+   "rejected": {
+    "BT2-02": "eclipsing binary: alternating eclipse depths and tidal distortion between them",
+    "BT2-03": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-04": "slow drift; the raw flux shows a trend and no dip",
+    "BT2-06": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-07": "a jump in the data right after a gap, not a dip",
+    "BT2-11": "eclipsing binary: alternating depths and large out-of-eclipse variation",
+    "BT2-14": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-18": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-21": "one dip of two points that never repeats; can't be told from a glitch",
+    "BT2-22": "eccentric eclipsing binary: 45 % and 20 % eclipses, both on 10.9 days",
+    "BT2-25": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-26": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-27": "eclipsing binary: alternating depths and variation between eclipses",
+    "BT2-30": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-31": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-33": "eclipsing binary: 18 % and 14 % eclipses alternate on a 2.9-day spacing",
+    "BT2-34": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip",
+    "BT2-36": "continuous 0.4-day eclipses of two depths, strength changes with season: a close or blended binary",
+    "BT2-38": "smooth wiggles on a rotating spotted star; the deepest one is not a separate dip"
+   }
+  },
+  "binary": {
+   "kept": {
+    "k": 1,
+    "n": 8,
+    "fraction": 0.125,
+    "ci95": [
+     0.0224,
+     0.4709
+    ]
+   },
+   "rejected": {
+    "BT2-01": "eclipsing binary: 34 % and 30 % eclipses alternate",
+    "BT2-05": "noisy blend (47 % of the light is the target's); V-shaped eclipses whose depth follows the spacecraft season",
+    "BT2-10": "eclipsing binary: 14 % primary and 0.8 % secondary eclipse",
+    "BT2-16": "V-shaped eclipses whose depth steps with the spacecraft quarter, target share 56 %: a blended binary",
+    "BT2-24": "eclipsing binary with spots or tidal distortion",
+    "BT2-32": "dips appear only in the same spacecraft season each year: light from a neighbouring binary",
+    "BT2-37": "spotted eclipsing binary with a visible secondary eclipse"
+   }
+  }
+ },
+ "real_stars": {
+  "searched": 4000,
+  "flagged_now": 161,
+  "flagged_before": 125
+ },
+ "review_queue": {
+  "median_rank_of_surviving_signal": 71.0,
+  "in_top_20": {
+   "k": 197,
+   "n": 782,
+   "fraction": 0.2519,
+   "ci95": [
+    0.2228,
+    0.2835
+   ]
+  },
+  "real_stars_ahead_of_them": 161
+ }
+}

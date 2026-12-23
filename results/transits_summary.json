@@ -2,44 +2,37 @@
  "units_done": 16,
  "units_total": 7843,
  "targets": 4000,
- "analysed": 3921,
+ "analysed": 3997,
  "labels": {
-  "mostly_near_gaps": 636,
-  "quiet": 2189,
-  "few_dips": 623,
-  "periodic_regular": 32,
-  "strong_stellar_variability": 194,
-  "single_deep_dip": 66,
-  "odd_even_mismatch_eb_like": 105,
-  "aperiodic_deep_dips": 57,
-  "periodic_variable_depth": 13,
-  "insufficient_data": 3,
-  "periodic_asymmetric": 6,
-  "download_failed": 76
+  "mostly_near_gaps": 647,
+  "quiet": 2229,
+  "few_dips": 644,
+  "periodic_regular": 10,
+  "strong_stellar_variability": 254,
+  "single_deep_dip": 95,
+  "aperiodic_deep_dips": 90,
+  "odd_even_mismatch_eb_like": 13,
+  "insufficient_data": 2,
+  "periodic_variable_depth": 8,
+  "periodic_asymmetric": 7,
+  "download_failed": 1
  },
- "n_flagged": 143,
+ "n_flagged": 183,
  "set_aside": {
-  "known_eclipsing_binary": 18
+  "known_eclipsing_binary": 22
  },
  "known_eb_list_size": 2199,
  "flag_counts": {
-  "periodic_variable_depth": 24,
-  "aperiodic_deep_dips": 60,
-  "multi_day_dips": 126,
-  "odd_even_mismatch_eb_like": 16,
-  "periodic_asymmetric": 6,
-  "mostly_near_gaps": 72,
-  "strong_stellar_variability": 33,
-  "single_deep_dip": 70
+  "aperiodic_deep_dips": 84,
+  "multi_day_dips": 172,
+  "periodic_variable_depth": 5,
+  "odd_even_mismatch_eb_like": 3,
+  "mostly_near_gaps": 84,
+  "strong_stellar_variability": 35,
+  "periodic_asymmetric": 2,
+  "single_deep_dip": 93
  },
  "top20": [
-  {
-   "mission": "Kepler",
-   "id": "KIC 2439144",
-   "score": 6.074,
-   "flags": "periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
   {
    "mission": "Kepler",
    "id": "KIC 1720673",
@@ -63,8 +56,15 @@
   },
   {
    "mission": "Kepler",
+   "id": "KIC 2439144",
+   "score": 5.676,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
    "id": "KIC 2425184",
-   "score": 4.762,
+   "score": 5.102,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
@@ -84,16 +84,16 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 1434708",
-   "score": 4.66,
-   "flags": "odd_even_mismatch_eb_like;periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
+   "id": "KIC 2445329",
+   "score": 4.462,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2445329",
-   "score": 4.462,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "id": "KIC 2156807",
+   "score": 4.151,
+   "flags": "periodic_variable_depth;aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
   {
@@ -126,6 +126,13 @@
   },
   {
    "mission": "Kepler",
+   "id": "KIC 2449047",
+   "score": 3.927,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
    "id": "KIC 2010374",
    "score": 3.882,
    "flags": "aperiodic_deep_dips;multi_day_dips",
@@ -133,8 +140,8 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2449047",
-   "score": 3.802,
+   "id": "KIC 1434708",
+   "score": 3.833,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   },
@@ -147,29 +154,22 @@
   },
   {
    "mission": "Kepler",
-   "id": "KIC 2016452",
-   "score": 3.489,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1718985",
-   "score": 3.463,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
-   "id": "KIC 1570191",
-   "score": 3.428,
-   "flags": "aperiodic_deep_dips;multi_day_dips",
-   "known": ""
-  },
-  {
-   "mission": "Kepler",
    "id": "KIC 2302787",
-   "score": 3.416,
+   "score": 3.659,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2016452",
+   "score": 3.614,
+   "flags": "aperiodic_deep_dips;multi_day_dips",
+   "known": ""
+  },
+  {
+   "mission": "Kepler",
+   "id": "KIC 2011440",
+   "score": 3.607,
    "flags": "aperiodic_deep_dips;multi_day_dips",
    "known": ""
   }

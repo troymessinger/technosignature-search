@@ -2,8 +2,11 @@
 
 Every target gets the same fixed rules, so the fraction of control stars that pass tells us how often a
 real swarm host would have survived vetting.  That fraction goes into the upper limits
-(pipeline/track_a/limits.py), which is what makes aggressive rejection safe: rejecting more candidates only
-lowers the sensitivity, it never makes a limit too strong.
+(pipeline/track_a/limits.py).  Strict rejection is therefore safe only for rules that look at the surroundings: they hit
+control stars as often as swarm hosts.  A rule that reacts to the swarm itself never shows up in the controls and makes the
+limits too strong, as the W1-W2 rule did up to version 3.  pipeline/blindtest tests for that.
+
+About half of the control stars fail too.  "Rejected" means that a neighbour could supply the excess, not that it does.
 
 Rules (a target fails if any applies; every reason names the source and separation so a person can check it):
   crowded           >= 3 other Gaia sources within 12" (the W4 beam), or >= 6 optical catalogue sources
@@ -12,10 +15,14 @@ Rules (a target fails if any applies; every reason names the source and separati
   galaxy_in_beam    an extended Pan-STARRS1 source (i < 21.5, iPSF - iKron > 0.05), a 2MASS extended source, or a
                     Gaia DR3 galaxy/quasar classification (classlabel_dsc_joint) within 12"
   known_object      Gaia DR3 variability class YSO for the target, or a Milliquas AGN/QSO within 6"
-  agn_colour        AllWISE W1 - W2 >= 0.8 (AGN-like; stellar photospheres are near 0)
   poor_psf_fit      AllWISE W3 or W4 profile-fit reduced chi2 > 3 (extended or blended in the band)
   ir_position       the CatWISE2020 source sits > 1.5" from the star's position at the CatWISE epoch, or shares
                     less than half of its proper motion (pipeline/track_a/ir_motion.py)
+
+Warning only (kept in the reason, never a rejection):
+  red_w1w2          AllWISE W1 - W2 >= 0.8.  Up to version 3 this rejected the target as AGN-like, but warm circumstellar
+                    material, a swarm included, makes the same colour: the blind signal test lost 186 of 784 planted
+                    swarms to it, mostly the largest.  Real AGN are still caught by the other rules.
 
 Pan-STARRS objects brighter than i = 16 within 6" are treated as fragments of the (bright, nearby) target star.
 
@@ -45,6 +52,7 @@ import io
 import json
 import math
 import pathlib
+import re
 import time
 
 import numpy as np
@@ -54,7 +62,8 @@ import requests
 from pipeline.track_a import analysis, ir_motion, query
 from pipeline.track_d import tap as irsa_tap
 
-VERSION = 3
+VERSION = 5  # 5: AllWISE positions are compared at the AllWISE epoch; 4: a red W1-W2 colour is a warning, not a rejection (blind_tests/track-a-1)
+SAME_EVIDENCE_AS = {3, 4}  # older versions whose saved evidence holds everything the current rules read
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "vetting_auto"
 CHECKS = OUT / "bulk_checks.jsonl"
@@ -67,6 +76,7 @@ SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
 R_W4, R_W3, R_MATCH = 12.0, 6.5, 1.5  # arcsec
 N_GAIA_CROWDED, N_OPT_CROWDED = 3, 6
 GAIA_TOTAL_SOURCES = 1_811_709_771  # gaiadr3.gaia_source rows; random_index runs 0..N-1
+ALLWISE_EPOCH, GAIA_EPOCH = 2010.5, 2016.0
 CONTROL_FRACTION = 0.01  # random_index cut for the control query (about 60 input rows per unit)
 CONTROLS_PER_UNIT = 6
 REQUIRED = ("gaia", "allwise", "xsc", "catwise", "milliquas", "optical")
@@ -124,6 +134,20 @@ IRSA_Q = {
                  "WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', t.ra, t.dec, {r:.6f})) = 1",
 }
 IRSA_RADIUS = {"allwise": R_W4, "xsc": R_W4, "catwise": 5.0, "gaia_irsa": R_W4}
+
+
+def allwise_sep(t: dict, source: dict, ir_motion_evidence) -> float:
+    """Separation (arcsec) of an AllWISE source from where the star was in 2010.5.  A star faster than 0.55"/yr is over 3"
+    from its Gaia 2016 position by then and used to be rejected as its own neighbour."""
+    pm = (ir_motion_evidence or {}).get("gaia_pm_masyr") if isinstance(ir_motion_evidence, dict) else None
+    m = re.fullmatch(r"J(\d\d)(\d\d)(\d\d\.\d+)([+-])(\d\d)(\d\d)(\d\d\.\d+)", str(source.get("designation")))
+    if not pm or not m or t.get("ra") is None:
+        return source["sep"]
+    h, mi, sec, sign, d, am, asec = m.groups()
+    ra = 15 * (int(h) + int(mi) / 60 + float(sec) / 3600)
+    dec = (int(d) + int(am) / 60 + float(asec) / 3600) * (-1 if sign == "-" else 1)
+    years = (ALLWISE_EPOCH - GAIA_EPOCH) / 3.6e6
+    return float(_sep(t["ra"] + pm[0] * years / math.cos(math.radians(t["dec"])), t["dec"] + pm[1] * years, ra, dec))
 
 
 def _with_sep(df: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
@@ -234,12 +258,12 @@ def simbad(ra: float, dec: float) -> list[dict] | str:
 
 def assess(t: dict, ev: dict) -> dict:
     """t: source_id, ra, dec.  ev: evidence per check (lists of dicts, or an 'error: ...' string).
-    Returns {"status": "pass"|"fail"|"pending", "failed": [...], "reasons": [...], "missing": [...]}."""
+    Returns {"status": "pass"|"fail"|"pending", "failed": [...], "reasons": [...], "missing": [...], "warnings": [...]}."""
     missing = [k for k in REQUIRED if isinstance(ev.get(k), str) or k not in ev]
     if ev.get("gaia_labels_checked") is False:
         missing.append("gaia_labels")
     sid = int(t["source_id"])
-    failed, reasons = [], []
+    failed, reasons, warnings = [], [], []
 
     def fail(rule, why):
         if rule not in failed:
@@ -265,7 +289,7 @@ def assess(t: dict, ev: dict) -> dict:
         fail("known_object", "Gaia DR3 variability classifier: YSO")
 
     aw = ev.get("allwise") if isinstance(ev.get("allwise"), list) else []
-    aw = sorted(aw, key=lambda a: a["sep"])
+    aw = sorted((dict(a, sep=allwise_sep(t, a, ev.get("ir_motion"))) for a in aw), key=lambda a: a["sep"])
     if aw:
         tgt, others = aw[0], aw[1:]
         if tgt["sep"] > 3.0:  # nearest AllWISE source is not the star (should not happen for a candidate)
@@ -276,7 +300,8 @@ def assess(t: dict, ev: dict) -> dict:
             if (tgt.get("nb") or 1) > 1:
                 fail("ir_neighbour", f"AllWISE {tgt['designation']} profile fit used nb={tgt['nb']} components")
             if tgt.get("w1mpro") is not None and tgt.get("w2mpro") is not None and tgt["w1mpro"] - tgt["w2mpro"] >= 0.8:
-                fail("agn_colour", f"AllWISE W1-W2 = {tgt['w1mpro'] - tgt['w2mpro']:.2f} >= 0.8")
+                warnings.append(f"AllWISE W1-W2 = {tgt['w1mpro'] - tgt['w2mpro']:.2f} >= 0.8: an AGN in the beam, a cool "
+                                "companion or warm material around the star")
             bad = [(b, tgt.get(f"{b}rchi2")) for b in ("w3", "w4") if (tgt.get(f"{b}rchi2") or 0) > 3]
             if bad:
                 fail("poor_psf_fit", "AllWISE profile-fit " + ", ".join(f"{b.upper()} rchi2 {v:.1f}" for b, v in bad))
@@ -306,17 +331,18 @@ def assess(t: dict, ev: dict) -> dict:
         fail("ir_position", f"CatWISE2020 {im.get('catwise_source')} does not move with the star "
                             f"(offset {im.get('catwise_offset_arcsec')}\", pm difference {im.get('pm_difference_sigma')} sigma)")
     status = "fail" if failed else ("pending" if missing else "pass")
-    return {"status": status, "failed": failed, "reasons": reasons, "missing": missing}
+    return {"status": status, "failed": failed, "reasons": reasons, "missing": missing, "warnings": warnings}
 
 
 def reason_text(v: dict, opt_cat: str | None) -> str:
     if v["status"] == "fail":
-        return "Automated bulk vetting: " + "; ".join(v["reasons"]) + ". The excess cannot be assigned to the star."
+        return "Automated bulk vetting: " + "; ".join(v["reasons"]) + ". A neighbour or blend could supply the excess, so it can't be assigned to the star; not proof that it does."
     cat = {"ps1_dr2": "Pan-STARRS1", "none": "Pan-STARRS1 (not covered south of dec -30)"}.get(opt_cat, str(opt_cat))
     return ("Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other "
             f"AllWISE source within 12\", no extended source in {cat} or 2MASS XSC, no Gaia galaxy/quasar/YSO class, "
-            "no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs "
-            "SPHEREx, literature and NEOWISE checks (docs/cautions.md).")
+            "no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. "
+            + "".join(f"Warning: {w}. " for w in v.get("warnings", []))
+            + "Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).")
 
 
 # ---------------------------------------------------------------- driver
@@ -459,6 +485,16 @@ def run_batch(batch: pd.DataFrame) -> list[dict]:
     return out
 
 
+def reassess(done: dict[int, dict]) -> int:
+    """Apply the current rules to evidence saved under an older version, without asking the archives again."""
+    n = 0
+    for r in done.values():
+        if r["version"] in SAME_EVIDENCE_AS and r["status"] != "pending" and not r["missing"]:
+            r.update(assess(r, r["evidence"]), version=VERSION)
+            n += 1
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=400, help="targets to check this run")
@@ -472,8 +508,9 @@ def main(argv=None):
         done = load_checks()
         counts = pd.DataFrame([{"kind": r["kind"], "status": r["status"]} for r in done.values()])
         print(counts.value_counts().to_string() if len(counts) else "nothing checked yet")
-        fails = pd.Series([f for r in done.values() for f in r["failed"]]).value_counts()
-        print(fails.to_string())
+        fails = pd.DataFrame([{"rule": f, "kind": r["kind"]} for r in done.values() for f in r["failed"]])
+        if len(fails):
+            print(pd.crosstab(fails["rule"], fails["kind"]).to_string())
         return
 
     cands = candidates()
@@ -489,6 +526,10 @@ def main(argv=None):
     if a.controls_only:
         return
     done = load_checks()
+    n_re = reassess(done)
+    if n_re:
+        print(f"{n_re} saved checks re-assessed with rules version {VERSION}", flush=True)
+        CHECKS.write_text("".join(json.dumps(done[k], default=_clean) + "\n" for k in sorted(done)))
     todo = pd.concat([cands, ctrl[ctrl["source_id"] > 0]], ignore_index=True)
     todo = todo.drop_duplicates("source_id")
     todo = todo[[not (int(s) in done and done[int(s)]["status"] != "pending" and done[int(s)]["version"] == VERSION)
