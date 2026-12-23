@@ -1,0 +1,125 @@
+{
+ "gaia_id": "5107322396824711680",
+ "ra": 56.764278,
+ "dec": -18.04828,
+ "G": 17.39,
+ "n_epochs": 949,
+ "n_dips": 14,
+ "n_rises": 1,
+ "normal_epochs_not_clean": 0.053,
+ "quality": {
+  "clean": 14
+ },
+ "dips": [
+  {
+   "hjd": 2458713.98413,
+   "filter": "zg",
+   "depth": 0.164,
+   "comp_fade": 0.003,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458717.00261,
+   "filter": "zg",
+   "depth": 0.165,
+   "comp_fade": -0.03,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458722.97611,
+   "filter": "zg",
+   "depth": 0.269,
+   "comp_fade": -0.01,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458730.94411,
+   "filter": "zg",
+   "depth": 0.278,
+   "comp_fade": 0.011,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458735.94585,
+   "filter": "zg",
+   "depth": 0.274,
+   "comp_fade": -0.008,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458738.94416,
+   "filter": "zg",
+   "depth": 0.27,
+   "comp_fade": -0.017,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458744.98366,
+   "filter": "zg",
+   "depth": 0.2,
+   "comp_fade": -0.018,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458716.98126,
+   "filter": "zr",
+   "depth": 0.197,
+   "comp_fade": -0.068,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458719.97928,
+   "filter": "zr",
+   "depth": 0.192,
+   "comp_fade": -0.028,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458726.00246,
+   "filter": "zr",
+   "depth": 0.235,
+   "comp_fade": 0.021,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458730.98006,
+   "filter": "zr",
+   "depth": 0.256,
+   "comp_fade": -0.011,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458733.0029,
+   "filter": "zr",
+   "depth": 0.257,
+   "comp_fade": 0.012,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458736.00409,
+   "filter": "zr",
+   "depth": 0.238,
+   "comp_fade": -0.019,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458739.02568,
+   "filter": "zr",
+   "depth": 0.206,
+   "comp_fade": -0.009,
+   "quality": "clean"
+  }
+ ],
+ "period": {
+  "n_events": 14,
+  "searched": true,
+  "score": 2.29,
+  "period_d": 0.0540284,
+  "n_in_window": 14,
+  "normal_epochs_in_window": 467,
+  "window_min": 45.4,
+  "null_max": 13.0,
+  "null_median": 7.16,
+  "eclipse_like": false
+ }
+}

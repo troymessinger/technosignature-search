@@ -38,10 +38,10 @@
   "single_band_excess": 10
  },
  "excess_not_rejected": 2155,
- "explained_by_literature": 97,
+ "explained_by_literature": 102,
  "unexplained_by_class": {
-  "companion_like": 1114,
-  "warm_dust_like": 893,
+  "companion_like": 1110,
+  "warm_dust_like": 892,
   "waste_heat_compatible": 38
  },
  "limits": [
@@ -105,56 +105,56 @@
    "T_K": 700,
    "covering_fraction": "f<=0.01",
    "N_wd_sensitive": 18209,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.052
   },
   {
    "T_K": 700,
    "covering_fraction": "f<=0.1",
    "N_wd_sensitive": 142237,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0066
   },
   {
    "T_K": 700,
    "covering_fraction": "f<=0.5",
    "N_wd_sensitive": 301428,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0031
   },
   {
    "T_K": 700,
    "covering_fraction": "f<=0.9",
    "N_wd_sensitive": 301433,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0031
   },
   {
    "T_K": 1000,
    "covering_fraction": "f<=0.01",
    "N_wd_sensitive": 17715,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.053
   },
   {
    "T_K": 1000,
    "covering_fraction": "f<=0.1",
    "N_wd_sensitive": 139843,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0067
   },
   {
    "T_K": 1000,
    "covering_fraction": "f<=0.5",
    "N_wd_sensitive": 301427,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0031
   },
   {
    "T_K": 1000,
    "covering_fraction": "f<=0.9",
    "N_wd_sensitive": 301433,
-   "k_unexplained": 893,
+   "k_unexplained": 892,
    "frac_95_upper": 0.0031
   }
  ],
@@ -163,7 +163,11 @@
   "done": 4927,
   "no_data": 332,
   "errors": 103,
-  "flagged": 26
+  "flagged": 26,
+  "flagged_by_status": {
+   "rejected": 20,
+   "explained": 6
+  }
  },
  "observed_vs_chance_by_class": {
   "waste_heat_compatible": {

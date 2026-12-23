@@ -1,0 +1,47 @@
+{
+ "gaia_id": "4215194227034205824",
+ "ra": 291.807039,
+ "dec": -1.116433,
+ "G": 16.02,
+ "n_epochs": 1615,
+ "n_dips": 4,
+ "n_rises": 2,
+ "normal_epochs_not_clean": 0.092,
+ "quality": {
+  "suspect_psf": 4
+ },
+ "dips": [
+  {
+   "hjd": 2459407.78411,
+   "filter": "zg",
+   "depth": 0.142,
+   "comp_fade": -0.004,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2459725.94497,
+   "filter": "zg",
+   "depth": 0.142,
+   "comp_fade": 0.006,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460516.82513,
+   "filter": "zg",
+   "depth": 0.135,
+   "comp_fade": 0.002,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2459723.96105,
+   "filter": "zr",
+   "depth": 0.142,
+   "comp_fade": -0.005,
+   "quality": "suspect_psf"
+  }
+ ],
+ "period": {
+  "n_events": 0,
+  "searched": false
+ }
+}

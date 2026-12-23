@@ -73,6 +73,7 @@ def main():
             ztf_flagged.append(dict(f, status=st, status_reason=why, known=known.get(f["gaia_id"], {}).get("verdict", [])))
     zsum = {k: sum(z.get(k, 0) for z in ztf) for k in ("n_targets", "done", "no_data", "errors")}
     zsum["flagged"] = len(ztf_flagged)
+    zsum["flagged_by_status"] = dict(collections.Counter(f["status"] for f in ztf_flagged))
     summary = {
         "units_done": len(us), "units_total": len(units.units()), "area_deg2": round(area, 1),
         "counts": dict(counts), "class_counts": dict(classes), "flag_counts": dict(flags.most_common()),
@@ -120,8 +121,8 @@ def main():
     md += [f"| {r['T_K']} | {r['covering_fraction']} | {r['N_wd_sensitive']} | {r['k_unexplained']} | {r['frac_95_upper']} |" for r in limits]
     md += [f"\n## ZTF dips\n", f"{zsum['done']}/{zsum['n_targets']} light curves read, {zsum['no_data']} without data, "
            f"{zsum['errors']} errors, {zsum['flagged']} with repeated deep dips.\n",
-           "| Gaia id | G | sample | flags | known | status |", "|---|---|---|---|---|---|"]
-    md += [f"| {f['gaia_id']} | {f['G']} | {f['sample']} | {';'.join(f['flags'])} | {';'.join(f['known'])} | {f['status']} |" for f in ztf_flagged[:60]]
+           "| Gaia id | G | sample | flags | status | reason |", "|---|---|---|---|---|---|"]
+    md += [f"| {f['gaia_id']} | {f['G']} | {f['sample']} | {';'.join(f['flags'])} | {f['status']} | {f['status_reason']} |" for f in ztf_flagged[:60]]
     md += ["\n## Unexplained waste-heat-compatible excesses (unvetted)\n",
            "| Gaia id | G | d (pc) | Teff | bands | T_ex | L_ex/L | flags |", "|---|---|---|---|---|---|---|---|"]
     md += [f"| {s['gaia_id']} | {s['G']} | {s['dist_pc']} | {s['teff_K']} | {','.join(s['excess_bands'])} | {s['excess_fit']['T_K']} | "

@@ -1110,10 +1110,10 @@
   "date": "2026-12-15"
  },
  "1074721664954807040": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "DO Dra, a known cataclysmic binary (Ritter & Kolb; orbit 0.165 d); not a single star with an infrared excess. See docs/cross.md.",
+  "checked_by": "Claude (cross-match review)",
+  "date": "2026-12-23"
  },
  "1076260190959900800": {
   "status": "rejected",
@@ -3540,10 +3540,10 @@
   "date": "2026-12-15"
  },
  "217510685903279872": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "IP Per, a known young star with irregular dimming (VSX type ISA); dust around it explains the W3/W4 excess and the dips. See docs/cross.md.",
+  "checked_by": "Claude (cross-match review)",
+  "date": "2026-12-23"
  },
  "217641905743704448": {
   "status": "needs_followup",
@@ -11330,8 +11330,8 @@
  },
  "1635581274974672768": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "Probably a red dwarf with a close white dwarf companion: ZTF shows the same 0.0581 d signal in g, r and i, and it is no longer too faint once G-Ks replaces BP-RP (5.2 -> 0.9 sigma). W3 excess stays at 7.0 sigma in that test, so a spectrum is needed. See docs/cross.md.",
+  "checked_by": "Claude (cross-match review)",
   "date": "2026-12-23"
  },
  "1636698310067813504": {

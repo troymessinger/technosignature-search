@@ -1,0 +1,72 @@
+# Stars that are odd in more than one search
+
+**Archival candidates only: nothing here is a detection (docs/cautions.md).**
+
+Question: does any star look odd in two or more of our searches, more often than chance allows, with no
+ordinary explanation?
+
+## Method
+
+1. `pipeline.cross.scores` re-runs the Track A and Track C queries and code for every finished sky unit and keeps
+   a score for every star tested, not only the flagged ones. The re-run reproduced 4,829 of 4,830 committed
+   infrared-excess stars. 412 of 414 units finished; two (A-0079 and A-0233) stopped with errors in the rescoring code and are missing here.
+2. `pipeline.cross.combine` counts, for each pair of searches, only stars tested in both. The chance number is
+   summed over cells of alike stars (colour x brightness, or sky unit x colour x brightness), because red or
+   crowded or young stars are flagged more often in every search. Stars are ranked by the product of their two
+   tail fractions. Shuffling one score inside each cell 200 times gives `expected_by_chance`: how many stars this
+   extreme chance alone would produce.
+3. Every match gets the fixed Track A vetting rules (docs/method.md). The ones that pass go through
+   `pipeline.cross.followup`: VSX, Ritter & Kolb, ROSAT, GALEX, ZTF periods, and a colour test. `pipeline.cross.rank`
+   turns these into one verdict per star.
+
+**The colour test.** A white dwarf hidden beside a red dwarf adds blue light. BP - RP then comes out too blue, which
+by itself makes the pair look too faint for its colour *and* too bright in the infrared. G - Ks hardly
+notices the white dwarf, so both tests are repeated with it.
+
+## Results (2026-12-23)
+
+| pair, both past their own thresholds | stars tested in both | observed | chance, same colour and brightness | chance, same sky unit too |
+|---|---|---|---|---|
+| infrared excess + too faint | 596,752 | 58 | 12.2 ± 3.2 | 10.4 ± 3.0 |
+| infrared excess + dips | 290,833 | 38 | 7.2 ± 2.6 | 9.4 ± 3.0 |
+| too faint + dips | 585,468 | 6 | 0.5 ± 0.7 | 0.5 ± 0.7 |
+| all three | 290,801 | 1 | 0.002 | - |
+
+Eclipsing binaries named by Gaia are left out of the dips. The searches do overlap more than chance, and ordinary
+objects account for it: of 313 stars with at least weak signals in two searches, 221 fail the vetting rules and 77 of the
+other 92 have an ordinary explanation or only marginal signals. 15 are left open (`verdict = open` in `ranked.csv`).
+None of the 15 is rarer than chance allows: the best has `expected_by_chance` = 3.7.
+
+The one star odd in all three searches, Gaia DR3 1635581274974672768 (74 pc), is most likely a red dwarf in a close
+pair with a white dwarf. ZTF shows the same 0.0581 d signal in g, r and i (the orbit would be that or
+twice that, about 1.4 or 2.8 h), and with G - Ks it is no longer too faint (5.2 -> 0.9 sigma). Its W3 excess falls from
+9.7 to 7.0 sigma, so part of the infrared excess is not explained yet. A spectrum would settle it. VSX lists it as a
+pulsating star (DSCT), which its colour and brightness do not fit.
+
+Checks that the method works: it found the known cataclysmic binaries UX UMa, UU Aqr, DO Dra, MR Ser and WX LMi, and
+the dusty young star IP Per, without being told about them.
+
+Two of the open stars, 1227155036451758208 and 1382999264817481088, were flagged independently as ELG-4 and ELG-1 by
+another project (skydex.org), which now calls them debris-disk candidates.
+
+## The smaller searches
+
+* HARPS odd elements: the 11 stars that passed one element were already judged unreliable; none is odd elsewhere.
+* Fast stars: 1 of 26 tested has strong dips (0.08 expected), Gaia DR3 298278851573463040; 4 have weak ones (0.6 expected).
+* White dwarfs: 5 have both infrared excess and ZTF dips. Four look like stellar companions, one like warm dust
+  (3137060403815299584). Track W follows the dips. The 9 also in the Track A excess list are the same excess seen twice.
+* None of the 143 flagged Kepler stars is within 6" of a star on the infrared, dip, fast-star, white dwarf or HARPS lists.
+  The too-faint list was not compared, because it has no positions.
+
+## Limits
+
+* Two archives were unreliable: SIMBAD never answered, and some VizieR lookups failed (recorded in `followup.json`).
+* `expected_by_chance` assumes that the two scores are unrelated among stars of the same colour and brightness. Youth and
+  binarity break this, so a small number means "worth a look", not "unnatural".
+* Vetting rules remove real objects too: about half of ordinary control stars fail them.
+* `motions.csv` holds sky speeds from the proper motions saved by the clustering search (results/clustering/searched, PR 43).
+
+## Files in results/cross
+
+`summary.json` counts, `pairs.csv` every match, `checks.json` vetting, `followup.json` archive checks,
+`ranked.csv` the 92 stars that passed vetting, with verdicts.

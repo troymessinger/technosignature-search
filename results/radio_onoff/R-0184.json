@@ -1,0 +1,270 @@
+{
+ "unit": "R-0184",
+ "target": "HIP7339",
+ "on_mask": [
+  true,
+  false,
+  true,
+  false,
+  true,
+  false
+ ],
+ "scans": [
+  {
+   "source": "HIP7339",
+   "tstart_mjd": 57499.734444444446
+  },
+  {
+   "source": "HIP7339_OFF",
+   "tstart_mjd": 57499.738229166665
+  },
+  {
+   "source": "HIP7339",
+   "tstart_mjd": 57499.74201388889
+  },
+  {
+   "source": "HIP7339_OFF",
+   "tstart_mjd": 57499.74579861111
+  },
+  {
+   "source": "HIP7339",
+   "tstart_mjd": 57499.74958333333
+  },
+  {
+   "source": "HIP7339_OFF",
+   "tstart_mjd": 57499.75336805556
+  }
+ ],
+ "coarse": [
+  {
+   "coarse": 153,
+   "hits_per_scan": [
+    9,
+    8,
+    7,
+    8,
+    10,
+    11
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 154,
+   "hits_per_scan": [
+    17,
+    16,
+    11,
+    14,
+    8,
+    18
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 155,
+   "hits_per_scan": [
+    13,
+    9,
+    5,
+    9,
+    9,
+    14
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 2
+   }
+  },
+  {
+   "coarse": 156,
+   "hits_per_scan": [
+    7,
+    9,
+    5,
+    6,
+    5,
+    9
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 157,
+   "hits_per_scan": [
+    7,
+    7,
+    7,
+    12,
+    5,
+    10
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 158,
+   "hits_per_scan": [
+    11,
+    8,
+    7,
+    7,
+    3,
+    11
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 159,
+   "hits_per_scan": [
+    17,
+    16,
+    13,
+    18,
+    12,
+    19
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 160,
+   "hits_per_scan": [
+    14,
+    12,
+    16,
+    14,
+    7,
+    19
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 1
+   }
+  },
+  {
+   "coarse": 161,
+   "hits_per_scan": [
+    8,
+    6,
+    6,
+    8,
+    7,
+    11
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 162,
+   "hits_per_scan": [
+    16,
+    15,
+    17,
+    18,
+    12,
+    18
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  }
+ ],
+ "event_fields": [
+  "role",
+  "scan",
+  "coarse",
+  "f_mhz",
+  "drift_hz_s",
+  "class",
+  "one_scan",
+  "trigger",
+  "level",
+  "snr",
+  "top2",
+  "veto_snr",
+  "same_role_snr",
+  "same_role_top2"
+ ],
+ "one_scan_injection": {
+  "injected_per_scan": 1,
+  "found": {
+   "scan_long_snr15": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "scan_long_snr25": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "two_integrations_snr15": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "two_integrations_snr25": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_r_version": "r0.2.0",
+  "onoff_version": "onoff-1",
+  "git_commit": "695025ef4e1a16b6090531947d80ecff5a6eb44e",
+  "archive": "http://seti.berkeley.edu/opendata/api/query-files",
+  "bytes_read": 7080718104,
+  "unit_sha256": "6f42c5b64de7b3721ad77dc7ce092cbb1d8d47e1cd2a3b57fe39f0f0550d678f",
+  "run_utc": "2026-12-23T09:14:47+00:00",
+  "seconds": 619.0,
+  "contributor": "github-actions"
+ },
+ "events": [
+  ["off", 1, 155, 1420.0055073, 0.0315, "intermittent", false, "sum", 0, 11.79, 9.75, 2.39, 5.24, 4.81],
+  ["off", 3, 155, 1420.0175052, -0.3531, "intermittent", true, "sum", 2, 10.08, 7.02, 3.28, 2.37, 4.04],
+  ["off", 1, 160, 1406.2530591, 0.4304, "intermittent", true, "top2", 2, 2.47, 7.05, 2.32, 3.53, 5.71]
+ ]
+}

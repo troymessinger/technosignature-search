@@ -4,3 +4,10 @@ pandas>=2.1
 requests>=2.31
 pytest>=8
 astroquery>=0.4.10
+numba>=0.60
+
+# pipeline/track_w/ztf_s3.py (optional: AWS copy of the ZTF light curves)
+pyarrow>=16
+fsspec>=2024.2
+aiohttp>=3.9
+astropy-healpix>=1.0
