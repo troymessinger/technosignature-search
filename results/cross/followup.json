@@ -226,10 +226,7 @@
    }
   },
   "simbad": {
-   "error": {
-    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
-    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
-   }
+   "error": "skipped: archive down"
   }
  },
  "217510685903279872": {
@@ -418,10 +415,7 @@
    }
   },
   "simbad": {
-   "error": {
-    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
-    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
-   }
+   "error": "skipped: archive down"
   }
  },
  "1911816151065187456": {
@@ -1182,30 +1176,7 @@
    "chi_W4_gk": 2.441
   },
   "ztf": {
-   "zg": {
-    "n": 301,
-    "median_mag": 18.844,
-    "median_err": 0.0584,
-    "p5_p95_mag": 0.4752,
-    "period_d": 0.069294,
-    "power": 0.104,
-    "amplitude_mag": 0.0723
-   },
-   "zi": {
-    "n": 48,
-    "median_mag": 16.833,
-    "median_err": 0.0217,
-    "p5_p95_mag": 0.1048
-   },
-   "zr": {
-    "n": 743,
-    "median_mag": 17.859,
-    "median_err": 0.0262,
-    "p5_p95_mag": 0.1933,
-    "period_d": 0.33982,
-    "power": 0.088,
-    "amplitude_mag": 0.0328
-   }
+   "error": "ZTF light curve failed: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180)"
   },
   "heasarc": {
    "rass2rxs": {
@@ -1281,24 +1252,7 @@
    "chi_W4_gk": 0.278
   },
   "ztf": {
-   "zg": {
-    "n": 409,
-    "median_mag": 16.556,
-    "median_err": 0.0171,
-    "p5_p95_mag": 0.0858,
-    "period_d": 0.99709,
-    "power": 0.151,
-    "amplitude_mag": 0.0175
-   },
-   "zr": {
-    "n": 1166,
-    "median_mag": 15.125,
-    "median_err": 0.014,
-    "p5_p95_mag": 0.0751,
-    "period_d": 0.997239,
-    "power": 0.233,
-    "amplitude_mag": 0.0282
-   }
+   "error": "ZTF light curve failed: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180)"
   },
   "heasarc": {
    "rass2rxs": {
@@ -2687,7 +2641,8 @@
     "rows": []
    },
    "rosat_2rxs": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    },
    "galex_ais": {
     "n": 0,
@@ -2796,7 +2751,8 @@
     ]
    },
    "sdss_wdms": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    }
   },
   "simbad": {
@@ -3581,7 +3537,8 @@
     "rows": []
    },
    "galex_ais": {
-    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+    "n": 0,
+    "rows": []
    },
    "sdss_wdms": {
     "n": 0,
@@ -3736,14 +3693,39 @@
   },
   "catalogues": {
    "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.19",
+      "OID": "   35067",
+      "Name": "XY Tau                        ",
+      "V": "0",
+      "RAJ2000": " 61.73300",
+      "DEJ2000": "  6.28917",
+      "Type": "M                             ",
+      "l_max": " ",
+      "max": " 12.400",
+      "u_max": " ",
+      "n_max": "pg        ",
+      "f_min": " ",
+      "l_min": "<",
+      "min": " 16.000",
+      "u_min": " ",
+      "n_min": "pg      ",
+      "l_Period": " ",
+      "Period": "   206.000000000000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
     "n": 0,
     "rows": []
    },
-   "ritter_kolb_cv": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
-   },
    "rosat_2rxs": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    },
    "galex_ais": {
     "n": 0,
@@ -3909,11 +3891,35 @@
   },
   "catalogues": {
    "vsx": {
-    "n": 0,
-    "rows": []
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.04",
+      "OID": "  629524",
+      "Name": "WISE J221915.0+724625         ",
+      "V": "0",
+      "RAJ2000": "334.81256",
+      "DEJ2000": " 72.77387",
+      "Type": "MISC                          ",
+      "l_max": " ",
+      "max": "  9.684",
+      "u_max": " ",
+      "n_max": "W1        ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.187",
+      "u_min": " ",
+      "n_min": "W1      ",
+      "l_Period": " ",
+      "Period": "     0.490253600000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
    },
    "ritter_kolb_cv": {
-    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+    "n": 0,
+    "rows": []
    },
    "rosat_2rxs": {
     "n": 1,
@@ -4180,7 +4186,8 @@
   },
   "catalogues": {
    "vsx": {
-    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+    "n": 0,
+    "rows": []
    },
    "ritter_kolb_cv": {
     "n": 0,
@@ -4417,7 +4424,47 @@
     "rows": []
    },
    "rosat_2rxs": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 1,
+    "rows": [
+     {
+      "_r": "16.50",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J005621.4+492611",
+      "Cts": "    14.88",
+      "e_Cts": "  4.895582",
+      "RAJ2000": "014.08918",
+      "DEJ2000": "+49.43651",
+      "HR1": " 0.002",
+      "e_HR1": "   0.195",
+      "HR2": "-0.211",
+      "e_HR2": "    0.263",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   4.0",
+      "1RXS": "J005621.0+492611",
+      "dVV10": "      ",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
    },
    "galex_ais": {
     "n": 0,
@@ -4574,7 +4621,8 @@
     "rows": []
    },
    "galex_ais": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    },
    "sdss_wdms": {
     "n": 0,
@@ -4765,10 +4813,12 @@
     "rows": []
    },
    "rosat_2rxs": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    },
    "galex_ais": {
-    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+    "n": 0,
+    "rows": []
    },
    "sdss_wdms": {
     "n": 0,
@@ -4838,7 +4888,31 @@
   },
   "catalogues": {
    "vsx": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.87",
+      "OID": " 2230517",
+      "Name": "ASASSN-V J010258.23+160639.8  ",
+      "V": "0",
+      "RAJ2000": " 15.74244",
+      "DEJ2000": " 16.11123",
+      "Type": "ROT                           ",
+      "l_max": " ",
+      "max": " 14.380",
+      "u_max": " ",
+      "n_max": "g         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.270",
+      "u_min": " ",
+      "n_min": "g       ",
+      "l_Period": " ",
+      "Period": "     2.024100000000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
    },
    "ritter_kolb_cv": {
     "n": 0,
@@ -4940,7 +5014,8 @@
     ]
    },
    "ritter_kolb_cv": {
-    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+    "n": 0,
+    "rows": []
    },
    "rosat_2rxs": {
     "n": 0,
@@ -7405,27 +7480,8 @@
     "rows": []
    },
    "galex_ais": {
-    "n": 1,
-    "rows": [
-     {
-      "_r": "2.577",
-      "RAJ2000": "004.470322",
-      "DEJ2000": "+07.865293",
-      "Name": "GALEX J001752.8+075155",
-      "r.fov": " 0.373571",
-      "b": "3",
-      "FUVmag": "14.8658",
-      "e_FUVmag": " 0.0192",
-      "NUVmag": "12.6926",
-      "e_NUVmag": " 0.0041",
-      "Fafl": "  0",
-      "Nafl": "  0",
-      "Fexf": " 0",
-      "Nexf": " 0",
-      "Fr": " 0.001458",
-      "Nr": " 0.006397"
-     }
-    ]
+    "n": 0,
+    "rows": []
    },
    "sdss_wdms": {
     "n": 0,
