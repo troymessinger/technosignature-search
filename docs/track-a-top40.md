@@ -103,8 +103,38 @@ Several chance galaxies this faint and this close are expected in a sample of 60
 | 3507313007364356608 | needs_followup | Hidden galaxy favoured. The excess is cold (290 K; swarm chi2 0.5, dust 0.9) and SPHEREx shows nothing extra below 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Best fit of the swarm model among the bright stars, but a galaxy is just as likely. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. |
 | 1227155036451758208 | needs_followup | Hidden galaxy favoured. The excess is about 430 K (swarm chi2 4.2, dust 5.0); SPHEREx shows no clear step up towards 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Among the 600,136 searched stars, about 8 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. |
 
+## The second group: 170 stars whose heat position is unclear (tier 2)
+
+Same star subtraction, same day. Pan-STARRS covers 163 of them (7 are too far south); 154 gave a usable image. 163 ordinary stars that pass the
+same vetting rules were matched to them in brightness and Galactic latitude, as far as the control sample allows; 152 were usable.
+
+| | Tier 2 | Ordinary stars |
+|---|---|---|
+| Usable images | 154 | 152 |
+| Real source 0.8 to 3.5 arcsec from the star (score above 8, checked by eye) | 61 (40 %) | 7 (5 %) |
+
+For 56 of the 61, WISE also gives a position for the excess. It agrees with the hidden source (within 2.65 sigma) for 49. If the positions had nothing to
+do with each other, about 28 would agree. For 31 of the 49 the excess is closer to the hidden source than to the star.
+
+So most of these stars have a galaxy hidden in their glare. **50 are rejected**: 49 where the positions agree (one of them by the earlier cross-match
+vetting) and one large galaxy without a WISE position. 11 with a hidden source stay `needs_followup`: in 7 the positions disagree, in 4 there is no WISE
+position. The other 109 stay as they were. None is a detection.
+
+About 5 % of ordinary stars have such a source, so two or three of the rejected stars may owe it to chance. A real swarm would be lost the same way. The
+ordinary stars are 1 mag brighter on average, which hides faint sources a little better, so 5 % may be slightly low. Scores, positions and the judgement by
+eye are in `results/vetting_auto/hidden.csv`. 537106933343756672 is also in this group; its verdict is above.
+
+![Galaxies behind tier 2 stars](img/hidden_galaxies_tier2.png)
+
+Six of them, star removed: 2703967206035208576, 1372992850012621824, 376768451197479424, 3242467010153456128, 1088113476063191040, 2122930526856438400.
+
 ## What this changed in the pipeline
 
-* 2MASS Ks sets the star's expected infrared light, and its quality flag was never checked. 42 candidates had a failed Ks and the colours of a bare star. `screen.py`
-  now rejects them (`bad_ks`). The search itself still accepts such Ks values: that needs a fix in `analysis.py` and a re-run.
-* The star-subtracted images find galaxies that no catalogue lists. They have not been made for the 170 stars of tier 2.
+2MASS Ks sets the star's expected infrared light, and its quality flag was never checked. A failed Ks that reads too faint makes a bare star look warm.
+
+* The search now leaves out stars whose Ks quality is not A, B or C (`analysis.quality_cuts`). Units run before 2026-12-24 have not been re-run, except
+  A-0087, the reference of the image check, which gained one weak candidate (788744222494327168, not vetted yet). The files of the others lack the count `ks_ph_qual_ABC`. The pipeline version is unchanged, because a new one would make the nightly job redo all 414 units first.
+* For those older units `screen.py` rejects the 42 candidates with a failed Ks and the colours of a bare star (`bad_ks`).
+* Effect on the published numbers: a full re-run would drop 134 of the 4,843 candidates (3 %) and about 0.5 % of the stars searched (6 of 1,114
+  random ones). The upper limits would become about 2.5 % tighter, less than their last digit in most cells. The published limits stay valid
+  and slightly cautious.

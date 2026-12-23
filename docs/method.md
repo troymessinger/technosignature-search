@@ -14,7 +14,7 @@
 
 Gaia stars with parallax > 3.33 mas (within 300 pc), parallax/error > 10, RUWE < 1.4, matched to AllWISE
 and 2MASS with the Gaia Archive's best-neighbour tables. Clean W3/W4 contamination flags, not extended,
-W3 photometric quality A or B, S/N > 5 in W3 or W4.
+W3 photometric quality A or B, 2MASS Ks quality A, B or C (since 2026-12-23: Ks predicts the star's infrared light), S/N > 5 in W3 or W4.
 
 ## Photosphere
 

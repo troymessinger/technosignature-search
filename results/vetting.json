@@ -576,10 +576,10 @@
   "date": "2026-12-15"
  },
  "801600124757482112": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.2 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.4 sigma; 2.1 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "801733814203545216": {
   "status": "rejected",
@@ -894,10 +894,10 @@
   "date": "2026-12-15"
  },
  "985593328262546816": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.4 sigma; 2.4 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "988455146575394816": {
   "status": "rejected",
@@ -1014,16 +1014,16 @@
   "date": "2026-12-23"
  },
  "1048143891931392896": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.2 sigma; 1.9 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1048427325413113472": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.9 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.2 sigma; 2.9 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1049768351641766656": {
   "status": "rejected",
@@ -1080,10 +1080,10 @@
   "date": "2026-12-15"
  },
  "1065709449178455680": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.3 sigma; 1.6 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1066933858455178368": {
   "status": "rejected",
@@ -1099,9 +1099,9 @@
  },
  "1074287667099530368": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "The Pan-STARRS images with the star removed show a source 2.0 arcsec south of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (3.1 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1074403115820517632": {
   "status": "rejected",
@@ -1248,10 +1248,10 @@
   "date": "2026-12-15"
  },
  "1135204631369158272": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.6 sigma; 2.0 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1138952316752288256": {
   "status": "rejected",
@@ -1404,10 +1404,10 @@
   "date": "2026-12-15"
  },
  "1197243578532843136": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.0 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.4 sigma; 0.5 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "1209492000627265280": {
   "status": "rejected",
@@ -1932,10 +1932,10 @@
   "date": "2026-12-15"
  },
  "2703967206035208576": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.2 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.3 sigma; 1.0 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "4505690902799634304": {
   "status": "needs_followup",
@@ -2550,10 +2550,10 @@
   "date": "2026-12-15"
  },
  "124209633863089152": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.2 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.0 sigma; 1.5 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "124429295669306368": {
   "status": "needs_followup",
@@ -2580,10 +2580,10 @@
   "date": "2026-12-15"
  },
  "133847437396606720": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.7 arcsec south-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.7 sigma; 2.9 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "135893796038299008": {
   "status": "rejected",
@@ -2767,9 +2767,9 @@
  },
  "151938698640598144": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "The Pan-STARRS images with the star removed show a source 1.5 arcsec east of the star that no catalogue used by the pipeline lists. The position of the excess could not be measured on the WISE image, so the source is a likely cause but not a proven one. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "152098299625634816": {
   "status": "rejected",
@@ -2976,10 +2976,10 @@
   "date": "2026-12-15"
  },
  "168627975184482304": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.1 arcsec north-west of the star that no catalogue used by the pipeline lists. The W4 position of the excess agrees with it (1.4 sigma; 3.1 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "168656085747783552": {
   "status": "needs_followup",
@@ -4261,9 +4261,9 @@
  },
  "336151392154717312": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "The Pan-STARRS images with the star removed show a faint halo around it, probably a galaxy behind the star, but too faint to be sure. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "337063368330385280": {
   "status": "rejected",
@@ -4350,10 +4350,10 @@
   "date": "2026-12-23"
  },
  "368171296763507456": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.2 sigma; 1.7 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "369050532404934784": {
   "status": "rejected",
@@ -4416,10 +4416,10 @@
   "date": "2026-12-23"
  },
  "376768451197479424": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.8 arcsec south-east of the star that no catalogue used by the pipeline lists. It is a large galaxy, so it is the likely source of the excess; the WISE position could not be measured.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "377003295711606400": {
   "status": "needs_followup",
@@ -4434,10 +4434,10 @@
   "date": "2026-12-15"
  },
  "381476147668703744": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.2 arcsec north-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.0 sigma; 1.5 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "390114976170836864": {
   "status": "needs_followup",
@@ -5815,9 +5815,9 @@
  },
  "507703381078784256": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec north-west of the star that no catalogue used by the pipeline lists. The position of the excess could not be measured on the WISE image, so the source is a likely cause but not a proven one. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "507748903432091392": {
   "status": "rejected",
@@ -6552,10 +6552,10 @@
   "date": "2026-12-15"
  },
  "699919900761074816": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.0 arcsec south-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.4 sigma; 2.6 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
+  "date": "2026-12-23"
  },
  "702892086848575104": {
   "status": "rejected",
@@ -9925,9 +9925,9 @@
   "date": "2026-12-23"
  },
  "1360545759909975424": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.0 sigma; 2.1 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1361326344446267776": {
@@ -10033,9 +10033,9 @@
   "date": "2026-12-23"
  },
  "1372992850012621824": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.5 sigma; 1.8 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1373334317091113856": {
@@ -10303,9 +10303,9 @@
   "date": "2026-12-23"
  },
  "1421893629656695936": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.7 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.4 sigma; 2.1 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1422570001106520320": {
@@ -10388,8 +10388,8 @@
  },
  "1434128067337713408": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.4 arcsec north-east of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (3.4 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1434775679686246272": {
@@ -11305,9 +11305,9 @@
   "date": "2026-12-23"
  },
  "1633932660368857600": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.7 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.7 sigma; 2.6 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1634400227687148032": {
@@ -11335,9 +11335,9 @@
   "date": "2026-12-23"
  },
  "1636698310067813504": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.6 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.1 sigma; 0.4 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1637345853697196928": {
@@ -11665,9 +11665,9 @@
   "date": "2026-12-23"
  },
  "1710000276390515712": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.0 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.2 sigma; 0.7 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1710254641533585152": {
@@ -11750,8 +11750,8 @@
  },
  "1728250073467782144": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.4 arcsec north of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (5.1 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1730531766253676800": {
@@ -11876,8 +11876,8 @@
  },
  "1767250399443845504": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec west of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (2.7 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1767861830988911232": {
@@ -11893,9 +11893,9 @@
   "date": "2026-12-23"
  },
  "1780053838688152448": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.0 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.6 sigma; 0.9 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1781715887952364800": {
@@ -11984,8 +11984,8 @@
  },
  "1812721875340162944": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec south-west of the star that no catalogue used by the pipeline lists. The position of the excess could not be measured on the WISE image, so the source is a likely cause but not a proven one. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "1813504379724635264": {
@@ -16927,15 +16927,15 @@
   "date": "2026-12-23"
  },
  "2098411451918919680": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.6 arcsec south-east of the star. The W3 position of the excess agrees with it (2.3 sigma; 1.0 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2099895311582307328": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.9 arcsec north-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.4 sigma; 0.9 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2100626280656732672": {
@@ -16951,9 +16951,9 @@
   "date": "2026-12-23"
  },
  "2103634613187437056": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.9 arcsec south-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.3 sigma; 1.5 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2103771158789451136": {
@@ -16963,9 +16963,9 @@
   "date": "2026-12-23"
  },
  "2104676469174483456": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.8 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.2 sigma; 1.0 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2107683354300351616": {
@@ -17023,9 +17023,9 @@
   "date": "2026-12-23"
  },
  "2116126405306452864": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.2 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.2 sigma; 2.8 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2117865660904368000": {
@@ -17036,8 +17036,8 @@
  },
  "2117959772227268352": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.9 arcsec south-east of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (2.8 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2119037053105215744": {
@@ -17059,9 +17059,9 @@
   "date": "2026-12-23"
  },
  "2122930526856438400": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.0 sigma; 2.7 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2123042569666640384": {
@@ -17120,8 +17120,8 @@
  },
  "2127211269224676608": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.0 arcsec north-west of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (2.8 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2127789646700855040": {
@@ -17185,9 +17185,9 @@
   "date": "2026-12-23"
  },
  "2137247710143626880": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.4 arcsec north-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.2 sigma; 0.9 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2137320694525826304": {
@@ -17257,9 +17257,9 @@
   "date": "2026-12-23"
  },
  "2150873030032685568": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.8 sigma; 1.6 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2152891222281867520": {
@@ -19549,9 +19549,9 @@
   "date": "2026-12-23"
  },
  "2251209964353849344": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.3 sigma; 1.4 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2251453265661197056": {
@@ -19634,8 +19634,8 @@
  },
  "2258474059721395584": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.9 arcsec north-west of the star that no catalogue used by the pipeline lists, but the W3 position of the excess does not agree with it (3.1 sigma). The cause of the excess is still open. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2258633763785925504": {
@@ -21433,9 +21433,9 @@
   "date": "2026-12-23"
  },
  "2714274509070580224": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.8 sigma; 1.9 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2715270426086965504": {
@@ -21655,9 +21655,9 @@
   "date": "2026-12-23"
  },
  "2763425187094235392": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.3 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.5 sigma; 1.7 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2763906223431457536": {
@@ -21985,9 +21985,9 @@
   "date": "2026-12-23"
  },
  "2833252108261272064": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.8 sigma; 1.1 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2833921371540268928": {
@@ -22489,9 +22489,9 @@
   "date": "2026-12-23"
  },
  "2909766778840689664": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.0 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.1 sigma; 2.8 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2910505410136323072": {
@@ -22819,9 +22819,9 @@
   "date": "2026-12-23"
  },
  "2977873866256834048": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.7 arcsec south-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.2 sigma; 1.6 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "2978712621830357504": {
@@ -23881,9 +23881,9 @@
   "date": "2026-12-23"
  },
  "3036290300568875264": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "Galaxy behind the star: the Pan-STARRS images with the star removed show an oval halo about 10 arcsec long centred close to the star. The 12 um position agrees with it, so the excess is most likely the galaxy's.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3037307275806363776": {
@@ -24169,9 +24169,9 @@
   "date": "2026-12-23"
  },
  "3065740887017675904": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.0 arcsec east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.6 sigma; 1.7 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3071826168480802560": {
@@ -26083,9 +26083,9 @@
   "date": "2026-12-23"
  },
  "3242467010153456128": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.8 arcsec east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.7 sigma; 2.7 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3243043360403982208": {
@@ -26287,9 +26287,9 @@
   "date": "2026-12-23"
  },
  "3286777672349644288": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.0 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.1 sigma; 0.7 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3287362406377042048": {
@@ -27344,8 +27344,8 @@
  },
  "3363751320316439552": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.8 arcsec south of the star that no catalogue used by the pipeline lists. The position of the excess could not be measured on the WISE image, so the source is a likely cause but not a proven one. Not a detection.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3364603098229892352": {
@@ -28603,9 +28603,9 @@
   "date": "2026-12-23"
  },
  "3482806645528830592": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec south of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.5 sigma; 2.5 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3483274796964470400": {
@@ -28801,9 +28801,9 @@
   "date": "2026-12-23"
  },
  "3528173178188751232": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 1.7 arcsec south-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.2 sigma; 2.6 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3529395598896680704": {
@@ -28981,9 +28981,9 @@
   "date": "2026-12-23"
  },
  "3603538618599288320": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.9 arcsec south-west of the star that no catalogue used by the pipeline lists. The W4 position of the excess agrees with it (1.2 sigma; 2.2 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3603557864348486272": {
@@ -29083,9 +29083,9 @@
   "date": "2026-12-23"
  },
  "3624873134203466880": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.1 sigma; 1.1 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3627152524887186560": {
@@ -29125,9 +29125,9 @@
   "date": "2026-12-23"
  },
  "3634629547553220736": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.5 arcsec south-west of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (2.6 sigma; 0.4 sigma from the star), though the star fits at least as well. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3635714662450683008": {
@@ -29287,15 +29287,15 @@
   "date": "2026-12-23"
  },
  "3670270968586125440": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.3 arcsec south-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.8 sigma; 2.4 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3672525006078407808": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.2 arcsec north of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.4 sigma; 1.6 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3673684303650329728": {
@@ -29317,9 +29317,9 @@
   "date": "2026-12-23"
  },
  "3677082619214774400": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 2.1 arcsec east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (0.7 sigma; 2.0 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3677363132118740608": {
@@ -29335,9 +29335,9 @@
   "date": "2026-12-23"
  },
  "3679482028464603776": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "The Pan-STARRS images with the star removed show a source 3.2 arcsec south-east of the star that no catalogue used by the pipeline lists. The W3 position of the excess agrees with it (1.4 sigma; 2.8 sigma from the star), and fits it better than the star. A background galaxy is the likely source: 5 % of ordinary stars have such a hidden source, against 39 % of this group.",
+  "checked_by": "Claude (Pan-STARRS star removal)",
   "date": "2026-12-23"
  },
  "3679677943396840320": {
