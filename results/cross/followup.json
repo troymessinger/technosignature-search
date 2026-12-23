@@ -1,0 +1,8458 @@
+{
+ "739390405396929152": {
+  "ra": 153.484534,
+  "dec": 27.402913,
+  "colour_test": {
+   "dM_bprp": 2.643,
+   "dM_sig_bprp": 6.475,
+   "chi_W2_bprp": null,
+   "chi_W3_bprp": null,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.252,
+   "dM_sig_gk": 0.387,
+   "chi_W2_gk": null,
+   "chi_W3_gk": null,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 457,
+    "median_mag": 17.613,
+    "median_err": 0.0243,
+    "p5_p95_mag": 1.7515,
+    "period_d": 0.06452,
+    "power": 0.071,
+    "amplitude_mag": 0.0599
+   },
+   "zi": {
+    "n": 98,
+    "median_mag": 15.849,
+    "median_err": 0.0141,
+    "p5_p95_mag": 0.2065,
+    "period_d": 0.06452,
+    "power": 0.782,
+    "amplitude_mag": 0.0901
+   },
+   "zr": {
+    "n": 766,
+    "median_mag": 17.092,
+    "median_err": 0.0206,
+    "p5_p95_mag": 0.7053,
+    "period_d": 0.06452,
+    "power": 0.353,
+    "amplitude_mag": 0.1258
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "TAP error: Error[s] detected in query preprocessing: relation &quot;erassmain&quot; does not exist. Query: SELECT * FROM erassmain WHERE CONTAINS(POINT(&apos;ICRS&apos;, ra, dec), CIRCLE(&apos;ICRS&ap"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.98",
+      "OID": "10006146",
+      "Name": "SDSS J101356.32+272410.6      ",
+      "V": "0",
+      "RAJ2000": "153.48483",
+      "DEJ2000": " 27.40297",
+      "Type": "EA/WD                         ",
+      "l_max": " ",
+      "max": " 17.600",
+      "u_max": " ",
+      "n_max": "g         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 19.400",
+      "u_min": " ",
+      "n_min": "g       ",
+      "l_Period": " ",
+      "Period": "     0.129040200000",
+      "u_Period": " ",
+      "Sp": "dM4+WD"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.546",
+      "RAJ2000": "153.484664",
+      "DEJ2000": "+27.403011",
+      "Name": "GALEX J101356.3+272410",
+      "r.fov": " 0.326548",
+      "b": "3",
+      "FUVmag": "18.0689",
+      "e_FUVmag": " 0.0732",
+      "NUVmag": "17.9995",
+      "e_NUVmag": " 0.0472",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001256",
+      "Nr": " 0.001517"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "1789919344208021760": {
+  "ra": 317.049603,
+  "dec": 20.388136,
+  "colour_test": {
+   "dM_bprp": 1.507,
+   "dM_sig_bprp": 2.831,
+   "chi_W2_bprp": 1.905,
+   "chi_W3_bprp": 0.897,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.216,
+   "dM_sig_gk": 1.872,
+   "chi_W2_gk": 1.533,
+   "chi_W3_gk": 0.844,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 677,
+    "median_mag": 17.313,
+    "median_err": 0.0169,
+    "p5_p95_mag": 0.1073,
+    "period_d": 0.081245,
+    "power": 0.111,
+    "amplitude_mag": 0.0469
+   },
+   "zi": {
+    "n": 239,
+    "median_mag": 14.647,
+    "median_err": 0.0116,
+    "p5_p95_mag": 0.09,
+    "period_d": 0.081246,
+    "power": 0.598,
+    "amplitude_mag": 0.0321
+   },
+   "zr": {
+    "n": 969,
+    "median_mag": 16.182,
+    "median_err": 0.0118,
+    "p5_p95_mag": 0.0988,
+    "period_d": 0.081246,
+    "power": 0.287,
+    "amplitude_mag": 0.0437
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "2.068",
+      "RAJ2000": "317.050214",
+      "DEJ2000": "+20.388181",
+      "Name": "GALEX J210812.0+202317",
+      "r.fov": " 0.228630",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.4069",
+      "e_NUVmag": " 0.2602",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.004742"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "217510685903279872": {
+  "ra": 55.195703,
+  "dec": 32.531545,
+  "colour_test": {
+   "dM_bprp": 0.461,
+   "dM_sig_bprp": 0.376,
+   "chi_W2_bprp": 30.684,
+   "chi_W3_bprp": 63.437,
+   "chi_W4_bprp": 59.795,
+   "dM_gk": -4.48,
+   "dM_sig_gk": -11.757,
+   "chi_W2_gk": 29.748,
+   "chi_W3_gk": 50.799,
+   "chi_W4_gk": 38.403
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "TAP error: Error[s] detected in query preprocessing: relation &quot;erassmain&quot; does not exist. Query: SELECT * FROM erassmain WHERE CONTAINS(POINT(&apos;ICRS&apos;, ra, dec), CIRCLE(&apos;ICRS&ap"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.13",
+      "OID": "   25757",
+      "Name": "IP Per                        ",
+      "V": "0",
+      "RAJ2000": " 55.19571",
+      "DEJ2000": " 32.53158",
+      "Type": "ISA                           ",
+      "l_max": " ",
+      "max": " 10.400",
+      "u_max": " ",
+      "n_max": "pg        ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 11.500",
+      "u_min": " ",
+      "n_min": "pg      ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": "A3"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "1635581274974672768": {
+  "ra": 256.303863,
+  "dec": 66.127091,
+  "colour_test": {
+   "dM_bprp": 1.997,
+   "dM_sig_bprp": 5.164,
+   "chi_W2_bprp": 3.775,
+   "chi_W3_bprp": 9.664,
+   "chi_W4_bprp": -0.623,
+   "dM_gk": 0.587,
+   "dM_sig_gk": 0.869,
+   "chi_W2_gk": 1.923,
+   "chi_W3_gk": 6.99,
+   "chi_W4_gk": -0.931
+  },
+  "ztf": {
+   "zg": {
+    "n": 1139,
+    "median_mag": 16.829,
+    "median_err": 0.0168,
+    "p5_p95_mag": 0.1635,
+    "period_d": 0.0581,
+    "power": 0.24,
+    "amplitude_mag": 0.0811
+   },
+   "zi": {
+    "n": 282,
+    "median_mag": 14.592,
+    "median_err": 0.0111,
+    "p5_p95_mag": 0.208,
+    "period_d": 0.0581,
+    "power": 0.873,
+    "amplitude_mag": 0.0977
+   },
+   "zr": {
+    "n": 1153,
+    "median_mag": 15.85,
+    "median_err": 0.0118,
+    "p5_p95_mag": 0.2187,
+    "period_d": 0.0581,
+    "power": 0.642,
+    "amplitude_mag": 0.1094
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.32",
+      "OID": " 1714326",
+      "Name": "ZTF J170512.97+660737.4       ",
+      "V": "0",
+      "RAJ2000": "256.30408",
+      "DEJ2000": " 66.12707",
+      "Type": "DSCT                          ",
+      "l_max": " ",
+      "max": " 15.842",
+      "u_max": " ",
+      "n_max": "r         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.183",
+      "u_min": " ",
+      "n_min": "r       ",
+      "l_Period": " ",
+      "Period": "     0.058100100000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "1911816151065187456": {
+  "ra": 352.075546,
+  "dec": 33.324449,
+  "colour_test": {
+   "dM_bprp": 2.335,
+   "dM_sig_bprp": 6.305,
+   "chi_W2_bprp": 7.888,
+   "chi_W3_bprp": 2.584,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.12,
+   "dM_sig_gk": 2.156,
+   "chi_W2_gk": 1.893,
+   "chi_W3_gk": 1.46,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 180,
+    "median_mag": 15.382,
+    "median_err": 0.0139,
+    "p5_p95_mag": 0.0548,
+    "period_d": 0.587468,
+    "power": 0.092,
+    "amplitude_mag": 0.0132
+   },
+   "zi": {
+    "n": 40,
+    "median_mag": 13.865,
+    "median_err": 0.0134,
+    "p5_p95_mag": 0.0592
+   },
+   "zr": {
+    "n": 249,
+    "median_mag": 14.946,
+    "median_err": 0.0103,
+    "p5_p95_mag": 0.061,
+    "period_d": 0.625714,
+    "power": 0.273,
+    "amplitude_mag": 0.0146
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J232820.6+331914",
+      "count_rate": 0.013,
+      "ra": 352.08613,
+      "dec": 33.32073,
+      "hardness_ratio_1": -0.068
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "34.54",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J232820.6+331914",
+      "Cts": "     9.74",
+      "e_Cts": "  4.329690",
+      "RAJ2000": "352.08613",
+      "DEJ2000": "+33.32073",
+      "HR1": "-0.068",
+      "e_HR1": "   0.339",
+      "HR2": " 0.609",
+      "e_HR2": "    0.502",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   2.2",
+      "1RXS": "J232820.5+331914",
+      "dVV10": "      ",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.376",
+      "RAJ2000": "352.075305",
+      "DEJ2000": "+33.324774",
+      "Name": "GALEX J232818.0+331929",
+      "r.fov": " 0.456409",
+      "b": "3",
+      "FUVmag": "15.9086",
+      "e_FUVmag": " 0.0226",
+      "NUVmag": "15.9426",
+      "e_NUVmag": " 0.0133",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001146",
+      "Nr": " 0.001614"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "2579085049014003840": {
+  "ra": 21.448792,
+  "dec": 9.327029,
+  "colour_test": {
+   "dM_bprp": -0.562,
+   "dM_sig_bprp": -1.331,
+   "chi_W2_bprp": 8.288,
+   "chi_W3_bprp": 3.923,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.27,
+   "dM_sig_gk": -0.643,
+   "chi_W2_gk": 8.861,
+   "chi_W3_gk": 3.97,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 522,
+    "median_mag": 12.769,
+    "median_err": 0.018,
+    "p5_p95_mag": 0.1344,
+    "period_d": 0.803905,
+    "power": 0.119,
+    "amplitude_mag": 0.0341
+   },
+   "zi": {
+    "n": 106,
+    "median_mag": 11.882,
+    "median_err": 0.0142,
+    "p5_p95_mag": 0.1234,
+    "period_d": 0.980727,
+    "power": 0.114,
+    "amplitude_mag": 0.0412
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "TAP error: Error[s] detected in query preprocessing: relation &quot;erassmain&quot; does not exist. Query: SELECT * FROM erassmain WHERE CONTAINS(POINT(&apos;ICRS&apos;, ra, dec), CIRCLE(&apos;ICRS&ap"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.12",
+      "OID": " 2704707",
+      "Name": "Gaia DR3 2579085049014003840  ",
+      "V": "0",
+      "RAJ2000": " 21.44878",
+      "DEJ2000": "  9.32706",
+      "Type": "E                             ",
+      "l_max": " ",
+      "max": " 12.180",
+      "u_max": " ",
+      "n_max": "G         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 12.550",
+      "u_min": " ",
+      "n_min": "G       ",
+      "l_Period": " ",
+      "Period": "     0.280676000000",
+      "u_Period": " ",
+      "Sp": "K"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.398",
+      "RAJ2000": "021.448726",
+      "DEJ2000": "+09.327119",
+      "Name": "GALEX J012547.6+091937",
+      "r.fov": " 0.305705",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "18.3226",
+      "e_NUVmag": " 0.0326",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.001280"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": {
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)",
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": "ight=\"260\">\n    </div>\n  </main>\n  <footer>Centre de Donn\u00c3\u00a9es astronomiques de Strasbourg - Questions? <a href=\"mailto:cds-question@unistra.fr\">Contact our support team</a> </footer>\n</body>\n</html>\n\n"
+   }
+  }
+ },
+ "5628404318169472": {
+  "ra": 43.548273,
+  "dec": 5.882712,
+  "colour_test": {
+   "dM_bprp": -0.104,
+   "dM_sig_bprp": -0.277,
+   "chi_W2_bprp": 21.415,
+   "chi_W3_bprp": 33.412,
+   "chi_W4_bprp": 6.578,
+   "dM_gk": -0.343,
+   "dM_sig_gk": -0.904,
+   "chi_W2_gk": 20.75,
+   "chi_W3_gk": 34.145,
+   "chi_W4_gk": 6.285
+  },
+  "ztf": {
+   "zg": {
+    "n": 573,
+    "median_mag": 14.342,
+    "median_err": 0.0138,
+    "p5_p95_mag": 0.1165,
+    "period_d": 0.997587,
+    "power": 0.204,
+    "amplitude_mag": 0.0235
+   },
+   "zi": {
+    "n": 146,
+    "median_mag": 13.007,
+    "median_err": 0.0168,
+    "p5_p95_mag": 0.0877,
+    "period_d": 0.999829,
+    "power": 0.271,
+    "amplitude_mag": 0.0265
+   },
+   "zr": {
+    "n": 623,
+    "median_mag": 13.341,
+    "median_err": 0.0145,
+    "p5_p95_mag": 0.0988,
+    "period_d": 0.997587,
+    "power": 0.222,
+    "amplitude_mag": 0.0217
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.66",
+      "OID": " 2850403",
+      "Name": "Gaia DR3 5628404318169472     ",
+      "V": "0",
+      "RAJ2000": " 43.54810",
+      "DEJ2000": "  5.88314",
+      "Type": "ROT                           ",
+      "l_max": " ",
+      "max": " 13.420",
+      "u_max": " ",
+      "n_max": "G         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 13.450",
+      "u_min": " ",
+      "n_min": "G       ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": "K"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2867916037688740736": {
+  "ra": 356.555119,
+  "dec": 30.152172,
+  "colour_test": {
+   "dM_bprp": -0.241,
+   "dM_sig_bprp": -0.635,
+   "chi_W2_bprp": 6.366,
+   "chi_W3_bprp": 3.75,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.282,
+   "dM_sig_gk": -0.708,
+   "chi_W2_gk": 6.466,
+   "chi_W3_gk": 3.971,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1290,
+    "median_mag": 14.508,
+    "median_err": 0.0117,
+    "p5_p95_mag": 0.3209,
+    "period_d": 0.997636,
+    "power": 0.221,
+    "amplitude_mag": 0.0652
+   },
+   "zi": {
+    "n": 375,
+    "median_mag": 13.247,
+    "median_err": 0.0125,
+    "p5_p95_mag": 0.2466,
+    "period_d": 0.296889,
+    "power": 0.25,
+    "amplitude_mag": 0.054
+   },
+   "zr": {
+    "n": 1908,
+    "median_mag": 13.631,
+    "median_err": 0.0106,
+    "p5_p95_mag": 0.307,
+    "period_d": 0.499396,
+    "power": 0.175,
+    "amplitude_mag": 0.0535
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.21",
+      "OID": " 1539503",
+      "Name": "ASASSN-V J234613.22+300908.0  ",
+      "V": "0",
+      "RAJ2000": "356.55511",
+      "DEJ2000": " 30.15223",
+      "Type": "EA                            ",
+      "l_max": " ",
+      "max": " 13.960",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 14.260",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     1.187580000000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.791",
+      "RAJ2000": "356.555200",
+      "DEJ2000": "+30.152380",
+      "Name": "GALEX J234613.2+300908",
+      "r.fov": " 0.400269",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "20.9900",
+      "e_NUVmag": " 0.1062",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.001411"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "123998871227590144": {
+  "ra": 51.469857,
+  "dec": 30.913579,
+  "colour_test": {
+   "dM_bprp": -2.96,
+   "dM_sig_bprp": -5.412,
+   "chi_W2_bprp": 3.303,
+   "chi_W3_bprp": 15.068,
+   "chi_W4_bprp": 16.997,
+   "dM_gk": -4.786,
+   "dM_sig_gk": -9.862,
+   "chi_W2_gk": 0.684,
+   "chi_W3_gk": 9.964,
+   "chi_W4_gk": 9.8
+  },
+  "ztf": {
+   "zg": {
+    "n": 968,
+    "median_mag": 16.837,
+    "median_err": 0.021,
+    "p5_p95_mag": 0.2651,
+    "period_d": 0.995602,
+    "power": 0.061,
+    "amplitude_mag": 0.0291
+   },
+   "zi": {
+    "n": 37,
+    "median_mag": 13.845,
+    "median_err": 0.0121,
+    "p5_p95_mag": 0.1412
+   },
+   "zr": {
+    "n": 1952,
+    "median_mag": 15.027,
+    "median_err": 0.0144,
+    "p5_p95_mag": 0.2769,
+    "period_d": 6.774032,
+    "power": 0.15,
+    "amplitude_mag": 0.0465
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1540600409684268032": {
+  "ra": 189.141746,
+  "dec": 43.580325,
+  "colour_test": {
+   "dM_bprp": -0.825,
+   "dM_sig_bprp": -2.025,
+   "chi_W2_bprp": 7.333,
+   "chi_W3_bprp": 5.233,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.643,
+   "dM_sig_gk": -1.493,
+   "chi_W2_gk": 6.916,
+   "chi_W3_gk": 5.082,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 954,
+    "median_mag": 12.971,
+    "median_err": 0.0137,
+    "p5_p95_mag": 0.1702,
+    "period_d": 1.000278,
+    "power": 0.165,
+    "amplitude_mag": 0.0335
+   },
+   "zi": {
+    "n": 154,
+    "median_mag": 11.932,
+    "median_err": 0.0121,
+    "p5_p95_mag": 0.2104,
+    "period_d": 0.861949,
+    "power": 0.139,
+    "amplitude_mag": 0.0317
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J123633.6+433456",
+      "count_rate": 0.0187,
+      "ra": 189.1404,
+      "dec": 43.58248,
+      "hardness_ratio_1": 0.268
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.78",
+      "OID": "  580460",
+      "Name": "ASASSN-V J123634.06+433449.8  ",
+      "V": "0",
+      "RAJ2000": "189.14194",
+      "DEJ2000": " 43.58049",
+      "Type": "YSO                           ",
+      "l_max": " ",
+      "max": " 12.570",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 12.750",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 8.52",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J123633.6+433456",
+      "Cts": "     8.94",
+      "e_Cts": "  3.986447",
+      "RAJ2000": "189.14040",
+      "DEJ2000": "+43.58248",
+      "HR1": " 0.268",
+      "e_HR1": "   0.444",
+      "HR2": "-0.684",
+      "e_HR2": "    0.368",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "      ",
+      "1RXS": "                ",
+      "dVV10": "      ",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.287",
+      "RAJ2000": "189.142110",
+      "DEJ2000": "+43.580567",
+      "Name": "GALEX J123634.1+433450",
+      "r.fov": " 0.199204",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "19.2032",
+      "e_NUVmag": " 0.0798",
+      "Fafl": "256",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.001438"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3085984206053006080": {
+  "ra": 116.708768,
+  "dec": 0.484014,
+  "colour_test": {
+   "dM_bprp": 2.875,
+   "dM_sig_bprp": 6.816,
+   "chi_W2_bprp": 7.539,
+   "chi_W3_bprp": 10.134,
+   "chi_W4_bprp": 2.584,
+   "dM_gk": 0.19,
+   "dM_sig_gk": 0.296,
+   "chi_W2_gk": 5.027,
+   "chi_W3_gk": 9.968,
+   "chi_W4_gk": 2.441
+  },
+  "ztf": {
+   "zg": {
+    "n": 301,
+    "median_mag": 18.844,
+    "median_err": 0.0584,
+    "p5_p95_mag": 0.4752,
+    "period_d": 0.069294,
+    "power": 0.104,
+    "amplitude_mag": 0.0723
+   },
+   "zi": {
+    "n": 48,
+    "median_mag": 16.833,
+    "median_err": 0.0217,
+    "p5_p95_mag": 0.1048
+   },
+   "zr": {
+    "n": 743,
+    "median_mag": 17.859,
+    "median_err": 0.0262,
+    "p5_p95_mag": 0.1933,
+    "period_d": 0.33982,
+    "power": 0.088,
+    "amplitude_mag": 0.0328
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.434",
+      "RAJ2000": "116.708935",
+      "DEJ2000": "+00.483653",
+      "Name": "GALEX J074650.1+002901",
+      "r.fov": " 0.476156",
+      "b": "3",
+      "FUVmag": "20.9504",
+      "e_FUVmag": " 0.2610",
+      "NUVmag": "20.6616",
+      "e_NUVmag": " 0.1991",
+      "Fafl": "  0",
+      "Nafl": " 17",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.003822",
+      "Nr": " 0.006763"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3449899843059540480": {
+  "ra": 90.727128,
+  "dec": 30.810334,
+  "colour_test": {
+   "dM_bprp": -0.427,
+   "dM_sig_bprp": -1.033,
+   "chi_W2_bprp": -1.107,
+   "chi_W3_bprp": 3.998,
+   "chi_W4_bprp": 0.175,
+   "dM_gk": -0.948,
+   "dM_sig_gk": -1.313,
+   "chi_W2_gk": -1.365,
+   "chi_W3_gk": 3.405,
+   "chi_W4_gk": 0.278
+  },
+  "ztf": {
+   "zg": {
+    "n": 409,
+    "median_mag": 16.556,
+    "median_err": 0.0171,
+    "p5_p95_mag": 0.0858,
+    "period_d": 0.99709,
+    "power": 0.151,
+    "amplitude_mag": 0.0175
+   },
+   "zr": {
+    "n": 1166,
+    "median_mag": 15.125,
+    "median_err": 0.014,
+    "p5_p95_mag": 0.0751,
+    "period_d": 0.997239,
+    "power": 0.233,
+    "amplitude_mag": 0.0282
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1227155036451758208": {
+  "ra": 214.148445,
+  "dec": 13.993017,
+  "colour_test": {
+   "dM_bprp": 0.207,
+   "dM_sig_bprp": 0.533,
+   "chi_W2_bprp": 1.685,
+   "chi_W3_bprp": 15.323,
+   "chi_W4_bprp": 4.604,
+   "dM_gk": -0.665,
+   "dM_sig_gk": -1.237,
+   "chi_W2_gk": 0.093,
+   "chi_W3_gk": 16.487,
+   "chi_W4_gk": 2.743
+  },
+  "ztf": {
+   "zg": {
+    "n": 551,
+    "median_mag": 14.755,
+    "median_err": 0.011,
+    "p5_p95_mag": 0.3284,
+    "period_d": 0.997587,
+    "power": 0.479,
+    "amplitude_mag": 0.1056
+   },
+   "zi": {
+    "n": 160,
+    "median_mag": 12.732,
+    "median_err": 0.0157,
+    "p5_p95_mag": 0.2354,
+    "period_d": 0.997636,
+    "power": 0.506,
+    "amplitude_mag": 0.0785
+   },
+   "zr": {
+    "n": 759,
+    "median_mag": 13.337,
+    "median_err": 0.013,
+    "p5_p95_mag": 0.2781,
+    "period_d": 0.996941,
+    "power": 0.315,
+    "amplitude_mag": 0.0872
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.955",
+      "RAJ2000": "214.148713",
+      "DEJ2000": "+13.993069",
+      "Name": "GALEX J141635.6+135935",
+      "r.fov": " 0.536150",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.9003",
+      "e_NUVmag": " 0.4246",
+      "Fafl": "  0",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.003152"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2345733329725592064": {
+  "ra": 13.020716,
+  "dec": -23.956003,
+  "colour_test": {
+   "dM_bprp": 2.381,
+   "dM_sig_bprp": 6.581,
+   "chi_W2_bprp": null,
+   "chi_W3_bprp": null,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.1,
+   "dM_sig_gk": 2.274,
+   "chi_W2_gk": null,
+   "chi_W3_gk": null,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 255,
+    "median_mag": 16.695,
+    "median_err": 0.0199,
+    "p5_p95_mag": 0.0891,
+    "period_d": 0.999629,
+    "power": 0.111,
+    "amplitude_mag": 0.0134
+   },
+   "zr": {
+    "n": 174,
+    "median_mag": 16.353,
+    "median_err": 0.0185,
+    "p5_p95_mag": 0.0893,
+    "period_d": 0.996842,
+    "power": 0.254,
+    "amplitude_mag": 0.0204
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.484",
+      "RAJ2000": "013.020812",
+      "DEJ2000": "-23.955901",
+      "Name": "GALEX J005204.9-235721",
+      "r.fov": " 0.440963",
+      "b": "3",
+      "FUVmag": "16.6215",
+      "e_FUVmag": " 0.0289",
+      "NUVmag": "16.8215",
+      "e_NUVmag": " 0.0198",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001294",
+      "Nr": " 0.001557"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3281616113795899008": {
+  "ra": 72.6847,
+  "dec": 4.613619,
+  "colour_test": {
+   "dM_bprp": -0.124,
+   "dM_sig_bprp": -0.293,
+   "chi_W2_bprp": 1.991,
+   "chi_W3_bprp": 4.517,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.022,
+   "dM_sig_gk": 0.051,
+   "chi_W2_gk": 2.018,
+   "chi_W3_gk": 4.658,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 139,
+    "median_mag": 13.169,
+    "median_err": 0.0091,
+    "p5_p95_mag": 0.0593,
+    "period_d": 0.488156,
+    "power": 0.218,
+    "amplitude_mag": 0.0122
+   },
+   "zr": {
+    "n": 150,
+    "median_mag": 12.48,
+    "median_err": 0.0105,
+    "p5_p95_mag": 0.0433,
+    "period_d": 0.249463,
+    "power": 0.211,
+    "amplitude_mag": 0.0091
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1224020809838828672": {
+  "ra": 235.543075,
+  "dec": 27.003882,
+  "colour_test": {
+   "dM_bprp": -0.454,
+   "dM_sig_bprp": -1.206,
+   "chi_W2_bprp": 8.777,
+   "chi_W3_bprp": 3.701,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.161,
+   "dM_sig_gk": 0.442,
+   "chi_W2_gk": 12.891,
+   "chi_W3_gk": 5.14,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 40,
+    "median_mag": 15.292,
+    "median_err": 0.0131,
+    "p5_p95_mag": 0.2029
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.43",
+      "OID": "  241705",
+      "Name": "WHAT236 2405                  ",
+      "V": "0",
+      "RAJ2000": "235.54295",
+      "DEJ2000": " 27.00383",
+      "Type": "EA                            ",
+      "l_max": " ",
+      "max": " 14.176",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.275",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     0.642430000000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2675351827511262720": {
+  "ra": 332.273994,
+  "dec": -3.771746,
+  "colour_test": {
+   "dM_bprp": 4.138,
+   "dM_sig_bprp": 3.208,
+   "chi_W2_bprp": 25.021,
+   "chi_W3_bprp": 4.621,
+   "chi_W4_bprp": null,
+   "dM_gk": 3.333,
+   "dM_sig_gk": 3.107,
+   "chi_W2_gk": 24.989,
+   "chi_W3_gk": 4.607,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 536,
+    "median_mag": 13.61,
+    "median_err": 0.0125,
+    "p5_p95_mag": 1.1938,
+    "period_d": 0.998034,
+    "power": 0.148,
+    "amplitude_mag": 0.2329
+   },
+   "zi": {
+    "n": 160,
+    "median_mag": 13.44,
+    "median_err": 0.0129,
+    "p5_p95_mag": 1.0602,
+    "period_d": 0.996147,
+    "power": 0.246,
+    "amplitude_mag": 0.2494
+   },
+   "zr": {
+    "n": 626,
+    "median_mag": 13.492,
+    "median_err": 0.0104,
+    "p5_p95_mag": 1.2969,
+    "period_d": 0.08179,
+    "power": 0.101,
+    "amplitude_mag": 0.1769
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J220903.2-034624",
+      "count_rate": 0.0244,
+      "ra": 332.26347,
+      "dec": -3.77347,
+      "hardness_ratio_1": 0.07
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "UU Aqr",
+      "alt_name": "S 196",
+      "ra": 332.27375,
+      "dec": -3.77166667,
+      "orbital_period": 0.163805
+     }
+    ]
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.60",
+      "OID": "     879",
+      "Name": "UU Aqr                        ",
+      "V": "0",
+      "RAJ2000": "332.27399",
+      "DEJ2000": " -3.77158",
+      "Type": "NL/VY+E                       ",
+      "l_max": " ",
+      "max": " 12.600",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 16.100",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     0.163580320000",
+      "u_Period": " ",
+      "Sp": "K7/M0V+pec(e)"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 0.9",
+      "Name": "UU Aqr      ",
+      "AltName": "S 196       ",
+      "RAJ2000": "22 09 05.7",
+      "DEJ2000": "-03 46 18",
+      "Type1": "NL",
+      "Type2": "UX",
+      "mag1": "13.3",
+      "Orb.Per": " 0.163805",
+      "SpType2": "K7-M0/5",
+      "SpType1": "       ",
+      "Refs": "Refs"
+     }
+    ]
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "38.31",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J220903.2-034624",
+      "Cts": "     6.79",
+      "e_Cts": "  3.234350",
+      "RAJ2000": "332.26347",
+      "DEJ2000": "-03.77347",
+      "HR1": " 0.070",
+      "e_HR1": "   0.282",
+      "HR2": " 0.996",
+      "e_HR2": "    0.281",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   1.1",
+      "1RXS": "J220903.3-034624",
+      "dVV10": "      ",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3210619484056991360": {
+  "ra": 81.703249,
+  "dec": -3.931211,
+  "colour_test": {
+   "dM_bprp": -0.647,
+   "dM_sig_bprp": -1.107,
+   "chi_W2_bprp": -0.755,
+   "chi_W3_bprp": 4.026,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.827,
+   "dM_sig_gk": -1.208,
+   "chi_W2_gk": -0.465,
+   "chi_W3_gk": 4.219,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 387,
+    "median_mag": 18.062,
+    "median_err": 0.0319,
+    "p5_p95_mag": 0.1431,
+    "period_d": 0.997239,
+    "power": 0.167,
+    "amplitude_mag": 0.1323
+   },
+   "zr": {
+    "n": 393,
+    "median_mag": 16.548,
+    "median_err": 0.0133,
+    "p5_p95_mag": 0.0635,
+    "period_d": 0.08531,
+    "power": 0.059,
+    "amplitude_mag": 0.0073
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2193022052368754048": {
+  "ra": 319.292926,
+  "dec": 62.020081,
+  "colour_test": {
+   "dM_bprp": 2.475,
+   "dM_sig_bprp": 4.559,
+   "chi_W2_bprp": 4.934,
+   "chi_W3_bprp": 12.164,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.794,
+   "dM_sig_gk": 1.366,
+   "chi_W2_gk": 3.291,
+   "chi_W3_gk": 12.122,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 8,
+    "median_mag": 21.42,
+    "median_err": 0.2255,
+    "p5_p95_mag": 0.6738
+   },
+   "zr": {
+    "n": 134,
+    "median_mag": 20.105,
+    "median_err": 0.1225,
+    "p5_p95_mag": 0.4839,
+    "period_d": 0.162316,
+    "power": 0.203,
+    "amplitude_mag": 0.0987
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "124018864299289088": {
+  "ra": 51.457666,
+  "dec": 31.173254,
+  "colour_test": {
+   "dM_bprp": -3.371,
+   "dM_sig_bprp": -8.999,
+   "chi_W2_bprp": 22.729,
+   "chi_W3_bprp": 30.36,
+   "chi_W4_bprp": 14.563,
+   "dM_gk": -4.641,
+   "dM_sig_gk": -8.451,
+   "chi_W2_gk": 12.729,
+   "chi_W3_gk": 29.312,
+   "chi_W4_gk": 6.102
+  },
+  "ztf": {
+   "zg": {
+    "n": 964,
+    "median_mag": 12.939,
+    "median_err": 0.0183,
+    "p5_p95_mag": 0.4322,
+    "period_d": 0.997686,
+    "power": 0.248,
+    "amplitude_mag": 0.1014
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.20",
+      "OID": " 2223995",
+      "Name": "ZTF J032549.83+311023.7       ",
+      "V": "0",
+      "RAJ2000": " 51.45762",
+      "DEJ2000": " 31.17329",
+      "Type": "TTS/ROT                       ",
+      "l_max": " ",
+      "max": " 12.899",
+      "u_max": " ",
+      "n_max": "g         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.199",
+      "u_min": " ",
+      "n_min": "g       ",
+      "l_Period": " ",
+      "Period": "     0.572698700000",
+      "u_Period": " ",
+      "Sp": "G9e"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1382999264817481088": {
+  "ra": 238.407645,
+  "dec": 40.4792,
+  "colour_test": {
+   "dM_bprp": -0.384,
+   "dM_sig_bprp": -0.759,
+   "chi_W2_bprp": 11.731,
+   "chi_W3_bprp": 16.619,
+   "chi_W4_bprp": 3.012,
+   "dM_gk": -1.011,
+   "dM_sig_gk": -1.519,
+   "chi_W2_gk": 9.256,
+   "chi_W3_gk": 15.491,
+   "chi_W4_gk": 2.046
+  },
+  "ztf": {
+   "zg": {
+    "n": 36,
+    "median_mag": 17.904,
+    "median_err": 0.0269,
+    "p5_p95_mag": 0.1538
+   },
+   "zi": {
+    "n": 13,
+    "median_mag": 15.12,
+    "median_err": 0.0137,
+    "p5_p95_mag": 0.0402
+   },
+   "zr": {
+    "n": 40,
+    "median_mag": 16.449,
+    "median_err": 0.0139,
+    "p5_p95_mag": 0.0576
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1074721664954807040": {
+  "ra": 175.910587,
+  "dec": 71.689101,
+  "colour_test": {
+   "dM_bprp": 1.861,
+   "dM_sig_bprp": 5.131,
+   "chi_W2_bprp": 17.506,
+   "chi_W3_bprp": 5.878,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.797,
+   "dM_sig_gk": 1.906,
+   "chi_W2_gk": 9.767,
+   "chi_W3_gk": 5.054,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 833,
+    "median_mag": 15.318,
+    "median_err": 0.0131,
+    "p5_p95_mag": 2.4754,
+    "period_d": 0.995305,
+    "power": 0.185,
+    "amplitude_mag": 0.3726
+   },
+   "zi": {
+    "n": 229,
+    "median_mag": 14.431,
+    "median_err": 0.0114,
+    "p5_p95_mag": 0.9602,
+    "period_d": 0.995157,
+    "power": 0.217,
+    "amplitude_mag": 0.2202
+   },
+   "zr": {
+    "n": 837,
+    "median_mag": 14.852,
+    "median_err": 0.0121,
+    "p5_p95_mag": 1.9024,
+    "period_d": 1.002131,
+    "power": 0.225,
+    "amplitude_mag": 0.3655
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J114338.4+714124",
+      "count_rate": 0.6116,
+      "ra": 175.91012,
+      "dec": 71.69018,
+      "hardness_ratio_1": 0.185
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "DO Dra",
+      "alt_name": "PG 1140+719",
+      "ra": 175.90958333,
+      "dec": 71.68888889,
+      "orbital_period": 0.165374
+     }
+    ]
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.31",
+      "OID": "   13809",
+      "Name": "DO Dra                        ",
+      "V": "0",
+      "RAJ2000": "175.91039",
+      "DEJ2000": " 71.68904",
+      "Type": "UG/DQ                         ",
+      "l_max": " ",
+      "max": " 10.000",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 17.200",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     0.165374000000",
+      "u_Period": " ",
+      "Sp": "WD+M4V"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 1.4",
+      "Name": "DO Dra      ",
+      "AltName": "PG 1140+719 ",
+      "RAJ2000": "11 43 38.3",
+      "DEJ2000": "+71 41 20",
+      "Type1": "DN",
+      "Type2": "IP",
+      "mag1": "14.0",
+      "Orb.Per": " 0.165374",
+      "SpType2": "M3-5/5 ",
+      "SpType1": "       ",
+      "Refs": "Refs"
+     }
+    ]
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 3.92",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J114338.4+714124",
+      "Cts": "   481.16",
+      "e_Cts": " 23.055546",
+      "RAJ2000": "175.91012",
+      "DEJ2000": "+71.69018",
+      "HR1": " 0.185",
+      "e_HR1": "   0.039",
+      "HR2": " 0.268",
+      "e_HR2": "    0.048",
+      "dXMMSL1": "   8.0",
+      "d3XMM": "      ",
+      "d2RXP": "   2.8",
+      "d1RXS": "   0.9",
+      "1RXS": "J114338.6+714125",
+      "dVV10": "      ",
+      "dTYC2": "  86.0",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "   6.3",
+      "d1RXH": "   1.8",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "1",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.786",
+      "RAJ2000": "175.911155",
+      "DEJ2000": "+71.689227",
+      "Name": "GALEX J114338.6+714121",
+      "r.fov": " 0.476617",
+      "b": "3",
+      "FUVmag": "15.7616",
+      "e_FUVmag": " 0.0248",
+      "NUVmag": "15.7608",
+      "e_NUVmag": " 0.0150",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001060",
+      "Nr": " 0.001524"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3639874080579124736": {
+  "ra": 214.650292,
+  "dec": -6.842722,
+  "colour_test": {
+   "dM_bprp": 2.179,
+   "dM_sig_bprp": 5.811,
+   "chi_W2_bprp": null,
+   "chi_W3_bprp": null,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.464,
+   "dM_sig_gk": 3.071,
+   "chi_W2_gk": null,
+   "chi_W3_gk": null,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 148,
+    "median_mag": 17.559,
+    "median_err": 0.0237,
+    "p5_p95_mag": 0.091,
+    "period_d": 0.676684,
+    "power": 0.16,
+    "amplitude_mag": 0.0171
+   },
+   "zi": {
+    "n": 64,
+    "median_mag": 15.654,
+    "median_err": 0.0124,
+    "p5_p95_mag": 0.0487,
+    "period_d": 0.081746,
+    "power": 0.277,
+    "amplitude_mag": 0.013
+   },
+   "zr": {
+    "n": 221,
+    "median_mag": 16.198,
+    "median_err": 0.0127,
+    "p5_p95_mag": 0.0554,
+    "period_d": 0.189448,
+    "power": 0.103,
+    "amplitude_mag": 0.0084
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "71888239184924544": {
+  "ra": 55.462521,
+  "dec": 28.874246,
+  "colour_test": {
+   "dM_bprp": -0.467,
+   "dM_sig_bprp": -0.87,
+   "chi_W2_bprp": -0.892,
+   "chi_W3_bprp": 5.876,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.972,
+   "dM_sig_gk": -1.335,
+   "chi_W2_gk": -0.758,
+   "chi_W3_gk": 6.01,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 534,
+    "median_mag": 17.489,
+    "median_err": 0.0202,
+    "p5_p95_mag": 0.1025,
+    "period_d": 0.994514,
+    "power": 0.074,
+    "amplitude_mag": 0.0125
+   },
+   "zi": {
+    "n": 73,
+    "median_mag": 14.849,
+    "median_err": 0.0105,
+    "p5_p95_mag": 0.0515,
+    "period_d": 0.136075,
+    "power": 0.195,
+    "amplitude_mag": 0.0103
+   },
+   "zr": {
+    "n": 995,
+    "median_mag": 16.019,
+    "median_err": 0.0134,
+    "p5_p95_mag": 0.0626,
+    "period_d": 0.997189,
+    "power": 0.055,
+    "amplitude_mag": 0.0116
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3097035122543420672": {
+  "ra": 125.834265,
+  "dec": 7.236047,
+  "colour_test": {
+   "dM_bprp": -0.768,
+   "dM_sig_bprp": -1.57,
+   "chi_W2_bprp": -1.507,
+   "chi_W3_bprp": 3.983,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.39,
+   "dM_sig_gk": -1.872,
+   "chi_W2_gk": -1.447,
+   "chi_W3_gk": 3.734,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 394,
+    "median_mag": 17.035,
+    "median_err": 0.0192,
+    "p5_p95_mag": 0.1073,
+    "period_d": 0.332417,
+    "power": 0.123,
+    "amplitude_mag": 0.0168
+   },
+   "zi": {
+    "n": 72,
+    "median_mag": 14.48,
+    "median_err": 0.0144,
+    "p5_p95_mag": 0.0645,
+    "period_d": 0.251784,
+    "power": 0.3,
+    "amplitude_mag": 0.0161
+   },
+   "zr": {
+    "n": 908,
+    "median_mag": 15.667,
+    "median_err": 0.0126,
+    "p5_p95_mag": 0.0639,
+    "period_d": 1.020157,
+    "power": 0.188,
+    "amplitude_mag": 0.0131
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "318462242927448832": {
+  "ra": 26.045918,
+  "dec": 36.020616,
+  "colour_test": {
+   "dM_bprp": 2.515,
+   "dM_sig_bprp": 5.695,
+   "chi_W2_bprp": 2.86,
+   "chi_W3_bprp": 9.713,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.171,
+   "dM_sig_gk": -1.493,
+   "chi_W2_gk": 0.023,
+   "chi_W3_gk": 8.423,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1249,
+    "median_mag": 19.44,
+    "median_err": 0.0673,
+    "p5_p95_mag": 0.3132,
+    "period_d": 0.997239,
+    "power": 0.11,
+    "amplitude_mag": 0.1551
+   },
+   "zi": {
+    "n": 199,
+    "median_mag": 17.159,
+    "median_err": 0.0215,
+    "p5_p95_mag": 0.1381,
+    "period_d": 0.075039,
+    "power": 0.112,
+    "amplitude_mag": 0.0204
+   },
+   "zr": {
+    "n": 1680,
+    "median_mag": 18.347,
+    "median_err": 0.0338,
+    "p5_p95_mag": 0.2266,
+    "period_d": 29.467159,
+    "power": 0.039,
+    "amplitude_mag": 0.0204
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1589772356385152000": {
+  "ra": 222.008572,
+  "dec": 45.116561,
+  "colour_test": {
+   "dM_bprp": 2.062,
+   "dM_sig_bprp": 4.134,
+   "chi_W2_bprp": 4.645,
+   "chi_W3_bprp": 12.531,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.225,
+   "dM_sig_gk": -0.441,
+   "chi_W2_gk": 1.97,
+   "chi_W3_gk": 12.014,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1239,
+    "median_mag": 19.208,
+    "median_err": 0.0598,
+    "p5_p95_mag": 0.3508,
+    "period_d": 1.000128,
+    "power": 0.133,
+    "amplitude_mag": 0.0731
+   },
+   "zi": {
+    "n": 410,
+    "median_mag": 16.73,
+    "median_err": 0.016,
+    "p5_p95_mag": 0.099,
+    "period_d": 0.236605,
+    "power": 0.072,
+    "amplitude_mag": 0.0123
+   },
+   "zr": {
+    "n": 1212,
+    "median_mag": 17.939,
+    "median_err": 0.0259,
+    "p5_p95_mag": 0.1995,
+    "period_d": 0.99709,
+    "power": 0.114,
+    "amplitude_mag": 0.0365
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.284",
+      "RAJ2000": "222.009053",
+      "DEJ2000": "+45.116452",
+      "Name": "GALEX J144802.1+450659",
+      "r.fov": " 0.546491",
+      "b": "3",
+      "FUVmag": "21.4530",
+      "e_FUVmag": " 0.2970",
+      "NUVmag": "20.8325",
+      "e_NUVmag": " 0.2208",
+      "Fafl": "  0",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.003471",
+      "Nr": " 0.006444"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1559987685901122304": {
+  "ra": 204.170338,
+  "dec": 51.913805,
+  "colour_test": {
+   "dM_bprp": 5.078,
+   "dM_sig_bprp": 2.756,
+   "chi_W2_bprp": 18.493,
+   "chi_W3_bprp": 3.977,
+   "chi_W4_bprp": 1.995,
+   "dM_gk": 3.885,
+   "dM_sig_gk": 2.551,
+   "chi_W2_gk": 18.133,
+   "chi_W3_gk": 3.914,
+   "chi_W4_gk": 1.986
+  },
+  "ztf": {
+   "zg": {
+    "n": 915,
+    "median_mag": 12.859,
+    "median_err": 0.0198,
+    "p5_p95_mag": 0.8054,
+    "period_d": 0.098336,
+    "power": 0.171,
+    "amplitude_mag": 0.1659
+   },
+   "zi": {
+    "n": 217,
+    "median_mag": 12.985,
+    "median_err": 0.0137,
+    "p5_p95_mag": 0.4965,
+    "period_d": 0.196671,
+    "power": 0.217,
+    "amplitude_mag": 0.1188
+   },
+   "zr": {
+    "n": 789,
+    "median_mag": 12.917,
+    "median_err": 0.0057,
+    "p5_p95_mag": 0.8493,
+    "period_d": 0.196671,
+    "power": 0.172,
+    "amplitude_mag": 0.1106
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J133640.9+515459",
+      "count_rate": 0.0336,
+      "ra": 204.17069,
+      "dec": 51.91653,
+      "hardness_ratio_1": -1.0
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "UX UMa",
+      "alt_name": "",
+      "ra": 204.17083333,
+      "dec": 51.91388889,
+      "orbital_period": 0.196671
+     }
+    ]
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.72",
+      "OID": "   37141",
+      "Name": "UX UMa                        ",
+      "V": "0",
+      "RAJ2000": "204.17064",
+      "DEJ2000": " 51.91373",
+      "Type": "EA/WD+NL                      ",
+      "l_max": " ",
+      "max": " 12.570",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 14.150",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     0.196671280000",
+      "u_Period": " ",
+      "Sp": "pec(e)"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 1.1",
+      "Name": "UX UMa      ",
+      "AltName": "            ",
+      "RAJ2000": "13 36 41.0",
+      "DEJ2000": "+51 54 50",
+      "Type1": "NL",
+      "Type2": "UX",
+      "mag1": "12.5",
+      "Orb.Per": " 0.196671",
+      "SpType2": "M0-4/5 ",
+      "SpType1": "       ",
+      "Refs": "Refs"
+     }
+    ]
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 9.84",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J133640.9+515459",
+      "Cts": "    19.89",
+      "e_Cts": "  6.151410",
+      "RAJ2000": "204.17069",
+      "DEJ2000": "+51.91653",
+      "HR1": "-1.000",
+      "e_HR1": "   0.289",
+      "HR2": " 0.000",
+      "e_HR2": "    0.000",
+      "dXMMSL1": "      ",
+      "d3XMM": "   9.8",
+      "d2RXP": "      ",
+      "d1RXS": "   4.3",
+      "1RXS": "J133640.8+515455",
+      "dVV10": "      ",
+      "dTYC2": "  10.0",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.962",
+      "RAJ2000": "204.169647",
+      "DEJ2000": "+51.914145",
+      "Name": "GALEX J133640.7+515450",
+      "r.fov": " 0.521483",
+      "b": "3",
+      "FUVmag": "13.4381",
+      "e_FUVmag": " 0.0120",
+      "NUVmag": "14.2630",
+      "e_NUVmag": " 0.0086",
+      "Fafl": "256",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001358",
+      "Nr": " 0.003150"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2995312842228228736": {
+  "ra": 86.39183,
+  "dec": -15.253422,
+  "colour_test": {
+   "dM_bprp": -0.271,
+   "dM_sig_bprp": -0.631,
+   "chi_W2_bprp": 2.271,
+   "chi_W3_bprp": 6.385,
+   "chi_W4_bprp": 2.913,
+   "dM_gk": -0.35,
+   "dM_sig_gk": -0.853,
+   "chi_W2_gk": 2.53,
+   "chi_W3_gk": 6.071,
+   "chi_W4_gk": 2.517
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J054534.4-151516",
+      "count_rate": 0.0963,
+      "ra": 86.39374,
+      "dec": -15.25446,
+      "hardness_ratio_1": 0.345
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 7.61",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J054534.4-151516",
+      "Cts": "    45.44",
+      "e_Cts": "  7.465974",
+      "RAJ2000": "086.39374",
+      "DEJ2000": "-15.25446",
+      "HR1": " 0.345",
+      "e_HR1": "   0.149",
+      "HR2": " 0.155",
+      "e_HR2": "    0.168",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   5.5",
+      "1RXS": "J054534.5-151510",
+      "dVV10": "      ",
+      "dTYC2": "   7.4",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "   6.8",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "21174364863552000": {
+  "ra": 43.249037,
+  "dec": 9.736667,
+  "colour_test": {
+   "dM_bprp": 0.099,
+   "dM_sig_bprp": 0.171,
+   "chi_W2_bprp": 9.352,
+   "chi_W3_bprp": 11.922,
+   "chi_W4_bprp": 2.309,
+   "dM_gk": -1.326,
+   "dM_sig_gk": -1.734,
+   "chi_W2_gk": 2.698,
+   "chi_W3_gk": 5.164,
+   "chi_W4_gk": 1.138
+  },
+  "ztf": {
+   "zg": {
+    "n": 69,
+    "median_mag": 18.434,
+    "median_err": 0.0364,
+    "p5_p95_mag": 1.454,
+    "period_d": 0.068392,
+    "power": 0.398,
+    "amplitude_mag": 0.378
+   },
+   "zi": {
+    "n": 73,
+    "median_mag": 15.469,
+    "median_err": 0.0109,
+    "p5_p95_mag": 1.2516,
+    "period_d": 1.650669,
+    "power": 0.275,
+    "amplitude_mag": 0.2491
+   },
+   "zr": {
+    "n": 79,
+    "median_mag": 17.185,
+    "median_err": 0.0195,
+    "p5_p95_mag": 0.7058,
+    "period_d": 0.269988,
+    "power": 0.318,
+    "amplitude_mag": 0.2121
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.34",
+      "OID": "  625152",
+      "Name": "DDE 159                       ",
+      "V": "0",
+      "RAJ2000": " 43.24896",
+      "DEJ2000": "  9.73672",
+      "Type": "YSO                           ",
+      "l_max": " ",
+      "max": " 15.800",
+      "u_max": " ",
+      "n_max": "CV        ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 17.000",
+      "u_min": " ",
+      "n_min": "CV      ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.964",
+      "RAJ2000": "043.248753",
+      "DEJ2000": "+09.737136",
+      "Name": "GALEX J025259.7+094413",
+      "r.fov": " 0.398959",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.6991",
+      "e_NUVmag": " 0.4685",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.002712"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "342099677044782848": {
+  "ra": 37.964891,
+  "dec": 46.737232,
+  "colour_test": {
+   "dM_bprp": 0.552,
+   "dM_sig_bprp": 1.017,
+   "chi_W2_bprp": 21.897,
+   "chi_W3_bprp": 9.133,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.357,
+   "dM_sig_gk": -2.774,
+   "chi_W2_gk": 11.613,
+   "chi_W3_gk": 8.101,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 480,
+    "median_mag": 18.901,
+    "median_err": 0.0449,
+    "p5_p95_mag": 0.6075,
+    "period_d": 0.387973,
+    "power": 0.081,
+    "amplitude_mag": 0.0736
+   },
+   "zr": {
+    "n": 689,
+    "median_mag": 17.511,
+    "median_err": 0.0197,
+    "p5_p95_mag": 0.3859,
+    "period_d": 0.997239,
+    "power": 0.084,
+    "amplitude_mag": 0.1035
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.172",
+      "RAJ2000": "037.964465",
+      "DEJ2000": "+46.737089",
+      "Name": "GALEX J023151.4+464413",
+      "r.fov": " 0.243467",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.1539",
+      "e_NUVmag": " 0.2951",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.003298"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "146366442430208640": {
+  "ra": 67.497991,
+  "dec": 24.55204,
+  "colour_test": {
+   "dM_bprp": -3.759,
+   "dM_sig_bprp": -1.737,
+   "chi_W2_bprp": 12.878,
+   "chi_W3_bprp": 7.173,
+   "chi_W4_bprp": 22.874,
+   "dM_gk": -7.809,
+   "dM_sig_gk": -2.299,
+   "chi_W2_gk": 1.944,
+   "chi_W3_gk": 1.87,
+   "chi_W4_gk": 0.148
+  },
+  "ztf": {
+   "zg": {
+    "n": 226,
+    "median_mag": 20.361,
+    "median_err": 0.1326,
+    "p5_p95_mag": 1.4296,
+    "period_d": 1.03503,
+    "power": 0.164,
+    "amplitude_mag": 0.23
+   },
+   "zr": {
+    "n": 646,
+    "median_mag": 17.939,
+    "median_err": 0.0298,
+    "p5_p95_mag": 1.3616,
+    "period_d": 2.383784,
+    "power": 0.269,
+    "amplitude_mag": 0.2503
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.58",
+      "OID": "  368195",
+      "Name": "CSS_J042959.5+243307          ",
+      "V": "0",
+      "RAJ2000": " 67.49813",
+      "DEJ2000": " 24.55194",
+      "Type": "RS                            ",
+      "l_max": " ",
+      "max": " 16.310",
+      "u_max": " ",
+      "n_max": "CV        ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.680",
+      "u_min": " ",
+      "n_min": "CV      ",
+      "l_Period": " ",
+      "Period": "     0.302834100000",
+      "u_Period": " ",
+      "Sp": "M5.5e"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1708956221381004928": {
+  "ra": 236.249223,
+  "dec": 80.203684,
+  "colour_test": {
+   "dM_bprp": 1.635,
+   "dM_sig_bprp": 4.511,
+   "chi_W2_bprp": 7.83,
+   "chi_W3_bprp": 5.878,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.777,
+   "dM_sig_gk": 4.856,
+   "chi_W2_gk": 8.303,
+   "chi_W3_gk": 5.89,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 342,
+    "median_mag": 17.004,
+    "median_err": 0.0183,
+    "p5_p95_mag": 0.0911,
+    "period_d": 0.066118,
+    "power": 0.067,
+    "amplitude_mag": 0.01
+   },
+   "zi": {
+    "n": 170,
+    "median_mag": 15.392,
+    "median_err": 0.0118,
+    "p5_p95_mag": 0.0489,
+    "period_d": 0.138097,
+    "power": 0.016,
+    "amplitude_mag": 0.0127
+   },
+   "zr": {
+    "n": 472,
+    "median_mag": 15.827,
+    "median_err": 0.0117,
+    "p5_p95_mag": 0.0596,
+    "period_d": 0.074802,
+    "power": 0.044,
+    "amplitude_mag": 0.0079
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.985",
+      "RAJ2000": "236.250915",
+      "DEJ2000": "+80.204154",
+      "Name": "GALEX J154500.2+801214",
+      "r.fov": " 0.479659",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "22.6854",
+      "e_NUVmag": " 0.4905",
+      "Fafl": "  0",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.003288"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3336648839727993984": {
+  "ra": 87.694998,
+  "dec": 10.10642,
+  "colour_test": {
+   "dM_bprp": 0.014,
+   "dM_sig_bprp": 0.035,
+   "chi_W2_bprp": -0.764,
+   "chi_W3_bprp": 6.662,
+   "chi_W4_bprp": 4.662,
+   "dM_gk": -0.301,
+   "dM_sig_gk": -0.643,
+   "chi_W2_gk": -1.498,
+   "chi_W3_gk": 6.707,
+   "chi_W4_gk": 4.648
+  },
+  "ztf": {
+   "zg": {
+    "n": 366,
+    "median_mag": 16.302,
+    "median_err": 0.0166,
+    "p5_p95_mag": 0.1608,
+    "period_d": 0.499271,
+    "power": 0.056,
+    "amplitude_mag": 0.0532
+   },
+   "zr": {
+    "n": 445,
+    "median_mag": 14.943,
+    "median_err": 0.0108,
+    "p5_p95_mag": 0.1389,
+    "period_d": 0.996991,
+    "power": 0.236,
+    "amplitude_mag": 0.029
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3100846613967311232": {
+  "ra": 104.312975,
+  "dec": -6.261846,
+  "colour_test": {
+   "dM_bprp": 2.17,
+   "dM_sig_bprp": 6.026,
+   "chi_W2_bprp": null,
+   "chi_W3_bprp": null,
+   "chi_W4_bprp": null,
+   "dM_gk": -3.084,
+   "dM_sig_gk": -6.162,
+   "chi_W2_gk": null,
+   "chi_W3_gk": null,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 623,
+    "median_mag": 17.56,
+    "median_err": 0.0275,
+    "p5_p95_mag": 2.0313,
+    "period_d": 0.415918,
+    "power": 0.08,
+    "amplitude_mag": 0.2042
+   },
+   "zi": {
+    "n": 54,
+    "median_mag": 15.813,
+    "median_err": 0.0107,
+    "p5_p95_mag": 0.8259
+   },
+   "zr": {
+    "n": 1061,
+    "median_mag": 16.51,
+    "median_err": 0.0149,
+    "p5_p95_mag": 1.5295,
+    "period_d": 1.491201,
+    "power": 0.332,
+    "amplitude_mag": 0.3553
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.11",
+      "OID": "  418867",
+      "Name": "GDS_J0657151-061542           ",
+      "V": "0",
+      "RAJ2000": "104.31296",
+      "DEJ2000": " -6.26187",
+      "Type": "VAR                           ",
+      "l_max": " ",
+      "max": " 16.690",
+      "u_max": " ",
+      "n_max": "r         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  2.870",
+      "u_min": " ",
+      "n_min": "r       ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3297078447035834240": {
+  "ra": 61.733019,
+  "dec": 6.289121,
+  "colour_test": {
+   "dM_bprp": -0.964,
+   "dM_sig_bprp": -2.276,
+   "chi_W2_bprp": 16.785,
+   "chi_W3_bprp": 70.61,
+   "chi_W4_bprp": 54.807,
+   "dM_gk": -0.908,
+   "dM_sig_gk": -2.161,
+   "chi_W2_gk": 16.912,
+   "chi_W3_gk": 70.605,
+   "chi_W4_gk": 54.456
+  },
+  "ztf": {
+   "zg": {
+    "n": 241,
+    "median_mag": 12.258,
+    "median_err": 0.0128,
+    "p5_p95_mag": 0.2262,
+    "period_d": 0.999629,
+    "power": 0.298,
+    "amplitude_mag": 0.0582
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "rosat_2rxs": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1561266898959960448": {
+  "ra": 209.538831,
+  "dec": 54.613732,
+  "colour_test": {
+   "dM_bprp": 1.971,
+   "dM_sig_bprp": 4.93,
+   "chi_W2_bprp": 8.011,
+   "chi_W3_bprp": 9.308,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.044,
+   "dM_sig_gk": 1.425,
+   "chi_W2_gk": 7.506,
+   "chi_W3_gk": 9.271,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1076,
+    "median_mag": 19.167,
+    "median_err": 0.062,
+    "p5_p95_mag": 0.302,
+    "period_d": 1.000228,
+    "power": 0.132,
+    "amplitude_mag": 0.0567
+   },
+   "zi": {
+    "n": 261,
+    "median_mag": 16.787,
+    "median_err": 0.0162,
+    "p5_p95_mag": 0.0697,
+    "period_d": 0.99938,
+    "power": 0.135,
+    "amplitude_mag": 0.0173
+   },
+   "zr": {
+    "n": 1005,
+    "median_mag": 17.849,
+    "median_err": 0.0265,
+    "p5_p95_mag": 0.1472,
+    "period_d": 0.99714,
+    "power": 0.167,
+    "amplitude_mag": 0.0384
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.747",
+      "RAJ2000": "209.539279",
+      "DEJ2000": "+54.614142",
+      "Name": "GALEX J135809.4+543650",
+      "r.fov": " 0.329855",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.2352",
+      "e_NUVmag": " 0.2150",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.002207"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2230842263066417664": {
+  "ra": 334.812599,
+  "dec": 72.773872,
+  "colour_test": {
+   "dM_bprp": -0.273,
+   "dM_sig_bprp": -0.664,
+   "chi_W2_bprp": 3.994,
+   "chi_W3_bprp": 4.124,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.372,
+   "dM_sig_gk": -0.871,
+   "chi_W2_gk": 4.021,
+   "chi_W3_gk": 3.414,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1171,
+    "median_mag": 12.527,
+    "median_err": 0.0154,
+    "p5_p95_mag": 0.2076,
+    "period_d": 0.245125,
+    "power": 0.278,
+    "amplitude_mag": 0.044
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J221915.5+724549",
+      "count_rate": 0.0335,
+      "ra": 334.81459,
+      "dec": 72.76372,
+      "hardness_ratio_1": -0.077
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "36.61",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J221915.5+724549",
+      "Cts": "    23.23",
+      "e_Cts": "  6.329395",
+      "RAJ2000": "334.81459",
+      "DEJ2000": "+72.76372",
+      "HR1": "-0.077",
+      "e_HR1": "   0.166",
+      "HR2": "-0.364",
+      "e_HR2": "    0.223",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   5.7",
+      "1RXS": "J221915.1+724544",
+      "dVV10": "      ",
+      "dTYC2": "  36.6",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1203639265875666304": {
+  "ra": 238.196448,
+  "dec": 18.941621,
+  "colour_test": {
+   "dM_bprp": 6.004,
+   "dM_sig_bprp": 9.66,
+   "chi_W2_bprp": 3.456,
+   "chi_W3_bprp": 4.476,
+   "chi_W4_bprp": 1.991,
+   "dM_gk": 3.0,
+   "dM_sig_gk": 7.871,
+   "chi_W2_gk": 2.164,
+   "chi_W3_gk": 4.378,
+   "chi_W4_gk": 1.835
+  },
+  "ztf": {
+   "zg": {
+    "n": 64,
+    "median_mag": 15.854,
+    "median_err": 0.014,
+    "p5_p95_mag": 0.8453,
+    "period_d": 0.073027,
+    "power": 0.605,
+    "amplitude_mag": 0.2854
+   },
+   "zi": {
+    "n": 20,
+    "median_mag": 15.139,
+    "median_err": 0.0122,
+    "p5_p95_mag": 0.7911
+   },
+   "zr": {
+    "n": 86,
+    "median_mag": 15.659,
+    "median_err": 0.0158,
+    "p5_p95_mag": 1.21,
+    "period_d": 0.078798,
+    "power": 0.72,
+    "amplitude_mag": 0.44
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J155246.2+185609",
+      "count_rate": 0.0403,
+      "ra": 238.19283,
+      "dec": 18.93595,
+      "hardness_ratio_1": 1.0
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "MR Ser",
+      "alt_name": "PG 1550+191",
+      "ra": 238.19666667,
+      "dec": 18.94111111,
+      "orbital_period": 0.078798
+     }
+    ]
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 2.0",
+      "Name": "MR Ser      ",
+      "AltName": "PG 1550+191 ",
+      "RAJ2000": "15 52 47.2",
+      "DEJ2000": "+18 56 28",
+      "Type1": "NL",
+      "Type2": "AM",
+      "mag1": "14.9",
+      "Orb.Per": " 0.078798",
+      "SpType2": "M8/5   ",
+      "SpType1": "       ",
+      "Refs": "Refs"
+     }
+    ]
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "23.84",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J155246.2+185609",
+      "Cts": "    23.39",
+      "e_Cts": "  6.135605",
+      "RAJ2000": "238.19283",
+      "DEJ2000": "+18.93595",
+      "HR1": " 1.000",
+      "e_HR1": "   0.431",
+      "HR2": " 0.851",
+      "e_HR2": "    0.253",
+      "dXMMSL1": "      ",
+      "d3XMM": "  23.4",
+      "d2RXP": "  25.2",
+      "d1RXS": "   1.4",
+      "1RXS": "J155246.3+185608",
+      "dVV10": "  23.5",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1663468836927625344": {
+  "ra": 198.663112,
+  "dec": 61.12474,
+  "colour_test": {
+   "dM_bprp": 2.895,
+   "dM_sig_bprp": 7.18,
+   "chi_W2_bprp": 3.565,
+   "chi_W3_bprp": 5.08,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.16,
+   "dM_sig_gk": 0.312,
+   "chi_W2_gk": 0.782,
+   "chi_W3_gk": 4.961,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 585,
+    "median_mag": 20.272,
+    "median_err": 0.1552,
+    "p5_p95_mag": 0.5334,
+    "period_d": 1.03503,
+    "power": 0.114,
+    "amplitude_mag": 0.1053
+   },
+   "zi": {
+    "n": 207,
+    "median_mag": 18.031,
+    "median_err": 0.0344,
+    "p5_p95_mag": 0.1153,
+    "period_d": 0.05177,
+    "power": 0.097,
+    "amplitude_mag": 0.019
+   },
+   "zr": {
+    "n": 733,
+    "median_mag": 19.126,
+    "median_err": 0.0693,
+    "p5_p95_mag": 0.2828,
+    "period_d": 0.789761,
+    "power": 0.05,
+    "amplitude_mag": 0.028
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.797",
+      "RAJ2000": "198.662689",
+      "DEJ2000": "+61.124825",
+      "Name": "GALEX J131439.0+610729",
+      "r.fov": " 0.334381",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "22.2406",
+      "e_NUVmag": " 0.2532",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.003751"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3015996442653390336": {
+  "ra": 86.515578,
+  "dec": -6.804233,
+  "colour_test": {
+   "dM_bprp": -0.026,
+   "dM_sig_bprp": -0.062,
+   "chi_W2_bprp": -0.668,
+   "chi_W3_bprp": 7.477,
+   "chi_W4_bprp": 3.113,
+   "dM_gk": -0.033,
+   "dM_sig_gk": -0.079,
+   "chi_W2_gk": -0.607,
+   "chi_W3_gk": 7.499,
+   "chi_W4_gk": 3.088
+  },
+  "ztf": {
+   "zg": {
+    "n": 321,
+    "median_mag": 13.255,
+    "median_err": 0.0139,
+    "p5_p95_mag": 0.0734,
+    "period_d": 1.069534,
+    "power": 0.174,
+    "amplitude_mag": 0.0127
+   },
+   "zr": {
+    "n": 362,
+    "median_mag": 12.626,
+    "median_err": 0.0104,
+    "p5_p95_mag": 0.0576,
+    "period_d": 0.996346,
+    "power": 0.105,
+    "amplitude_mag": 0.0081
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.06",
+      "OID": " 4356967",
+      "Name": "Gaia DR3 3015996442653390336  ",
+      "V": "0",
+      "RAJ2000": " 86.51558",
+      "DEJ2000": " -6.80425",
+      "Type": "ROT                           ",
+      "l_max": " ",
+      "max": " 12.670",
+      "u_max": " ",
+      "n_max": "G         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 12.710",
+      "u_min": " ",
+      "n_min": "G       ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": "G"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "402816495836601856": {
+  "ra": 14.093214,
+  "dec": 49.440268,
+  "colour_test": {
+   "dM_bprp": 1.08,
+   "dM_sig_bprp": 2.79,
+   "chi_W2_bprp": 7.276,
+   "chi_W3_bprp": 12.385,
+   "chi_W4_bprp": 0.91,
+   "dM_gk": -2.16,
+   "dM_sig_gk": -4.363,
+   "chi_W2_gk": 1.857,
+   "chi_W3_gk": 6.862,
+   "chi_W4_gk": -0.011
+  },
+  "ztf": {
+   "zg": {
+    "n": 667,
+    "median_mag": 17.973,
+    "median_err": 0.0249,
+    "p5_p95_mag": 0.2814,
+    "period_d": 0.135222,
+    "power": 0.65,
+    "amplitude_mag": 0.1031
+   },
+   "zi": {
+    "n": 184,
+    "median_mag": 15.724,
+    "median_err": 0.0137,
+    "p5_p95_mag": 0.1712,
+    "period_d": 0.067611,
+    "power": 0.568,
+    "amplitude_mag": 0.0598
+   },
+   "zr": {
+    "n": 1052,
+    "median_mag": 16.989,
+    "median_err": 0.0153,
+    "p5_p95_mag": 0.2334,
+    "period_d": 0.135223,
+    "power": 0.549,
+    "amplitude_mag": 0.0784
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J005621.4+492611",
+      "count_rate": 0.0349,
+      "ra": 14.08918,
+      "dec": 49.43651,
+      "hardness_ratio_1": 0.002
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.16",
+      "OID": " 1564462",
+      "Name": "ZTF J005622.36+492625.1       ",
+      "V": "0",
+      "RAJ2000": " 14.09320",
+      "DEJ2000": " 49.44031",
+      "Type": "EW                            ",
+      "l_max": " ",
+      "max": " 16.968",
+      "u_max": " ",
+      "n_max": "r         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.367",
+      "u_min": " ",
+      "n_min": "r       ",
+      "l_Period": " ",
+      "Period": "     0.270443400000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1336700719958301568": {
+  "ra": 261.143235,
+  "dec": 36.017407,
+  "colour_test": {
+   "dM_bprp": 2.346,
+   "dM_sig_bprp": 5.84,
+   "chi_W2_bprp": 6.359,
+   "chi_W3_bprp": 8.127,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.988,
+   "dM_sig_gk": -1.881,
+   "chi_W2_gk": 1.429,
+   "chi_W3_gk": 7.571,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1684,
+    "median_mag": 19.669,
+    "median_err": 0.0765,
+    "p5_p95_mag": 0.3204,
+    "period_d": 0.994514,
+    "power": 0.071,
+    "amplitude_mag": 0.0442
+   },
+   "zi": {
+    "n": 320,
+    "median_mag": 17.418,
+    "median_err": 0.0242,
+    "p5_p95_mag": 0.1196,
+    "period_d": 1.122296,
+    "power": 0.063,
+    "amplitude_mag": 0.0132
+   },
+   "zr": {
+    "n": 1814,
+    "median_mag": 18.608,
+    "median_err": 0.0355,
+    "p5_p95_mag": 0.1798,
+    "period_d": 0.997239,
+    "power": 0.046,
+    "amplitude_mag": 0.0235
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2017478252128349440": {
+  "ra": 357.566765,
+  "dec": 65.187759,
+  "colour_test": {
+   "dM_bprp": 2.54,
+   "dM_sig_bprp": 4.662,
+   "chi_W2_bprp": 4.614,
+   "chi_W3_bprp": 11.07,
+   "chi_W4_bprp": 4.173,
+   "dM_gk": 0.841,
+   "dM_sig_gk": 1.695,
+   "chi_W2_gk": 2.792,
+   "chi_W3_gk": 11.018,
+   "chi_W4_gk": 4.161
+  },
+  "ztf": {
+   "zi": {
+    "n": 49,
+    "median_mag": 18.854,
+    "median_err": 0.0464,
+    "p5_p95_mag": 0.1719
+   },
+   "zr": {
+    "n": 414,
+    "median_mag": 20.899,
+    "median_err": 0.1906,
+    "p5_p95_mag": 0.6462,
+    "period_d": 0.507884,
+    "power": 0.087,
+    "amplitude_mag": 0.1052
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "647744805551665024": {
+  "ra": 143.783296,
+  "dec": 27.01362,
+  "colour_test": {
+   "dM_bprp": 1.046,
+   "dM_sig_bprp": 2.451,
+   "chi_W2_bprp": null,
+   "chi_W3_bprp": null,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.842,
+   "dM_sig_gk": -1.239,
+   "chi_W2_gk": null,
+   "chi_W3_gk": null,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 419,
+    "median_mag": 17.109,
+    "median_err": 0.0191,
+    "p5_p95_mag": 1.2256,
+    "period_d": 0.100517,
+    "power": 0.105,
+    "amplitude_mag": 0.0814
+   },
+   "zi": {
+    "n": 103,
+    "median_mag": 15.202,
+    "median_err": 0.0126,
+    "p5_p95_mag": 0.1936,
+    "period_d": 0.100517,
+    "power": 0.709,
+    "amplitude_mag": 0.0737
+   },
+   "zr": {
+    "n": 963,
+    "median_mag": 16.431,
+    "median_err": 0.0151,
+    "p5_p95_mag": 0.4761,
+    "period_d": 0.100517,
+    "power": 0.378,
+    "amplitude_mag": 0.0907
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.46",
+      "OID": "  378978",
+      "Name": "CSS_J093508.0+270049          ",
+      "V": "0",
+      "RAJ2000": "143.78339",
+      "DEJ2000": " 27.01372",
+      "Type": "EA                            ",
+      "l_max": " ",
+      "max": " 15.940",
+      "u_max": " ",
+      "n_max": "CV        ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 16.380",
+      "u_min": " ",
+      "n_min": "CV      ",
+      "l_Period": " ",
+      "Period": "     0.201034000000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.827",
+      "RAJ2000": "143.783522",
+      "DEJ2000": "+27.013731",
+      "Name": "GALEX J093508.0+270049",
+      "r.fov": " 0.488489",
+      "b": "3",
+      "FUVmag": "18.5530",
+      "e_FUVmag": " 0.0745",
+      "NUVmag": "18.2022",
+      "e_NUVmag": " 0.0378",
+      "Fafl": "  0",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001435",
+      "Nr": " 0.001736"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2276718668477857024": {
+  "ra": 316.949831,
+  "dec": 73.423999,
+  "colour_test": {
+   "dM_bprp": 2.387,
+   "dM_sig_bprp": 5.042,
+   "chi_W2_bprp": 4.179,
+   "chi_W3_bprp": 6.604,
+   "chi_W4_bprp": 1.946,
+   "dM_gk": -1.025,
+   "dM_sig_gk": -1.084,
+   "chi_W2_gk": 0.613,
+   "chi_W3_gk": 6.132,
+   "chi_W4_gk": 1.75
+  },
+  "ztf": {
+   "zg": {
+    "n": 7,
+    "median_mag": 21.454,
+    "median_err": 0.2202,
+    "p5_p95_mag": 0.8221
+   },
+   "zr": {
+    "n": 397,
+    "median_mag": 20.693,
+    "median_err": 0.1586,
+    "p5_p95_mag": 0.5891,
+    "period_d": 0.67577,
+    "power": 0.072,
+    "amplitude_mag": 0.0779
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "galex_ais": {
+    "error": "http://vizier.china-vo.org: #INFO\tError=The database is not currently reachable.\t; #INFO\tError= \t; #INFO\tError= -- no connection\t; #INFO\tError= Report from: stdb_pg,     Status: STDB_ERR \t; #INFO\tError=Postgres connect error\t; #"
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2784390056335967232": {
+  "ra": 15.742621,
+  "dec": 16.111063,
+  "colour_test": {
+   "dM_bprp": 0.107,
+   "dM_sig_bprp": 0.276,
+   "chi_W2_bprp": 3.525,
+   "chi_W3_bprp": 4.183,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.019,
+   "dM_sig_gk": 0.046,
+   "chi_W2_gk": 3.502,
+   "chi_W3_gk": 4.196,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 527,
+    "median_mag": 14.321,
+    "median_err": 0.0137,
+    "p5_p95_mag": 0.1547,
+    "period_d": 0.99704,
+    "power": 0.277,
+    "amplitude_mag": 0.0342
+   },
+   "zi": {
+    "n": 209,
+    "median_mag": 13.127,
+    "median_err": 0.0142,
+    "p5_p95_mag": 0.1138,
+    "period_d": 0.99709,
+    "power": 0.388,
+    "amplitude_mag": 0.0402
+   },
+   "zr": {
+    "n": 718,
+    "median_mag": 13.466,
+    "median_err": 0.013,
+    "p5_p95_mag": 0.1212,
+    "period_d": 0.996991,
+    "power": 0.273,
+    "amplitude_mag": 0.0283
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "1.005",
+      "RAJ2000": "015.742505",
+      "DEJ2000": "+16.111319",
+      "Name": "GALEX J010258.2+160640",
+      "r.fov": " 0.276413",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "20.8156",
+      "e_NUVmag": " 0.2284",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.004880"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1912978059978404992": {
+  "ra": 349.864313,
+  "dec": 34.793178,
+  "colour_test": {
+   "dM_bprp": 0.7,
+   "dM_sig_bprp": 0.274,
+   "chi_W2_bprp": 0.853,
+   "chi_W3_bprp": 0.02,
+   "chi_W4_bprp": 14.58,
+   "dM_gk": 0.251,
+   "dM_sig_gk": 0.1,
+   "chi_W2_gk": -0.266,
+   "chi_W3_gk": -1.059,
+   "chi_W4_gk": 14.324
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.61",
+      "OID": "   64496",
+      "Name": "NSV 26061                     ",
+      "V": "1",
+      "RAJ2000": "349.86417",
+      "DEJ2000": " 34.79306",
+      "Type": "                              ",
+      "l_max": " ",
+      "max": "  6.290",
+      "u_max": " ",
+      "n_max": "Hp        ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": "  6.330",
+      "u_min": " ",
+      "n_min": "Hp      ",
+      "l_Period": " ",
+      "Period": "                   ",
+      "u_Period": " ",
+      "Sp": "B8III"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "error": "http://vizier.china-vo.org: HTTPConnectionPool(host='vizier.china-vo.org', port=80): Read timed out. (read timeout=30)"
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2716201231399261568": {
+  "ra": 340.461351,
+  "dec": 9.128,
+  "colour_test": {
+   "dM_bprp": -0.297,
+   "dM_sig_bprp": -0.222,
+   "chi_W2_bprp": 0.813,
+   "chi_W3_bprp": 3.465,
+   "chi_W4_bprp": 3.063,
+   "dM_gk": -0.417,
+   "dM_sig_gk": -0.31,
+   "chi_W2_gk": 0.567,
+   "chi_W3_gk": 3.345,
+   "chi_W4_gk": 3.057
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2258833252130434944": {
+  "ra": 279.497311,
+  "dec": 68.499952,
+  "colour_test": {
+   "dM_bprp": 2.575,
+   "dM_sig_bprp": 4.831,
+   "chi_W2_bprp": -2.476,
+   "chi_W3_bprp": 5.913,
+   "chi_W4_bprp": 2.146,
+   "dM_gk": -0.619,
+   "dM_sig_gk": -0.636,
+   "chi_W2_gk": -1.189,
+   "chi_W3_gk": 4.933,
+   "chi_W4_gk": 1.676
+  },
+  "ztf": {
+   "zg": {
+    "n": 399,
+    "median_mag": 21.009,
+    "median_err": 0.1969,
+    "p5_p95_mag": 0.7514,
+    "period_d": 0.997239,
+    "power": 0.223,
+    "amplitude_mag": 0.5884
+   },
+   "zi": {
+    "n": 250,
+    "median_mag": 18.605,
+    "median_err": 0.0491,
+    "p5_p95_mag": 0.178,
+    "period_d": 0.987305,
+    "power": 0.126,
+    "amplitude_mag": 0.0273
+   },
+   "zr": {
+    "n": 1076,
+    "median_mag": 20.017,
+    "median_err": 0.1103,
+    "p5_p95_mag": 0.4365,
+    "period_d": 0.997289,
+    "power": 0.081,
+    "amplitude_mag": 0.1582
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.875",
+      "RAJ2000": "279.496880",
+      "DEJ2000": "+68.499767",
+      "Name": "GALEX J183759.2+682959",
+      "r.fov": " 0.481438",
+      "b": "1",
+      "FUVmag": "       ",
+      "e_FUVmag": "       ",
+      "NUVmag": "21.8338",
+      "e_NUVmag": " 0.3076",
+      "Fafl": "  0",
+      "Nafl": "  1",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": "         ",
+      "Nr": " 0.003517"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2062779681687648512": {
+  "ra": 309.16269,
+  "dec": 36.882909,
+  "colour_test": {
+   "dM_bprp": -0.034,
+   "dM_sig_bprp": -0.081,
+   "chi_W2_bprp": -0.038,
+   "chi_W3_bprp": 10.12,
+   "chi_W4_bprp": 5.183,
+   "dM_gk": 0.03,
+   "dM_sig_gk": 0.071,
+   "chi_W2_gk": -0.037,
+   "chi_W3_gk": 10.167,
+   "chi_W4_gk": 5.203
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2238386360240473728": {
+  "ra": 293.58365,
+  "dec": 58.226727,
+  "colour_test": {
+   "dM_bprp": -1.307,
+   "dM_sig_bprp": -1.828,
+   "chi_W2_bprp": 0.264,
+   "chi_W3_bprp": 0.829,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.007,
+   "dM_sig_gk": -2.09,
+   "chi_W2_gk": 0.531,
+   "chi_W3_gk": 1.198,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 898,
+    "median_mag": 18.623,
+    "median_err": 0.038,
+    "p5_p95_mag": 0.1607,
+    "period_d": 0.126918,
+    "power": 0.027,
+    "amplitude_mag": 0.0131
+   },
+   "zr": {
+    "n": 1084,
+    "median_mag": 17.07,
+    "median_err": 0.0166,
+    "p5_p95_mag": 0.0815,
+    "period_d": 0.21744,
+    "power": 0.07,
+    "amplitude_mag": 0.0105
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "808226331582990592": {
+  "ra": 148.745065,
+  "dec": 43.634575,
+  "colour_test": {
+   "dM_bprp": 1.822,
+   "dM_sig_bprp": 4.423,
+   "chi_W2_bprp": 6.562,
+   "chi_W3_bprp": 7.242,
+   "chi_W4_bprp": 3.68,
+   "dM_gk": -0.822,
+   "dM_sig_gk": -1.335,
+   "chi_W2_gk": 4.412,
+   "chi_W3_gk": 7.056,
+   "chi_W4_gk": 3.526
+  },
+  "ztf": {
+   "zg": {
+    "n": 745,
+    "median_mag": 18.807,
+    "median_err": 0.055,
+    "p5_p95_mag": 0.4813,
+    "period_d": 1.002783,
+    "power": 0.062,
+    "amplitude_mag": 0.0605
+   },
+   "zi": {
+    "n": 132,
+    "median_mag": 16.67,
+    "median_err": 0.0187,
+    "p5_p95_mag": 0.1374,
+    "period_d": 0.056245,
+    "power": 0.183,
+    "amplitude_mag": 0.0253
+   },
+   "zr": {
+    "n": 1091,
+    "median_mag": 17.656,
+    "median_err": 0.0292,
+    "p5_p95_mag": 0.26,
+    "period_d": 1.002633,
+    "power": 0.102,
+    "amplitude_mag": 0.0398
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.881",
+      "RAJ2000": "148.745302",
+      "DEJ2000": "+43.634750",
+      "Name": "GALEX J095458.8+433805",
+      "r.fov": " 0.443283",
+      "b": "3",
+      "FUVmag": "21.2973",
+      "e_FUVmag": " 0.4080",
+      "NUVmag": "21.0195",
+      "e_NUVmag": " 0.1567",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.003720",
+      "Nr": " 0.005584"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1686229006796424960": {
+  "ra": 199.582533,
+  "dec": 70.781944,
+  "colour_test": {
+   "dM_bprp": 1.136,
+   "dM_sig_bprp": 2.694,
+   "chi_W2_bprp": 5.795,
+   "chi_W3_bprp": 6.374,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.57,
+   "dM_sig_gk": 3.682,
+   "chi_W2_gk": 5.111,
+   "chi_W3_gk": 6.381,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 911,
+    "median_mag": 17.935,
+    "median_err": 0.0308,
+    "p5_p95_mag": 0.1204,
+    "period_d": 0.994366,
+    "power": 0.046,
+    "amplitude_mag": 0.0112
+   },
+   "zi": {
+    "n": 294,
+    "median_mag": 15.747,
+    "median_err": 0.0119,
+    "p5_p95_mag": 0.045,
+    "period_d": 0.082688,
+    "power": 0.082,
+    "amplitude_mag": 0.0072
+   },
+   "zr": {
+    "n": 855,
+    "median_mag": 16.499,
+    "median_err": 0.0141,
+    "p5_p95_mag": 0.0527,
+    "period_d": 0.063815,
+    "power": 0.033,
+    "amplitude_mag": 0.0042
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2226770913246912512": {
+  "ra": 339.731521,
+  "dec": 70.505085,
+  "colour_test": {
+   "dM_bprp": 1.764,
+   "dM_sig_bprp": 4.354,
+   "chi_W2_bprp": 1.311,
+   "chi_W3_bprp": 4.843,
+   "chi_W4_bprp": 4.176,
+   "dM_gk": 1.95,
+   "dM_sig_gk": 3.848,
+   "chi_W2_gk": 1.536,
+   "chi_W3_gk": 4.897,
+   "chi_W4_gk": 4.311
+  },
+  "ztf": {
+   "zg": {
+    "n": 53,
+    "median_mag": 18.897,
+    "median_err": 0.0562,
+    "p5_p95_mag": 0.18
+   },
+   "zr": {
+    "n": 68,
+    "median_mag": 17.403,
+    "median_err": 0.0206,
+    "p5_p95_mag": 0.0703,
+    "period_d": 0.499595,
+    "power": 0.308,
+    "amplitude_mag": 0.0302
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2275565967975976960": {
+  "ra": 304.29267,
+  "dec": 72.117103,
+  "colour_test": {
+   "dM_bprp": 2.184,
+   "dM_sig_bprp": 3.853,
+   "chi_W2_bprp": 9.925,
+   "chi_W3_bprp": 10.714,
+   "chi_W4_bprp": 3.512,
+   "dM_gk": -0.92,
+   "dM_sig_gk": -0.828,
+   "chi_W2_gk": 2.635,
+   "chi_W3_gk": 7.03,
+   "chi_W4_gk": 2.131
+  },
+  "ztf": {
+   "zg": {
+    "n": 92,
+    "median_mag": 20.792,
+    "median_err": 0.176,
+    "p5_p95_mag": 2.5557,
+    "period_d": 0.074968,
+    "power": 0.499,
+    "amplitude_mag": 1.0897
+   },
+   "zr": {
+    "n": 529,
+    "median_mag": 20.562,
+    "median_err": 0.1508,
+    "p5_p95_mag": 1.7376,
+    "period_d": 1.00173,
+    "power": 0.295,
+    "amplitude_mag": 0.8283
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1088113476063191040": {
+  "ra": 115.021401,
+  "dec": 62.446043,
+  "colour_test": {
+   "dM_bprp": 0.238,
+   "dM_sig_bprp": 0.434,
+   "chi_W2_bprp": 1.63,
+   "chi_W3_bprp": 5.309,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.435,
+   "dM_sig_gk": -0.657,
+   "chi_W2_gk": 0.862,
+   "chi_W3_gk": 5.341,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 653,
+    "median_mag": 18.374,
+    "median_err": 0.0381,
+    "p5_p95_mag": 0.2352,
+    "period_d": 0.092426,
+    "power": 0.055,
+    "amplitude_mag": 0.0263
+   },
+   "zi": {
+    "n": 130,
+    "median_mag": 15.809,
+    "median_err": 0.0129,
+    "p5_p95_mag": 0.0782,
+    "period_d": 2.604597,
+    "power": 0.477,
+    "amplitude_mag": 0.0243
+   },
+   "zr": {
+    "n": 933,
+    "median_mag": 17.02,
+    "median_err": 0.0156,
+    "p5_p95_mag": 0.1193,
+    "period_d": 2.603919,
+    "power": 0.184,
+    "amplitude_mag": 0.025
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "2.248",
+      "RAJ2000": "115.022683",
+      "DEJ2000": "+62.445848",
+      "Name": "GALEX J074005.4+622645",
+      "r.fov": " 0.362052",
+      "b": "3",
+      "FUVmag": "20.8873",
+      "e_FUVmag": " 0.2105",
+      "NUVmag": "20.5042",
+      "e_NUVmag": " 0.1264",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.003652",
+      "Nr": " 0.003241"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "755705822218381184": {
+  "ra": 156.614657,
+  "dec": 38.750553,
+  "colour_test": {
+   "dM_bprp": 2.47,
+   "dM_sig_bprp": 6.138,
+   "chi_W2_bprp": 3.225,
+   "chi_W3_bprp": 3.502,
+   "chi_W4_bprp": 1.019,
+   "dM_gk": 0.074,
+   "dM_sig_gk": 0.109,
+   "chi_W2_gk": 1.231,
+   "chi_W3_gk": 2.883,
+   "chi_W4_gk": 0.711
+  },
+  "ztf": {
+   "zg": {
+    "n": 167,
+    "median_mag": 17.614,
+    "median_err": 0.0265,
+    "p5_p95_mag": 0.4265,
+    "period_d": 0.115923,
+    "power": 0.636,
+    "amplitude_mag": 0.1783
+   },
+   "zi": {
+    "n": 18,
+    "median_mag": 15.511,
+    "median_err": 0.0152,
+    "p5_p95_mag": 0.3553
+   },
+   "zr": {
+    "n": 220,
+    "median_mag": 16.907,
+    "median_err": 0.0245,
+    "p5_p95_mag": 0.3435,
+    "period_d": 0.057962,
+    "power": 0.625,
+    "amplitude_mag": 0.1223
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "WX LMi",
+      "alt_name": "1023+3900",
+      "ra": 156.61458333,
+      "dec": 38.75111111,
+      "orbital_period": 0.115924
+     }
+    ]
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.80",
+      "OID": "   17279",
+      "Name": "WX LMi                        ",
+      "V": "0",
+      "RAJ2000": "156.61453",
+      "DEJ2000": " 38.75075",
+      "Type": "AM                            ",
+      "l_max": " ",
+      "max": " 16.000",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": " 17.300",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     0.115923530000",
+      "u_Period": " ",
+      "Sp": NaN
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": " 2.0",
+      "Name": "WX LMi      ",
+      "AltName": "1023+3900   ",
+      "RAJ2000": "10 26 27.5",
+      "DEJ2000": "+38 45 04",
+      "Type1": "NL",
+      "Type2": "AM",
+      "mag1": "    ",
+      "Orb.Per": " 0.115924",
+      "SpType2": "M4.5/5 ",
+      "SpType1": "       ",
+      "Refs": "Refs"
+     }
+    ]
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1647484411760976384": {
+  "ra": 233.434018,
+  "dec": 69.014817,
+  "colour_test": {
+   "dM_bprp": 1.591,
+   "dM_sig_bprp": 3.007,
+   "chi_W2_bprp": -0.562,
+   "chi_W3_bprp": 3.794,
+   "chi_W4_bprp": 10.421,
+   "dM_gk": -0.038,
+   "dM_sig_gk": -0.077,
+   "chi_W2_gk": -0.954,
+   "chi_W3_gk": 3.423,
+   "chi_W4_gk": 10.115
+  },
+  "ztf": {
+   "zg": {
+    "n": 582,
+    "median_mag": 20.131,
+    "median_err": 0.1607,
+    "p5_p95_mag": 0.527,
+    "period_d": 29.510595,
+    "power": 0.107,
+    "amplitude_mag": 0.0949
+   },
+   "zi": {
+    "n": 434,
+    "median_mag": 17.555,
+    "median_err": 0.0237,
+    "p5_p95_mag": 0.0935,
+    "period_d": 0.430858,
+    "power": 0.054,
+    "amplitude_mag": 0.0094
+   },
+   "zr": {
+    "n": 990,
+    "median_mag": 19.124,
+    "median_err": 0.0737,
+    "p5_p95_mag": 0.2329,
+    "period_d": 0.166455,
+    "power": 0.043,
+    "amplitude_mag": 0.0346
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J153345.8+690036",
+      "count_rate": 0.3651,
+      "ra": 233.44088,
+      "dec": 69.01021,
+      "hardness_ratio_1": 0.234
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "18.80",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J153345.8+690036",
+      "Cts": "   493.20",
+      "e_Cts": " 23.581171",
+      "RAJ2000": "233.44088",
+      "DEJ2000": "+69.01021",
+      "HR1": " 0.234",
+      "e_HR1": "   0.037",
+      "HR2": " 0.123",
+      "e_HR2": "    0.047",
+      "dXMMSL1": "   5.3",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   0.5",
+      "1RXS": "J153345.9+690037",
+      "dVV10": "   6.1",
+      "dTYC2": "      ",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "1",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3327795327287373952": {
+  "ra": 99.24976,
+  "dec": 10.772664,
+  "colour_test": {
+   "dM_bprp": 2.127,
+   "dM_sig_bprp": 4.625,
+   "chi_W2_bprp": 0.222,
+   "chi_W3_bprp": 4.992,
+   "chi_W4_bprp": 5.525,
+   "dM_gk": 0.023,
+   "dM_sig_gk": 0.048,
+   "chi_W2_gk": -0.425,
+   "chi_W3_gk": 4.974,
+   "chi_W4_gk": 5.508
+  },
+  "ztf": {
+   "zg": {
+    "n": 12,
+    "median_mag": 21.379,
+    "median_err": 0.1912,
+    "p5_p95_mag": 0.6
+   },
+   "zi": {
+    "n": 32,
+    "median_mag": 18.216,
+    "median_err": 0.0276,
+    "p5_p95_mag": 0.1237
+   },
+   "zr": {
+    "n": 734,
+    "median_mag": 19.922,
+    "median_err": 0.1,
+    "p5_p95_mag": 0.3631,
+    "period_d": 0.3701,
+    "power": 0.055,
+    "amplitude_mag": 0.0374
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2243587733137304704": {
+  "ra": 307.962038,
+  "dec": 63.446278,
+  "colour_test": {
+   "dM_bprp": 2.517,
+   "dM_sig_bprp": 4.622,
+   "chi_W2_bprp": -0.683,
+   "chi_W3_bprp": 4.602,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.121,
+   "dM_sig_gk": -0.226,
+   "chi_W2_gk": -1.312,
+   "chi_W3_gk": 4.45,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 74,
+    "median_mag": 21.478,
+    "median_err": 0.2136,
+    "p5_p95_mag": 1.0881,
+    "period_d": 0.110204,
+    "power": 0.344,
+    "amplitude_mag": 0.2963
+   },
+   "zi": {
+    "n": 235,
+    "median_mag": 18.701,
+    "median_err": 0.0559,
+    "p5_p95_mag": 0.183,
+    "period_d": 0.643224,
+    "power": 0.105,
+    "amplitude_mag": 0.0287
+   },
+   "zr": {
+    "n": 1644,
+    "median_mag": 20.483,
+    "median_err": 0.1524,
+    "p5_p95_mag": 0.5658,
+    "period_d": 0.235669,
+    "power": 0.053,
+    "amplitude_mag": 0.0939
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3131300504777474560": {
+  "ra": 97.624691,
+  "dec": 4.640311,
+  "colour_test": {
+   "dM_bprp": 1.896,
+   "dM_sig_bprp": 3.146,
+   "chi_W2_bprp": 2.25,
+   "chi_W3_bprp": 9.676,
+   "chi_W4_bprp": 6.896,
+   "dM_gk": 0.213,
+   "dM_sig_gk": 0.41,
+   "chi_W2_gk": 1.408,
+   "chi_W3_gk": 9.655,
+   "chi_W4_gk": 6.884
+  },
+  "ztf": {
+   "zr": {
+    "n": 52,
+    "median_mag": 20.452,
+    "median_err": 0.1728,
+    "p5_p95_mag": 0.9849
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3514108435900842752": {
+  "ra": 184.868423,
+  "dec": -22.134049,
+  "colour_test": {
+   "dM_bprp": -0.126,
+   "dM_sig_bprp": -0.309,
+   "chi_W2_bprp": 0.25,
+   "chi_W3_bprp": 5.09,
+   "chi_W4_bprp": 2.65,
+   "dM_gk": -0.415,
+   "dM_sig_gk": -0.641,
+   "chi_W2_gk": -0.09,
+   "chi_W3_gk": 4.634,
+   "chi_W4_gk": 2.404
+  },
+  "ztf": {
+   "zg": {
+    "n": 160,
+    "median_mag": 17.529,
+    "median_err": 0.0301,
+    "p5_p95_mag": 0.1504,
+    "period_d": 0.997189,
+    "power": 0.155,
+    "amplitude_mag": 0.0435
+   },
+   "zr": {
+    "n": 155,
+    "median_mag": 16.11,
+    "median_err": 0.0138,
+    "p5_p95_mag": 0.0621,
+    "period_d": 0.052494,
+    "power": 0.144,
+    "amplitude_mag": 0.0105
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "217917230328342016": {
+  "ra": 56.5519,
+  "dec": 33.487567,
+  "colour_test": {
+   "dM_bprp": -0.592,
+   "dM_sig_bprp": -1.126,
+   "chi_W2_bprp": 0.687,
+   "chi_W3_bprp": 4.023,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.914,
+   "dM_sig_gk": -1.365,
+   "chi_W2_gk": 0.693,
+   "chi_W3_gk": 3.905,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 519,
+    "median_mag": 18.684,
+    "median_err": 0.0419,
+    "p5_p95_mag": 0.1639,
+    "period_d": 0.126363,
+    "power": 0.055,
+    "amplitude_mag": 0.0188
+   },
+   "zi": {
+    "n": 39,
+    "median_mag": 15.697,
+    "median_err": 0.0118,
+    "p5_p95_mag": 0.0536
+   },
+   "zr": {
+    "n": 1208,
+    "median_mag": 16.984,
+    "median_err": 0.0164,
+    "p5_p95_mag": 0.0759,
+    "period_d": 0.994415,
+    "power": 0.053,
+    "amplitude_mag": 0.0074
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3464897628335255680": {
+  "ra": 175.704986,
+  "dec": -35.018708,
+  "colour_test": {
+   "dM_bprp": 1.148,
+   "dM_sig_bprp": 2.749,
+   "chi_W2_bprp": 5.065,
+   "chi_W3_bprp": 4.759,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.416,
+   "dM_sig_gk": 3.235,
+   "chi_W2_gk": 4.285,
+   "chi_W3_gk": 4.807,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "530379056051812480": {
+  "ra": 4.469363,
+  "dec": 68.610651,
+  "colour_test": {
+   "dM_bprp": 1.347,
+   "dM_sig_bprp": 2.916,
+   "chi_W2_bprp": 3.12,
+   "chi_W3_bprp": 5.62,
+   "chi_W4_bprp": 6.303,
+   "dM_gk": 1.631,
+   "dM_sig_gk": 2.806,
+   "chi_W2_gk": 3.072,
+   "chi_W3_gk": 5.646,
+   "chi_W4_gk": 6.245
+  },
+  "ztf": {
+   "zg": {
+    "n": 638,
+    "median_mag": 18.583,
+    "median_err": 0.0437,
+    "p5_p95_mag": 0.1617,
+    "period_d": 0.498103,
+    "power": 0.039,
+    "amplitude_mag": 0.0146
+   },
+   "zi": {
+    "n": 72,
+    "median_mag": 15.922,
+    "median_err": 0.0119,
+    "p5_p95_mag": 0.0691,
+    "period_d": 0.095718,
+    "power": 0.185,
+    "amplitude_mag": 0.0183
+   },
+   "zr": {
+    "n": 873,
+    "median_mag": 17.073,
+    "median_err": 0.0193,
+    "p5_p95_mag": 0.0763,
+    "period_d": 1.000578,
+    "power": 0.113,
+    "amplitude_mag": 0.011
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3018868848060577664": {
+  "ra": 88.306878,
+  "dec": -7.174167,
+  "colour_test": {
+   "dM_bprp": 1.951,
+   "dM_sig_bprp": 4.324,
+   "chi_W2_bprp": 10.716,
+   "chi_W3_bprp": 4.551,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.124,
+   "dM_sig_gk": -2.102,
+   "chi_W2_gk": 4.44,
+   "chi_W3_gk": 4.251,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 226,
+    "median_mag": 20.025,
+    "median_err": 0.1222,
+    "p5_p95_mag": 1.0754,
+    "period_d": 0.124222,
+    "power": 0.181,
+    "amplitude_mag": 0.2104
+   },
+   "zr": {
+    "n": 388,
+    "median_mag": 18.969,
+    "median_err": 0.0529,
+    "p5_p95_mag": 0.919,
+    "period_d": 0.957097,
+    "power": 0.119,
+    "amplitude_mag": 0.1281
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2222950930675553280": {
+  "ra": 327.263101,
+  "dec": 68.058627,
+  "colour_test": {
+   "dM_bprp": 1.279,
+   "dM_sig_bprp": 2.983,
+   "chi_W2_bprp": 2.74,
+   "chi_W3_bprp": 3.981,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.639,
+   "dM_sig_gk": 3.682,
+   "chi_W2_gk": 2.894,
+   "chi_W3_gk": 4.195,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 664,
+    "median_mag": 17.658,
+    "median_err": 0.0225,
+    "p5_p95_mag": 0.0999,
+    "period_d": 0.999729,
+    "power": 0.078,
+    "amplitude_mag": 0.0121
+   },
+   "zr": {
+    "n": 884,
+    "median_mag": 16.178,
+    "median_err": 0.0122,
+    "p5_p95_mag": 0.0402,
+    "period_d": 0.502517,
+    "power": 0.035,
+    "amplitude_mag": 0.0034
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3210707543768842496": {
+  "ra": 82.607409,
+  "dec": -3.499781,
+  "colour_test": {
+   "dM_bprp": 1.775,
+   "dM_sig_bprp": 3.796,
+   "chi_W2_bprp": 1.336,
+   "chi_W3_bprp": 4.768,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.54,
+   "dM_sig_gk": -1.031,
+   "chi_W2_gk": -0.408,
+   "chi_W3_gk": 4.631,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 528,
+    "median_mag": 19.911,
+    "median_err": 0.1118,
+    "p5_p95_mag": 0.4286,
+    "period_d": 1.03503,
+    "power": 0.157,
+    "amplitude_mag": 0.0889
+   },
+   "zr": {
+    "n": 719,
+    "median_mag": 19.061,
+    "median_err": 0.0563,
+    "p5_p95_mag": 0.2624,
+    "period_d": 0.359106,
+    "power": 0.039,
+    "amplitude_mag": 0.0252
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1778625573083171328": {
+  "ra": 335.361619,
+  "dec": 21.048078,
+  "colour_test": {
+   "dM_bprp": 1.46,
+   "dM_sig_bprp": 0.659,
+   "chi_W2_bprp": -1.391,
+   "chi_W3_bprp": -1.215,
+   "chi_W4_bprp": 1.847,
+   "dM_gk": 0.946,
+   "dM_sig_gk": 0.444,
+   "chi_W2_gk": -2.342,
+   "chi_W3_gk": -2.037,
+   "chi_W4_gk": 1.698
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.27",
+      "OID": "   64317",
+      "Name": "NSV 25882                     ",
+      "V": "0",
+      "RAJ2000": "335.36154",
+      "DEJ2000": " 21.04806",
+      "Type": "EA                            ",
+      "l_max": " ",
+      "max": "  7.680",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": "  7.870",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     4.720430000000",
+      "u_Period": " ",
+      "Sp": "A0"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.792",
+      "RAJ2000": "335.361527",
+      "DEJ2000": "+21.047876",
+      "Name": "GALEX J222126.7+210252",
+      "r.fov": " 0.081297",
+      "b": "3",
+      "FUVmag": "12.5411",
+      "e_FUVmag": " 0.0043",
+      "NUVmag": "11.5414",
+      "e_NUVmag": " 0.0020",
+      "Fafl": "  0",
+      "Nafl": "130",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.002775",
+      "Nr": " 0.006921"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3187187272063860224": {
+  "ra": 74.345372,
+  "dec": -7.202295,
+  "colour_test": {
+   "dM_bprp": 2.056,
+   "dM_sig_bprp": 4.109,
+   "chi_W2_bprp": 3.673,
+   "chi_W3_bprp": 4.813,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.293,
+   "dM_sig_gk": -0.591,
+   "chi_W2_gk": 1.474,
+   "chi_W3_gk": 4.718,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 188,
+    "median_mag": 20.62,
+    "median_err": 0.1887,
+    "p5_p95_mag": 0.6081,
+    "period_d": 0.997239,
+    "power": 0.16,
+    "amplitude_mag": 1.1332
+   },
+   "zi": {
+    "n": 82,
+    "median_mag": 18.161,
+    "median_err": 0.049,
+    "p5_p95_mag": 0.1546,
+    "period_d": 0.121855,
+    "power": 0.226,
+    "amplitude_mag": 0.0334
+   },
+   "zr": {
+    "n": 399,
+    "median_mag": 19.541,
+    "median_err": 0.1017,
+    "p5_p95_mag": 0.3261,
+    "period_d": 0.143226,
+    "power": 0.064,
+    "amplitude_mag": 0.0403
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "64992544636157568": {
+  "ra": 56.95608,
+  "dec": 23.531206,
+  "colour_test": {
+   "dM_bprp": 2.52,
+   "dM_sig_bprp": 4.015,
+   "chi_W2_bprp": 1.236,
+   "chi_W3_bprp": 6.149,
+   "chi_W4_bprp": 1.739,
+   "dM_gk": 0.033,
+   "dM_sig_gk": 0.028,
+   "chi_W2_gk": -0.01,
+   "chi_W3_gk": 5.71,
+   "chi_W4_gk": 1.485
+  },
+  "ztf": {
+   "zi": {
+    "n": 32,
+    "median_mag": 18.366,
+    "median_err": 0.0405,
+    "p5_p95_mag": 0.1466
+   },
+   "zr": {
+    "n": 325,
+    "median_mag": 20.704,
+    "median_err": 0.2187,
+    "p5_p95_mag": 0.7645,
+    "period_d": 0.997289,
+    "power": 0.301,
+    "amplitude_mag": 0.797
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3301851598810366080": {
+  "ra": 61.4059,
+  "dec": 9.202138,
+  "colour_test": {
+   "dM_bprp": 0.311,
+   "dM_sig_bprp": 0.351,
+   "chi_W2_bprp": -0.433,
+   "chi_W3_bprp": 3.517,
+   "chi_W4_bprp": 1.728,
+   "dM_gk": 0.282,
+   "dM_sig_gk": 0.312,
+   "chi_W2_gk": -0.308,
+   "chi_W3_gk": 3.627,
+   "chi_W4_gk": 1.829
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "name": "2RXS J040537.7+091217",
+      "count_rate": 0.1493,
+      "ra": 61.40743,
+      "dec": 9.20479,
+      "hardness_ratio_1": -0.205
+     }
+    ]
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.80",
+      "OID": "  280927",
+      "Name": "ASAS J040537+0912.2           ",
+      "V": "0",
+      "RAJ2000": " 61.40579",
+      "DEJ2000": "  9.20233",
+      "Type": "ROT                           ",
+      "l_max": " ",
+      "max": "  8.554",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": "Y",
+      "l_min": " ",
+      "min": "  0.040",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     1.771000000000",
+      "u_Period": " ",
+      "Sp": "F8"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "10.99",
+      "Ximg": "Ximg",
+      "2RXS": "2RXS J040537.7+091217",
+      "Cts": "    46.17",
+      "e_Cts": "  7.253617",
+      "RAJ2000": "061.40743",
+      "DEJ2000": "+09.20479",
+      "HR1": "-0.205",
+      "e_HR1": "   0.119",
+      "HR2": "-0.148",
+      "e_HR2": "    0.191",
+      "dXMMSL1": "      ",
+      "d3XMM": "      ",
+      "d2RXP": "      ",
+      "d1RXS": "   0.4",
+      "1RXS": "J040537.8+091217",
+      "dVV10": "      ",
+      "dTYC2": "  10.6",
+      "dBSC": "      ",
+      "dHMXB": "      ",
+      "dLMXB": "      ",
+      "dATNF": "      ",
+      "dFUH": "      ",
+      "d1SXPS": "      ",
+      "d1RXH": "      ",
+      "dFlem": "      ",
+      "dWD": "      ",
+      "dSDSS": "      ",
+      "SPX": "0",
+      "gp": "gp",
+      "gm": "gm",
+      "gb": "gb",
+      "LCX": "1",
+      "i": "i",
+      "l": "l",
+      "b": "b"
+     }
+    ]
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "355729223184783232": {
+  "ra": 34.441222,
+  "dec": 50.544431,
+  "colour_test": {
+   "dM_bprp": 1.594,
+   "dM_sig_bprp": 2.909,
+   "chi_W2_bprp": -2.517,
+   "chi_W3_bprp": 6.35,
+   "chi_W4_bprp": null,
+   "dM_gk": -0.134,
+   "dM_sig_gk": -0.269,
+   "chi_W2_gk": -2.139,
+   "chi_W3_gk": 6.273,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 9,
+    "median_mag": 21.562,
+    "median_err": 0.2221,
+    "p5_p95_mag": 0.4925
+   },
+   "zi": {
+    "n": 40,
+    "median_mag": 18.317,
+    "median_err": 0.0448,
+    "p5_p95_mag": 0.2096
+   },
+   "zr": {
+    "n": 721,
+    "median_mag": 20.097,
+    "median_err": 0.1204,
+    "p5_p95_mag": 0.419,
+    "period_d": 0.994663,
+    "power": 0.06,
+    "amplitude_mag": 0.0473
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1766841179255501952": {
+  "ra": 323.927228,
+  "dec": 11.724261,
+  "colour_test": {
+   "dM_bprp": -0.637,
+   "dM_sig_bprp": -1.406,
+   "chi_W2_bprp": -0.051,
+   "chi_W3_bprp": 3.045,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.01,
+   "dM_sig_gk": -1.499,
+   "chi_W2_gk": -0.374,
+   "chi_W3_gk": 3.05,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 107,
+    "median_mag": 18.388,
+    "median_err": 0.0347,
+    "p5_p95_mag": 0.1639,
+    "period_d": 0.997388,
+    "power": 0.195,
+    "amplitude_mag": 0.0612
+   },
+   "zr": {
+    "n": 166,
+    "median_mag": 16.918,
+    "median_err": 0.0185,
+    "p5_p95_mag": 0.0822,
+    "period_d": 0.084934,
+    "power": 0.176,
+    "amplitude_mag": 0.0163
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2903885147547080832": {
+  "ra": 86.950699,
+  "dec": -30.046211,
+  "colour_test": {
+   "dM_bprp": 2.579,
+   "dM_sig_bprp": 4.357,
+   "chi_W2_bprp": 6.811,
+   "chi_W3_bprp": 5.002,
+   "chi_W4_bprp": 1.9,
+   "dM_gk": -0.358,
+   "dM_sig_gk": -0.336,
+   "chi_W2_gk": 2.115,
+   "chi_W3_gk": 4.623,
+   "chi_W4_gk": 1.769
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2246685126112163712": {
+  "ra": 305.096933,
+  "dec": 67.153925,
+  "colour_test": {
+   "dM_bprp": 1.363,
+   "dM_sig_bprp": 2.763,
+   "chi_W2_bprp": 5.37,
+   "chi_W3_bprp": 6.265,
+   "chi_W4_bprp": 4.035,
+   "dM_gk": 1.313,
+   "dM_sig_gk": 1.773,
+   "chi_W2_gk": 4.219,
+   "chi_W3_gk": 6.287,
+   "chi_W4_gk": 4.047
+  },
+  "ztf": {
+   "zg": {
+    "n": 477,
+    "median_mag": 20.733,
+    "median_err": 0.1513,
+    "p5_p95_mag": 0.5177,
+    "period_d": 29.597853,
+    "power": 0.089,
+    "amplitude_mag": 0.0808
+   },
+   "zr": {
+    "n": 835,
+    "median_mag": 19.19,
+    "median_err": 0.05,
+    "p5_p95_mag": 0.2066,
+    "period_d": 0.178291,
+    "power": 0.029,
+    "amplitude_mag": 0.0155
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2748803984545576320": {
+  "ra": 4.470352,
+  "dec": 7.866008,
+  "colour_test": {
+   "dM_bprp": -0.602,
+   "dM_sig_bprp": -0.398,
+   "chi_W2_bprp": 0.73,
+   "chi_W3_bprp": -2.557,
+   "chi_W4_bprp": 0.001,
+   "dM_gk": -1.04,
+   "dM_sig_gk": -0.73,
+   "chi_W2_gk": 0.406,
+   "chi_W3_gk": -2.999,
+   "chi_W4_gk": -0.166
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "0.41",
+      "OID": "   26497",
+      "Name": "BX Psc                        ",
+      "V": "0",
+      "RAJ2000": "  4.47025",
+      "DEJ2000": "  7.86606",
+      "Type": "EA                            ",
+      "l_max": " ",
+      "max": "  7.530",
+      "u_max": " ",
+      "n_max": "V         ",
+      "f_min": " ",
+      "l_min": " ",
+      "min": "  7.590",
+      "u_min": " ",
+      "n_min": "V       ",
+      "l_Period": " ",
+      "Period": "     3.860510000000",
+      "u_Period": " ",
+      "Sp": "A9:+K"
+     }
+    ]
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 1,
+    "rows": [
+     {
+      "_r": "2.577",
+      "RAJ2000": "004.470322",
+      "DEJ2000": "+07.865293",
+      "Name": "GALEX J001752.8+075155",
+      "r.fov": " 0.373571",
+      "b": "3",
+      "FUVmag": "14.8658",
+      "e_FUVmag": " 0.0192",
+      "NUVmag": "12.6926",
+      "e_NUVmag": " 0.0041",
+      "Fafl": "  0",
+      "Nafl": "  0",
+      "Fexf": " 0",
+      "Nexf": " 0",
+      "Fr": " 0.001458",
+      "Nr": " 0.006397"
+     }
+    ]
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "47887034220947456": {
+  "ra": 66.406192,
+  "dec": 18.577687,
+  "colour_test": {
+   "dM_bprp": -1.001,
+   "dM_sig_bprp": -2.139,
+   "chi_W2_bprp": 0.522,
+   "chi_W3_bprp": 2.193,
+   "chi_W4_bprp": 3.039,
+   "dM_gk": -2.143,
+   "dM_sig_gk": -3.124,
+   "chi_W2_gk": -0.219,
+   "chi_W3_gk": 2.055,
+   "chi_W4_gk": 2.641
+  },
+  "ztf": {
+   "zg": {
+    "n": 443,
+    "median_mag": 18.417,
+    "median_err": 0.0355,
+    "p5_p95_mag": 0.1387,
+    "period_d": 0.1346,
+    "power": 0.063,
+    "amplitude_mag": 0.0166
+   },
+   "zr": {
+    "n": 667,
+    "median_mag": 16.571,
+    "median_err": 0.0145,
+    "p5_p95_mag": 0.0659,
+    "period_d": 0.997289,
+    "power": 0.167,
+    "amplitude_mag": 0.02
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "425388030741956992": {
+  "ra": 9.594628,
+  "dec": 58.767651,
+  "colour_test": {
+   "dM_bprp": 1.644,
+   "dM_sig_bprp": 3.126,
+   "chi_W2_bprp": -0.801,
+   "chi_W3_bprp": 5.509,
+   "chi_W4_bprp": 3.642,
+   "dM_gk": 2.768,
+   "dM_sig_gk": 4.289,
+   "chi_W2_gk": 0.059,
+   "chi_W3_gk": 5.534,
+   "chi_W4_gk": 3.67
+  },
+  "ztf": {
+   "zg": {
+    "n": 179,
+    "median_mag": 21.197,
+    "median_err": 0.1835,
+    "p5_p95_mag": 0.8307,
+    "period_d": 1.035084,
+    "power": 0.242,
+    "amplitude_mag": 0.2021
+   },
+   "zi": {
+    "n": 75,
+    "median_mag": 18.241,
+    "median_err": 0.0353,
+    "p5_p95_mag": 0.1013,
+    "period_d": 0.095332,
+    "power": 0.271,
+    "amplitude_mag": 0.0253
+   },
+   "zr": {
+    "n": 1054,
+    "median_mag": 19.711,
+    "median_err": 0.0873,
+    "p5_p95_mag": 0.319,
+    "period_d": 0.997289,
+    "power": 0.028,
+    "amplitude_mag": 0.0771
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2268030396314309376": {
+  "ra": 282.521397,
+  "dec": 74.547668,
+  "colour_test": {
+   "dM_bprp": 1.27,
+   "dM_sig_bprp": 3.102,
+   "chi_W2_bprp": 2.737,
+   "chi_W3_bprp": 3.266,
+   "chi_W4_bprp": 1.384,
+   "dM_gk": 1.645,
+   "dM_sig_gk": 3.461,
+   "chi_W2_gk": 4.64,
+   "chi_W3_gk": 3.448,
+   "chi_W4_gk": 1.523
+  },
+  "ztf": {
+   "n": 0
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "3417715862105364096": {
+  "ra": 82.182246,
+  "dec": 25.27228,
+  "colour_test": {
+   "dM_bprp": 2.444,
+   "dM_sig_bprp": 3.68,
+   "chi_W2_bprp": 18.79,
+   "chi_W3_bprp": 4.472,
+   "chi_W4_bprp": null,
+   "dM_gk": -1.656,
+   "dM_sig_gk": -0.89,
+   "chi_W2_gk": 3.284,
+   "chi_W3_gk": 3.081,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 5,
+    "median_mag": 20.771,
+    "median_err": 0.153,
+    "p5_p95_mag": 0.9931
+   },
+   "zi": {
+    "n": 36,
+    "median_mag": 18.756,
+    "median_err": 0.0394,
+    "p5_p95_mag": 0.2456
+   },
+   "zr": {
+    "n": 7,
+    "median_mag": 21.071,
+    "median_err": 0.2139,
+    "p5_p95_mag": 1.0543
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "1036037753512433280": {
+  "ra": 136.510509,
+  "dec": 56.172097,
+  "colour_test": {
+   "dM_bprp": 2.205,
+   "dM_sig_bprp": 3.371,
+   "chi_W2_bprp": -4.295,
+   "chi_W3_bprp": 5.147,
+   "chi_W4_bprp": 4.219,
+   "dM_gk": 0.226,
+   "dM_sig_gk": 0.252,
+   "chi_W2_gk": -1.791,
+   "chi_W3_gk": 4.935,
+   "chi_W4_gk": 4.101
+  },
+  "ztf": {
+   "zg": {
+    "n": 11,
+    "median_mag": 21.522,
+    "median_err": 0.2798,
+    "p5_p95_mag": 0.7858
+   },
+   "zi": {
+    "n": 126,
+    "median_mag": 18.611,
+    "median_err": 0.0579,
+    "p5_p95_mag": 0.18,
+    "period_d": 0.306062,
+    "power": 0.146,
+    "amplitude_mag": 0.0367
+   },
+   "zr": {
+    "n": 555,
+    "median_mag": 20.743,
+    "median_err": 0.2279,
+    "p5_p95_mag": 0.6557,
+    "period_d": 1.035084,
+    "power": 0.11,
+    "amplitude_mag": 0.1034
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2241063739773827072": {
+  "ra": 294.923433,
+  "dec": 62.91986,
+  "colour_test": {
+   "dM_bprp": 1.596,
+   "dM_sig_bprp": 2.991,
+   "chi_W2_bprp": 1.375,
+   "chi_W3_bprp": 3.889,
+   "chi_W4_bprp": null,
+   "dM_gk": 2.131,
+   "dM_sig_gk": 2.822,
+   "chi_W2_gk": 1.986,
+   "chi_W3_gk": 4.235,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 1090,
+    "median_mag": 19.115,
+    "median_err": 0.0498,
+    "p5_p95_mag": 0.2062,
+    "period_d": 29.55416,
+    "power": 0.026,
+    "amplitude_mag": 0.0153
+   },
+   "zi": {
+    "n": 258,
+    "median_mag": 16.095,
+    "median_err": 0.0134,
+    "p5_p95_mag": 0.0435,
+    "period_d": 0.052476,
+    "power": 0.087,
+    "amplitude_mag": 0.006
+   },
+   "zr": {
+    "n": 1301,
+    "median_mag": 17.506,
+    "median_err": 0.0183,
+    "p5_p95_mag": 0.0688,
+    "period_d": 0.994564,
+    "power": 0.029,
+    "amplitude_mag": 0.0054
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "227714149514567552": {
+  "ra": 64.002576,
+  "dec": 39.549122,
+  "colour_test": {
+   "dM_bprp": 1.848,
+   "dM_sig_bprp": 2.816,
+   "chi_W2_bprp": 3.929,
+   "chi_W3_bprp": 5.369,
+   "chi_W4_bprp": null,
+   "dM_gk": 1.349,
+   "dM_sig_gk": 2.667,
+   "chi_W2_gk": 3.495,
+   "chi_W3_gk": 5.358,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 3,
+    "median_mag": 21.208,
+    "median_err": 0.2144,
+    "p5_p95_mag": 0.9866
+   },
+   "zr": {
+    "n": 486,
+    "median_mag": 20.813,
+    "median_err": 0.182,
+    "p5_p95_mag": 0.6275,
+    "period_d": 0.997239,
+    "power": 0.173,
+    "amplitude_mag": 0.4357
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2223882869860225408": {
+  "ra": 325.029865,
+  "dec": 69.372097,
+  "colour_test": {
+   "dM_bprp": 1.756,
+   "dM_sig_bprp": 3.125,
+   "chi_W2_bprp": -3.862,
+   "chi_W3_bprp": 4.516,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.045,
+   "dM_sig_gk": 0.09,
+   "chi_W2_gk": -2.84,
+   "chi_W3_gk": 4.376,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 76,
+    "median_mag": 21.518,
+    "median_err": 0.2092,
+    "p5_p95_mag": 0.9312,
+    "period_d": 0.137043,
+    "power": 0.3,
+    "amplitude_mag": 0.2276
+   },
+   "zr": {
+    "n": 1419,
+    "median_mag": 20.349,
+    "median_err": 0.136,
+    "p5_p95_mag": 0.4974,
+    "period_d": 0.999829,
+    "power": 0.043,
+    "amplitude_mag": 0.0487
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "398736483065506048": {
+  "ra": 24.244745,
+  "dec": 46.287303,
+  "colour_test": {
+   "dM_bprp": 1.867,
+   "dM_sig_bprp": 3.118,
+   "chi_W2_bprp": -3.736,
+   "chi_W3_bprp": 5.095,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.273,
+   "dM_sig_gk": 0.349,
+   "chi_W2_gk": -1.678,
+   "chi_W3_gk": 4.808,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 10,
+    "median_mag": 21.804,
+    "median_err": 0.2466,
+    "p5_p95_mag": 1.3971
+   },
+   "zi": {
+    "n": 185,
+    "median_mag": 18.615,
+    "median_err": 0.0514,
+    "p5_p95_mag": 0.1848,
+    "period_d": 0.051264,
+    "power": 0.117,
+    "amplitude_mag": 0.0264
+   },
+   "zr": {
+    "n": 543,
+    "median_mag": 20.662,
+    "median_err": 0.1892,
+    "p5_p95_mag": 0.6281,
+    "period_d": 0.997338,
+    "power": 0.117,
+    "amplitude_mag": 0.2296
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "181962886567084672": {
+  "ra": 78.572909,
+  "dec": 33.912756,
+  "colour_test": {
+   "dM_bprp": 1.777,
+   "dM_sig_bprp": 2.97,
+   "chi_W2_bprp": -0.373,
+   "chi_W3_bprp": 4.817,
+   "chi_W4_bprp": 2.832,
+   "dM_gk": 0.351,
+   "dM_sig_gk": 0.407,
+   "chi_W2_gk": -0.373,
+   "chi_W3_gk": 4.676,
+   "chi_W4_gk": 2.737
+  },
+  "ztf": {
+   "zg": {
+    "n": 4,
+    "median_mag": 21.735,
+    "median_err": 0.2291,
+    "p5_p95_mag": 0.49
+   },
+   "zi": {
+    "n": 47,
+    "median_mag": 18.43,
+    "median_err": 0.0315,
+    "p5_p95_mag": 0.1443
+   },
+   "zr": {
+    "n": 375,
+    "median_mag": 20.57,
+    "median_err": 0.1571,
+    "p5_p95_mag": 0.5459,
+    "period_d": 0.997289,
+    "power": 0.114,
+    "amplitude_mag": 0.2518
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2250324067217631872": {
+  "ra": 306.191418,
+  "dec": 69.181531,
+  "colour_test": {
+   "dM_bprp": 1.632,
+   "dM_sig_bprp": 2.742,
+   "chi_W2_bprp": 2.517,
+   "chi_W3_bprp": 5.395,
+   "chi_W4_bprp": 3.074,
+   "dM_gk": -0.154,
+   "dM_sig_gk": -0.155,
+   "chi_W2_gk": 0.467,
+   "chi_W3_gk": 4.626,
+   "chi_W4_gk": 2.715
+  },
+  "ztf": {
+   "zr": {
+    "n": 30,
+    "median_mag": 20.87,
+    "median_err": 0.2084,
+    "p5_p95_mag": 0.7281
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2137004511914951936": {
+  "ra": 298.133732,
+  "dec": 51.977781,
+  "colour_test": {
+   "dM_bprp": 2.012,
+   "dM_sig_bprp": 2.632,
+   "chi_W2_bprp": 7.353,
+   "chi_W3_bprp": 4.281,
+   "chi_W4_bprp": 2.901,
+   "dM_gk": 1.112,
+   "dM_sig_gk": 1.185,
+   "chi_W2_gk": 2.601,
+   "chi_W3_gk": 4.047,
+   "chi_W4_gk": 2.716
+  },
+  "ztf": {
+   "zg": {
+    "n": 8,
+    "median_mag": 21.518,
+    "median_err": 0.1944,
+    "p5_p95_mag": 1.2085
+   },
+   "zr": {
+    "n": 274,
+    "median_mag": 21.103,
+    "median_err": 0.1882,
+    "p5_p95_mag": 0.7445,
+    "period_d": 0.507897,
+    "power": 0.202,
+    "amplitude_mag": 0.165
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2141959465359756544": {
+  "ra": 290.562051,
+  "dec": 56.440294,
+  "colour_test": {
+   "dM_bprp": 2.023,
+   "dM_sig_bprp": 2.453,
+   "chi_W2_bprp": 1.932,
+   "chi_W3_bprp": 3.976,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.782,
+   "dM_sig_gk": 0.688,
+   "chi_W2_gk": 0.524,
+   "chi_W3_gk": 3.075,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zr": {
+    "n": 454,
+    "median_mag": 21.109,
+    "median_err": 0.1902,
+    "p5_p95_mag": 0.8085,
+    "period_d": 29.55416,
+    "power": 0.196,
+    "amplitude_mag": 0.1556
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ },
+ "2229682042078669312": {
+  "ra": 334.569506,
+  "dec": 71.200123,
+  "colour_test": {
+   "dM_bprp": 1.878,
+   "dM_sig_bprp": 3.005,
+   "chi_W2_bprp": -0.387,
+   "chi_W3_bprp": 4.136,
+   "chi_W4_bprp": null,
+   "dM_gk": 0.796,
+   "dM_sig_gk": 1.654,
+   "chi_W2_gk": -0.792,
+   "chi_W3_gk": 4.032,
+   "chi_W4_gk": null
+  },
+  "ztf": {
+   "zg": {
+    "n": 3,
+    "median_mag": 20.656,
+    "median_err": 0.2081,
+    "p5_p95_mag": 0.8744
+   },
+   "zr": {
+    "n": 56,
+    "median_mag": 20.008,
+    "median_err": 0.1225,
+    "p5_p95_mag": 0.3702
+   }
+  },
+  "heasarc": {
+   "rass2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "rittercv": {
+    "n": 0,
+    "rows": []
+   },
+   "erassmain": {
+    "error": "skipped: archive down"
+   }
+  },
+  "catalogues": {
+   "vsx": {
+    "n": 0,
+    "rows": []
+   },
+   "ritter_kolb_cv": {
+    "n": 0,
+    "rows": []
+   },
+   "rosat_2rxs": {
+    "n": 0,
+    "rows": []
+   },
+   "galex_ais": {
+    "n": 0,
+    "rows": []
+   },
+   "sdss_wdms": {
+    "n": 0,
+    "rows": []
+   }
+  },
+  "simbad": {
+   "error": "skipped: archive down"
+  }
+ }
+}
