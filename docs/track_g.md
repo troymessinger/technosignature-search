@@ -71,10 +71,14 @@ Results: `results/track_g/` (`SUMMARY.md`, `summary.json`, `candidates.csv`, `fo
   power**; 40 could hide 50–75%, and the 10 highest are all AGN or starbursts (Seyfert/LINER/IRAS types,
   W1 − W2 > 0.7, radio). The median galaxy hides at most 9% (worst case over 150–600 K); 99% hide < 42%.
 - **Twin test:** 623 clean, non-AGN galaxies have a W3 excess > 3σ over their twins; 8 of these are also
-  > 2σ too faint for their dynamics; 1 balanced its energy. All 8 are rejected
-  (`results/track_g/vetting.json`): 4 are blends that the deblended Legacy Survey unWISE photometry
-  resolves, 1 an edge-on dusty disk, 1 a known IRAS starburst, and 2 fail the energy balance (the extra
-  infrared is 6–15% of the missing starlight).
+  > 2σ too faint for their dynamics; 1 balanced its energy. See
+  `results/track_g/vetting.json`: 5 fail the energy balance (the extra infrared is 6–23% of the missing
+  starlight), 1 is an edge-on dusty disk, 1 a known IRAS starburst, and 1 is open again.
+- **Correction, 2026-12-23:** four of these were first rejected as blends. The candidate list had positions
+  rounded to 5 significant figures, so the follow-up looked up to 17.5″ away from the galaxy. Those blend
+  reasons are withdrawn; `run.py` now writes positions in full and the follow-up is being repeated.
+- Five AGN-like galaxies outside the clean sample also show both signs. All are IRAS far-infrared sources
+  whose power peaks at 60–100 μm, which is cold dust, not 150–600 K waste heat.
 - Compared with G-HAT (none > 85% among ~10⁵ galaxies), this tightens the per-galaxy bound to < 75% at
   300 K for 4.4 × 10⁵ spectroscopic galaxies at z < 0.15, and adds a test that does not depend on
   modelling natural dust: none shows a balanced infrared excess plus optical deficit.
