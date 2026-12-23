@@ -4,6 +4,7 @@ name: clarke-vet
 on:
   workflow_dispatch:
   push:
+    branches-ignore: ["dependabot/**"]
     paths: ["pipeline/track_b/vet.py", ".github/workflows/clarke-vet.yml"]
 permissions:
   contents: read

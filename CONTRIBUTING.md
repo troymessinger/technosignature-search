@@ -25,9 +25,9 @@ only `results/units/A-xxxx.json` files (the summary files are rebuilt on `main`)
 pull request which agent you used.
 
 Every pull request is re-run independently by GitHub Actions, using the project's own pipeline, and is
-merged only if the results match. On your first pull request a maintainer has to approve the check
-run before it starts, so it may wait a little. A results pull request may contain result files only; code changes go
-in a separate pull request. See [docs/security.md](docs/security.md) for how volunteer machines are kept safe.
+merged only if the results match. A maintainer has to approve the check run before it starts,
+so it may wait a little. A pull request may contain result files only: code written outside the project
+is never run or merged. See [docs/security.md](docs/security.md) for how volunteer machines are kept safe.
 
 ## 2. Review candidates
 
@@ -39,7 +39,8 @@ you saw and a reason someone else can check. A maintainer records the verdict in
 
 ## 3. Improve the method
 
-Issues and pull requests to `pipeline/` are welcome; run `python -m pytest -q` first. Only Track A
+Open an issue that describes the change. Code from outside is never run or merged (rule 7 in
+[docs/security.md](docs/security.md)), so please don't send it as a pull request. Only Track A
 units are open to volunteer result PRs for now; the other tracks (Clarke belts in
 [docs/clarke.md](docs/clarke.md), transits, radio, dark spheres, vanishing stars) run in the project's
 own GitHub Actions, and reviews of their methods are very welcome.
