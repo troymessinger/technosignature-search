@@ -1158,8 +1158,8 @@
   "date": "2026-12-15"
  },
  "1088113476063191040": {
-  "status": "needs_followup",
-  "reason": "Low priority. Active red dwarf rotating every 2.60 d (ZTF r and i), with flares and ultraviolet light (GALEX), which explains the dips. W3 excess 5.3 sigma may lie up to 4.6\" from the star and looks broader than a point source (1.6 times), as for a galaxy behind it. See docs/cross.md.",
+  "status": "rejected",
+  "reason": "Galaxy behind the star. Pan-STARRS images with the star subtracted show a large galaxy centred 2.6\" south-east of the star (g 19.3, r 18.9, i 18.7, rough), about 6\" across, seen in all five bands. It lies within the 4.6\" that the W3 image allows, and the W3 source is 1.6 times broader than a point. The dips come from an active red dwarf rotating every 2.60 d (ZTF). Picture: results/cross/galaxy_behind_1088113476063191040.png. See docs/cross.md.",
   "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
@@ -1873,7 +1873,7 @@
  },
  "1686229006796424960": {
   "status": "needs_followup",
-  "reason": "Low priority. Too faint for its colour probably because it is metal-poor (Gaia [Fe/H] -0.64). W3 excess 6.3 sigma may lie up to 3.6\" from the star. No excess at 3-5 micron in SPHEREx. Hidden galaxies this bright are expected behind hundreds of the stars searched. See docs/cross.md.",
+  "reason": "Low priority. Too faint for its colour probably because it is metal-poor (Gaia [Fe/H] -0.64). W3 excess 6.3 sigma may lie up to 3.6\" from the star. No excess at 3-5 micron in SPHEREx. Hidden galaxies this bright are expected behind hundreds of the stars searched. Pan-STARRS images with the star subtracted hint at a blob 2.2\" north, about 4.7 mag fainter than the star in i. Insecure: only 2 to 3 comparison stars, and an artefact in g. See docs/cross.md.",
   "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
@@ -11330,7 +11330,7 @@
  },
  "1635581274974672768": {
   "status": "needs_followup",
-  "reason": "Red dwarf with a white dwarf companion, confirmed by eclipses: ZTF shows a flat-bottomed fading of about 7 min once per 2.789 h orbit, 0.92 mag deep in g, 0.33 in r, 0.09 in i. This explains the faintness and the dips. Still open: W3 is brighter than the pair should be (7.0 sigma with G-Ks); the image cannot place it (up to 3.1\" away). See docs/cross.md.",
+  "reason": "Red dwarf with a white dwarf companion, confirmed by eclipses: ZTF shows a flat-bottomed fading of about 7 min once per 2.789 h orbit, 0.92 mag deep in g, 0.33 in r, 0.09 in i. This explains the faintness and the dips. Still open: W3 is brighter than the pair should be (7.0 sigma with G-Ks); the image cannot place it (up to 3.1\" away). Pan-STARRS images with the star subtracted show no galaxy beyond about 0.8\", down to roughly 6 mag fainter than the star. See docs/cross.md.",
   "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
@@ -11660,7 +11660,7 @@
  },
  "1708956221381004928": {
   "status": "needs_followup",
-  "reason": "Low priority. Too faint because it is metal-poor (Gaia [Fe/H] -1.45, 83 km/s). W3 excess 5.8 sigma may lie up to 4.0\" from the star. Nothing at 0.75-5 micron (SPHEREx agrees with 2MASS and WISE). Hidden galaxies this bright are expected behind hundreds of the stars searched. See docs/cross.md.",
+  "reason": "Low priority. Too faint because it is metal-poor (Gaia [Fe/H] -1.45, 83 km/s). W3 excess 5.8 sigma may lie up to 4.0\" from the star. Nothing at 0.75-5 micron (SPHEREx agrees with 2MASS and WISE). Hidden galaxies this bright are expected behind hundreds of the stars searched. Pan-STARRS images with the star subtracted show two faint blobs in r, i and z, 2.3\" and 2.7\" from the star and about 5.5 mag fainter than it in i. Either could be the source, not proven. See docs/cross.md.",
   "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
