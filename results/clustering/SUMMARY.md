@@ -2,259 +2,259 @@
 
 Archival candidates only: nothing here is a detection (docs/cautions.md, docs/clustering.md).
 
-Run 2026-12-23T08:24:55+00:00: 412 of 414 finished units have a searched-star list, 412 of them are fully vetted. The survey has 768 units, so this is preliminary.
+Run 2026-12-23T21:41:53+00:00: 414 of 414 finished units have a searched-star list, 414 of them are fully vetted. The survey has 768 units, so this is preliminary.
 
 Ratio = observed pairs / pairs expected if the marked stars were random searched stars. 1 means no clustering. `sky_matched` is the headline: it keeps false patches on the sky and tests only for grouping in 3D.
 
-**Vetted stars, known young stars removed, sky-matched:** 353 pairs 3–10 pc apart against 344.8 expected (ratio 1.024, p = 0.3142); strongest patch p = 0.3333. Planted patches of extra marked stars within 10 pc were found this often: 5 stars 33%, 10 stars 100%, 20 stars 100%, 40 stars 100%.
+**Vetted stars, known young stars removed, sky-matched:** 353 pairs 3–10 pc apart against 344.7 expected (ratio 1.024, p = 0.3167); strongest patch p = 0.3284. Planted patches of extra marked stars within 10 pc were found this often: 5 stars 42%, 10 stars 95%, 20 stars 100%, 40 stars 100%.
 
 ## all_excess
 
-**star_and_environment**: 4834 marked of 597433 searched. Patch scan p = 0.005, 7 patches above the 95 % chance level.
+**star_and_environment**: 4843 marked of 600136 searched. Patch scan p = 0.005, 6 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 268 | 101.8 | 2.631 | 0.0025 |
-| 3–10 | 3766 | 2251.8 | 1.672 | 0.0025 |
-| 10–20 | 17280 | 12936.3 | 1.336 | 0.0025 |
-| 20–40 | 94624 | 82379.3 | 1.149 | 0.0025 |
+| 1–3 | 268 | 101.3 | 2.646 | 0.0025 |
+| 3–10 | 3771 | 2246.1 | 1.679 | 0.0025 |
+| 10–20 | 17319 | 12924.0 | 1.34 | 0.0025 |
+| 20–40 | 94938 | 82585.7 | 1.15 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 1584 | 720.4 | 2.199 | 0.005 |
-| 0.5–1 | 3257 | 1961.3 | 1.661 | 0.005 |
-| 1–2 | 10166 | 7156.8 | 1.42 | 0.005 |
-| 2–4 | 29666 | 25970.4 | 1.142 | 0.005 |
+| 0.05–0.5 | 1584 | 720.5 | 2.199 | 0.005 |
+| 0.5–1 | 3259 | 1966.6 | 1.657 | 0.005 |
+| 1–2 | 10172 | 7182.0 | 1.416 | 0.005 |
+| 2–4 | 29700 | 26036.8 | 1.141 | 0.005 |
 
-**plus_sky_unit_rate**: 4834 marked of 597433 searched. Patch scan p = 0.005, 5 patches above the 95 % chance level.
+**plus_sky_unit_rate**: 4843 marked of 600136 searched. Patch scan p = 0.005, 5 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 268 | 112.7 | 2.379 | 0.0025 |
-| 3–10 | 3766 | 2531.5 | 1.488 | 0.0025 |
-| 10–20 | 17280 | 14087.9 | 1.227 | 0.0025 |
-| 20–40 | 94624 | 83688.4 | 1.131 | 0.0025 |
+| 1–3 | 268 | 114.4 | 2.343 | 0.0025 |
+| 3–10 | 3771 | 2541.6 | 1.484 | 0.0025 |
+| 10–20 | 17319 | 14114.8 | 1.227 | 0.0025 |
+| 20–40 | 94938 | 84068.3 | 1.129 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 1584 | 876.9 | 1.806 | 0.005 |
-| 0.5–1 | 3257 | 2363.0 | 1.378 | 0.005 |
-| 1–2 | 10166 | 8354.4 | 1.217 | 0.005 |
-| 2–4 | 29666 | 28953.6 | 1.025 | 0.1592 |
+| 0.05–0.5 | 1584 | 872.6 | 1.815 | 0.005 |
+| 0.5–1 | 3259 | 2356.1 | 1.383 | 0.005 |
+| 1–2 | 10172 | 8345.9 | 1.219 | 0.005 |
+| 2–4 | 29700 | 28955.6 | 1.026 | 0.1493 |
 
-**sky_matched**: 4834 marked of 597433 searched. Patch scan p = 0.0249, 2 patches above the 95 % chance level.
+**sky_matched**: 4843 marked of 600136 searched. Patch scan p = 0.0299, 2 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 268 | 195.1 | 1.373 | 0.0025 |
-| 3–10 | 3766 | 3294.9 | 1.143 | 0.0025 |
-| 10–20 | 17280 | 16090.5 | 1.074 | 0.0025 |
-| 20–40 | 94624 | 88648.9 | 1.067 | 0.0025 |
+| 1–3 | 268 | 192.8 | 1.39 | 0.0025 |
+| 3–10 | 3771 | 3290.0 | 1.146 | 0.0025 |
+| 10–20 | 17319 | 16080.8 | 1.077 | 0.0025 |
+| 20–40 | 94938 | 88828.2 | 1.069 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 1584 | 1351.9 | 1.172 | 0.005 |
-| 0.5–1 | 3257 | 3556.4 | 0.916 | 1.0 |
-| 1–2 | 10166 | 10542.8 | 0.964 | 0.99 |
-| 2–4 | 29666 | 31988.8 | 0.927 | 1.0 |
+| 0.05–0.5 | 1584 | 1349.0 | 1.174 | 0.005 |
+| 0.5–1 | 3259 | 3559.9 | 0.915 | 1.0 |
+| 1–2 | 10172 | 10559.1 | 0.963 | 1.0 |
+| 2–4 | 29700 | 31992.2 | 0.928 | 1.0 |
 
 ## passed_vetting
 
-**star_and_environment**: 1695 marked of 597433 searched. Patch scan p = 0.0448, 2 patches above the 95 % chance level.
+**star_and_environment**: 1697 marked of 600136 searched. Patch scan p = 0.0498, 1 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 32 | 15.9 | 2.007 | 0.01 |
-| 3–10 | 437 | 276.0 | 1.583 | 0.0025 |
-| 10–20 | 1887 | 1449.5 | 1.302 | 0.0025 |
-| 20–40 | 10347 | 8964.7 | 1.154 | 0.0025 |
+| 1–3 | 32 | 15.2 | 2.101 | 0.0075 |
+| 3–10 | 437 | 272.2 | 1.605 | 0.0025 |
+| 10–20 | 1891 | 1445.3 | 1.308 | 0.0025 |
+| 20–40 | 10370 | 8975.8 | 1.155 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 244 | 92.5 | 2.637 | 0.005 |
-| 0.5–1 | 417 | 239.3 | 1.743 | 0.005 |
-| 1–2 | 1371 | 822.2 | 1.667 | 0.005 |
-| 2–4 | 3700 | 2812.4 | 1.316 | 0.005 |
+| 0.05–0.5 | 244 | 92.0 | 2.652 | 0.005 |
+| 0.5–1 | 417 | 236.1 | 1.766 | 0.005 |
+| 1–2 | 1371 | 814.1 | 1.684 | 0.005 |
+| 2–4 | 3704 | 2801.2 | 1.322 | 0.005 |
 
-**plus_sky_unit_rate**: 1695 marked of 597433 searched. Patch scan p = 0.5522, 0 patches above the 95 % chance level.
+**plus_sky_unit_rate**: 1697 marked of 600136 searched. Patch scan p = 0.5672, 0 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 32 | 19.4 | 1.651 | 0.0249 |
-| 3–10 | 437 | 333.6 | 1.31 | 0.0025 |
-| 10–20 | 1887 | 1697.7 | 1.111 | 0.02 |
-| 20–40 | 10347 | 9645.3 | 1.073 | 0.0299 |
+| 1–3 | 32 | 19.7 | 1.626 | 0.0349 |
+| 3–10 | 437 | 335.6 | 1.302 | 0.005 |
+| 10–20 | 1891 | 1704.2 | 1.11 | 0.0374 |
+| 20–40 | 10370 | 9668.4 | 1.073 | 0.0249 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 244 | 121.0 | 2.017 | 0.005 |
-| 0.5–1 | 417 | 313.3 | 1.331 | 0.005 |
-| 1–2 | 1371 | 1030.6 | 1.33 | 0.005 |
-| 2–4 | 3700 | 3367.3 | 1.099 | 0.0249 |
+| 0.05–0.5 | 244 | 122.6 | 1.99 | 0.005 |
+| 0.5–1 | 417 | 312.2 | 1.336 | 0.005 |
+| 1–2 | 1371 | 1035.8 | 1.324 | 0.005 |
+| 2–4 | 3704 | 3369.4 | 1.099 | 0.0547 |
 
-**sky_matched**: 1695 marked of 597433 searched. Patch scan p = 0.4527, 0 patches above the 95 % chance level.
+**sky_matched**: 1697 marked of 600136 searched. Patch scan p = 0.3682, 0 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 32 | 34.4 | 0.93 | 0.6633 |
-| 3–10 | 437 | 417.8 | 1.046 | 0.1671 |
-| 10–20 | 1887 | 1952.9 | 0.966 | 0.8853 |
-| 20–40 | 10347 | 10052.4 | 1.029 | 0.0424 |
+| 1–3 | 32 | 34.2 | 0.936 | 0.6359 |
+| 3–10 | 437 | 415.9 | 1.051 | 0.1596 |
+| 10–20 | 1891 | 1956.5 | 0.967 | 0.9027 |
+| 20–40 | 10370 | 10083.9 | 1.028 | 0.0549 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 244 | 186.3 | 1.309 | 0.005 |
-| 0.5–1 | 417 | 459.6 | 0.907 | 0.9701 |
-| 1–2 | 1371 | 1270.1 | 1.079 | 0.005 |
-| 2–4 | 3700 | 3723.7 | 0.994 | 0.6219 |
+| 0.05–0.5 | 244 | 185.4 | 1.316 | 0.005 |
+| 0.5–1 | 417 | 461.2 | 0.904 | 0.9751 |
+| 1–2 | 1371 | 1269.6 | 1.08 | 0.0149 |
+| 2–4 | 3704 | 3725.4 | 0.994 | 0.5871 |
 
 ## passed_vetting_no_known_young
 
-**star_and_environment**: 1600 marked of 590323 searched. Patch scan p = 0.0249, 2 patches above the 95 % chance level.
+**star_and_environment**: 1602 marked of 593008 searched. Patch scan p = 0.0249, 2 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 19 | 8.5 | 2.236 | 0.005 |
-| 3–10 | 353 | 216.4 | 1.632 | 0.0025 |
-| 10–20 | 1676 | 1272.5 | 1.317 | 0.0025 |
-| 20–40 | 9178 | 7800.6 | 1.177 | 0.0025 |
+| 1–3 | 19 | 8.4 | 2.254 | 0.0025 |
+| 3–10 | 353 | 215.3 | 1.64 | 0.0025 |
+| 10–20 | 1680 | 1266.3 | 1.327 | 0.0025 |
+| 20–40 | 9199 | 7786.9 | 1.181 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 214 | 79.2 | 2.701 | 0.005 |
-| 0.5–1 | 368 | 210.8 | 1.745 | 0.005 |
-| 1–2 | 1250 | 731.4 | 1.709 | 0.005 |
-| 2–4 | 3297 | 2517.7 | 1.31 | 0.005 |
+| 0.05–0.5 | 214 | 80.4 | 2.662 | 0.005 |
+| 0.5–1 | 368 | 210.9 | 1.745 | 0.005 |
+| 1–2 | 1250 | 729.4 | 1.714 | 0.005 |
+| 2–4 | 3301 | 2509.1 | 1.316 | 0.005 |
 
-**plus_sky_unit_rate**: 1600 marked of 590323 searched. Patch scan p = 0.5821, 0 patches above the 95 % chance level.
+**plus_sky_unit_rate**: 1602 marked of 593008 searched. Patch scan p = 0.5473, 0 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 19 | 12.0 | 1.585 | 0.0324 |
-| 3–10 | 353 | 275.4 | 1.282 | 0.005 |
-| 10–20 | 1676 | 1516.8 | 1.105 | 0.0449 |
-| 20–40 | 9178 | 8520.4 | 1.077 | 0.0299 |
+| 1–3 | 19 | 11.6 | 1.639 | 0.0175 |
+| 3–10 | 353 | 276.4 | 1.277 | 0.0025 |
+| 10–20 | 1680 | 1517.4 | 1.107 | 0.0224 |
+| 20–40 | 9199 | 8496.3 | 1.083 | 0.0224 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 214 | 106.5 | 2.01 | 0.005 |
-| 0.5–1 | 368 | 280.5 | 1.312 | 0.005 |
-| 1–2 | 1250 | 927.7 | 1.347 | 0.005 |
-| 2–4 | 3297 | 3034.4 | 1.087 | 0.0597 |
+| 0.05–0.5 | 214 | 107.0 | 2.0 | 0.005 |
+| 0.5–1 | 368 | 283.0 | 1.3 | 0.005 |
+| 1–2 | 1250 | 929.2 | 1.345 | 0.005 |
+| 2–4 | 3301 | 3019.1 | 1.093 | 0.0647 |
 
-**sky_matched**: 1600 marked of 590323 searched. Patch scan p = 0.3333, 0 patches above the 95 % chance level.
+**sky_matched**: 1602 marked of 593008 searched. Patch scan p = 0.3284, 0 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 19 | 17.3 | 1.095 | 0.3641 |
-| 3–10 | 353 | 344.8 | 1.024 | 0.3142 |
-| 10–20 | 1676 | 1740.1 | 0.963 | 0.9177 |
-| 20–40 | 9178 | 8851.8 | 1.037 | 0.02 |
+| 1–3 | 19 | 17.5 | 1.084 | 0.3791 |
+| 3–10 | 353 | 344.7 | 1.024 | 0.3167 |
+| 10–20 | 1680 | 1742.7 | 0.964 | 0.8878 |
+| 20–40 | 9199 | 8872.9 | 1.037 | 0.0125 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 214 | 158.5 | 1.35 | 0.005 |
-| 0.5–1 | 368 | 410.4 | 0.897 | 0.9851 |
-| 1–2 | 1250 | 1145.6 | 1.091 | 0.01 |
-| 2–4 | 3297 | 3339.2 | 0.987 | 0.7512 |
+| 0.05–0.5 | 214 | 161.5 | 1.325 | 0.005 |
+| 0.5–1 | 368 | 410.1 | 0.897 | 0.9801 |
+| 1–2 | 1250 | 1143.5 | 1.093 | 0.005 |
+| 2–4 | 3301 | 3343.2 | 0.987 | 0.7015 |
 
 ## failed_vetting
 
-**star_and_environment**: 3139 marked of 597433 searched. Patch scan p = 0.005, 5 patches above the 95 % chance level.
+**star_and_environment**: 3146 marked of 600136 searched. Patch scan p = 0.005, 6 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 144 | 40.8 | 3.532 | 0.0025 |
-| 3–10 | 1952 | 1043.7 | 1.87 | 0.0025 |
-| 10–20 | 8899 | 6231.7 | 1.428 | 0.0025 |
-| 20–40 | 47965 | 39725.2 | 1.207 | 0.0025 |
+| 1–3 | 144 | 41.8 | 3.448 | 0.0025 |
+| 3–10 | 1954 | 1048.1 | 1.864 | 0.0025 |
+| 10–20 | 8916 | 6228.3 | 1.432 | 0.0025 |
+| 20–40 | 48133 | 39820.8 | 1.209 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 690 | 334.2 | 2.065 | 0.005 |
-| 0.5–1 | 1557 | 928.5 | 1.677 | 0.005 |
-| 1–2 | 4904 | 3427.3 | 1.431 | 0.005 |
-| 2–4 | 14326 | 12674.0 | 1.13 | 0.005 |
+| 0.05–0.5 | 690 | 335.4 | 2.057 | 0.005 |
+| 0.5–1 | 1558 | 927.9 | 1.679 | 0.005 |
+| 1–2 | 4909 | 3441.1 | 1.427 | 0.005 |
+| 2–4 | 14345 | 12707.0 | 1.129 | 0.005 |
 
-**plus_sky_unit_rate**: 3139 marked of 597433 searched. Patch scan p = 0.005, 4 patches above the 95 % chance level.
+**plus_sky_unit_rate**: 3146 marked of 600136 searched. Patch scan p = 0.005, 4 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 144 | 49.1 | 2.932 | 0.0025 |
-| 3–10 | 1952 | 1214.2 | 1.608 | 0.0025 |
-| 10–20 | 8899 | 6897.1 | 1.29 | 0.0025 |
-| 20–40 | 47965 | 40570.2 | 1.182 | 0.0025 |
+| 1–3 | 144 | 48.9 | 2.945 | 0.0025 |
+| 3–10 | 1954 | 1217.2 | 1.605 | 0.0025 |
+| 10–20 | 8916 | 6922.0 | 1.288 | 0.0025 |
+| 20–40 | 48133 | 40815.7 | 1.179 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 690 | 410.4 | 1.681 | 0.005 |
-| 0.5–1 | 1557 | 1129.8 | 1.378 | 0.005 |
-| 1–2 | 4904 | 4044.6 | 1.212 | 0.005 |
-| 2–4 | 14326 | 14202.8 | 1.009 | 0.403 |
+| 0.05–0.5 | 690 | 412.2 | 1.674 | 0.005 |
+| 0.5–1 | 1558 | 1131.4 | 1.377 | 0.005 |
+| 1–2 | 4909 | 4054.0 | 1.211 | 0.005 |
+| 2–4 | 14345 | 14278.1 | 1.005 | 0.4726 |
 
-**sky_matched**: 3139 marked of 597433 searched. Patch scan p = 0.01, 4 patches above the 95 % chance level.
+**sky_matched**: 3146 marked of 600136 searched. Patch scan p = 0.0199, 3 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 144 | 82.7 | 1.742 | 0.0025 |
-| 3–10 | 1952 | 1636.7 | 1.193 | 0.0025 |
-| 10–20 | 8899 | 8083.4 | 1.101 | 0.0025 |
-| 20–40 | 47965 | 44229.7 | 1.084 | 0.0025 |
+| 1–3 | 144 | 82.3 | 1.751 | 0.0025 |
+| 3–10 | 1954 | 1637.8 | 1.193 | 0.0025 |
+| 10–20 | 8916 | 8093.8 | 1.102 | 0.0025 |
+| 20–40 | 48133 | 44329.2 | 1.086 | 0.0025 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 690 | 626.9 | 1.101 | 0.0149 |
-| 0.5–1 | 1557 | 1694.4 | 0.919 | 1.0 |
-| 1–2 | 4904 | 5143.9 | 0.953 | 0.995 |
-| 2–4 | 14326 | 15862.5 | 0.903 | 1.0 |
+| 0.05–0.5 | 690 | 630.8 | 1.094 | 0.01 |
+| 0.5–1 | 1558 | 1699.0 | 0.917 | 1.0 |
+| 1–2 | 4909 | 5149.0 | 0.953 | 1.0 |
+| 2–4 | 14345 | 15912.8 | 0.901 | 1.0 |
 
 ## control_known_young
 
-**star_and_environment**: 1415 marked of 597433 searched. Patch scan p = 0.005, 17 patches above the 95 % chance level.
+**star_and_environment**: 1423 marked of 600136 searched. Patch scan p = 0.005, 21 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 649 | 38.6 | 16.815 | 0.0025 |
-| 3–10 | 4463 | 400.9 | 11.133 | 0.0025 |
-| 10–20 | 2674 | 1703.9 | 1.569 | 0.0025 |
-| 20–40 | 10534 | 10238.8 | 1.029 | 0.2843 |
+| 1–3 | 649 | 38.9 | 16.7 | 0.0025 |
+| 3–10 | 4463 | 403.0 | 11.074 | 0.0025 |
+| 10–20 | 2683 | 1727.0 | 1.554 | 0.0025 |
+| 20–40 | 10586 | 10328.4 | 1.025 | 0.3117 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 80 | 80.0 | 1.0 | 0.5075 |
-| 0.5–1 | 231 | 217.2 | 1.063 | 0.2438 |
-| 1–2 | 758 | 783.7 | 0.967 | 0.6468 |
-| 2–4 | 2467 | 2868.4 | 0.86 | 1.0 |
+| 0.05–0.5 | 81 | 81.0 | 0.999 | 0.4478 |
+| 0.5–1 | 231 | 222.3 | 1.039 | 0.3333 |
+| 1–2 | 759 | 796.2 | 0.953 | 0.7363 |
+| 2–4 | 2481 | 2909.3 | 0.853 | 0.99 |
 
-**plus_sky_unit_rate**: 1415 marked of 597433 searched. Patch scan p = 0.005, 14 patches above the 95 % chance level.
+**plus_sky_unit_rate**: 1423 marked of 600136 searched. Patch scan p = 0.005, 13 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 649 | 58.1 | 11.168 | 0.0025 |
-| 3–10 | 4463 | 611.4 | 7.299 | 0.0025 |
-| 10–20 | 2674 | 1950.2 | 1.371 | 0.0025 |
-| 20–40 | 10534 | 11108.2 | 0.948 | 0.8354 |
+| 1–3 | 649 | 58.5 | 11.091 | 0.0025 |
+| 3–10 | 4463 | 609.9 | 7.318 | 0.0025 |
+| 10–20 | 2683 | 1943.7 | 1.38 | 0.0025 |
+| 20–40 | 10586 | 11130.5 | 0.951 | 0.8105 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 80 | 90.3 | 0.885 | 0.7811 |
-| 0.5–1 | 231 | 246.8 | 0.936 | 0.7313 |
-| 1–2 | 758 | 912.2 | 0.831 | 0.995 |
-| 2–4 | 2467 | 3219.4 | 0.766 | 1.0 |
+| 0.05–0.5 | 81 | 90.6 | 0.894 | 0.796 |
+| 0.5–1 | 231 | 248.2 | 0.931 | 0.7612 |
+| 1–2 | 759 | 916.1 | 0.829 | 0.995 |
+| 2–4 | 2481 | 3238.6 | 0.766 | 1.0 |
 
-**sky_matched**: 1415 marked of 597433 searched. Patch scan p = 0.005, 5 patches above the 95 % chance level.
+**sky_matched**: 1423 marked of 600136 searched. Patch scan p = 0.005, 5 patches above the 95 % chance level.
 
 | separation (pc) | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 1–3 | 649 | 349.9 | 1.855 | 0.0025 |
-| 3–10 | 4463 | 1868.4 | 2.389 | 0.0025 |
-| 10–20 | 2674 | 2221.3 | 1.204 | 0.0025 |
-| 20–40 | 10534 | 11506.2 | 0.916 | 0.9975 |
+| 1–3 | 649 | 350.9 | 1.849 | 0.0025 |
+| 3–10 | 4463 | 1863.6 | 2.395 | 0.0025 |
+| 10–20 | 2683 | 2217.0 | 1.21 | 0.0025 |
+| 20–40 | 10586 | 11509.7 | 0.92 | 1.0 |
 
 | angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |
 |---|---|---|---|---|
-| 0.05–0.5 | 80 | 195.0 | 0.41 | 1.0 |
-| 0.5–1 | 231 | 527.7 | 0.438 | 1.0 |
-| 1–2 | 758 | 1542.1 | 0.492 | 1.0 |
-| 2–4 | 2467 | 3329.2 | 0.741 | 1.0 |
+| 0.05–0.5 | 81 | 197.0 | 0.411 | 1.0 |
+| 0.5–1 | 231 | 531.8 | 0.434 | 1.0 |
+| 1–2 | 759 | 1566.7 | 0.484 | 1.0 |
+| 2–4 | 2481 | 3345.8 | 0.742 | 1.0 |
 

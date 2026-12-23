@@ -1,12 +1,12 @@
 {
- "run_utc": "2026-12-23T08:24:55+00:00",
+ "run_utc": "2026-12-23T21:41:53+00:00",
  "units_done": 414,
- "units_with_star_list": 412,
- "units_fully_vetted": 412,
+ "units_with_star_list": 414,
+ "units_fully_vetted": 414,
  "young_star_catalogues": {
-  "hunt2023": 3942,
-  "kerr2021": 3255,
-  "zari2018": 1365
+  "hunt2023": 3945,
+  "kerr2021": 3266,
+  "zari2018": 1372
  },
  "environment_maps": [
   "gaia_counts",
@@ -17,9 +17,9 @@
  "tests": {
   "all_excess": {
    "star_and_environment": {
-    "n_marked": 4834,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.1842,
+    "n_marked": 4843,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.1838,
     "pairs": [
      {
       "separation_pc": [
@@ -27,12 +27,12 @@
        3.0
       ],
       "observed": 268,
-      "expected": 101.8,
+      "expected": 101.3,
       "chance_95pct_range": [
-       76.8,
-       132.2
+       73.9,
+       137.7
       ],
-      "ratio": 2.631,
+      "ratio": 2.646,
       "p_value": 0.0025
      },
      {
@@ -40,13 +40,13 @@
        3.0,
        10.0
       ],
-      "observed": 3766,
-      "expected": 2251.8,
+      "observed": 3771,
+      "expected": 2246.1,
       "chance_95pct_range": [
-       2109.4,
-       2398.5
+       2111.8,
+       2409.0
       ],
-      "ratio": 1.672,
+      "ratio": 1.679,
       "p_value": 0.0025
      },
      {
@@ -54,13 +54,13 @@
        10.0,
        20.0
       ],
-      "observed": 17280,
-      "expected": 12936.3,
+      "observed": 17319,
+      "expected": 12924.0,
       "chance_95pct_range": [
-       12397.0,
-       13533.6
+       12360.3,
+       13526.0
       ],
-      "ratio": 1.336,
+      "ratio": 1.34,
       "p_value": 0.0025
      },
      {
@@ -68,13 +68,13 @@
        20.0,
        40.0
       ],
-      "observed": 94624,
-      "expected": 82379.3,
+      "observed": 94938,
+      "expected": 82585.7,
       "chance_95pct_range": [
-       79072.7,
-       85334.3
+       79545.2,
+       85714.6
       ],
-      "ratio": 1.149,
+      "ratio": 1.15,
       "p_value": 0.0025
      }
     ],
@@ -85,10 +85,10 @@
        0.5
       ],
       "observed": 1584,
-      "expected": 720.4,
+      "expected": 720.5,
       "chance_95pct_range": [
-       670.4,
-       783.7
+       657.6,
+       790.9
       ],
       "ratio": 2.199,
       "p_value": 0.005
@@ -98,13 +98,13 @@
        0.5,
        1.0
       ],
-      "observed": 3257,
-      "expected": 1961.3,
+      "observed": 3259,
+      "expected": 1966.6,
       "chance_95pct_range": [
-       1828.5,
-       2112.0
+       1846.4,
+       2074.4
       ],
-      "ratio": 1.661,
+      "ratio": 1.657,
       "p_value": 0.005
      },
      {
@@ -112,13 +112,13 @@
        1.0,
        2.0
       ],
-      "observed": 10166,
-      "expected": 7156.8,
+      "observed": 10172,
+      "expected": 7182.0,
       "chance_95pct_range": [
-       6746.5,
-       7532.8
+       6866.1,
+       7510.4
       ],
-      "ratio": 1.42,
+      "ratio": 1.416,
       "p_value": 0.005
      },
      {
@@ -126,29 +126,29 @@
        2.0,
        4.0
       ],
-      "observed": 29666,
-      "expected": 25970.4,
+      "observed": 29700,
+      "expected": 26036.8,
       "chance_95pct_range": [
-       24719.1,
-       27248.5
+       24933.5,
+       27153.5
       ],
-      "ratio": 1.142,
+      "ratio": 1.141,
       "p_value": 0.005
      }
     ],
     "scan": {
-     "best": 46.13,
-     "chance_median": 9.9,
-     "chance_95th": 12.29,
-     "chance_99th": 13.62,
+     "best": 46.31,
+     "chance_median": 9.69,
+     "chance_95th": 12.87,
+     "chance_99th": 14.14,
      "p_value": 0.005
     },
-    "patches": 7
+    "patches": 6
    },
    "plus_sky_unit_rate": {
-    "n_marked": 4834,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.1982,
+    "n_marked": 4843,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.1986,
     "pairs": [
      {
       "separation_pc": [
@@ -156,12 +156,12 @@
        3.0
       ],
       "observed": 268,
-      "expected": 112.7,
+      "expected": 114.4,
       "chance_95pct_range": [
-       87.9,
-       142.2
+       89.0,
+       146.9
       ],
-      "ratio": 2.379,
+      "ratio": 2.343,
       "p_value": 0.0025
      },
      {
@@ -169,13 +169,13 @@
        3.0,
        10.0
       ],
-      "observed": 3766,
-      "expected": 2531.5,
+      "observed": 3771,
+      "expected": 2541.6,
       "chance_95pct_range": [
-       2379.5,
-       2691.9
+       2363.0,
+       2700.8
       ],
-      "ratio": 1.488,
+      "ratio": 1.484,
       "p_value": 0.0025
      },
      {
@@ -183,11 +183,11 @@
        10.0,
        20.0
       ],
-      "observed": 17280,
-      "expected": 14087.9,
+      "observed": 17319,
+      "expected": 14114.8,
       "chance_95pct_range": [
-       13498.8,
-       14725.4
+       13401.9,
+       14791.2
       ],
       "ratio": 1.227,
       "p_value": 0.0025
@@ -197,13 +197,13 @@
        20.0,
        40.0
       ],
-      "observed": 94624,
-      "expected": 83688.4,
+      "observed": 94938,
+      "expected": 84068.3,
       "chance_95pct_range": [
-       80612.1,
-       86688.1
+       80803.1,
+       87441.5
       ],
-      "ratio": 1.131,
+      "ratio": 1.129,
       "p_value": 0.0025
      }
     ],
@@ -214,12 +214,12 @@
        0.5
       ],
       "observed": 1584,
-      "expected": 876.9,
+      "expected": 872.6,
       "chance_95pct_range": [
-       812.5,
-       956.6
+       802.8,
+       950.7
       ],
-      "ratio": 1.806,
+      "ratio": 1.815,
       "p_value": 0.005
      },
      {
@@ -227,13 +227,13 @@
        0.5,
        1.0
       ],
-      "observed": 3257,
-      "expected": 2363.0,
+      "observed": 3259,
+      "expected": 2356.1,
       "chance_95pct_range": [
-       2217.2,
-       2532.5
+       2201.9,
+       2521.7
       ],
-      "ratio": 1.378,
+      "ratio": 1.383,
       "p_value": 0.005
      },
      {
@@ -241,13 +241,13 @@
        1.0,
        2.0
       ],
-      "observed": 10166,
-      "expected": 8354.4,
+      "observed": 10172,
+      "expected": 8345.9,
       "chance_95pct_range": [
-       7909.4,
-       8810.1
+       7868.3,
+       8890.2
       ],
-      "ratio": 1.217,
+      "ratio": 1.219,
       "p_value": 0.005
      },
      {
@@ -255,29 +255,29 @@
        2.0,
        4.0
       ],
-      "observed": 29666,
-      "expected": 28953.6,
+      "observed": 29700,
+      "expected": 28955.6,
       "chance_95pct_range": [
-       27539.8,
-       30433.8
+       27603.5,
+       30486.4
       ],
-      "ratio": 1.025,
-      "p_value": 0.1592
+      "ratio": 1.026,
+      "p_value": 0.1493
      }
     ],
     "scan": {
-     "best": 25.36,
-     "chance_median": 9.82,
-     "chance_95th": 12.52,
-     "chance_99th": 13.18,
+     "best": 25.41,
+     "chance_median": 9.74,
+     "chance_95th": 12.62,
+     "chance_99th": 13.93,
      "p_value": 0.005
     },
     "patches": 5
    },
    "sky_matched": {
-    "n_marked": 4834,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.4629,
+    "n_marked": 4843,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.463,
     "pairs": [
      {
       "separation_pc": [
@@ -285,12 +285,12 @@
        3.0
       ],
       "observed": 268,
-      "expected": 195.1,
+      "expected": 192.8,
       "chance_95pct_range": [
-       166.0,
-       226.0
+       162.0,
+       225.0
       ],
-      "ratio": 1.373,
+      "ratio": 1.39,
       "p_value": 0.0025
      },
      {
@@ -298,13 +298,13 @@
        3.0,
        10.0
       ],
-      "observed": 3766,
-      "expected": 3294.9,
+      "observed": 3771,
+      "expected": 3290.0,
       "chance_95pct_range": [
-       3177.0,
-       3411.1
+       3164.0,
+       3409.1
       ],
-      "ratio": 1.143,
+      "ratio": 1.146,
       "p_value": 0.0025
      },
      {
@@ -312,13 +312,13 @@
        10.0,
        20.0
       ],
-      "observed": 17280,
-      "expected": 16090.5,
+      "observed": 17319,
+      "expected": 16080.8,
       "chance_95pct_range": [
-       15788.9,
-       16458.6
+       15761.8,
+       16422.3
       ],
-      "ratio": 1.074,
+      "ratio": 1.077,
       "p_value": 0.0025
      },
      {
@@ -326,13 +326,13 @@
        20.0,
        40.0
       ],
-      "observed": 94624,
-      "expected": 88648.9,
+      "observed": 94938,
+      "expected": 88828.2,
       "chance_95pct_range": [
-       87319.5,
-       90048.8
+       87543.9,
+       90309.6
       ],
-      "ratio": 1.067,
+      "ratio": 1.069,
       "p_value": 0.0025
      }
     ],
@@ -343,12 +343,12 @@
        0.5
       ],
       "observed": 1584,
-      "expected": 1351.9,
+      "expected": 1349.0,
       "chance_95pct_range": [
-       1291.9,
-       1419.0
+       1288.8,
+       1419.1
       ],
-      "ratio": 1.172,
+      "ratio": 1.174,
       "p_value": 0.005
      },
      {
@@ -356,13 +356,13 @@
        0.5,
        1.0
       ],
-      "observed": 3257,
-      "expected": 3556.4,
+      "observed": 3259,
+      "expected": 3559.9,
       "chance_95pct_range": [
-       3417.9,
-       3688.2
+       3445.0,
+       3673.1
       ],
-      "ratio": 0.916,
+      "ratio": 0.915,
       "p_value": 1.0
      },
      {
@@ -370,44 +370,44 @@
        1.0,
        2.0
       ],
-      "observed": 10166,
-      "expected": 10542.8,
+      "observed": 10172,
+      "expected": 10559.1,
       "chance_95pct_range": [
-       10242.8,
-       10808.0
+       10310.8,
+       10828.0
       ],
-      "ratio": 0.964,
-      "p_value": 0.99
+      "ratio": 0.963,
+      "p_value": 1.0
      },
      {
       "separation_deg": [
        2.0,
        4.0
       ],
-      "observed": 29666,
-      "expected": 31988.8,
+      "observed": 29700,
+      "expected": 31992.2,
       "chance_95pct_range": [
-       31348.9,
-       32657.1
+       31352.3,
+       32680.6
       ],
-      "ratio": 0.927,
+      "ratio": 0.928,
       "p_value": 1.0
      }
     ],
     "scan": {
-     "best": 19.45,
-     "chance_median": 12.75,
-     "chance_95th": 16.85,
-     "chance_99th": 20.02,
-     "p_value": 0.0249
+     "best": 19.49,
+     "chance_median": 13.46,
+     "chance_95th": 17.93,
+     "chance_99th": 20.4,
+     "p_value": 0.0299
     },
     "patches": 2
    }
   },
   "passed_vetting": {
    "star_and_environment": {
-    "n_marked": 1695,
-    "n_searched": 597433,
+    "n_marked": 1697,
+    "n_searched": 600136,
     "expected_from_stars_with_p_above_half": 0.042,
     "pairs": [
      {
@@ -416,13 +416,13 @@
        3.0
       ],
       "observed": 32,
-      "expected": 15.9,
+      "expected": 15.2,
       "chance_95pct_range": [
-       7.2,
-       28.0
+       7.1,
+       25.0
       ],
-      "ratio": 2.007,
-      "p_value": 0.01
+      "ratio": 2.101,
+      "p_value": 0.0075
      },
      {
       "separation_pc": [
@@ -430,12 +430,12 @@
        10.0
       ],
       "observed": 437,
-      "expected": 276.0,
+      "expected": 272.2,
       "chance_95pct_range": [
-       228.0,
-       330.9
+       230.3,
+       326.0
       ],
-      "ratio": 1.583,
+      "ratio": 1.605,
       "p_value": 0.0025
      },
      {
@@ -443,13 +443,13 @@
        10.0,
        20.0
       ],
-      "observed": 1887,
-      "expected": 1449.5,
+      "observed": 1891,
+      "expected": 1445.3,
       "chance_95pct_range": [
-       1315.6,
-       1602.0
+       1311.8,
+       1593.3
       ],
-      "ratio": 1.302,
+      "ratio": 1.308,
       "p_value": 0.0025
      },
      {
@@ -457,13 +457,13 @@
        20.0,
        40.0
       ],
-      "observed": 10347,
-      "expected": 8964.7,
+      "observed": 10370,
+      "expected": 8975.8,
       "chance_95pct_range": [
-       8370.2,
-       9589.7
+       8462.5,
+       9590.7
       ],
-      "ratio": 1.154,
+      "ratio": 1.155,
       "p_value": 0.0025
      }
     ],
@@ -474,12 +474,12 @@
        0.5
       ],
       "observed": 244,
-      "expected": 92.5,
+      "expected": 92.0,
       "chance_95pct_range": [
-       71.6,
-       116.6
+       68.0,
+       114.2
       ],
-      "ratio": 2.637,
+      "ratio": 2.652,
       "p_value": 0.005
      },
      {
@@ -488,12 +488,12 @@
        1.0
       ],
       "observed": 417,
-      "expected": 239.3,
+      "expected": 236.1,
       "chance_95pct_range": [
-       205.3,
-       284.2
+       196.8,
+       278.9
       ],
-      "ratio": 1.743,
+      "ratio": 1.766,
       "p_value": 0.005
      },
      {
@@ -502,12 +502,12 @@
        2.0
       ],
       "observed": 1371,
-      "expected": 822.2,
+      "expected": 814.1,
       "chance_95pct_range": [
-       719.7,
-       929.5
+       716.5,
+       913.0
       ],
-      "ratio": 1.667,
+      "ratio": 1.684,
       "p_value": 0.005
      },
      {
@@ -515,29 +515,29 @@
        2.0,
        4.0
       ],
-      "observed": 3700,
-      "expected": 2812.4,
+      "observed": 3704,
+      "expected": 2801.2,
       "chance_95pct_range": [
-       2563.8,
-       3088.2
+       2560.7,
+       3043.9
       ],
-      "ratio": 1.316,
+      "ratio": 1.322,
       "p_value": 0.005
      }
     ],
     "scan": {
-     "best": 12.66,
-     "chance_median": 9.3,
-     "chance_95th": 12.38,
-     "chance_99th": 14.7,
-     "p_value": 0.0448
+     "best": 12.7,
+     "chance_median": 9.45,
+     "chance_95th": 12.44,
+     "chance_99th": 14.46,
+     "p_value": 0.0498
     },
-    "patches": 2
+    "patches": 1
    },
    "plus_sky_unit_rate": {
-    "n_marked": 1695,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.0527,
+    "n_marked": 1697,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.0529,
     "pairs": [
      {
       "separation_pc": [
@@ -545,13 +545,13 @@
        3.0
       ],
       "observed": 32,
-      "expected": 19.4,
+      "expected": 19.7,
       "chance_95pct_range": [
-       9.5,
-       31.5
+       10.5,
+       33.4
       ],
-      "ratio": 1.651,
-      "p_value": 0.0249
+      "ratio": 1.626,
+      "p_value": 0.0349
      },
      {
       "separation_pc": [
@@ -559,41 +559,41 @@
        10.0
       ],
       "observed": 437,
-      "expected": 333.6,
+      "expected": 335.6,
       "chance_95pct_range": [
-       279.8,
-       388.7
+       284.8,
+       396.4
       ],
-      "ratio": 1.31,
-      "p_value": 0.0025
+      "ratio": 1.302,
+      "p_value": 0.005
      },
      {
       "separation_pc": [
        10.0,
        20.0
       ],
-      "observed": 1887,
-      "expected": 1697.7,
+      "observed": 1891,
+      "expected": 1704.2,
       "chance_95pct_range": [
-       1514.0,
-       1878.6
+       1534.6,
+       1909.1
       ],
-      "ratio": 1.111,
-      "p_value": 0.02
+      "ratio": 1.11,
+      "p_value": 0.0374
      },
      {
       "separation_pc": [
        20.0,
        40.0
       ],
-      "observed": 10347,
-      "expected": 9645.3,
+      "observed": 10370,
+      "expected": 9668.4,
       "chance_95pct_range": [
-       8983.4,
-       10357.6
+       9059.5,
+       10350.0
       ],
       "ratio": 1.073,
-      "p_value": 0.0299
+      "p_value": 0.0249
      }
     ],
     "same_sightline_different_distance": [
@@ -603,12 +603,12 @@
        0.5
       ],
       "observed": 244,
-      "expected": 121.0,
+      "expected": 122.6,
       "chance_95pct_range": [
-       95.7,
-       149.4
+       96.2,
+       155.4
       ],
-      "ratio": 2.017,
+      "ratio": 1.99,
       "p_value": 0.005
      },
      {
@@ -617,12 +617,12 @@
        1.0
       ],
       "observed": 417,
-      "expected": 313.3,
+      "expected": 312.2,
       "chance_95pct_range": [
-       264.3,
-       363.1
+       259.0,
+       362.1
       ],
-      "ratio": 1.331,
+      "ratio": 1.336,
       "p_value": 0.005
      },
      {
@@ -631,12 +631,12 @@
        2.0
       ],
       "observed": 1371,
-      "expected": 1030.6,
+      "expected": 1035.8,
       "chance_95pct_range": [
-       911.0,
-       1165.8
+       910.0,
+       1160.1
       ],
-      "ratio": 1.33,
+      "ratio": 1.324,
       "p_value": 0.005
      },
      {
@@ -644,29 +644,29 @@
        2.0,
        4.0
       ],
-      "observed": 3700,
-      "expected": 3367.3,
+      "observed": 3704,
+      "expected": 3369.4,
       "chance_95pct_range": [
-       3035.5,
-       3687.5
+       3043.2,
+       3766.6
       ],
       "ratio": 1.099,
-      "p_value": 0.0249
+      "p_value": 0.0547
      }
     ],
     "scan": {
      "best": 9.3,
-     "chance_median": 9.39,
-     "chance_95th": 12.74,
-     "chance_99th": 13.77,
-     "p_value": 0.5522
+     "chance_median": 9.62,
+     "chance_95th": 12.64,
+     "chance_99th": 13.6,
+     "p_value": 0.5672
     },
     "patches": 0
    },
    "sky_matched": {
-    "n_marked": 1695,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.2564,
+    "n_marked": 1697,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.2562,
     "pairs": [
      {
       "separation_pc": [
@@ -674,13 +674,13 @@
        3.0
       ],
       "observed": 32,
-      "expected": 34.4,
+      "expected": 34.2,
       "chance_95pct_range": [
        23.0,
-       48.0
+       49.0
       ],
-      "ratio": 0.93,
-      "p_value": 0.6633
+      "ratio": 0.936,
+      "p_value": 0.6359
      },
      {
       "separation_pc": [
@@ -688,41 +688,41 @@
        10.0
       ],
       "observed": 437,
-      "expected": 417.8,
+      "expected": 415.9,
       "chance_95pct_range": [
-       382.0,
-       459.0
+       381.0,
+       461.0
       ],
-      "ratio": 1.046,
-      "p_value": 0.1671
+      "ratio": 1.051,
+      "p_value": 0.1596
      },
      {
       "separation_pc": [
        10.0,
        20.0
       ],
-      "observed": 1887,
-      "expected": 1952.9,
+      "observed": 1891,
+      "expected": 1956.5,
       "chance_95pct_range": [
-       1849.0,
-       2077.0
+       1865.0,
+       2060.1
       ],
-      "ratio": 0.966,
-      "p_value": 0.8853
+      "ratio": 0.967,
+      "p_value": 0.9027
      },
      {
       "separation_pc": [
        20.0,
        40.0
       ],
-      "observed": 10347,
-      "expected": 10052.4,
+      "observed": 10370,
+      "expected": 10083.9,
       "chance_95pct_range": [
-       9734.9,
-       10385.0
+       9782.0,
+       10415.0
       ],
-      "ratio": 1.029,
-      "p_value": 0.0424
+      "ratio": 1.028,
+      "p_value": 0.0549
      }
     ],
     "same_sightline_different_distance": [
@@ -732,12 +732,12 @@
        0.5
       ],
       "observed": 244,
-      "expected": 186.3,
+      "expected": 185.4,
       "chance_95pct_range": [
-       160.0,
-       209.1
+       162.0,
+       210.0
       ],
-      "ratio": 1.309,
+      "ratio": 1.316,
       "p_value": 0.005
      },
      {
@@ -746,13 +746,13 @@
        1.0
       ],
       "observed": 417,
-      "expected": 459.6,
+      "expected": 461.2,
       "chance_95pct_range": [
-       416.0,
-       502.0
+       418.9,
+       503.0
       ],
-      "ratio": 0.907,
-      "p_value": 0.9701
+      "ratio": 0.904,
+      "p_value": 0.9751
      },
      {
       "separation_deg": [
@@ -760,44 +760,44 @@
        2.0
       ],
       "observed": 1371,
-      "expected": 1270.1,
+      "expected": 1269.6,
       "chance_95pct_range": [
-       1188.7,
-       1342.0
+       1195.0,
+       1345.0
       ],
-      "ratio": 1.079,
-      "p_value": 0.005
+      "ratio": 1.08,
+      "p_value": 0.0149
      },
      {
       "separation_deg": [
        2.0,
        4.0
       ],
-      "observed": 3700,
-      "expected": 3723.7,
+      "observed": 3704,
+      "expected": 3725.4,
       "chance_95pct_range": [
-       3574.1,
-       3881.2
+       3557.0,
+       3872.1
       ],
       "ratio": 0.994,
-      "p_value": 0.6219
+      "p_value": 0.5871
      }
     ],
     "scan": {
-     "best": 7.27,
-     "chance_median": 7.14,
-     "chance_95th": 8.87,
-     "chance_99th": 9.75,
-     "p_value": 0.4527
+     "best": 7.28,
+     "chance_median": 6.94,
+     "chance_95th": 8.98,
+     "chance_99th": 10.62,
+     "p_value": 0.3682
     },
     "patches": 0
    }
   },
   "passed_vetting_no_known_young": {
    "star_and_environment": {
-    "n_marked": 1600,
-    "n_searched": 590323,
-    "expected_from_stars_with_p_above_half": 0.0441,
+    "n_marked": 1602,
+    "n_searched": 593008,
+    "expected_from_stars_with_p_above_half": 0.044,
     "pairs": [
      {
       "separation_pc": [
@@ -805,13 +805,13 @@
        3.0
       ],
       "observed": 19,
-      "expected": 8.5,
+      "expected": 8.4,
       "chance_95pct_range": [
-       3.8,
-       14.7
+       3.7,
+       13.9
       ],
-      "ratio": 2.236,
-      "p_value": 0.005
+      "ratio": 2.254,
+      "p_value": 0.0025
      },
      {
       "separation_pc": [
@@ -819,12 +819,12 @@
        10.0
       ],
       "observed": 353,
-      "expected": 216.4,
+      "expected": 215.3,
       "chance_95pct_range": [
-       184.5,
-       254.3
+       181.9,
+       252.0
       ],
-      "ratio": 1.632,
+      "ratio": 1.64,
       "p_value": 0.0025
      },
      {
@@ -832,13 +832,13 @@
        10.0,
        20.0
       ],
-      "observed": 1676,
-      "expected": 1272.5,
+      "observed": 1680,
+      "expected": 1266.3,
       "chance_95pct_range": [
-       1150.1,
+       1139.7,
        1407.0
       ],
-      "ratio": 1.317,
+      "ratio": 1.327,
       "p_value": 0.0025
      },
      {
@@ -846,13 +846,13 @@
        20.0,
        40.0
       ],
-      "observed": 9178,
-      "expected": 7800.6,
+      "observed": 9199,
+      "expected": 7786.9,
       "chance_95pct_range": [
-       7291.6,
-       8337.4
+       7243.7,
+       8327.9
       ],
-      "ratio": 1.177,
+      "ratio": 1.181,
       "p_value": 0.0025
      }
     ],
@@ -863,12 +863,12 @@
        0.5
       ],
       "observed": 214,
-      "expected": 79.2,
+      "expected": 80.4,
       "chance_95pct_range": [
-       59.2,
-       100.1
+       58.9,
+       99.8
       ],
-      "ratio": 2.701,
+      "ratio": 2.662,
       "p_value": 0.005
      },
      {
@@ -877,10 +877,10 @@
        1.0
       ],
       "observed": 368,
-      "expected": 210.8,
+      "expected": 210.9,
       "chance_95pct_range": [
-       177.6,
-       249.0
+       175.4,
+       248.7
       ],
       "ratio": 1.745,
       "p_value": 0.005
@@ -891,12 +891,12 @@
        2.0
       ],
       "observed": 1250,
-      "expected": 731.4,
+      "expected": 729.4,
       "chance_95pct_range": [
-       626.3,
-       833.9
+       643.0,
+       824.5
       ],
-      "ratio": 1.709,
+      "ratio": 1.714,
       "p_value": 0.005
      },
      {
@@ -904,28 +904,28 @@
        2.0,
        4.0
       ],
-      "observed": 3297,
-      "expected": 2517.7,
+      "observed": 3301,
+      "expected": 2509.1,
       "chance_95pct_range": [
-       2287.5,
-       2764.2
+       2294.2,
+       2745.3
       ],
-      "ratio": 1.31,
+      "ratio": 1.316,
       "p_value": 0.005
      }
     ],
     "scan": {
-     "best": 12.84,
-     "chance_median": 9.24,
-     "chance_95th": 12.14,
-     "chance_99th": 13.57,
+     "best": 12.88,
+     "chance_median": 9.43,
+     "chance_95th": 12.03,
+     "chance_99th": 13.11,
      "p_value": 0.0249
     },
     "patches": 2
    },
    "plus_sky_unit_rate": {
-    "n_marked": 1600,
-    "n_searched": 590323,
+    "n_marked": 1602,
+    "n_searched": 593008,
     "expected_from_stars_with_p_above_half": 0.0556,
     "pairs": [
      {
@@ -934,13 +934,13 @@
        3.0
       ],
       "observed": 19,
-      "expected": 12.0,
+      "expected": 11.6,
       "chance_95pct_range": [
        5.2,
-       19.3
+       18.0
       ],
-      "ratio": 1.585,
-      "p_value": 0.0324
+      "ratio": 1.639,
+      "p_value": 0.0175
      },
      {
       "separation_pc": [
@@ -948,41 +948,41 @@
        10.0
       ],
       "observed": 353,
-      "expected": 275.4,
+      "expected": 276.4,
       "chance_95pct_range": [
-       231.8,
-       329.5
+       234.3,
+       321.3
       ],
-      "ratio": 1.282,
-      "p_value": 0.005
+      "ratio": 1.277,
+      "p_value": 0.0025
      },
      {
       "separation_pc": [
        10.0,
        20.0
       ],
-      "observed": 1676,
-      "expected": 1516.8,
+      "observed": 1680,
+      "expected": 1517.4,
       "chance_95pct_range": [
-       1354.7,
-       1707.7
+       1371.6,
+       1667.3
       ],
-      "ratio": 1.105,
-      "p_value": 0.0449
+      "ratio": 1.107,
+      "p_value": 0.0224
      },
      {
       "separation_pc": [
        20.0,
        40.0
       ],
-      "observed": 9178,
-      "expected": 8520.4,
+      "observed": 9199,
+      "expected": 8496.3,
       "chance_95pct_range": [
-       7876.6,
-       9212.0
+       7880.1,
+       9161.0
       ],
-      "ratio": 1.077,
-      "p_value": 0.0299
+      "ratio": 1.083,
+      "p_value": 0.0224
      }
     ],
     "same_sightline_different_distance": [
@@ -992,12 +992,12 @@
        0.5
       ],
       "observed": 214,
-      "expected": 106.5,
+      "expected": 107.0,
       "chance_95pct_range": [
-       83.6,
-       129.0
+       81.9,
+       131.2
       ],
-      "ratio": 2.01,
+      "ratio": 2.0,
       "p_value": 0.005
      },
      {
@@ -1006,12 +1006,12 @@
        1.0
       ],
       "observed": 368,
-      "expected": 280.5,
+      "expected": 283.0,
       "chance_95pct_range": [
-       234.7,
-       332.2
+       240.5,
+       331.6
       ],
-      "ratio": 1.312,
+      "ratio": 1.3,
       "p_value": 0.005
      },
      {
@@ -1020,12 +1020,12 @@
        2.0
       ],
       "observed": 1250,
-      "expected": 927.7,
+      "expected": 929.2,
       "chance_95pct_range": [
-       813.6,
-       1076.7
+       824.0,
+       1050.5
       ],
-      "ratio": 1.347,
+      "ratio": 1.345,
       "p_value": 0.005
      },
      {
@@ -1033,29 +1033,29 @@
        2.0,
        4.0
       ],
-      "observed": 3297,
-      "expected": 3034.4,
+      "observed": 3301,
+      "expected": 3019.1,
       "chance_95pct_range": [
-       2760.0,
-       3367.1
+       2734.4,
+       3375.5
       ],
-      "ratio": 1.087,
-      "p_value": 0.0597
+      "ratio": 1.093,
+      "p_value": 0.0647
      }
     ],
     "scan": {
-     "best": 9.2,
-     "chance_median": 9.48,
-     "chance_95th": 11.85,
-     "chance_99th": 12.68,
-     "p_value": 0.5821
+     "best": 9.21,
+     "chance_median": 9.26,
+     "chance_95th": 12.57,
+     "chance_99th": 14.25,
+     "p_value": 0.5473
     },
     "patches": 0
    },
    "sky_matched": {
-    "n_marked": 1600,
-    "n_searched": 590323,
-    "expected_from_stars_with_p_above_half": 0.2691,
+    "n_marked": 1602,
+    "n_searched": 593008,
+    "expected_from_stars_with_p_above_half": 0.2686,
     "pairs": [
      {
       "separation_pc": [
@@ -1063,13 +1063,13 @@
        3.0
       ],
       "observed": 19,
-      "expected": 17.3,
+      "expected": 17.5,
       "chance_95pct_range": [
        11.0,
-       24.0
+       25.0
       ],
-      "ratio": 1.095,
-      "p_value": 0.3641
+      "ratio": 1.084,
+      "p_value": 0.3791
      },
      {
       "separation_pc": [
@@ -1077,41 +1077,41 @@
        10.0
       ],
       "observed": 353,
-      "expected": 344.8,
+      "expected": 344.7,
       "chance_95pct_range": [
-       312.0,
-       377.0
+       309.0,
+       386.0
       ],
       "ratio": 1.024,
-      "p_value": 0.3142
+      "p_value": 0.3167
      },
      {
       "separation_pc": [
        10.0,
        20.0
       ],
-      "observed": 1676,
-      "expected": 1740.1,
+      "observed": 1680,
+      "expected": 1742.7,
       "chance_95pct_range": [
-       1643.9,
-       1834.1
+       1651.9,
+       1828.0
       ],
-      "ratio": 0.963,
-      "p_value": 0.9177
+      "ratio": 0.964,
+      "p_value": 0.8878
      },
      {
       "separation_pc": [
        20.0,
        40.0
       ],
-      "observed": 9178,
-      "expected": 8851.8,
+      "observed": 9199,
+      "expected": 8872.9,
       "chance_95pct_range": [
-       8579.8,
-       9154.0
+       8576.0,
+       9151.2
       ],
       "ratio": 1.037,
-      "p_value": 0.02
+      "p_value": 0.0125
      }
     ],
     "same_sightline_different_distance": [
@@ -1121,12 +1121,12 @@
        0.5
       ],
       "observed": 214,
-      "expected": 158.5,
+      "expected": 161.5,
       "chance_95pct_range": [
-       136.9,
-       182.0
+       139.0,
+       184.0
       ],
-      "ratio": 1.35,
+      "ratio": 1.325,
       "p_value": 0.005
      },
      {
@@ -1135,13 +1135,13 @@
        1.0
       ],
       "observed": 368,
-      "expected": 410.4,
+      "expected": 410.1,
       "chance_95pct_range": [
-       373.0,
-       459.0
+       370.0,
+       449.0
       ],
       "ratio": 0.897,
-      "p_value": 0.9851
+      "p_value": 0.9801
      },
      {
       "separation_deg": [
@@ -1149,43 +1149,43 @@
        2.0
       ],
       "observed": 1250,
-      "expected": 1145.6,
+      "expected": 1143.5,
       "chance_95pct_range": [
-       1069.0,
-       1216.2
+       1080.0,
+       1218.1
       ],
-      "ratio": 1.091,
-      "p_value": 0.01
+      "ratio": 1.093,
+      "p_value": 0.005
      },
      {
       "separation_deg": [
        2.0,
        4.0
       ],
-      "observed": 3297,
-      "expected": 3339.2,
+      "observed": 3301,
+      "expected": 3343.2,
       "chance_95pct_range": [
-       3176.0,
-       3486.0
+       3185.7,
+       3483.3
       ],
       "ratio": 0.987,
-      "p_value": 0.7512
+      "p_value": 0.7015
      }
     ],
     "scan": {
-     "best": 7.56,
-     "chance_median": 6.98,
-     "chance_95th": 9.13,
-     "chance_99th": 10.01,
-     "p_value": 0.3333
+     "best": 7.58,
+     "chance_median": 6.82,
+     "chance_95th": 9.47,
+     "chance_99th": 10.28,
+     "p_value": 0.3284
     },
     "patches": 0,
     "power": {
      "radius_pc": 10.0,
      "trials": 40,
      "found_fraction_by_extra_stars": {
-      "5": 0.33,
-      "10": 1.0,
+      "5": 0.42,
+      "10": 0.95,
       "20": 1.0,
       "40": 1.0
      }
@@ -1194,9 +1194,9 @@
   },
   "failed_vetting": {
    "star_and_environment": {
-    "n_marked": 3139,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.1103,
+    "n_marked": 3146,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.1105,
     "pairs": [
      {
       "separation_pc": [
@@ -1204,12 +1204,12 @@
        3.0
       ],
       "observed": 144,
-      "expected": 40.8,
+      "expected": 41.8,
       "chance_95pct_range": [
-       27.9,
-       59.2
+       28.5,
+       57.6
       ],
-      "ratio": 3.532,
+      "ratio": 3.448,
       "p_value": 0.0025
      },
      {
@@ -1217,13 +1217,13 @@
        3.0,
        10.0
       ],
-      "observed": 1952,
-      "expected": 1043.7,
+      "observed": 1954,
+      "expected": 1048.1,
       "chance_95pct_range": [
-       948.2,
-       1134.7
+       955.3,
+       1150.5
       ],
-      "ratio": 1.87,
+      "ratio": 1.864,
       "p_value": 0.0025
      },
      {
@@ -1231,13 +1231,13 @@
        10.0,
        20.0
       ],
-      "observed": 8899,
-      "expected": 6231.7,
+      "observed": 8916,
+      "expected": 6228.3,
       "chance_95pct_range": [
-       5845.1,
-       6615.3
+       5817.3,
+       6714.3
       ],
-      "ratio": 1.428,
+      "ratio": 1.432,
       "p_value": 0.0025
      },
      {
@@ -1245,13 +1245,13 @@
        20.0,
        40.0
       ],
-      "observed": 47965,
-      "expected": 39725.2,
+      "observed": 48133,
+      "expected": 39820.8,
       "chance_95pct_range": [
-       37605.2,
-       41863.6
+       37776.7,
+       42160.8
       ],
-      "ratio": 1.207,
+      "ratio": 1.209,
       "p_value": 0.0025
      }
     ],
@@ -1262,12 +1262,12 @@
        0.5
       ],
       "observed": 690,
-      "expected": 334.2,
+      "expected": 335.4,
       "chance_95pct_range": [
-       290.4,
-       382.0
+       293.6,
+       376.9
       ],
-      "ratio": 2.065,
+      "ratio": 2.057,
       "p_value": 0.005
      },
      {
@@ -1275,13 +1275,13 @@
        0.5,
        1.0
       ],
-      "observed": 1557,
-      "expected": 928.5,
+      "observed": 1558,
+      "expected": 927.9,
       "chance_95pct_range": [
-       839.9,
-       1018.0
+       850.1,
+       1004.5
       ],
-      "ratio": 1.677,
+      "ratio": 1.679,
       "p_value": 0.005
      },
      {
@@ -1289,13 +1289,13 @@
        1.0,
        2.0
       ],
-      "observed": 4904,
-      "expected": 3427.3,
+      "observed": 4909,
+      "expected": 3441.1,
       "chance_95pct_range": [
-       3190.5,
-       3663.2
+       3203.0,
+       3732.6
       ],
-      "ratio": 1.431,
+      "ratio": 1.427,
       "p_value": 0.005
      },
      {
@@ -1303,29 +1303,29 @@
        2.0,
        4.0
       ],
-      "observed": 14326,
-      "expected": 12674.0,
+      "observed": 14345,
+      "expected": 12707.0,
       "chance_95pct_range": [
-       11773.9,
-       13515.7
+       11874.6,
+       13612.1
       ],
-      "ratio": 1.13,
+      "ratio": 1.129,
       "p_value": 0.005
      }
     ],
     "scan": {
-     "best": 45.48,
-     "chance_median": 9.83,
-     "chance_95th": 13.09,
-     "chance_99th": 16.15,
+     "best": 45.64,
+     "chance_median": 9.66,
+     "chance_95th": 12.33,
+     "chance_99th": 13.41,
      "p_value": 0.005
     },
-    "patches": 5
+    "patches": 6
    },
    "plus_sky_unit_rate": {
-    "n_marked": 3139,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.1202,
+    "n_marked": 3146,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.12,
     "pairs": [
      {
       "separation_pc": [
@@ -1333,12 +1333,12 @@
        3.0
       ],
       "observed": 144,
-      "expected": 49.1,
+      "expected": 48.9,
       "chance_95pct_range": [
        34.6,
-       65.1
+       64.1
       ],
-      "ratio": 2.932,
+      "ratio": 2.945,
       "p_value": 0.0025
      },
      {
@@ -1346,13 +1346,13 @@
        3.0,
        10.0
       ],
-      "observed": 1952,
-      "expected": 1214.2,
+      "observed": 1954,
+      "expected": 1217.2,
       "chance_95pct_range": [
-       1108.0,
-       1341.5
+       1104.2,
+       1333.6
       ],
-      "ratio": 1.608,
+      "ratio": 1.605,
       "p_value": 0.0025
      },
      {
@@ -1360,13 +1360,13 @@
        10.0,
        20.0
       ],
-      "observed": 8899,
-      "expected": 6897.1,
+      "observed": 8916,
+      "expected": 6922.0,
       "chance_95pct_range": [
-       6416.9,
-       7417.6
+       6450.8,
+       7454.0
       ],
-      "ratio": 1.29,
+      "ratio": 1.288,
       "p_value": 0.0025
      },
      {
@@ -1374,13 +1374,13 @@
        20.0,
        40.0
       ],
-      "observed": 47965,
-      "expected": 40570.2,
+      "observed": 48133,
+      "expected": 40815.7,
       "chance_95pct_range": [
-       38182.0,
-       42659.2
+       38774.2,
+       43122.6
       ],
-      "ratio": 1.182,
+      "ratio": 1.179,
       "p_value": 0.0025
      }
     ],
@@ -1391,12 +1391,12 @@
        0.5
       ],
       "observed": 690,
-      "expected": 410.4,
+      "expected": 412.2,
       "chance_95pct_range": [
-       363.3,
-       463.0
+       367.3,
+       461.8
       ],
-      "ratio": 1.681,
+      "ratio": 1.674,
       "p_value": 0.005
      },
      {
@@ -1404,13 +1404,13 @@
        0.5,
        1.0
       ],
-      "observed": 1557,
-      "expected": 1129.8,
+      "observed": 1558,
+      "expected": 1131.4,
       "chance_95pct_range": [
-       1021.7,
-       1233.6
+       1025.6,
+       1252.6
       ],
-      "ratio": 1.378,
+      "ratio": 1.377,
       "p_value": 0.005
      },
      {
@@ -1418,13 +1418,13 @@
        1.0,
        2.0
       ],
-      "observed": 4904,
-      "expected": 4044.6,
+      "observed": 4909,
+      "expected": 4054.0,
       "chance_95pct_range": [
-       3714.7,
-       4352.3
+       3759.9,
+       4396.1
       ],
-      "ratio": 1.212,
+      "ratio": 1.211,
       "p_value": 0.005
      },
      {
@@ -1432,29 +1432,29 @@
        2.0,
        4.0
       ],
-      "observed": 14326,
-      "expected": 14202.8,
+      "observed": 14345,
+      "expected": 14278.1,
       "chance_95pct_range": [
-       13239.3,
-       15159.6
+       13279.5,
+       15278.1
       ],
-      "ratio": 1.009,
-      "p_value": 0.403
+      "ratio": 1.005,
+      "p_value": 0.4726
      }
     ],
     "scan": {
-     "best": 25.41,
-     "chance_median": 9.87,
-     "chance_95th": 12.77,
-     "chance_99th": 14.0,
+     "best": 25.46,
+     "chance_median": 9.78,
+     "chance_95th": 12.98,
+     "chance_99th": 14.35,
      "p_value": 0.005
     },
     "patches": 4
    },
    "sky_matched": {
-    "n_marked": 3139,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.356,
+    "n_marked": 3146,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.3564,
     "pairs": [
      {
       "separation_pc": [
@@ -1462,12 +1462,12 @@
        3.0
       ],
       "observed": 144,
-      "expected": 82.7,
+      "expected": 82.3,
       "chance_95pct_range": [
-       64.0,
-       101.0
+       66.0,
+       100.0
       ],
-      "ratio": 1.742,
+      "ratio": 1.751,
       "p_value": 0.0025
      },
      {
@@ -1475,11 +1475,11 @@
        3.0,
        10.0
       ],
-      "observed": 1952,
-      "expected": 1636.7,
+      "observed": 1954,
+      "expected": 1637.8,
       "chance_95pct_range": [
-       1553.0,
-       1722.0
+       1558.9,
+       1711.0
       ],
       "ratio": 1.193,
       "p_value": 0.0025
@@ -1489,13 +1489,13 @@
        10.0,
        20.0
       ],
-      "observed": 8899,
-      "expected": 8083.4,
+      "observed": 8916,
+      "expected": 8093.8,
       "chance_95pct_range": [
-       7849.6,
-       8341.1
+       7844.9,
+       8340.2
       ],
-      "ratio": 1.101,
+      "ratio": 1.102,
       "p_value": 0.0025
      },
      {
@@ -1503,13 +1503,13 @@
        20.0,
        40.0
       ],
-      "observed": 47965,
-      "expected": 44229.7,
+      "observed": 48133,
+      "expected": 44329.2,
       "chance_95pct_range": [
-       43321.6,
-       45109.1
+       43395.8,
+       45272.1
       ],
-      "ratio": 1.084,
+      "ratio": 1.086,
       "p_value": 0.0025
      }
     ],
@@ -1520,26 +1520,26 @@
        0.5
       ],
       "observed": 690,
-      "expected": 626.9,
+      "expected": 630.8,
       "chance_95pct_range": [
-       578.0,
-       670.0
+       587.0,
+       676.0
       ],
-      "ratio": 1.101,
-      "p_value": 0.0149
+      "ratio": 1.094,
+      "p_value": 0.01
      },
      {
       "separation_deg": [
        0.5,
        1.0
       ],
-      "observed": 1557,
-      "expected": 1694.4,
+      "observed": 1558,
+      "expected": 1699.0,
       "chance_95pct_range": [
-       1621.0,
-       1771.1
+       1617.0,
+       1785.0
       ],
-      "ratio": 0.919,
+      "ratio": 0.917,
       "p_value": 1.0
      },
      {
@@ -1547,45 +1547,45 @@
        1.0,
        2.0
       ],
-      "observed": 4904,
-      "expected": 5143.9,
+      "observed": 4909,
+      "expected": 5149.0,
       "chance_95pct_range": [
-       4959.4,
-       5332.1
+       4975.9,
+       5329.0
       ],
       "ratio": 0.953,
-      "p_value": 0.995
+      "p_value": 1.0
      },
      {
       "separation_deg": [
        2.0,
        4.0
       ],
-      "observed": 14326,
-      "expected": 15862.5,
+      "observed": 14345,
+      "expected": 15912.8,
       "chance_95pct_range": [
-       15392.8,
-       16225.0
+       15430.6,
+       16384.2
       ],
-      "ratio": 0.903,
+      "ratio": 0.901,
       "p_value": 1.0
      }
     ],
     "scan": {
-     "best": 14.05,
-     "chance_median": 8.61,
-     "chance_95th": 11.35,
-     "chance_99th": 12.51,
-     "p_value": 0.01
+     "best": 14.07,
+     "chance_median": 8.74,
+     "chance_95th": 11.92,
+     "chance_99th": 14.08,
+     "p_value": 0.0199
     },
-    "patches": 4
+    "patches": 3
    }
   },
   "control_known_young": {
    "star_and_environment": {
-    "n_marked": 1415,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.0333,
+    "n_marked": 1423,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.0335,
     "pairs": [
      {
       "separation_pc": [
@@ -1593,12 +1593,12 @@
        3.0
       ],
       "observed": 649,
-      "expected": 38.6,
+      "expected": 38.9,
       "chance_95pct_range": [
-       23.3,
-       57.8
+       24.1,
+       54.7
       ],
-      "ratio": 16.815,
+      "ratio": 16.7,
       "p_value": 0.0025
      },
      {
@@ -1607,12 +1607,12 @@
        10.0
       ],
       "observed": 4463,
-      "expected": 400.9,
+      "expected": 403.0,
       "chance_95pct_range": [
-       333.3,
-       489.2
+       330.8,
+       497.1
       ],
-      "ratio": 11.133,
+      "ratio": 11.074,
       "p_value": 0.0025
      },
      {
@@ -1620,13 +1620,13 @@
        10.0,
        20.0
       ],
-      "observed": 2674,
-      "expected": 1703.9,
+      "observed": 2683,
+      "expected": 1727.0,
       "chance_95pct_range": [
-       1488.1,
-       1940.2
+       1500.8,
+       1942.6
       ],
-      "ratio": 1.569,
+      "ratio": 1.554,
       "p_value": 0.0025
      },
      {
@@ -1634,14 +1634,14 @@
        20.0,
        40.0
       ],
-      "observed": 10534,
-      "expected": 10238.8,
+      "observed": 10586,
+      "expected": 10328.4,
       "chance_95pct_range": [
-       9220.6,
-       11429.4
+       9391.1,
+       11355.8
       ],
-      "ratio": 1.029,
-      "p_value": 0.2843
+      "ratio": 1.025,
+      "p_value": 0.3117
      }
     ],
     "same_sightline_different_distance": [
@@ -1650,14 +1650,14 @@
        0.05,
        0.5
       ],
-      "observed": 80,
-      "expected": 80.0,
+      "observed": 81,
+      "expected": 81.0,
       "chance_95pct_range": [
-       56.5,
-       105.7
+       59.1,
+       108.4
       ],
-      "ratio": 1.0,
-      "p_value": 0.5075
+      "ratio": 0.999,
+      "p_value": 0.4478
      },
      {
       "separation_deg": [
@@ -1665,56 +1665,56 @@
        1.0
       ],
       "observed": 231,
-      "expected": 217.2,
+      "expected": 222.3,
       "chance_95pct_range": [
-       178.1,
-       278.4
+       169.9,
+       268.1
       ],
-      "ratio": 1.063,
-      "p_value": 0.2438
+      "ratio": 1.039,
+      "p_value": 0.3333
      },
      {
       "separation_deg": [
        1.0,
        2.0
       ],
-      "observed": 758,
-      "expected": 783.7,
+      "observed": 759,
+      "expected": 796.2,
       "chance_95pct_range": [
-       668.9,
-       921.6
+       691.0,
+       928.7
       ],
-      "ratio": 0.967,
-      "p_value": 0.6468
+      "ratio": 0.953,
+      "p_value": 0.7363
      },
      {
       "separation_deg": [
        2.0,
        4.0
       ],
-      "observed": 2467,
-      "expected": 2868.4,
+      "observed": 2481,
+      "expected": 2909.3,
       "chance_95pct_range": [
-       2511.6,
-       3248.3
+       2592.0,
+       3299.6
       ],
-      "ratio": 0.86,
-      "p_value": 1.0
+      "ratio": 0.853,
+      "p_value": 0.99
      }
     ],
     "scan": {
-     "best": 126.44,
-     "chance_median": 9.73,
-     "chance_95th": 12.89,
-     "chance_99th": 14.66,
+     "best": 126.54,
+     "chance_median": 9.7,
+     "chance_95th": 12.51,
+     "chance_99th": 16.14,
      "p_value": 0.005
     },
-    "patches": 17
+    "patches": 21
    },
    "plus_sky_unit_rate": {
-    "n_marked": 1415,
-    "n_searched": 597433,
-    "expected_from_stars_with_p_above_half": 0.031,
+    "n_marked": 1423,
+    "n_searched": 600136,
+    "expected_from_stars_with_p_above_half": 0.0312,
     "pairs": [
      {
       "separation_pc": [
@@ -1722,12 +1722,12 @@
        3.0
       ],
       "observed": 649,
-      "expected": 58.1,
+      "expected": 58.5,
       "chance_95pct_range": [
        34.1,
-       94.4
+       88.4
       ],
-      "ratio": 11.168,
+      "ratio": 11.091,
       "p_value": 0.0025
      },
      {
@@ -1736,12 +1736,12 @@
        10.0
       ],
       "observed": 4463,
-      "expected": 611.4,
+      "expected": 609.9,
       "chance_95pct_range": [
-       468.0,
-       825.3
+       465.8,
+       794.9
       ],
-      "ratio": 7.299,
+      "ratio": 7.318,
       "p_value": 0.0025
      },
      {
@@ -1749,13 +1749,13 @@
        10.0,
        20.0
       ],
-      "observed": 2674,
-      "expected": 1950.2,
+      "observed": 2683,
+      "expected": 1943.7,
       "chance_95pct_range": [
-       1664.1,
-       2287.2
+       1686.9,
+       2239.9
       ],
-      "ratio": 1.371,
+      "ratio": 1.38,
       "p_value": 0.0025
      },
      {
@@ -1763,14 +1763,14 @@
        20.0,
        40.0
       ],
-      "observed": 10534,
-      "expected": 11108.2,
+      "observed": 10586,
+      "expected": 11130.5,
       "chance_95pct_range": [
-       9994.9,
-       12196.0
+       10043.0,
+       12368.0
       ],
-      "ratio": 0.948,
-      "p_value": 0.8354
+      "ratio": 0.951,
+      "p_value": 0.8105
      }
     ],
     "same_sightline_different_distance": [
@@ -1779,14 +1779,14 @@
        0.05,
        0.5
       ],
-      "observed": 80,
-      "expected": 90.3,
+      "observed": 81,
+      "expected": 90.6,
       "chance_95pct_range": [
-       67.2,
-       112.2
+       67.5,
+       115.0
       ],
-      "ratio": 0.885,
-      "p_value": 0.7811
+      "ratio": 0.894,
+      "p_value": 0.796
      },
      {
       "separation_deg": [
@@ -1794,26 +1794,26 @@
        1.0
       ],
       "observed": 231,
-      "expected": 246.8,
+      "expected": 248.2,
       "chance_95pct_range": [
-       201.0,
-       301.6
+       199.3,
+       298.2
       ],
-      "ratio": 0.936,
-      "p_value": 0.7313
+      "ratio": 0.931,
+      "p_value": 0.7612
      },
      {
       "separation_deg": [
        1.0,
        2.0
       ],
-      "observed": 758,
-      "expected": 912.2,
+      "observed": 759,
+      "expected": 916.1,
       "chance_95pct_range": [
-       780.5,
-       1055.2
+       788.7,
+       1048.5
       ],
-      "ratio": 0.831,
+      "ratio": 0.829,
       "p_value": 0.995
      },
      {
@@ -1821,28 +1821,28 @@
        2.0,
        4.0
       ],
-      "observed": 2467,
-      "expected": 3219.4,
+      "observed": 2481,
+      "expected": 3238.6,
       "chance_95pct_range": [
-       2876.7,
-       3570.9
+       2913.3,
+       3577.7
       ],
       "ratio": 0.766,
       "p_value": 1.0
      }
     ],
     "scan": {
-     "best": 54.58,
-     "chance_median": 9.64,
-     "chance_95th": 12.31,
-     "chance_99th": 13.74,
+     "best": 54.83,
+     "chance_median": 9.48,
+     "chance_95th": 12.55,
+     "chance_99th": 15.56,
      "p_value": 0.005
     },
-    "patches": 14
+    "patches": 13
    },
    "sky_matched": {
-    "n_marked": 1415,
-    "n_searched": 597433,
+    "n_marked": 1423,
+    "n_searched": 600136,
     "expected_from_stars_with_p_above_half": 0.1609,
     "pairs": [
      {
@@ -1851,12 +1851,12 @@
        3.0
       ],
       "observed": 649,
-      "expected": 349.9,
+      "expected": 350.9,
       "chance_95pct_range": [
-       277.0,
-       447.0
+       270.9,
+       440.0
       ],
-      "ratio": 1.855,
+      "ratio": 1.849,
       "p_value": 0.0025
      },
      {
@@ -1865,12 +1865,12 @@
        10.0
       ],
       "observed": 4463,
-      "expected": 1868.4,
+      "expected": 1863.6,
       "chance_95pct_range": [
-       1613.8,
-       2171.1
+       1593.0,
+       2149.1
       ],
-      "ratio": 2.389,
+      "ratio": 2.395,
       "p_value": 0.0025
      },
      {
@@ -1878,13 +1878,13 @@
        10.0,
        20.0
       ],
-      "observed": 2674,
-      "expected": 2221.3,
+      "observed": 2683,
+      "expected": 2217.0,
       "chance_95pct_range": [
-       2002.9,
-       2484.0
+       1978.8,
+       2451.1
       ],
-      "ratio": 1.204,
+      "ratio": 1.21,
       "p_value": 0.0025
      },
      {
@@ -1892,14 +1892,14 @@
        20.0,
        40.0
       ],
-      "observed": 10534,
-      "expected": 11506.2,
+      "observed": 10586,
+      "expected": 11509.7,
       "chance_95pct_range": [
-       10795.0,
-       12243.2
+       10737.5,
+       12198.5
       ],
-      "ratio": 0.916,
-      "p_value": 0.9975
+      "ratio": 0.92,
+      "p_value": 1.0
      }
     ],
     "same_sightline_different_distance": [
@@ -1908,13 +1908,13 @@
        0.05,
        0.5
       ],
-      "observed": 80,
-      "expected": 195.0,
+      "observed": 81,
+      "expected": 197.0,
       "chance_95pct_range": [
-       152.8,
-       239.0
+       158.9,
+       234.2
       ],
-      "ratio": 0.41,
+      "ratio": 0.411,
       "p_value": 1.0
      },
      {
@@ -1923,12 +1923,12 @@
        1.0
       ],
       "observed": 231,
-      "expected": 527.7,
+      "expected": 531.8,
       "chance_95pct_range": [
-       429.9,
-       616.0
+       449.9,
+       626.1
       ],
-      "ratio": 0.438,
+      "ratio": 0.434,
       "p_value": 1.0
      },
      {
@@ -1936,13 +1936,13 @@
        1.0,
        2.0
       ],
-      "observed": 758,
-      "expected": 1542.1,
+      "observed": 759,
+      "expected": 1566.7,
       "chance_95pct_range": [
-       1369.8,
-       1712.0
+       1404.0,
+       1736.1
       ],
-      "ratio": 0.492,
+      "ratio": 0.484,
       "p_value": 1.0
      },
      {
@@ -1950,21 +1950,21 @@
        2.0,
        4.0
       ],
-      "observed": 2467,
-      "expected": 3329.2,
+      "observed": 2481,
+      "expected": 3345.8,
       "chance_95pct_range": [
-       3124.9,
-       3523.1
+       3141.9,
+       3548.3
       ],
-      "ratio": 0.741,
+      "ratio": 0.742,
       "p_value": 1.0
      }
     ],
     "scan": {
-     "best": 54.97,
-     "chance_median": 7.22,
-     "chance_95th": 9.62,
-     "chance_99th": 10.77,
+     "best": 55.26,
+     "chance_median": 7.36,
+     "chance_95th": 9.67,
+     "chance_99th": 10.98,
      "p_value": 0.005
     },
     "patches": 5
