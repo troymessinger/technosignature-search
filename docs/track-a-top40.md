@@ -132,8 +132,8 @@ Six of them, star removed: 2703967206035208576, 1372992850012621824, 37676845119
 
 2MASS Ks sets the star's expected infrared light, and its quality flag was never checked. A failed Ks that reads too faint makes a bare star look warm.
 
-* The search now leaves out stars whose Ks quality is not A, B or C (`analysis.quality_cuts`). Units run before 2026-12-24 have not been re-run: their
-  files lack the count `ks_ph_qual_ABC`. The pipeline version is unchanged, because a new one would make the nightly job redo all 414 units first.
+* The search now leaves out stars whose Ks quality is not A, B or C (`analysis.quality_cuts`). Units run before 2026-12-24 have not been re-run, except
+  A-0087, the reference of the image check, which gained one weak candidate (788744222494327168, not vetted yet). The files of the others lack the count `ks_ph_qual_ABC`. The pipeline version is unchanged, because a new one would make the nightly job redo all 414 units first.
 * For those older units `screen.py` rejects the 42 candidates with a failed Ks and the colours of a bare star (`bad_ks`).
 * Effect on the published numbers: a full re-run would drop 134 of the 4,843 candidates (3 %) and about 0.5 % of the stars searched (6 of 1,114
   random ones). The upper limits would become about 2.5 % tighter, less than their last digit in most cells. The published limits stay valid

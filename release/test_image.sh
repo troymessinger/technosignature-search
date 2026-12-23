@@ -6,6 +6,7 @@
 #    pipeline.compare, the same check verify-results applies to volunteer PRs.
 #    The reference unit must have been made by the current analysis code: A-0087 is a v0.2.0 result
 #    (units from v0.1.0, such as A-0000, differ because v0.2.0 changed the photosphere calibration).
+#    It was re-run on 2026-12-23 after the 2MASS Ks quality cut; results from before that (no count ks_ph_qual_ABC) differ too.
 #    When the analysis changes again, pick a unit re-run with the new version.
 set -euo pipefail
 img=$1
