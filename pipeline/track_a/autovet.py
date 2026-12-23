@@ -2,8 +2,11 @@
 
 Every target gets the same fixed rules, so the fraction of control stars that pass tells us how often a
 real swarm host would have survived vetting.  That fraction goes into the upper limits
-(pipeline/track_a/limits.py), which is what makes aggressive rejection safe: rejecting more candidates only
-lowers the sensitivity, it never makes a limit too strong.
+(pipeline/track_a/limits.py).  Strict rejection is therefore safe only for rules that look at the surroundings: they hit
+control stars as often as swarm hosts.  A rule that reacts to the swarm itself never shows up in the controls and makes the
+limits too strong, as the W1-W2 rule did up to version 3.  pipeline/blindtest tests for that.
+
+About half of the control stars fail too.  "Rejected" means that a neighbour could supply the excess, not that it does.
 
 Rules (a target fails if any applies; every reason names the source and separation so a person can check it):
   crowded           >= 3 other Gaia sources within 12" (the W4 beam), or >= 6 optical catalogue sources
@@ -49,6 +52,7 @@ import io
 import json
 import math
 import pathlib
+import re
 import time
 
 import numpy as np
@@ -58,8 +62,8 @@ import requests
 from pipeline.track_a import analysis, ir_motion, query
 from pipeline.track_d import tap as irsa_tap
 
-VERSION = 4  # 4: a red W1-W2 colour is a warning, not a rejection (blind_tests/track-a-1)
-SAME_EVIDENCE_AS = {3}  # older versions whose saved evidence holds everything the current rules read
+VERSION = 5  # 5: AllWISE positions are compared at the AllWISE epoch; 4: a red W1-W2 colour is a warning, not a rejection (blind_tests/track-a-1)
+SAME_EVIDENCE_AS = {3, 4}  # older versions whose saved evidence holds everything the current rules read
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "vetting_auto"
 CHECKS = OUT / "bulk_checks.jsonl"
@@ -72,6 +76,7 @@ SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
 R_W4, R_W3, R_MATCH = 12.0, 6.5, 1.5  # arcsec
 N_GAIA_CROWDED, N_OPT_CROWDED = 3, 6
 GAIA_TOTAL_SOURCES = 1_811_709_771  # gaiadr3.gaia_source rows; random_index runs 0..N-1
+ALLWISE_EPOCH, GAIA_EPOCH = 2010.5, 2016.0
 CONTROL_FRACTION = 0.01  # random_index cut for the control query (about 60 input rows per unit)
 CONTROLS_PER_UNIT = 6
 REQUIRED = ("gaia", "allwise", "xsc", "catwise", "milliquas", "optical")
@@ -129,6 +134,20 @@ IRSA_Q = {
                  "WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', t.ra, t.dec, {r:.6f})) = 1",
 }
 IRSA_RADIUS = {"allwise": R_W4, "xsc": R_W4, "catwise": 5.0, "gaia_irsa": R_W4}
+
+
+def allwise_sep(t: dict, source: dict, ir_motion_evidence) -> float:
+    """Separation (arcsec) of an AllWISE source from where the star was in 2010.5.  A star faster than 0.55"/yr is over 3"
+    from its Gaia 2016 position by then and used to be rejected as its own neighbour."""
+    pm = (ir_motion_evidence or {}).get("gaia_pm_masyr") if isinstance(ir_motion_evidence, dict) else None
+    m = re.fullmatch(r"J(\d\d)(\d\d)(\d\d\.\d+)([+-])(\d\d)(\d\d)(\d\d\.\d+)", str(source.get("designation")))
+    if not pm or not m or t.get("ra") is None:
+        return source["sep"]
+    h, mi, sec, sign, d, am, asec = m.groups()
+    ra = 15 * (int(h) + int(mi) / 60 + float(sec) / 3600)
+    dec = (int(d) + int(am) / 60 + float(asec) / 3600) * (-1 if sign == "-" else 1)
+    years = (ALLWISE_EPOCH - GAIA_EPOCH) / 3.6e6
+    return float(_sep(t["ra"] + pm[0] * years / math.cos(math.radians(t["dec"])), t["dec"] + pm[1] * years, ra, dec))
 
 
 def _with_sep(df: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
@@ -270,7 +289,7 @@ def assess(t: dict, ev: dict) -> dict:
         fail("known_object", "Gaia DR3 variability classifier: YSO")
 
     aw = ev.get("allwise") if isinstance(ev.get("allwise"), list) else []
-    aw = sorted(aw, key=lambda a: a["sep"])
+    aw = sorted((dict(a, sep=allwise_sep(t, a, ev.get("ir_motion"))) for a in aw), key=lambda a: a["sep"])
     if aw:
         tgt, others = aw[0], aw[1:]
         if tgt["sep"] > 3.0:  # nearest AllWISE source is not the star (should not happen for a candidate)
@@ -317,7 +336,7 @@ def assess(t: dict, ev: dict) -> dict:
 
 def reason_text(v: dict, opt_cat: str | None) -> str:
     if v["status"] == "fail":
-        return "Automated bulk vetting: " + "; ".join(v["reasons"]) + ". The excess cannot be assigned to the star."
+        return "Automated bulk vetting: " + "; ".join(v["reasons"]) + ". A neighbour or blend could supply the excess, so it can't be assigned to the star; not proof that it does."
     cat = {"ps1_dr2": "Pan-STARRS1", "none": "Pan-STARRS1 (not covered south of dec -30)"}.get(opt_cat, str(opt_cat))
     return ("Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other "
             f"AllWISE source within 12\", no extended source in {cat} or 2MASS XSC, no Gaia galaxy/quasar/YSO class, "
@@ -489,8 +508,9 @@ def main(argv=None):
         done = load_checks()
         counts = pd.DataFrame([{"kind": r["kind"], "status": r["status"]} for r in done.values()])
         print(counts.value_counts().to_string() if len(counts) else "nothing checked yet")
-        fails = pd.Series([f for r in done.values() for f in r["failed"]]).value_counts()
-        print(fails.to_string())
+        fails = pd.DataFrame([{"rule": f, "kind": r["kind"]} for r in done.values() for f in r["failed"]])
+        if len(fails):
+            print(pd.crosstab(fails["rule"], fails["kind"]).to_string())
         return
 
     cands = candidates()

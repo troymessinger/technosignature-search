@@ -43,6 +43,31 @@ W3/W4-only excess it confirms the cross-match but cannot rule out a background s
 so the AllWISE profile-fit χ² per band is saved as a blend hint. Idea borrowed from the ELG mid-IR study
 (github.com/pharaouk/elg-discoveries). Re-check chosen stars with `python -m pipeline.vet --sources <ids>`.
 
+### Second screen: is the heat at the star?
+
+`pipeline/track_a/centroid.py` fits the position of every candidate in the AllWISE W3 and W4 images.
+`pipeline/track_a/screen.py` turns that into a place for the excess: if a share q of the light is excess, a shift d
+means its source is d / q from the star. Position errors come from control stars that passed the bulk rules.
+
+* **Rejected**: the shift is larger than in 97 % of control stars and the source lies more than 1.5″ away.
+* **Restored**: rejected earlier only for a neighbour, but the image puts the excess on the star and the neighbour is more
+  than twice as far away as the largest offset allowed.
+* **Ranked**: tier 1 = at the star, no simple explanation found; tier 2 = position unclear; tier 3 = a known or likely
+  natural cause (young star, published excess, debris disc, dust cloud, brightness that does not fit a swarm).
+
+Checks: the planted swarms of `blind_tests/track-a-1` that passed the bulk rules are given the offsets of control stars;
+the screen prints how many it would reject (2.7 % in the first run). W4 errors rest on only 66 control stars.
+A tier 1 place is not proof: about 4-5 chance galaxies per square arcsecond remain in the full candidate list, so roughly
+one in 16 of the excesses within 1″ of their star is expected to be one. **Tier 1 is a reading order, not a detection.**
+
+`results/vetting_auto/known.json` was collected once (2026-12-23) by position match in VizieR, not by code in this
+repository. Young stars: Zari 2018, Kerr 2021 and 2022, Prisinzano 2022, BANYAN, Kounkel 2018, Hunt 2023 clusters. Published
+excess: Cotten 2016, Chen 2014, Patel 2014, McDonald 2017, Moór 2021, Contardo & Hogg 2024, Theissen & West. Spectral types: Skiff.
+Lists of young stars chosen by infrared excess are left out, because a swarm would be in them too.
+
+The upper limits still use the bulk rules alone, so this screen does not change them. After `autovet`, run
+`python -m pipeline.track_a.centroid`, `python -m pipeline.track_a.screen` and `python -m pipeline.aggregate`.
+
 ## Known limitations
 
 * With only W2–W4, swarm and dust often fit equally well; the template mainly acts as a colour test.

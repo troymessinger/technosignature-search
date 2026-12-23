@@ -129,3 +129,14 @@ def test_ir_position_needs_offset_or_stationary_source():
     assert "ir_position" in A.assess(T, _ev(ir_motion=off))["failed"]
     still = dict(same, kappa=0.1)
     assert "ir_position" in A.assess(T, _ev(ir_motion=still))["failed"]
+
+
+def test_fast_star_is_not_its_own_neighbour():
+    t = {"source_id": 1037131492704550656, "ra": 134.4900, "dec": 57.145750}  # moves 0.56"/yr
+    pm = [-403.0, -387.62]
+    ra10 = t["ra"] - 5.5 * pm[0] / 3.6e6 / math.cos(math.radians(t["dec"]))
+    dec10 = t["dec"] - 5.5 * pm[1] / 3.6e6
+    h, m, a = ra10 / 15, ra10 / 15 % 1 * 60, dec10 % 1 * 60
+    star = {"designation": f"J{int(h):02d}{int(m):02d}{m % 1 * 60:05.2f}+{int(dec10):02d}{int(a):02d}{a % 1 * 60:04.1f}", "sep": 3.1}
+    assert A.allwise_sep(t, star, {"gaia_pm_masyr": pm}) < 0.3
+    assert A.allwise_sep(t, star, None) == 3.1

@@ -131,9 +131,10 @@ def priority(c) -> tuple:
 
 def awaiting_review(entry: dict | None) -> bool:
     """True until a person or Claude has judged the candidate.  Passing the bulk rules is not a judgement: those
-    candidates used to drop out of this queue, so nobody ever looked at them."""
+    candidates used to drop out of this queue, so nobody ever looked at them.  A review of the WISE images alone also
+    leaves a candidate here, because the sharper optical images still have to be checked."""
     return entry is None or (entry["status"] == "needs_followup"
-                             and str(entry.get("checked_by", "")).startswith("pipeline.track_a.autovet"))
+                             and str(entry.get("checked_by", "")).startswith(("pipeline.track_a.", "Claude WISE image review")))
 
 
 def main(argv=None):
@@ -152,7 +153,9 @@ def main(argv=None):
                     cands.append(c)
             elif awaiting_review(vetting.get(sid)) and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
                 cands.append(c)
-    cands.sort(key=priority)
+    spath = ROOT / "results" / "vetting_auto" / "screen.csv"
+    tier = dict(pd.read_csv(spath)[["source_id", "tier"]].astype(str).values) if spath.exists() else {}
+    cands.sort(key=lambda c: (tier.get(str(c["source_id"]), "2"), priority(c)))  # best tier of screen.py first
     for c in (cands if a.sources else cands[: a.max]):
         auto = check(c)
         if auto == "skipped":
