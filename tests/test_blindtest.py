@@ -59,7 +59,7 @@ def test_signal_reaches_the_vetting_evidence():
     p = {"w1mpro": 9.0, "w2mpro": 8.0, "w3snr": 30.0, "w4snr": 9.0}
     ev = T.with_signal(_ev(), p)
     v = autovet.assess({"source_id": 1234, "ra": 10.0, "dec": 20.0}, ev)
-    assert v["failed"] == ["agn_colour"]
+    assert v["status"] == "pass" and v["warnings"]
 
 
 def test_pack_entry_hides_identity():

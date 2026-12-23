@@ -8,15 +8,15 @@ None of these is a detection. Most infrared excesses are background galaxies, du
 
 ## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)
 
-Every candidate not rejected by the automated vetting (1697 of 4843, 0 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
+Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
 
 | T_rad (K) | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 |
 |---|---|---|---|---|---|
-| 300 | 0.016 (k=1206) | 0.0086 (k=1135) | 0.0052 (k=1038) | 0.0038 (k=896) | 0.0023 (k=576) |
-| 320 | 0.016 (k=1206) | 0.0086 (k=1135) | 0.0052 (k=1038) | 0.0038 (k=896) | 0.0023 (k=576) |
-| 340 | 0.016 (k=1206) | 0.0086 (k=1135) | 0.0052 (k=1038) | 0.0038 (k=896) | 0.0023 (k=576) |
-| 360 | 0.016 (k=1206) | 0.0086 (k=1135) | 0.0053 (k=1038) | 0.0038 (k=896) | 0.0023 (k=576) |
-| 380 | 0.016 (k=1206) | 0.0087 (k=1135) | 0.0053 (k=1038) | 0.0038 (k=896) | 0.0023 (k=576) |
+| 300 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
+| 320 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
+| 340 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
+| 360 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
+| 380 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0039 (k=905) | 0.0023 (k=584) |
 
 ## Candidates
 

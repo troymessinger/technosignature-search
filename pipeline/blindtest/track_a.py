@@ -31,7 +31,7 @@ from pipeline.track_a import analysis, autovet, query
 KINDS = {"template": 0.4, "cool": 0.2, "hot": 0.2, "broad": 0.2}
 STAGES = ["quality_cuts", "five_sigma", "vetting_rules"]
 F_EDGES = [0.003, 0.01, 0.03, 0.1, 0.3, 0.7]
-SYS_MAG = {"W3": 0.015, "W4": 0.02}  # floor on the magnitude error of a bright source
+SYS_MAG = {"W3": (0.013, 0.018), "W4": (0.018, 0.026)}  # range of the error floor of bright sources (magnitudes)
 BAND_COL = {"Ks": "ks_m", "W1": "w1mpro", "W2": "w2mpro", "W3": "w3mpro", "W4": "w4mpro"}
 
 
@@ -103,7 +103,8 @@ def plant(df: pd.DataFrame, rng, n: int, exclude=()) -> tuple[pd.DataFrame, list
                 err = noise[b]
                 base = phot + rng.normal(0, err)
             flux = base - f * phot + signal_jy(sig, b, fbol)
-            err = max(err, SYS_MAG[b] * abs(flux) / 1.0857)
+            # drawn per star: one fixed floor gave every bright fake the same S/N and unmasked 7 in the first test
+            err = max(err, rng.uniform(*SYS_MAG[b]) * abs(flux) / 1.0857)
             snr = snrs[b] = flux / err
             if snr >= 2:
                 mag, mag_err = -2.5 * np.log10(flux / zp), 1.0857 / snr

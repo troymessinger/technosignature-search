@@ -35,7 +35,6 @@ def test_each_rule_fails():
         "galaxy_in_beam": _ev(optical={"catalogue": "ps1_dr2", "sources": [
                                                                             {"sep": 7.0, "type": "EXP"}]}),
         "known_object": _ev(milliquas=[{"name": "Q", "type": "Q", "sep": 2.0}]),
-        "agn_colour": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 9.0, "w2mpro": 8.0, "nb": 1}]),
         "poor_psf_fit": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 8, "w2mpro": 8, "w3rchi2": 5.0, "nb": 1}]),
         "ir_position": _ev(ir_motion={"verdict": "mismatch", "catwise_offset_arcsec": 3.0}),
     }
@@ -47,6 +46,26 @@ def test_each_rule_fails():
     assert "known_object" in A.assess(T, yso)["failed"]
     gal = _ev(gaia=gaia + [{"source_id": 7, "sep": 10.0, "g_mag": 20.0, "gal_label": "galaxy"}])
     assert "galaxy_in_beam" in A.assess(T, gal)["failed"]
+
+
+def test_red_w1w2_colour_warns_but_does_not_reject():
+    v = A.assess(T, _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 9.0, "w2mpro": 8.0, "nb": 1}]))
+    assert v["status"] == "pass" and v["warnings"] and "Warning" in A.reason_text(v, "ps1_dr2")
+
+
+def test_reassess_uses_saved_evidence_and_leaves_pending_alone():
+    old = {"source_id": SID, "version": 3, "status": "fail", "failed": ["agn_colour"], "missing": [], "reasons": ["x"],
+           "evidence": _ev(allwise=[{"designation": "J0", "sep": 0.2, "w1mpro": 9.0, "w2mpro": 8.0, "nb": 1}])}
+    pend = dict(old, status="pending", missing=["gaia"])
+    assert A.reassess({1: old, 2: pend}) == 1
+    assert old["status"] == "pass" and old["version"] == A.VERSION and pend["version"] == 3
+
+
+def test_bulk_pass_still_waits_for_review():
+    from pipeline.vet import awaiting_review as w
+    auto = "pipeline.track_a.autovet v4"
+    assert w(None) and w({"status": "needs_followup", "checked_by": auto})
+    assert not w({"status": "rejected", "checked_by": auto}) and not w({"status": "needs_followup", "checked_by": "Claude"})
 
 
 def test_outage_means_pending_not_pass():

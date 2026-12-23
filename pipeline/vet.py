@@ -129,6 +129,13 @@ def priority(c) -> tuple:
     return (not (eb and sw), not eb, not sw, -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0))
 
 
+def awaiting_review(entry: dict | None) -> bool:
+    """True until a person or Claude has judged the candidate.  Passing the bulk rules is not a judgement: those
+    candidates used to drop out of this queue, so nobody ever looked at them."""
+    return entry is None or (entry["status"] == "needs_followup"
+                             and str(entry.get("checked_by", "")).startswith("pipeline.track_a.autovet"))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=15)
@@ -143,7 +150,7 @@ def main(argv=None):
             if a.sources:
                 if sid in a.sources:
                     cands.append(c)
-            elif sid not in vetting and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
+            elif awaiting_review(vetting.get(sid)) and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
                 cands.append(c)
     cands.sort(key=priority)
     for c in (cands if a.sources else cands[: a.max]):
@@ -151,7 +158,7 @@ def main(argv=None):
         if auto == "skipped":
             print(c["source_id"], "skipped: archive unavailable, will retry", flush=True)
             continue
-        if auto and str(c["source_id"]) not in vetting:
+        if auto and awaiting_review(vetting.get(str(c["source_id"]))):
             vetting[str(c["source_id"])] = auto
         print(c["source_id"], auto["status"] if auto else "needs review", flush=True)
     vpath.write_text(json.dumps(vetting, indent=1) + "\n")
