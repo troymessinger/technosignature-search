@@ -1,0 +1,69 @@
+{
+ "gaia_id": "3137060403815299584",
+ "ra": 114.490726,
+ "dec": 3.316845,
+ "G": 19.086,
+ "n_epochs": 919,
+ "n_dips": 6,
+ "n_rises": 0,
+ "normal_epochs_not_clean": 0.356,
+ "quality": {
+  "clean": 6
+ },
+ "dips": [
+  {
+   "hjd": 2459155.91533,
+   "filter": "zg",
+   "depth": 0.522,
+   "comp_fade": 0.014,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460649.89504,
+   "filter": "zg",
+   "depth": 0.702,
+   "comp_fade": 0.0,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460694.75596,
+   "filter": "zg",
+   "depth": 0.646,
+   "comp_fade": 0.008,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459509.9456,
+   "filter": "zr",
+   "depth": 0.633,
+   "comp_fade": -0.002,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459257.77971,
+   "filter": "zi",
+   "depth": 0.713,
+   "comp_fade": -0.002,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459877.97709,
+   "filter": "zi",
+   "depth": 0.709,
+   "comp_fade": 0.008,
+   "quality": "clean"
+  }
+ ],
+ "period": {
+  "n_events": 6,
+  "searched": true,
+  "score": 27.57,
+  "period_d": 0.1428693,
+  "n_in_window": 6,
+  "normal_epochs_in_window": 0,
+  "window_min": 7.4,
+  "null_max": 20.88,
+  "null_median": 15.91,
+  "eclipse_like": true
+ }
+}

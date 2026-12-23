@@ -36,6 +36,30 @@ infrared waste heat and (b) can block a large fraction of the disk when it passe
    when ≥ 3 epochs on ≥ 2 nights are ≥ 0.15 mag and ≥ 5σ fainter than the median (but ≤ 30 % of epochs).
    Natural causes: eclipsing binaries, debris transits (WD 1145+017, ZTF J0328−1219), bad epochs.
 
+8. **Vetting the dips** (`dip_vet.py`). For each flagged star: every ZTF epoch plus the other ZTF stars nearby in
+   the same exposures. A faint epoch is distrusted when the comparison stars faded too, when the detection's chi,
+   sharpness or position is unlike the star's normal epochs, or when the star was within 1 mag of the exposure's limit.
+   The remaining dips are searched for a period (0.05–5 d) that puts them all in one short phase window, against
+   20 shuffled controls. Gaia supplies close and bright neighbours.
+
+### Dips: result (2026-12-23)
+
+The 26 stars flagged in the first ZTF pass (4,927 of 13,609 light curves read):
+
+| cause | stars |
+|---|---|
+| eclipsing binary (cool companion) | 5: PB 8964 (4.007 h), J0410-0834 (1.947 h, published), J0737+0319 (3.429 h), J1106-0410 (3.187 h), J2055-1748 (21.1 h, probable) |
+| published debris-transit candidate | 1: WD J0347-1802 (Guidry et al. 2021) |
+| blend with a star 0.8-3.0″ away | 4 |
+| glare of a G = 9-10.5 star 11-15″ away | 4 |
+| distorted star images | 9 |
+| noise in shallow exposures | 3 |
+
+None is left unexplained. Reasons per star are in `results/track_w/vetting.json`. The image test separates the two
+groups cleanly: about 5 % of normal epochs fail it, 3 of the 58 dips of the six real dippers, and every dip but one
+(which is in a shallow exposure) of the nine stars marked as distorted. The eclipses were not checked against van Roestel's catalogue of 1,348 ZTF
+eclipsing white dwarfs (doi:10.5281/zenodo.15007293), whose files are restricted, so none is claimed as new.
+
 ## Limitations
 
 * WISE is shallow for white dwarfs, but an energy-balanced structure puts the whole intercepted light into the
@@ -63,3 +87,7 @@ Earlier work: Zuckerman 2022 (MNRAS 514, 227) on the detectability of Dyson sphe
 units in 8 shards, then the ZTF search in 8 shards, then `pipeline.track_w.known` and
 `pipeline.track_w.aggregate`, and commits `results/track_w/`. Vetting decisions go in
 `results/track_w/vetting.json` (`gaia_id → {status, reason, checked_by, date}`).
+
+To vet newly flagged dippers, dispatch `white-dwarfs.yml` with `dip_vet: true` (light curves only, committed to the
+branch), or run `python -m pipeline.track_w.dip_vet fetch --s3`, which reads the light curves from IRSA's public AWS
+copy when the light-curve service is slow. Then run `python -m pipeline.track_w.dip_vet analyse`.

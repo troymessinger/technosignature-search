@@ -250,5 +250,161 @@
   "reason": "Excess persists at the white dwarf position in deeper forced photometry. W1: AllWISE 4.2x the photosphere, Legacy forced flux on the white dwarf 5.2x, neighbours within 6.5\" carry 21% of the AllWISE flux; W2: AllWISE 13.9x the photosphere, Legacy forced flux on the white dwarf 15.6x, neighbours within 6.5\" carry 0% of the AllWISE flux. Optical neighbours carry part of the flux, so the split is uncertain. Forced photometry at the star position also absorbs any source that is invisible in the optical (a dusty galaxy or obscured AGN), so this is not independent confirmation; the 60\" offset control predicts about 37 such chance excesses in the whole sample. Data: results/track_d/followup/WD_1910373248212796544.json (Legacy Survey DR10 forced unWISE photometry, AB mags) and its _ls-dr10.jpg cutout. Checked 2026-12-21.",
   "checked_by": "Claude (Track W thread)",
   "date": "2026-12-21"
+ },
+ "2466766946939761280": {
+  "status": "explained",
+  "reason": "Eclipsing binary, so the dips and the infrared excess have an ordinary cause: a cool companion. PB 8964: every dip falls in one ~11 min window of a 0.166964 d (4.007 h) cycle with no normal epoch in the window's interior, the eclipse is nearly total in g, and the light varies by ±2% (g) and ±6% (r) once per cycle, as a heated companion does. Gaia DR3 also classes it as an eclipsing binary, at twice this period (0.33392 d).",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3195473019892503552": {
+  "status": "explained",
+  "reason": "Eclipsing binary, so the dips and the infrared excess have an ordinary cause: a cool companion. ZTF J041016.82-083419.5, published by Brown et al. 2023 (arXiv:2302.11392) with P = 0.0811093 d; our blind search returns the same period.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3137060403815299584": {
+  "status": "explained",
+  "reason": "Eclipsing binary, so the dips and the infrared excess have an ordinary cause: a cool companion. All 6 dips fall in one 8 min window of a 0.142869 d (3.429 h) cycle; partly faded epochs sit at the window's edges, and the i/r light varies with the same period (5.6 sigma).",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3788606324138190848": {
+  "status": "explained",
+  "reason": "Eclipsing binary, so the dips and the infrared excess have an ordinary cause: a cool companion. Nearly all usable epochs are i-band (59). The 7 faint ones fall within 3 min of each other in a 0.132809 d (3.187 h) cycle, with equal depth (~73%), and the normal light varies with the same period (9.8 sigma), as a heated companion does. The dip timing alone is not conclusive; the two together are.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "6882642799298498304": {
+  "status": "explained",
+  "reason": "Probable eclipsing binary, so the dips and the infrared excess have an ordinary cause: a cool companion. The 4 dips fall in one 3 min window of a 0.88021 d (21.1 h) cycle. Four events alone could line up by chance, but the only 2 other epochs within 5 min of mid-eclipse, not used to find the period, are also faint (chance 4e-5). Follow-up: one timed light curve at a predicted eclipse.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "5107322396824711680": {
+  "status": "explained",
+  "reason": "WD J0347-1802 (WT 1416), a published debris-transit candidate (Guidry et al. 2021, arXiv:2012.00035). One fade of ~27% in g and r from August to October 2019 with clean images, sharp onset and slow recovery, no other dip in ZTF data from 2018 to 2025; no period. Same ~70-day event as in the paper.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "2607058965581904512": {
+  "status": "rejected",
+  "reason": "Blend. A co-moving red star of G = 13.95 lies 3.0\" away and spoils the ZTF measurement: the 'dips' are all 1.1 mag, and in all 83 the measured position jumps away from the usual one, so ZTF switches between the pair and the white dwarf.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "2934162403544715648": {
+  "status": "rejected",
+  "reason": "Blend. An unrelated star of equal brightness (G = 17.01) lies 2.4\" away. All 26 dips have the same depth (0.4 mag g, 0.5 mag r) and a shifted position: the pair was measured as two stars in those exposures and as one in the rest.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4121925988524164864": {
+  "status": "rejected",
+  "reason": "Blend. A G = 18.99 star lies 0.8\" away (Gaia epoch 2016). All 4 dips are ~1.2 mag with the position ~1\" off: ZTF measured the fainter neighbour, or the white dwarf without it.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "2673712971070672128": {
+  "status": "rejected",
+  "reason": "Blend. A co-moving red star (G = 18.15) lies 2.3\" away; the 4 dips are 0.3-0.5 mag in g with the position shifted by ~0.5\"; 3 of 4 fail the image test and one alone is not a repeated dip.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "2486041832451829888": {
+  "status": "rejected",
+  "reason": "Glare. A G = 8.9 star lies 11.4\" away. The brightness scatters both ways (0.6-0.85 mag brighter as well as 0.7-1.3 mag fainter), the position is 0.6-1.4\" off in the dips, and there is no period.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "6799271058813651968": {
+  "status": "rejected",
+  "reason": "Glare. A G = 10.5 star lies 10.6\" away. The star has more brightenings (8) than dips (5) above the same threshold.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4182315736960202240": {
+  "status": "rejected",
+  "reason": "Glare. A G = 10.4 star lies 12.3\" away. The star has more brightenings (10) than dips (5) above the same threshold, and scatters by 0.1 mag.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3133329172446540928": {
+  "status": "rejected",
+  "reason": "Glare. A G = 10.2 star lies 15.1\" away. The star has more brightenings (9) than dips (4) above the same threshold; 2 of 4 dips have a shifted position, and one was bracketed by a normal exposure 30 s earlier.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4237044301894347392": {
+  "status": "rejected",
+  "reason": "Noise. All 5 dips (~0.25 mag) are in shallow exposures whose limit is less than 1 mag below the star, mostly at airmass above 2.2; normal exposures minutes away show no dip.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4098931347795185280": {
+  "status": "rejected",
+  "reason": "Noise. All 3 dips are in shallow exposures (limit less than 1 mag below the star) at airmass 1.8-2.5, on 2 nights.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4184140410866696192": {
+  "status": "rejected",
+  "reason": "Bad data. 5 of 6 dips have a distorted or shifted image and the sixth is in a shallow exposure; normal exposures within minutes show no dip.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4102050563559953536": {
+  "status": "rejected",
+  "reason": "Bad data. All 17 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade. Dense Galactic field.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3175416381613488768": {
+  "status": "rejected",
+  "reason": "Bad data. All 5 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "2541707185587555584": {
+  "status": "rejected",
+  "reason": "Bad data. All 5 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "5168944835239726080": {
+  "status": "rejected",
+  "reason": "Bad data. All 11 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade. (PHL 1535)",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "6407197852445440": {
+  "status": "rejected",
+  "reason": "Bad data. All 8 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4215194227034205824": {
+  "status": "rejected",
+  "reason": "Bad data. All 4 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade. A Gaia eclipsing binary (G = 18.3, P = 0.90 d) lies 1.9\" away, but it gives only ~10% of the light, so it cannot make 15% dips by itself.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "19388307008211584": {
+  "status": "rejected",
+  "reason": "Bad data. All 5 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "3242395606321291136": {
+  "status": "rejected",
+  "reason": "Bad data. All 3 dips are single exposures. Those epochs have a distorted star image (chi, sharpness or position far from the star's normal epochs; about 5% of normal epochs fail the same test), while the other stars in the exposure did not fade.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
+ },
+ "4264942214777843712": {
+  "status": "rejected",
+  "reason": "Noise. The 4 dips (~0.27 mag, 3 nights) are in shallow exposures at airmass 1.9-2.5 whose limits are only 0.7-1.2 mag below the star; normal exposures 7-12 minutes away on two of the nights show no dip.",
+  "checked_by": "Claude (dipping white dwarfs thread)",
+  "date": "2026-12-23"
  }
 }

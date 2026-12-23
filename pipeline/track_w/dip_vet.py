@@ -9,7 +9,8 @@ fade of the comparison stars in that exposure), archives/<gaia_id>.json and the 
 For every flagged star:
 1. every ZTF epoch, bad ones included, plus every other ZTF star nearby in the same exposures;
 2. a faint epoch is `bad_exposure` when the comparison stars faded too, `suspect_psf` when the shape, position or
-   noise of the detection is unlike the star's normal epochs, and `clean` otherwise;
+   noise of the detection is unlike the star's normal epochs, `shallow_exposure` when the star was near the
+   exposure's limit, and `clean` otherwise;
 3. a search for a period that puts the clean dips at one phase (an eclipse), with a shuffled control;
 4. Gaia neighbours, SIMBAD, and published lists of eclipsing binaries.
 """
@@ -38,6 +39,8 @@ ECLIPSE_CATS = {"I/358/veb": "Gaia DR3 eclipsing binaries", "J/ApJS/249/18/table
                 "I/358/vclassre": "Gaia DR3 variability class"}
 COMP_FADE = 0.10        # median fade of the comparison stars that marks a bad exposure (mag)
 MIN_COMP = 5
+MIN_HEADROOM = 1.0       # mag
+Z_CHI, Z_SHARP = 4.0, 8.0  # robust sigmas; checked on the known eclipses, which must stay clean
 Q_DAYS = (0.004, 0.012, 0.035)  # eclipse windows tried: 6, 17 and 50 min
 P_MIN, P_MAX = 0.05, 5.0
 MAX_EVENTS = 25
@@ -66,6 +69,25 @@ def ztf_cone(ra, dec, r_arcsec) -> pd.DataFrame:
     raise RuntimeError(f"ZTF cone failed: {last}")
 
 
+def bright_neighbours(ra, dec, r_arcsec=30, gmax=12) -> list | dict:
+    """Gaia stars bright enough for their glare to spoil ZTF photometry of the white dwarf."""
+    try:
+        r = requests.get("https://vizier.cfa.harvard.edu/viz-bin/asu-tsv", timeout=60, headers=fetch.UA, params={
+            "-source": "I/355/gaiadr3", "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": r_arcsec, "-out": "Source,Gmag",
+            "-out.add": "_r", "Gmag": f"<{gmax}", "-sort": "_r"})
+        r.raise_for_status()
+        t = fetch._vizier_tsv(r.text)
+        return [{k: str(v).strip() for k, v in x.items()} for x in t.to_dict(orient="records")]
+    except Exception as e:  # noqa: BLE001
+        return {"error": str(e)[-200:]}
+
+
+def with_shapes(aws: pd.DataFrame, service: pd.DataFrame) -> pd.DataFrame:
+    """The service's epochs (with chi, sharp and position), given the comparison fade found in the AWS copy."""
+    f = aws[["oid", "hjd", "comp_fade", "comp_n"]].sort_values("hjd")
+    return pd.merge_asof(service.sort_values("hjd"), f, on="hjd", by="oid", direction="nearest", tolerance=2e-4)
+
+
 def fetch_all(shard=0, of=1, s3=False):
     for k in ("epochs", "archives"):
         (OUT / k).mkdir(parents=True, exist_ok=True)
@@ -80,7 +102,10 @@ def fetch_all(shard=0, of=1, s3=False):
                 near = (ztf_s3.cone if s3 else ztf_cone)(ra, dec, r)
                 own = near[fetch.sep_arcsec(near.ra, near.dec, ra, dec) < 3.0]
                 fade = comparison_fade(near, own.oid.unique())
-                own = own.merge(fade, on=["expid", "filtercode"], how="left")
+                if s3:   # one small request to the service for what the AWS copy lacks: detection shapes, positions
+                    own = with_shapes(own.merge(fade, on=["expid", "filtercode"], how="left"), ztf_cone(ra, dec, 3.0))
+                else:
+                    own = own.merge(fade, on=["expid", "filtercode"], how="left")
                 own.round({"mag": 4, "magerr": 4, "comp_fade": 4, "ra": 7, "dec": 7}).to_csv(p, index=False)
             except Exception as e:  # noqa: BLE001 - report and go on with the next star
                 print(gid, "ztf", e, flush=True)
@@ -89,6 +114,7 @@ def fetch_all(shard=0, of=1, s3=False):
             js.write_text(json.dumps({
                 "simbad": known[gid]["simbad"] if gid in known else fetch.simbad_cone(ra, dec, 10.0),
                 "gaia": fetch.vizier_cone("I/355/gaiadr3", ra, dec, 15.0),
+                "bright_neighbours": bright_neighbours(ra, dec),
                 "catalogues": {c: fetch.vizier_cone(c, ra, dec, 5.0) for c in ECLIPSE_CATS}}, indent=1) + "\n")
         print(gid, "done", round(time.time() - t0), "s", flush=True)
 
@@ -120,22 +146,29 @@ def mark_epochs(lc: pd.DataFrame) -> pd.DataFrame:
         g = g.copy()
         med = g.mag.median()
         mad = 1.4826 * (g.mag - med).abs().median()
-        g["med"], g["dm"] = med, g.mag - med
+        g["med"], g["mad"], g["dm"] = med, mad, g.mag - med
         g["dip"] = g.dm > np.maximum(analysis.DIP_MIN_MAG, analysis.DIP_SIGMA * np.hypot(g.magerr, mad))
         for c in ("chi", "sharp"):
             m = g[c].median()
             g[f"z_{c}"] = (g[c] - m) / max(1.4826 * (g[c] - m).abs().median(), 1e-3)
-        dx = (g.ra - g.ra.median()) * np.cos(np.radians(g.dec.median())) * 3600
-        dy = (g.dec - g.dec.median()) * 3600
-        g["offset"] = np.hypot(dx, dy)
-        g["offset_ref"] = np.percentile(g.offset, 95)
+        # distance from where the star should be: its own track (proper motion), fitted to the normal epochs
+        x = (g.ra - g.ra.median()) * np.cos(np.radians(g.dec.median())) * 3600
+        y = (g.dec - g.dec.median()) * 3600
+        n, yr = ~g.dip, (g.mjd - g.mjd.median()) / 365.25
+        x, y = (v - np.polyval(np.polyfit(yr[n], v[n], 1), yr) for v in (x, y))
+        x, y = x - x[n].median(), y - y[n].median()
+        g["offset"] = np.hypot(x, y)
+        # position errors grow as the star fades
+        g["offset_max"] = np.maximum(np.percentile(g.offset[n], 95), 0.1) * 10 ** (0.4 * g.dm.clip(lower=0))
         out.append(g)
     if not out:
         return pd.DataFrame()
     e = pd.concat(out)
     bad = (e.comp_n >= MIN_COMP) & (e.comp_fade > COMP_FADE)
-    psf = (e.z_chi.abs() > 6) | (e.z_sharp.abs() > 6) | (e.offset > np.maximum(2 * e.offset_ref, 0.5))
-    e["quality"] = np.where(bad, "bad_exposure", np.where(psf, "suspect_psf", "clean"))
+    psf = (e.z_chi > Z_CHI) | (e.z_sharp.abs() > Z_SHARP) | (e.offset > e.offset_max)
+    # the star is lost in the noise of an exposure whose 5-sigma limit is barely fainter than the star
+    shallow = e.limitmag < e.med + MIN_HEADROOM if "limitmag" in e else False
+    e["quality"] = np.select([bad, psf, shallow], ["bad_exposure", "suspect_psf", "shallow_exposure"], "clean")
     return e
 
 
@@ -244,7 +277,10 @@ def summarise(f: dict, n_null=20) -> tuple[dict, pd.DataFrame]:
     gid = f["gaia_id"]
     e = mark_epochs(pd.read_csv(OUT / "epochs" / f"{gid}.csv.gz"))
     d = e[e.dip]
+    # photometry spoiled by a bright neighbour scatters both ways; an occulting body only dims
+    rises = e.dm < -np.maximum(analysis.DIP_MIN_MAG, analysis.DIP_SIGMA * np.hypot(e.magerr, e["mad"]))
     r = {"gaia_id": gid, "ra": f["ra"], "dec": f["dec"], "G": f["G"], "n_epochs": int(len(e)), "n_dips": int(len(d)),
+         "n_rises": int(rises.sum()), "normal_epochs_not_clean": round(float((e[~e.dip].quality != "clean").mean()), 3),
          "quality": {k: int(v) for k, v in d.quality.value_counts().items()},
          "dips": [{"hjd": round(x.hjd, 5), "filter": x.filtercode, "depth": round(1 - 10 ** (-0.4 * x.dm), 3),
                    "comp_fade": None if pd.isna(x.comp_fade) else round(x.comp_fade, 3), "quality": x.quality}

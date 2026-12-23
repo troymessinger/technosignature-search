@@ -1,0 +1,105 @@
+{
+ "gaia_id": "2466766946939761280",
+ "ra": 29.670876,
+ "dec": -6.478236,
+ "G": 16.91,
+ "n_epochs": 870,
+ "n_dips": 11,
+ "n_rises": 0,
+ "normal_epochs_not_clean": 0.061,
+ "quality": {
+  "clean": 10,
+  "suspect_psf": 1
+ },
+ "dips": [
+  {
+   "hjd": 2458347.96814,
+   "filter": "zg",
+   "depth": 0.52,
+   "comp_fade": -0.014,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459153.90486,
+   "filter": "zg",
+   "depth": 0.781,
+   "comp_fade": -0.019,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459449.92668,
+   "filter": "zg",
+   "depth": 0.625,
+   "comp_fade": -0.004,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460557.90167,
+   "filter": "zg",
+   "depth": 0.986,
+   "comp_fade": -0.002,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460951.94163,
+   "filter": "zg",
+   "depth": 0.469,
+   "comp_fade": 0.004,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458331.93327,
+   "filter": "zr",
+   "depth": 0.562,
+   "comp_fade": 0.027,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458355.98217,
+   "filter": "zr",
+   "depth": 0.689,
+   "comp_fade": -0.015,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459183.61849,
+   "filter": "zr",
+   "depth": 0.443,
+   "comp_fade": 0.029,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459199.64682,
+   "filter": "zr",
+   "depth": 0.35,
+   "comp_fade": -0.024,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2459221.69264,
+   "filter": "zr",
+   "depth": 0.569,
+   "comp_fade": 0.001,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460571.92496,
+   "filter": "zr",
+   "depth": 0.33,
+   "comp_fade": 0.026,
+   "quality": "clean"
+  }
+ ],
+ "period": {
+  "n_events": 10,
+  "searched": true,
+  "score": 44.02,
+  "period_d": 0.1669641,
+  "n_in_window": 10,
+  "normal_epochs_in_window": 0,
+  "window_min": 10.8,
+  "null_max": 14.94,
+  "null_median": 10.42,
+  "eclipse_like": true
+ }
+}
