@@ -1,0 +1,103 @@
+# Blind signal test (docs/blind-test.md): plants synthetic signals in copies of real data and checks whether the search
+# and vetting keep them.  Nothing here touches results/.
+#   push of blind_tests/<name>/config.json    -> plant, search, vet, publish the review pack; the key stays an artifact
+#   push of blind_tests/<name>/verdicts.json  -> check the seal, score the review, publish score and key
+name: blind-test
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["blind_tests/*/config.json", "blind_tests/*/verdicts.json"]
+concurrency: {group: "blind-test-${{ github.ref }}", cancel-in-progress: false}
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {name: "${{ steps.p.outputs.name }}", step: "${{ steps.p.outputs.step }}", run: "${{ steps.p.outputs.run }}"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 2}
+      - id: p
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'blind_tests/*/config.json' 'blind_tests/*/verdicts.json' | tail -1)
+          name=$(echo "$f" | cut -d/ -f2)
+          case "$name" in ""|*[!a-z0-9-]*) echo "::error::no valid test name in $f"; exit 1;; esac
+          case "$f" in *verdicts.json) step=score; run=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['run_id']))" "blind_tests/$name/seal.json");; *) step=plant; run=0;; esac
+          { echo "name=$name"; echo "step=$step"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    if: needs.plan.outputs.step == 'plant'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {NAME: "${{ needs.plan.outputs.name }}", SHARD: "${{ matrix.shard }}"}
+        run: python -m pipeline.blindtest.track_a search --config "blind_tests/$NAME/config.json" --shard "$SHARD" --shards 4 --out /tmp/found
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "sealed-found-${{ matrix.shard }}", path: /tmp/found/*.json, if-no-files-found: ignore}
+  vet:
+    needs: [plan, search]
+    if: "!cancelled() && needs.plan.outputs.step == 'plant'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "sealed-found-*", path: /tmp/found, merge-multiple: true}
+      - env: {NAME: "${{ needs.plan.outputs.name }}"}
+        run: python -m pipeline.blindtest.track_a vet --config "blind_tests/$NAME/config.json" --found /tmp/found --pack /tmp/pack --sealed /tmp/sealed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: sealed-key, path: /tmp/sealed/key.json}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: publish, path: /tmp/pack}
+  score:
+    needs: plan
+    if: needs.plan.outputs.step == 'score'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: sealed-key, path: /tmp/sealed, run-id: "${{ needs.plan.outputs.run }}", github-token: "${{ github.token }}"}
+      - env: {NAME: "${{ needs.plan.outputs.name }}"}
+        run: |
+          python -m pipeline.blindtest.track_a score --sealed /tmp/sealed --test "blind_tests/$NAME"
+          mkdir -p /tmp/pub && cp "blind_tests/$NAME/score.json" "blind_tests/$NAME/key.json" /tmp/pub/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: publish, path: /tmp/pub}
+  commit:
+    needs: [plan, vet, score]
+    if: "!cancelled() && (needs.vet.result == 'success' || needs.score.result == 'success')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: publish, path: /tmp/publish}
+      - env: {NAME: "${{ needs.plan.outputs.name }}", REF: "${{ github.ref_name }}", STEP: "${{ needs.plan.outputs.step }}"}
+        run: |
+          cp -r /tmp/publish/. "blind_tests/$NAME/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "blind_tests/$NAME"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Blind test $NAME: $STEP"
+          for i in 1 2 3; do git pull --rebase -q origin "$REF" && git push -q origin "HEAD:$REF" && exit 0; sleep 20; done
+          exit 1

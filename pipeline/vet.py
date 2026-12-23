@@ -122,6 +122,13 @@ def ir_motion_check(c, tap_fn=tap, irsa_fn=irsa):
     return out
 
 
+def priority(c) -> tuple:
+    """Sort key of the review queue: smaller is reviewed earlier."""
+    eb = bool((c.get("energy_balance") or {}).get("consistent_within_3x"))
+    sw = c["prefers_swarm_template"]
+    return (not (eb and sw), not eb, not sw, -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=15)
@@ -138,8 +145,7 @@ def main(argv=None):
                     cands.append(c)
             elif sid not in vetting and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
                 cands.append(c)
-    eb = lambda c: bool((c.get("energy_balance") or {}).get("consistent_within_3x"))
-    cands.sort(key=lambda c: (not (eb(c) and c["prefers_swarm_template"]), not eb(c), not c["prefers_swarm_template"], -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0)))
+    cands.sort(key=priority)
     for c in (cands if a.sources else cands[: a.max]):
         auto = check(c)
         if auto == "skipped":
