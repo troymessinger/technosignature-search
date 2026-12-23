@@ -1,6 +1,6 @@
 # Track N: odd elements in HARPS spectra
 
-96 units, 4687 stars scored (0 spectra failed). Tiers: {"none": 4680, "natural_or_unreliable": 7}.
+96 units, 4591 stars scored (0 spectra failed). Tiers: {"none": 4580, "natural_or_unreliable": 11}.
 
 Nothing here is a detection; see docs/track_n.md and docs/cautions.md.
 
@@ -8,10 +8,19 @@ Nothing here is a detection; see docs/track_n.md and docs/cautions.md.
 
 | element | stars | median mÅ | 10th pct | 90th pct |
 |---|---|---|---|---|
-| Tc | 3796 | 15.9 | 9.5 | 67.8 |
-| Pm | 3397 | 12.4 | 7.1 | 49.9 |
-| Th | 3397 | 14.0 | 6.4 | 66.0 |
-| U | 3397 | 16.5 | 6.5 | 63.7 |
+| Tc | 3816 | 15.5 | 8.7 | 66.2 |
+| Pm | 3409 | 12.4 | 7.3 | 50.1 |
+| Th | 3409 | 14.0 | 6.3 | 63.7 |
+| U | 3409 | 16.6 | 6.4 | 61.6 |
+
+## Injection-recovery (fake lines added to each real spectrum, same test, stars with no blocking flag)
+
+| element | stars | 10 mÅ | 20 mÅ | 40 mÅ |
+|---|---|---|---|---|
+| Tc | 3816 | 6% | 46% | 69% |
+| Pm | 3409 | 0% | 5% | 40% |
+| Th | 3409 | 12% | 52% | 73% |
+| U | 3409 | 0% | 6% | 44% |
 
 ## Candidates not rejected
 
@@ -20,4 +29,4 @@ Nothing here is a detection; see docs/track_n.md and docs/cautions.md.
 
 ## Controls
 
-- HD 101065 (Przybylski's star): tier natural_or_unreliable, flags odd_everywhere;cp_star, element mean z: Tc 19.32, Pm 4.34, Th 11.78, U 2.89, Eu -0.23, Ba -0.8
+- HD 101065 (Przybylski's star): RV 7.545 km/s (ccf), tier none, flags odd_everywhere;rv_unchecked;cp_star, element mean z: Tc 10.52, Pm 10.84, Th 10.05, U 5.4, Eu 22.93, Ba 5.26

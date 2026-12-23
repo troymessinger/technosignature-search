@@ -22,7 +22,8 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV = ROOT / "work_units" / "track_n_targets.csv"
 GAIA_CSV = ROOT / "work_units" / "track_n_gaia.csv"
-GAIA_R_ARCSEC = 30.0  # HARPS pointing coordinates can be ~30" off (seen for HD 101065); take the brightest
+GAIA_R_ARCSEC = 60.0  # HARPS pointing coordinates can be ~40" off (HD 101065); take the brightest
+GAIA_ESA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 GAIA_G_MAX = 15.0     # HARPS needs bright stars; fainter Gaia sources near the pointing are not the target
 GAIA_XMATCH = """
 SELECT u.cntr, g.source_id, g.ra, g.dec, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax AS plx,
@@ -103,7 +104,14 @@ def gaia_build(chunk: int = 4000):
     for a in range(0, len(tb), chunk):
         up = tb.iloc[a:a + chunk][["ra", "dec"]].reset_index(drop=True)
         up.insert(0, "cntr", np.arange(a, a + len(up), dtype=np.int64))  # IRSA rejects unicode upload columns
-        g = tap.query(GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600, g_max=GAIA_G_MAX), upload=up)
+        q = GAIA_XMATCH.format(r_deg=GAIA_R_ARCSEC / 3600, g_max=GAIA_G_MAX)
+        try:
+            g = tap.query(q, upload=up)
+        except Exception as e:  # noqa: BLE001 - IRSA unreachable: same query on the ESA Gaia archive
+            print(f"IRSA failed ({str(e)[:120]}); trying the ESA Gaia archive", flush=True)
+            g = tap.query(q.replace("FROM gaia_dr3_source AS g", "FROM gaiadr3.gaia_source AS g"), upload=up,
+                          url=GAIA_ESA_TAP)
+        g.columns = [c.lower() for c in g.columns]
         g["dp_id"] = tb.dp_id.values[g.cntr.astype(int).values]
         g = g.drop(columns="cntr")
         print(f"targets {a}-{a + len(up)}: {len(g)} Gaia rows", flush=True)
@@ -150,7 +158,9 @@ def find(ra: float, dec: float) -> str:
 
 
 def todo(n: int, shard: int, of: int) -> list[str]:
-    done = {p.stem for p in DONE.glob("N-*.json")}
+    import json
+    from pipeline.track_n import VERSION
+    done = {p.stem for p in DONE.glob("N-*.json") if json.loads(p.read_text()).get("track_version") == VERSION}
     ids = [u for u in sorted(table().unit_id.unique()) if u not in done][:n]
     return ids[shard::of]
 
