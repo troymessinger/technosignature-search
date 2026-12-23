@@ -1,0 +1,273 @@
+{
+ "unit": "R-0125",
+ "target": "HIP42762",
+ "on_mask": [
+  true,
+  false,
+  true,
+  false,
+  true,
+  false
+ ],
+ "scans": [
+  {
+   "source": "HIP42762",
+   "tstart_mjd": 57430.16357638889
+  },
+  {
+   "source": "HIP42762_OFF",
+   "tstart_mjd": 57430.16736111111
+  },
+  {
+   "source": "HIP42762",
+   "tstart_mjd": 57430.17114583333
+  },
+  {
+   "source": "HIP42762_OFF",
+   "tstart_mjd": 57430.17493055556
+  },
+  {
+   "source": "HIP42762",
+   "tstart_mjd": 57430.178715277776
+  },
+  {
+   "source": "HIP42762_OFF",
+   "tstart_mjd": 57430.18251157407
+  }
+ ],
+ "coarse": [
+  {
+   "coarse": 153,
+   "hits_per_scan": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "dense": false,
+   "events": {
+    "on": 2,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 154,
+   "hits_per_scan": [
+    13,
+    4,
+    8,
+    3,
+    5,
+    6
+   ],
+   "dense": false,
+   "events": {
+    "on": 2,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 155,
+   "hits_per_scan": [
+    8,
+    7,
+    9,
+    7,
+    6,
+    8
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 156,
+   "hits_per_scan": [
+    4,
+    3,
+    2,
+    1,
+    1,
+    3
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 157,
+   "hits_per_scan": [
+    1,
+    0,
+    0,
+    2,
+    1,
+    1
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 158,
+   "hits_per_scan": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 159,
+   "hits_per_scan": [
+    13,
+    12,
+    11,
+    10,
+    11,
+    13
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 1
+   }
+  },
+  {
+   "coarse": 160,
+   "hits_per_scan": [
+    1,
+    2,
+    3,
+    1,
+    3,
+    1
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  },
+  {
+   "coarse": 161,
+   "hits_per_scan": [
+    5,
+    6,
+    6,
+    5,
+    5,
+    5
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 1
+   }
+  },
+  {
+   "coarse": 162,
+   "hits_per_scan": [
+    12,
+    13,
+    11,
+    13,
+    13,
+    15
+   ],
+   "dense": false,
+   "events": {
+    "on": 0,
+    "off": 0
+   }
+  }
+ ],
+ "event_fields": [
+  "role",
+  "scan",
+  "coarse",
+  "f_mhz",
+  "drift_hz_s",
+  "class",
+  "one_scan",
+  "trigger",
+  "level",
+  "snr",
+  "top2",
+  "veto_snr",
+  "same_role_snr",
+  "same_role_top2"
+ ],
+ "one_scan_injection": {
+  "injected_per_scan": 1,
+  "found": {
+   "scan_long_snr15": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "scan_long_snr25": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "two_integrations_snr15": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "two_integrations_snr25": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "track_r_version": "r0.2.0",
+  "onoff_version": "onoff-1",
+  "git_commit": "695025ef4e1a16b6090531947d80ecff5a6eb44e",
+  "archive": "http://seti.berkeley.edu/opendata/api/query-files",
+  "bytes_read": 7175339951,
+  "unit_sha256": "47576cd4623e7eb4132d84de0acce472f75b63d28ed66fe0b46c88b6cd659a3c",
+  "run_utc": "2026-12-23T06:52:40+00:00",
+  "seconds": 441.4,
+  "contributor": "github-actions"
+ },
+ "events": [
+  ["on", 0, 153, 1426.793581, 0.5055, "intermittent", true, "top2", 2, 13.39, 9.77, 3.22, 2.18, 4.06],
+  ["on", 4, 153, 1426.7941065, -0.5297, "intermittent", false, "top2", 2, 9.14, 8.33, 3.78, 4.78, 6.25],
+  ["on", 0, 154, 1424.6323376, 0.6432, "intermittent", false, "sum", 3, 11.05, 8.14, 4.92, 7.5, 5.63],
+  ["on", 0, 154, 1424.9885945, 0.1576, "intermittent", true, "top2", 0, 4.17, 8.14, 2.84, 2.42, 3.56],
+  ["off", 5, 159, 1409.4970606, 0.1156, "intermittent", true, "top2", 0, 5.68, 8.81, 1.87, 1.99, 3.16],
+  ["off", 1, 161, 1402.5156642, 6.1798, "intermittent", true, "top2", 5, 6.87, 11.53, 3.22, 3.15, 4.38]
+ ]
+}
