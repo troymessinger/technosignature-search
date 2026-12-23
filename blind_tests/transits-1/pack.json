@@ -1,0 +1,1208 @@
+{
+ "BT2-01": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "periodic_asymmetric",
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 7.202,
+  "n_events": 262,
+  "n_events_near_gap": 41,
+  "n_events_pdc_only": 8,
+  "n_aperiodic": 7,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.999,
+  "sigma_ppm": 2200.0,
+  "rms_long_ppm": 2000.0,
+  "aperiodic_max_depth": 0.347,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.347,
+  "durations_d": [
+   0.2,
+   0.45,
+   0.78
+  ],
+  "periodic": {
+   "period_d": 5.15,
+   "n_events": 214,
+   "duration_d": 0.45,
+   "depth_median": 0.307,
+   "depth_cv": 0.095,
+   "depth_scatter_over_noise": 14.0,
+   "odd_even_ratio": 1.1,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 31.2,
+   "folded_asymmetry_frac": 0.116,
+   "n_epochs": 186,
+   "epoch_depth_cv": 0.305,
+   "epoch_depth_scatter_over_noise": 35.2
+  }
+ },
+ "BT2-02": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 5.0,
+  "n_events": 19,
+  "n_events_near_gap": 3,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 16,
+  "n_other_periodic_groups": null,
+  "target_share": 0.975,
+  "sigma_ppm": 21000.0,
+  "rms_long_ppm": 20000.0,
+  "aperiodic_max_depth": 0.295,
+  "raw_depth_ratio_median": 0.97,
+  "deepest": 0.295,
+  "durations_d": [
+   0.17,
+   0.23,
+   0.25
+  ]
+ },
+ "BT2-03": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 3.177,
+  "n_events": 14,
+  "n_events_near_gap": 5,
+  "n_events_pdc_only": 4,
+  "n_aperiodic": 8,
+  "n_other_periodic_groups": null,
+  "target_share": 0.995,
+  "sigma_ppm": 250.0,
+  "rms_long_ppm": 980.0,
+  "aperiodic_max_depth": 0.012,
+  "raw_depth_ratio_median": 1.2,
+  "deepest": 0.012,
+  "durations_d": [
+   5.1,
+   7.9,
+   8.3
+  ]
+ },
+ "BT2-04": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 1.0,
+  "n_events": 6,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 3,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": null,
+  "target_share": 0.999,
+  "sigma_ppm": 200.0,
+  "rms_long_ppm": 290.0,
+  "aperiodic_max_depth": 0.00438,
+  "raw_depth_ratio_median": 4.9,
+  "deepest": 0.00438,
+  "durations_d": [
+   8.2,
+   8.2,
+   8.2
+  ]
+ },
+ "BT2-05": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 361,
+  "n_events_near_gap": 12,
+  "n_events_pdc_only": 20,
+  "n_aperiodic": 329,
+  "n_other_periodic_groups": null,
+  "target_share": 0.47,
+  "sigma_ppm": 19000.0,
+  "rms_long_ppm": 21000.0,
+  "aperiodic_max_depth": 0.22,
+  "raw_depth_ratio_median": 0.69,
+  "deepest": 0.162,
+  "durations_d": [
+   0.062,
+   0.1,
+   0.31
+  ]
+ },
+ "BT2-06": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 3.997,
+  "n_events": 18,
+  "n_events_near_gap": 7,
+  "n_events_pdc_only": 2,
+  "n_aperiodic": 9,
+  "n_other_periodic_groups": null,
+  "target_share": 0.992,
+  "sigma_ppm": 290.0,
+  "rms_long_ppm": 1300.0,
+  "aperiodic_max_depth": 0.0172,
+  "raw_depth_ratio_median": 1.1,
+  "deepest": 0.0172,
+  "durations_d": [
+   8.3,
+   9.9,
+   13.0
+  ]
+ },
+ "BT2-07": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 1,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 1,
+  "n_other_periodic_groups": null,
+  "target_share": 1.0,
+  "sigma_ppm": 180.0,
+  "rms_long_ppm": 190.0,
+  "aperiodic_max_depth": 0.00589,
+  "raw_depth_ratio_median": 1.1,
+  "deepest": 0.00589,
+  "durations_d": [
+   0.49,
+   0.49,
+   0.49
+  ]
+ },
+ "BT2-08": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 1.0,
+  "n_events": 2,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 1,
+  "n_other_periodic_groups": null,
+  "target_share": 0.994,
+  "sigma_ppm": 290.0,
+  "rms_long_ppm": 540.0,
+  "aperiodic_max_depth": 0.0288,
+  "raw_depth_ratio_median": null,
+  "deepest": 0.0288,
+  "durations_d": [
+   10.0,
+   10.0,
+   10.0
+  ]
+ },
+ "BT2-09": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 3.183,
+  "n_events": 24,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 2,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.98,
+  "sigma_ppm": 200.0,
+  "rms_long_ppm": 330.0,
+  "aperiodic_max_depth": 0.00595,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.00632,
+  "durations_d": [
+   0.1,
+   0.25,
+   0.61
+  ],
+  "periodic": {
+   "period_d": 41.7,
+   "n_events": 21,
+   "duration_d": 0.23,
+   "depth_median": 0.00573,
+   "depth_cv": 0.17,
+   "depth_scatter_over_noise": 2.83,
+   "odd_even_ratio": 1.1,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 0.62,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 30,
+   "epoch_depth_cv": 0.611,
+   "epoch_depth_scatter_over_noise": 15.5
+  }
+ },
+ "BT2-10": {
+  "mission": "Kepler",
+  "label": "odd_even_mismatch_eb_like",
+  "flags": [
+   "odd_even_mismatch_eb_like",
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 5.102,
+  "n_events": 336,
+  "n_events_near_gap": 33,
+  "n_events_pdc_only": 13,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": 0,
+  "target_share": 1.0,
+  "sigma_ppm": 220.0,
+  "rms_long_ppm": 570.0,
+  "aperiodic_max_depth": 0.137,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.139,
+  "durations_d": [
+   0.2,
+   0.25,
+   0.61
+  ],
+  "periodic": {
+   "period_d": 4.21,
+   "n_events": 299,
+   "duration_d": 0.23,
+   "depth_median": 0.00773,
+   "depth_cv": 0.928,
+   "depth_scatter_over_noise": 112.0,
+   "odd_even_ratio": 19.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 1.04,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 292,
+   "epoch_depth_cv": 0.04,
+   "epoch_depth_scatter_over_noise": 22.8
+  }
+ },
+ "BT2-11": {
+  "mission": "TESS",
+  "label": "odd_even_mismatch_eb_like",
+  "flags": [
+   "odd_even_mismatch_eb_like",
+   "periodic_asymmetric"
+  ],
+  "anomaly_score": 1.403,
+  "n_events": 23,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 0,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.861,
+  "sigma_ppm": 16000.0,
+  "rms_long_ppm": 48000.0,
+  "aperiodic_max_depth": 0.0,
+  "raw_depth_ratio_median": 0.89,
+  "deepest": 0.15,
+  "durations_d": [
+   0.17,
+   0.19,
+   0.33
+  ],
+  "periodic": {
+   "period_d": 0.863,
+   "n_events": 23,
+   "duration_d": 0.19,
+   "depth_median": 0.137,
+   "depth_cv": 0.292,
+   "depth_scatter_over_noise": 0.72,
+   "odd_even_ratio": 0.52,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 25.3,
+   "folded_asymmetry_frac": 0.098,
+   "n_epochs": 28,
+   "epoch_depth_cv": 0.0,
+   "epoch_depth_scatter_over_noise": 0.69
+  }
+ },
+ "BT2-12": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 1.795,
+  "n_events": 8,
+  "n_events_near_gap": 2,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 6,
+  "n_other_periodic_groups": null,
+  "target_share": 0.986,
+  "sigma_ppm": 230.0,
+  "rms_long_ppm": 280.0,
+  "aperiodic_max_depth": 0.00318,
+  "raw_depth_ratio_median": 0.99,
+  "deepest": 0.00318,
+  "durations_d": [
+   0.1,
+   0.14,
+   0.21
+  ]
+ },
+ "BT2-13": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "single_deep_dip"
+  ],
+  "anomaly_score": 0.962,
+  "n_events": 8,
+  "n_events_near_gap": 4,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 1,
+  "n_other_periodic_groups": 0,
+  "target_share": 1.0,
+  "sigma_ppm": 210.0,
+  "rms_long_ppm": 220.0,
+  "aperiodic_max_depth": 0.00363,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.00363,
+  "durations_d": [
+   0.2,
+   0.21,
+   0.23
+  ],
+  "periodic": {
+   "period_d": 437.0,
+   "n_events": 3,
+   "duration_d": 0.23,
+   "depth_median": 0.00282,
+   "depth_cv": 0.053,
+   "depth_scatter_over_noise": 0.71,
+   "odd_even_ratio": 0.95,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": null,
+   "folded_asymmetry_frac": null,
+   "n_epochs": 4,
+   "epoch_depth_cv": 0.462,
+   "epoch_depth_scatter_over_noise": 42.6
+  }
+ },
+ "BT2-14": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips",
+   "mostly_near_gaps"
+  ],
+  "anomaly_score": 1.96,
+  "n_events": 10,
+  "n_events_near_gap": 7,
+  "n_events_pdc_only": 3,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": null,
+  "target_share": 0.994,
+  "sigma_ppm": 340.0,
+  "rms_long_ppm": 1400.0,
+  "aperiodic_max_depth": 0.0194,
+  "raw_depth_ratio_median": 0.77,
+  "deepest": 0.0194,
+  "durations_d": [
+   6.8,
+   7.1,
+   7.6
+  ]
+ },
+ "BT2-15": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 2.569,
+  "n_events": 6,
+  "n_events_near_gap": 2,
+  "n_events_pdc_only": 1,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": null,
+  "target_share": 0.988,
+  "sigma_ppm": 270.0,
+  "rms_long_ppm": 390.0,
+  "aperiodic_max_depth": 0.00591,
+  "raw_depth_ratio_median": 2.3,
+  "deepest": 0.00591,
+  "durations_d": [
+   0.45,
+   0.61,
+   0.72
+  ]
+ },
+ "BT2-16": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth"
+  ],
+  "anomaly_score": 0.506,
+  "n_events": 74,
+  "n_events_near_gap": 4,
+  "n_events_pdc_only": 27,
+  "n_aperiodic": 0,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.559,
+  "sigma_ppm": 2800.0,
+  "rms_long_ppm": 3200.0,
+  "aperiodic_max_depth": 0.0,
+  "raw_depth_ratio_median": 0.63,
+  "deepest": 0.144,
+  "durations_d": [
+   0.082,
+   0.14,
+   0.23
+  ],
+  "periodic": {
+   "period_d": 8.1,
+   "n_events": 45,
+   "duration_d": 0.14,
+   "depth_median": 0.0832,
+   "depth_cv": 0.402,
+   "depth_scatter_over_noise": 10.8,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 1.03,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 65,
+   "epoch_depth_cv": 0.506,
+   "epoch_depth_scatter_over_noise": 26.7
+  }
+ },
+ "BT2-17": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 5.646,
+  "n_events": 13,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 13,
+  "n_other_periodic_groups": null,
+  "target_share": 1.0,
+  "sigma_ppm": 140.0,
+  "rms_long_ppm": 140.0,
+  "aperiodic_max_depth": 0.0329,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.0329,
+  "durations_d": [
+   0.41,
+   1.1,
+   2.9
+  ]
+ },
+ "BT2-18": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip",
+   "multi_day_dips",
+   "strong_stellar_variability"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 27,
+  "n_events_near_gap": 9,
+  "n_events_pdc_only": 2,
+  "n_aperiodic": 17,
+  "n_other_periodic_groups": null,
+  "target_share": 0.986,
+  "sigma_ppm": 59.0,
+  "rms_long_ppm": 400.0,
+  "aperiodic_max_depth": 0.00525,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.00525,
+  "durations_d": [
+   0.23,
+   3.9,
+   6.2
+  ]
+ },
+ "BT2-19": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth"
+  ],
+  "anomaly_score": 0.553,
+  "n_events": 29,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 0,
+  "n_other_periodic_groups": 0,
+  "target_share": 1.0,
+  "sigma_ppm": 180.0,
+  "rms_long_ppm": 210.0,
+  "aperiodic_max_depth": 0.0,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.0133,
+  "durations_d": [
+   0.23,
+   0.31,
+   0.41
+  ],
+  "periodic": {
+   "period_d": 43.9,
+   "n_events": 28,
+   "duration_d": 0.31,
+   "depth_median": 0.00803,
+   "depth_cv": 0.465,
+   "depth_scatter_over_noise": 17.0,
+   "odd_even_ratio": 1.1,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 0.65,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 28,
+   "epoch_depth_cv": 0.553,
+   "epoch_depth_scatter_over_noise": 59.7
+  }
+ },
+ "BT2-20": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 4.977,
+  "n_events": 6,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 6,
+  "n_other_periodic_groups": null,
+  "target_share": 0.985,
+  "sigma_ppm": 940.0,
+  "rms_long_ppm": 2100.0,
+  "aperiodic_max_depth": 0.0492,
+  "raw_depth_ratio_median": 0.97,
+  "deepest": 0.0492,
+  "durations_d": [
+   0.48,
+   0.7,
+   4.1
+  ]
+ },
+ "BT2-21": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 1,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 1,
+  "n_other_periodic_groups": null,
+  "target_share": 0.978,
+  "sigma_ppm": 220.0,
+  "rms_long_ppm": 240.0,
+  "aperiodic_max_depth": 0.00533,
+  "raw_depth_ratio_median": 0.94,
+  "deepest": 0.00533,
+  "durations_d": [
+   0.041,
+   0.041,
+   0.041
+  ]
+ },
+ "BT2-22": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 4.602,
+  "n_events": 3,
+  "n_events_near_gap": 0,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": null,
+  "target_share": 0.898,
+  "sigma_ppm": 9000.0,
+  "rms_long_ppm": 13000.0,
+  "aperiodic_max_depth": 0.474,
+  "raw_depth_ratio_median": 0.9,
+  "deepest": 0.474,
+  "durations_d": [
+   0.15,
+   0.17,
+   0.29
+  ]
+ },
+ "BT2-23": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "periodic_asymmetric"
+  ],
+  "anomaly_score": 1.874,
+  "n_events": 427,
+  "n_events_near_gap": 19,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 42,
+  "n_other_periodic_groups": 2,
+  "target_share": 0.985,
+  "sigma_ppm": 630.0,
+  "rms_long_ppm": 860.0,
+  "aperiodic_max_depth": 0.00692,
+  "raw_depth_ratio_median": 0.99,
+  "deepest": 0.00697,
+  "durations_d": [
+   0.082,
+   0.12,
+   0.43
+  ],
+  "periodic": {
+   "period_d": 1.27,
+   "n_events": 268,
+   "duration_d": 0.12,
+   "depth_median": 0.00547,
+   "depth_cv": 0.14,
+   "depth_scatter_over_noise": 0.89,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 14.2,
+   "folded_asymmetry_frac": 0.092,
+   "n_epochs": 337,
+   "epoch_depth_cv": 0.721,
+   "epoch_depth_scatter_over_noise": 5.78
+  }
+ },
+ "BT2-24": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth"
+  ],
+  "anomaly_score": 0.259,
+  "n_events": 166,
+  "n_events_near_gap": 13,
+  "n_events_pdc_only": 27,
+  "n_aperiodic": 3,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.748,
+  "sigma_ppm": 8900.0,
+  "rms_long_ppm": 31000.0,
+  "aperiodic_max_depth": 0.169,
+  "raw_depth_ratio_median": 0.68,
+  "deepest": 0.182,
+  "durations_d": [
+   0.23,
+   0.65,
+   1.2
+  ],
+  "periodic": {
+   "period_d": 3.19,
+   "n_events": 124,
+   "duration_d": 0.27,
+   "depth_median": 0.136,
+   "depth_cv": 0.118,
+   "depth_scatter_over_noise": 0.54,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 1.13,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 156,
+   "epoch_depth_cv": 0.259,
+   "epoch_depth_scatter_over_noise": 5.24
+  }
+ },
+ "BT2-25": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip",
+   "multi_day_dips",
+   "mostly_near_gaps"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 13,
+  "n_events_near_gap": 12,
+  "n_events_pdc_only": 1,
+  "n_aperiodic": 1,
+  "n_other_periodic_groups": null,
+  "target_share": 0.999,
+  "sigma_ppm": 230.0,
+  "rms_long_ppm": 710.0,
+  "aperiodic_max_depth": 0.0141,
+  "raw_depth_ratio_median": 0.65,
+  "deepest": 0.0141,
+  "durations_d": [
+   11.0,
+   11.0,
+   11.0
+  ]
+ },
+ "BT2-26": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 3.068,
+  "n_events": 9,
+  "n_events_near_gap": 4,
+  "n_events_pdc_only": 3,
+  "n_aperiodic": 4,
+  "n_other_periodic_groups": null,
+  "target_share": 1.0,
+  "sigma_ppm": 360.0,
+  "rms_long_ppm": 830.0,
+  "aperiodic_max_depth": 0.00966,
+  "raw_depth_ratio_median": 1.3,
+  "deepest": 0.00966,
+  "durations_d": [
+   6.4,
+   6.5,
+   8.1
+  ]
+ },
+ "BT2-27": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 4.954,
+  "n_events": 17,
+  "n_events_near_gap": 3,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 14,
+  "n_other_periodic_groups": null,
+  "target_share": 0.992,
+  "sigma_ppm": 9100.0,
+  "rms_long_ppm": 13000.0,
+  "aperiodic_max_depth": 0.156,
+  "raw_depth_ratio_median": 0.98,
+  "deepest": 0.156,
+  "durations_d": [
+   0.1,
+   0.21,
+   0.42
+  ]
+ },
+ "BT2-28": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 3.084,
+  "n_events": 65,
+  "n_events_near_gap": 4,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 4,
+  "n_other_periodic_groups": 2,
+  "target_share": 0.906,
+  "sigma_ppm": 380.0,
+  "rms_long_ppm": 400.0,
+  "aperiodic_max_depth": 0.00747,
+  "raw_depth_ratio_median": 0.9,
+  "deepest": 0.00747,
+  "durations_d": [
+   0.082,
+   0.33,
+   0.41
+  ],
+  "periodic": {
+   "period_d": 20.8,
+   "n_events": 44,
+   "duration_d": 0.33,
+   "depth_median": 0.00672,
+   "depth_cv": 0.049,
+   "depth_scatter_over_noise": 0.81,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 1.18,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 59,
+   "epoch_depth_cv": 0.639,
+   "epoch_depth_scatter_over_noise": 18.6
+  }
+ },
+ "BT2-29": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 2.816,
+  "n_events": 11,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 10,
+  "n_other_periodic_groups": null,
+  "target_share": 0.936,
+  "sigma_ppm": 1100.0,
+  "rms_long_ppm": 1100.0,
+  "aperiodic_max_depth": 0.0112,
+  "raw_depth_ratio_median": 0.93,
+  "deepest": 0.0112,
+  "durations_d": [
+   0.083,
+   0.1,
+   0.12
+  ]
+ },
+ "BT2-30": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips",
+   "mostly_near_gaps"
+  ],
+  "anomaly_score": 1.369,
+  "n_events": 9,
+  "n_events_near_gap": 5,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 4,
+  "n_other_periodic_groups": null,
+  "target_share": 1.0,
+  "sigma_ppm": 220.0,
+  "rms_long_ppm": 640.0,
+  "aperiodic_max_depth": 0.0076,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.0076,
+  "durations_d": [
+   5.2,
+   7.4,
+   8.3
+  ]
+ },
+ "BT2-31": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 3.882,
+  "n_events": 13,
+  "n_events_near_gap": 4,
+  "n_events_pdc_only": 3,
+  "n_aperiodic": 9,
+  "n_other_periodic_groups": null,
+  "target_share": 1.0,
+  "sigma_ppm": 720.0,
+  "rms_long_ppm": 1300.0,
+  "aperiodic_max_depth": 0.0191,
+  "raw_depth_ratio_median": 1.2,
+  "deepest": 0.0191,
+  "durations_d": [
+   3.8,
+   4.3,
+   5.6
+  ]
+ },
+ "BT2-32": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 6.38,
+  "n_events": 350,
+  "n_events_near_gap": 12,
+  "n_events_pdc_only": 1,
+  "n_aperiodic": 338,
+  "n_other_periodic_groups": null,
+  "target_share": 0.968,
+  "sigma_ppm": 710.0,
+  "rms_long_ppm": 820.0,
+  "aperiodic_max_depth": 0.0243,
+  "raw_depth_ratio_median": 0.91,
+  "deepest": 0.0186,
+  "durations_d": [
+   0.1,
+   0.16,
+   0.7
+  ]
+ },
+ "BT2-33": {
+  "mission": "TESS",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 4.699,
+  "n_events": 6,
+  "n_events_near_gap": 2,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 4,
+  "n_other_periodic_groups": null,
+  "target_share": 0.939,
+  "sigma_ppm": 3100.0,
+  "rms_long_ppm": 5700.0,
+  "aperiodic_max_depth": 0.188,
+  "raw_depth_ratio_median": 0.94,
+  "deepest": 0.188,
+  "durations_d": [
+   0.12,
+   0.15,
+   0.17
+  ]
+ },
+ "BT2-34": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips",
+   "strong_stellar_variability"
+  ],
+  "anomaly_score": 1.148,
+  "n_events": 15,
+  "n_events_near_gap": 7,
+  "n_events_pdc_only": 3,
+  "n_aperiodic": 8,
+  "n_other_periodic_groups": null,
+  "target_share": 0.996,
+  "sigma_ppm": 52.0,
+  "rms_long_ppm": 290.0,
+  "aperiodic_max_depth": 0.00318,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.00318,
+  "durations_d": [
+   0.1,
+   3.7,
+   7.7
+  ]
+ },
+ "BT2-35": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth"
+  ],
+  "anomaly_score": 0.722,
+  "n_events": 21,
+  "n_events_near_gap": 3,
+  "n_events_pdc_only": 1,
+  "n_aperiodic": 0,
+  "n_other_periodic_groups": 0,
+  "target_share": 1.0,
+  "sigma_ppm": 190.0,
+  "rms_long_ppm": 230.0,
+  "aperiodic_max_depth": 0.0,
+  "raw_depth_ratio_median": 1.0,
+  "deepest": 0.00477,
+  "durations_d": [
+   0.082,
+   0.26,
+   0.29
+  ],
+  "periodic": {
+   "period_d": 52.7,
+   "n_events": 18,
+   "duration_d": 0.26,
+   "depth_median": 0.00232,
+   "depth_cv": 0.438,
+   "depth_scatter_over_noise": 4.79,
+   "odd_even_ratio": 0.89,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 0.23,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 25,
+   "epoch_depth_cv": 0.722,
+   "epoch_depth_scatter_over_noise": 22.9
+  }
+ },
+ "BT2-36": {
+  "mission": "Kepler",
+  "label": "periodic_asymmetric",
+  "flags": [
+   "periodic_asymmetric"
+  ],
+  "anomaly_score": 1.185,
+  "n_events": 2106,
+  "n_events_near_gap": 50,
+  "n_events_pdc_only": 13,
+  "n_aperiodic": 1144,
+  "n_other_periodic_groups": 2,
+  "target_share": 1.0,
+  "sigma_ppm": 740.0,
+  "rms_long_ppm": 990.0,
+  "aperiodic_max_depth": 0.00947,
+  "raw_depth_ratio_median": 0.98,
+  "deepest": 0.00906,
+  "durations_d": [
+   0.041,
+   0.082,
+   0.12
+  ],
+  "periodic": {
+   "period_d": 1.26,
+   "n_events": 573,
+   "duration_d": 0.062,
+   "depth_median": 0.00775,
+   "depth_cv": 0.127,
+   "depth_scatter_over_noise": 0.98,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 15.3,
+   "folded_asymmetry_frac": 0.028,
+   "n_epochs": 403,
+   "epoch_depth_cv": 0.177,
+   "epoch_depth_scatter_over_noise": 2.34
+  }
+ },
+ "BT2-37": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 6.232,
+  "n_events": 863,
+  "n_events_near_gap": 41,
+  "n_events_pdc_only": 4,
+  "n_aperiodic": 209,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.94,
+  "sigma_ppm": 6300.0,
+  "rms_long_ppm": 11000.0,
+  "aperiodic_max_depth": 0.156,
+  "raw_depth_ratio_median": 0.94,
+  "deepest": 0.132,
+  "durations_d": [
+   0.082,
+   0.39,
+   0.8
+  ],
+  "periodic": {
+   "period_d": 1.84,
+   "n_events": 611,
+   "duration_d": 0.12,
+   "depth_median": 0.119,
+   "depth_cv": 0.128,
+   "depth_scatter_over_noise": 1.36,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 1.9,
+   "folded_asymmetry_frac": 0.01,
+   "n_epochs": 470,
+   "epoch_depth_cv": 0.112,
+   "epoch_depth_scatter_over_noise": 3.1
+  }
+ },
+ "BT2-38": {
+  "mission": "Kepler",
+  "label": "single_deep_dip",
+  "flags": [
+   "single_deep_dip",
+   "multi_day_dips",
+   "mostly_near_gaps"
+  ],
+  "anomaly_score": 0.5,
+  "n_events": 21,
+  "n_events_near_gap": 11,
+  "n_events_pdc_only": 2,
+  "n_aperiodic": 9,
+  "n_other_periodic_groups": null,
+  "target_share": 0.989,
+  "sigma_ppm": 330.0,
+  "rms_long_ppm": 1200.0,
+  "aperiodic_max_depth": 0.0144,
+  "raw_depth_ratio_median": 1.7,
+  "deepest": 0.0144,
+  "durations_d": [
+   5.6,
+   8.2,
+   11.0
+  ]
+ },
+ "BT2-39": {
+  "mission": "Kepler",
+  "label": "aperiodic_deep_dips",
+  "flags": [
+   "aperiodic_deep_dips",
+   "multi_day_dips"
+  ],
+  "anomaly_score": 4.259,
+  "n_events": 12,
+  "n_events_near_gap": 1,
+  "n_events_pdc_only": 0,
+  "n_aperiodic": 11,
+  "n_other_periodic_groups": null,
+  "target_share": 0.968,
+  "sigma_ppm": 610.0,
+  "rms_long_ppm": 670.0,
+  "aperiodic_max_depth": 0.0191,
+  "raw_depth_ratio_median": 0.95,
+  "deepest": 0.0191,
+  "durations_d": [
+   0.27,
+   1.4,
+   2.6
+  ]
+ },
+ "BT2-40": {
+  "mission": "Kepler",
+  "label": "periodic_variable_depth",
+  "flags": [
+   "periodic_variable_depth",
+   "aperiodic_deep_dips"
+  ],
+  "anomaly_score": 7.006,
+  "n_events": 208,
+  "n_events_near_gap": 11,
+  "n_events_pdc_only": 2,
+  "n_aperiodic": 177,
+  "n_other_periodic_groups": 0,
+  "target_share": 0.984,
+  "sigma_ppm": 430.0,
+  "rms_long_ppm": 480.0,
+  "aperiodic_max_depth": 0.0558,
+  "raw_depth_ratio_median": 0.98,
+  "deepest": 0.0554,
+  "durations_d": [
+   0.062,
+   0.2,
+   0.25
+  ],
+  "periodic": {
+   "period_d": 38.4,
+   "n_events": 20,
+   "duration_d": 0.2,
+   "depth_median": 0.0547,
+   "depth_cv": 0.007,
+   "depth_scatter_over_noise": 0.82,
+   "odd_even_ratio": 1.0,
+   "n_equal_dips_per_orbit": 1,
+   "folded_asymmetry_chi2": 0.78,
+   "folded_asymmetry_frac": 0.0,
+   "n_epochs": 31,
+   "epoch_depth_cv": 0.756,
+   "epoch_depth_scatter_over_noise": 145.0
+  }
+ }
+}
