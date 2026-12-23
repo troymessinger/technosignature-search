@@ -2,21 +2,21 @@
 
 Sky units done: **414 / 768**. Stars analysed: **599,840**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 4842 (2758 not yet rejected; 134 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 4842 (2623 not yet rejected; 131 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
 ## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)
 
-Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 858 random control stars passing the same vetting (49%; 95 % lower bound 46% used). See pipeline/track_a/limits.py.
+Every candidate not rejected by the automated vetting (2598 of 4842, 1616 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 858 random control stars passing the same vetting (49%; 95 % lower bound 46% used). See pipeline/track_a/limits.py.
 
 | T_rad (K) | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 |
 |---|---|---|---|---|---|
-| 300 | 0.072 (k=1962) | 0.04 (k=1833) | 0.024 (k=1666) | 0.017 (k=1423) | 0.011 (k=946) |
-| 320 | 0.072 (k=1962) | 0.039 (k=1833) | 0.024 (k=1666) | 0.017 (k=1423) | 0.011 (k=946) |
-| 340 | 0.072 (k=1962) | 0.04 (k=1833) | 0.024 (k=1666) | 0.017 (k=1423) | 0.011 (k=946) |
-| 360 | 0.073 (k=1962) | 0.039 (k=1833) | 0.024 (k=1666) | 0.017 (k=1423) | 0.011 (k=946) |
-| 380 | 0.073 (k=1962) | 0.04 (k=1833) | 0.024 (k=1666) | 0.017 (k=1423) | 0.011 (k=946) |
+| 300 | 0.067 (k=1832) | 0.037 (k=1712) | 0.023 (k=1557) | 0.016 (k=1338) | 0.01 (k=895) |
+| 320 | 0.067 (k=1832) | 0.037 (k=1712) | 0.023 (k=1557) | 0.016 (k=1338) | 0.01 (k=895) |
+| 340 | 0.068 (k=1832) | 0.037 (k=1712) | 0.023 (k=1557) | 0.016 (k=1338) | 0.01 (k=895) |
+| 360 | 0.068 (k=1832) | 0.037 (k=1712) | 0.023 (k=1557) | 0.016 (k=1338) | 0.01 (k=895) |
+| 380 | 0.068 (k=1832) | 0.037 (k=1712) | 0.023 (k=1557) | 0.016 (k=1338) | 0.01 (k=895) |
 
 ## Candidates
 
@@ -67,7 +67,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0220 | 1985552905521456768 | 287 | 50.8 | 42.4 | 0.00047 | yes | wise_variability_w3w4 | rejected |
 | A-0162 | 1465860861976372736 | 115 | 50.1 | -0.2 | 0.017 | no | wise_variability_w3w4 | needs_followup |
 | A-0379 | 3419944920068400000 | 155 | 50.0 | 5.7 | 0.1 | no | - | unvetted |
-| A-0245 | 2210856513228282496 | 163 | 50.0 | 14.6 | 0.011 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2210856513228282496 | 163 | 50.0 | 14.6 | 0.011 | no | wise_variability_w3w4 | rejected |
 | A-0060 | 541609158578508672 | 292 | 49.5 | 23.0 | 0.28 | yes | - | needs_followup |
 | A-0379 | 3417759949946800896 | 160 | 49.4 | 13.8 | 0.07 | no | wise_variability_w3w4 | unvetted |
 | A-0356 | 3211222944140793984 | 300 | 49.4 | 14.0 | 0.11 | no | wise_variability_w3w4 | unvetted |
@@ -141,7 +141,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0000 | 5628404318169472 | 232 | 32.4 | 3.2 | 0.025 | no | wise_variability_w3w4 | needs_followup |
 | A-0334 | 3014063501211061632 | 209 | 32.1 | 19.0 | 0.0026 | no | - | unvetted |
 | A-0378 | 3409319239697943296 | 148 | 31.9 | 7.9 | 0.061 | no | - | unvetted |
-| A-0247 | 2231753350187215488 | 198 | 31.8 | 5.0 | 0.085 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0247 | 2231753350187215488 | 198 | 31.8 | 5.0 | 0.085 | no | elevated_ruwe_possible_binary | rejected |
 | A-0070 | 637988293417842432 | 117 | 31.8 | 12.4 | 0.0013 | no | - | rejected |
 | A-0016 | 149629483705467008 | 128 | 31.5 | 2.1 | 0.12 | no | - | rejected |
 | A-0000 | 8900825800310016 | 137 | -1.0 | 31.1 | 5.6e-05 | no | - | rejected |
@@ -294,7 +294,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0367 | 3314351053152780032 | 146 | 18.0 | 2.5 | 0.036 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0096 | 865640629762369152 | 213 | 18.0 | -1.1 | 0.0055 | no | - | needs_followup |
 | A-0327 | 2950030551051927680 | 237 | 18.0 | 1.8 | 0.0072 | no | wise_variability_w3w4 | unvetted |
-| A-0246 | 2218228803113259776 | 298 | 17.9 | 9.4 | 0.25 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2218228803113259776 | 298 | 17.9 | 9.4 | 0.25 | no | wise_variability_w3w4 | rejected |
 | A-0016 | 152349022637314176 | 166 | 17.9 | 4.1 | 0.13 | yes | - | rejected |
 | A-0384 | 3461102285997183872 | 65 | -0.8 | 17.9 | 9.8e-05 | no | - | unvetted |
 | A-0018 | 164550371890158848 | 258 | 17.9 | -1.2 | 0.011 | no | - | rejected |
@@ -338,7 +338,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0083 | 751069903238695680 | 157 | 0.8 | 16.9 | 6.9e-05 | no | - | rejected |
 | A-0400 | 3605315055728454016 | 95 | -2.7 | 16.9 | 4.6e-05 | no | - | unvetted |
 | A-0165 | 1489065200179530240 | 113 | -0.4 | 16.9 | 0.00011 | no | wise_variability_w3w4 | rejected |
-| A-0245 | 2209834173573188992 | 169 | 16.9 | 9.7 | 0.07 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2209834173573188992 | 169 | 16.9 | 9.7 | 0.07 | no | wise_variability_w3w4 | needs_followup |
 | A-0252 | 2276860780355241984 | 175 | 16.9 | 3.0 | 0.07 | no | - | unvetted |
 | A-0231 | 2083362333197888512 | 254 | 16.9 | 5.3 | 0.1 | no | wise_variability_w3w4 | rejected |
 | A-0018 | 169425224194573056 | 159 | 4.1 | 16.9 | 0.00029 | no | - | needs_followup |
@@ -418,7 +418,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0129 | 1168179328682257536 | 109 | 0.9 | 15.1 | 8.4e-05 | no | - | needs_followup |
 | A-0369 | 3330755624904036608 | 268 | 15.1 | 6.4 | 0.12 | no | - | unvetted |
 | A-0034 | 314142055583243904 | 118 | -1.5 | 15.0 | 4e-05 | no | wise_variability_w3w4 | needs_followup |
-| A-0251 | 2262275415015759872 | 195 | -3.1 | 15.0 | 4.6e-05 | no | wise_variability_w3w4 | unvetted |
+| A-0251 | 2262275415015759872 | 195 | -3.1 | 15.0 | 4.6e-05 | no | wise_variability_w3w4 | rejected |
 | A-0120 | 1082548980858594560 | 79 | -1.0 | 15.0 | 7.2e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0366 | 3299447344836750208 | 159 | 0.8 | 15.0 | 0.0001 | no | wise_variability_w3w4 | unvetted |
 | A-0378 | 3406128761895775872 | 145 | 15.0 | 5.7 | 0.068 | no | - | unvetted |
@@ -426,12 +426,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0187 | 1684760402859121792 | 136 | -0.2 | 14.9 | 6.1e-05 | no | wise_variability_w3w4 | rejected |
 | A-0231 | 2082423831306119424 | 285 | 14.9 | 7.7 | 0.2 | yes | wise_variability_w3w4 | needs_followup |
 | A-0406 | 3663859548781484672 | 88 | -0.9 | 14.9 | 0.0001 | no | - | unvetted |
-| A-0250 | 2254811242893165056 | 281 | 3.5 | 14.9 | 0.21 | no | wise_variability_w3w4 | unvetted |
+| A-0250 | 2254811242893165056 | 281 | 3.5 | 14.9 | 0.21 | no | wise_variability_w3w4 | needs_followup |
 | A-0140 | 1268966439999363072 | 162 | -2.3 | 14.9 | 5.6e-05 | no | - | needs_followup |
 | A-0006 | 55808603181638528 | 228 | 14.9 | 3.3 | 0.041 | no | - | rejected |
 | A-0346 | 3119861907356312576 | 279 | 14.8 | 6.0 | 0.37 | no | - | unvetted |
 | A-0328 | 2961556048549735552 | 82 | 1.2 | 14.8 | 9e-05 | no | - | unvetted |
-| A-0247 | 2224912291919181952 | 252 | 7.6 | 14.8 | 0.00029 | no | - | unvetted |
+| A-0247 | 2224912291919181952 | 252 | 7.6 | 14.8 | 0.00029 | no | - | needs_followup |
 | A-0013 | 123998871227590144 | 300 | 14.8 | 14.3 | 0.049 | no | wise_variability_w3w4 | needs_followup |
 | A-0385 | 3470482632009274496 | 202 | 14.8 | 2.3 | 0.024 | no | - | unvetted |
 | A-0013 | 123994679339516800 | 289 | 14.8 | 0.3 | 0.026 | no | wise_variability_w3w4 | rejected |
@@ -473,7 +473,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0356 | 3210052823251470848 | 135 | 14.3 | 4.7 | 0.057 | no | - | unvetted |
 | A-0374 | 3377453533004339200 | 170 | 14.3 | 8.0 | 0.29 | yes | - | unvetted |
 | A-0025 | 231698852668047872 | 138 | 2.3 | 14.3 | 0.00014 | no | - | rejected |
-| A-0245 | 2209150655299272704 | 257 | 14.3 | 7.8 | 0.0039 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
+| A-0245 | 2209150655299272704 | 257 | 14.3 | 7.8 | 0.0039 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
 | A-0115 | 1037131492704550656 | 14 | 14.3 | 2.1 | 0.08 | no | elevated_ruwe_possible_binary | rejected |
 | A-0358 | 3231791027126172160 | 218 | -0.4 | 14.3 | 7.5e-05 | no | - | unvetted |
 | A-0309 | 2787467726821164672 | 284 | 0.7 | 14.3 | 8.2e-05 | no | wise_variability_w3w4 | unvetted |
@@ -567,7 +567,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0290 | 2612493267443075200 | 139 | -0.0 | 13.1 | 8.8e-05 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0052 | 472135382508044800 | 270 | 5.1 | 13.1 | 0.00042 | no | - | rejected |
 | A-0022 | 205800337313384448 | 164 | 13.1 | 7.0 | 0.11 | yes | - | needs_followup |
-| A-0251 | 2268450375396289920 | 273 | 13.1 | 2.9 | 0.0064 | no | - | unvetted |
+| A-0251 | 2268450375396289920 | 273 | 13.1 | 2.9 | 0.0064 | no | - | rejected |
 | A-0231 | 2082918096142616576 | 262 | 13.0 | 8.0 | 0.024 | no | - | rejected |
 | A-0013 | 121008543197280640 | 259 | 13.0 | 0.2 | 0.11 | no | - | needs_followup |
 | A-0167 | 1507060735192605056 | 216 | 13.0 | 0.9 | 0.0028 | no | - | rejected |
@@ -604,7 +604,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0366 | 3303349202364648320 | 9 | 12.8 | -2.1 | 0.048 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0231 | 2081059298712101504 | 266 | 12.7 | 9.5 | 0.29 | yes | wise_variability_w3w4 | rejected |
 | A-0097 | 882269158287767040 | 214 | 12.7 | 0.6 | 0.00067 | no | - | needs_followup |
-| A-0246 | 2223655447048500864 | 271 | 12.7 | 5.9 | 0.1 | no | - | unvetted |
+| A-0246 | 2223655447048500864 | 271 | 12.7 | 5.9 | 0.1 | no | - | needs_followup |
 | A-0231 | 2081639742075311616 | 248 | 12.7 | 9.2 | 0.0033 | no | - | rejected |
 | A-0222 | 2007170438007081344 | 229 | 12.7 | 7.3 | 0.0049 | no | wise_variability_w3w4 | rejected |
 | A-0016 | 147546080967742720 | 115 | 12.7 | 2.4 | 0.049 | no | - | rejected |
@@ -654,7 +654,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0346 | 3116698822857668736 | 198 | 12.3 | 4.2 | 0.055 | no | - | unvetted |
 | A-0182 | 1642972467013290240 | 192 | 12.3 | 0.7 | 0.025 | no | - | needs_followup |
 | A-0295 | 2665976777193321600 | 74 | -2.5 | 12.3 | 8.2e-05 | no | - | unvetted |
-| A-0245 | 2209843313263539200 | 257 | 12.3 | 6.8 | 0.033 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2209843313263539200 | 257 | 12.3 | 6.8 | 0.033 | no | wise_variability_w3w4 | rejected |
 | A-0374 | 3373477080481148800 | 251 | 12.3 | 0.3 | 0.0018 | no | wise_variability_w3w4 | unvetted |
 | A-0370 | 3335185458469451648 | 273 | 12.3 | 4.8 | 0.27 | no | - | unvetted |
 | A-0242 | 2180171578940381184 | 258 | 12.3 | 3.4 | 0.12 | no | - | rejected |
@@ -673,7 +673,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0242 | 2180080633017296640 | 189 | 12.1 | 4.3 | 0.059 | no | wise_variability_w3w4 | needs_followup |
 | A-0231 | 2082540409590842624 | 221 | 12.1 | 6.1 | 0.15 | no | wise_variability_w3w4 | rejected |
 | A-0297 | 2683211931196102912 | 168 | 2.7 | 12.1 | 4e-05 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0251 | 2262077159325810816 | 297 | 12.1 | 3.0 | 0.0054 | no | wise_variability_w3w4 | unvetted |
+| A-0251 | 2262077159325810816 | 297 | 12.1 | 3.0 | 0.0054 | no | wise_variability_w3w4 | rejected |
 | A-0129 | 1163036809720365952 | 236 | 12.1 | 3.3 | 0.0013 | no | elevated_ruwe_possible_binary | rejected |
 | A-0036 | 327520260236054528 | 134 | 2.4 | 12.1 | 0.00014 | no | - | needs_followup |
 | A-0225 | 2028463850756402432 | 243 | 12.1 | 3.6 | 0.083 | no | wise_variability_w3w4 | rejected |
@@ -711,16 +711,16 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0024 | 219245818333825664 | 150 | 11.9 | 4.5 | 0.061 | no | - | needs_followup |
 | A-0027 | 252058853079711872 | 159 | 11.9 | 6.9 | 0.24 | no | - | needs_followup |
 | A-0357 | 3215699262136369664 | 192 | 11.9 | 5.5 | 0.0058 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0245 | 2210988866940695552 | 241 | 11.9 | 4.0 | 0.15 | no | - | unvetted |
+| A-0245 | 2210988866940695552 | 241 | 11.9 | 4.0 | 0.15 | no | - | rejected |
 | A-0258 | 2329282333670587904 | 149 | 11.8 | -0.4 | 0.0092 | no | - | unvetted |
 | A-0020 | 182041162347363840 | 245 | 11.8 | 10.2 | 0.1 | no | - | needs_followup |
-| A-0249 | 2250505447982215168 | 180 | 11.8 | nan | 0.043 | no | - | unvetted |
+| A-0249 | 2250505447982215168 | 180 | 11.8 | nan | 0.043 | no | - | rejected |
 | A-0178 | 1610378990996057472 | 253 | 2.8 | 11.8 | 0.00082 | no | - | needs_followup |
 | A-0230 | 2075202135860606208 | 277 | 11.8 | 6.2 | 0.023 | no | - | rejected |
 | A-0120 | 1083467180442229632 | 208 | -0.7 | 11.8 | 4.4e-05 | no | wise_variability_w3w4 | rejected |
 | A-0289 | 2608471941103176192 | 105 | -0.7 | 11.8 | 0.00011 | no | - | unvetted |
 | A-0335 | 3022196932318534912 | 291 | 10.8 | 11.8 | 0.25 | no | - | unvetted |
-| A-0251 | 2262315096217254784 | 197 | 11.8 | 4.6 | 0.06 | no | - | unvetted |
+| A-0251 | 2262315096217254784 | 197 | 11.8 | 4.6 | 0.06 | no | - | needs_followup |
 | A-0231 | 2081301539168668288 | 244 | 11.8 | 3.0 | 0.13 | no | - | rejected |
 | A-0143 | 1288599560144625152 | 214 | 11.8 | 4.6 | 0.057 | no | - | needs_followup |
 | A-0379 | 3418414193726125184 | 165 | 11.7 | 1.3 | 0.028 | no | wise_variability_w3w4 | unvetted |
@@ -752,7 +752,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0231 | 2081820538713360640 | 192 | 11.6 | 7.2 | 0.1 | no | wise_variability_w3w4 | rejected |
 | A-0322 | 2901633042792023424 | 173 | 11.6 | 1.0 | 0.013 | no | - | unvetted |
 | A-0068 | 617049125259072768 | 183 | 1.1 | 11.6 | 5.9e-05 | no | - | rejected |
-| A-0247 | 2231147618061277696 | 292 | 7.5 | 11.6 | 0.00064 | no | - | unvetted |
+| A-0247 | 2231147618061277696 | 292 | 7.5 | 11.6 | 0.00064 | no | - | rejected |
 | A-0316 | 2850887316994104064 | 117 | 2.8 | 11.6 | 6.4e-05 | no | - | unvetted |
 | A-0136 | 1229689513832919168 | 212 | 11.6 | 0.6 | 0.0048 | no | - | needs_followup |
 | A-0327 | 2948174957682618624 | 167 | 11.6 | 2.4 | 0.037 | no | - | unvetted |
@@ -763,13 +763,13 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0243 | 2191404022235037696 | 205 | 11.6 | 8.5 | 0.34 | no | wise_variability_w3w4 | rejected |
 | A-0061 | 552803904936208512 | 100 | 11.6 | 0.5 | 0.026 | no | - | rejected |
 | A-0276 | 2488548001703423104 | 85 | 0.5 | 11.6 | 0.00013 | no | wise_variability_w3w4 | unvetted |
-| A-0246 | 2223701244281798272 | 286 | 11.5 | 2.6 | 0.13 | no | - | unvetted |
+| A-0246 | 2223701244281798272 | 286 | 11.5 | 2.6 | 0.13 | no | - | rejected |
 | A-0500 | 4511526010999580800 | 46 | 11.5 | -1.0 | 0.0026 | no | - | rejected |
 | A-0285 | 2574182983796315264 | 232 | -0.7 | 11.5 | 7.1e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0276 | 2489118820036914176 | 164 | 0.5 | 11.5 | 9.2e-05 | no | - | unvetted |
 | A-0028 | 254922634193672448 | 91 | 11.5 | 5.6 | 0.24 | no | - | needs_followup |
 | A-0058 | 528596301026465536 | 299 | 6.4 | 11.5 | 0.35 | no | - | needs_followup |
-| A-0246 | 2223706299461209472 | 249 | 11.5 | 4.4 | 0.2 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2223706299461209472 | 249 | 11.5 | 4.4 | 0.2 | no | wise_variability_w3w4 | rejected |
 | A-0221 | 1996976350299824000 | 262 | 11.5 | 2.7 | 0.08 | no | - | rejected |
 | A-0229 | 2062759065844304384 | 183 | -0.8 | 11.5 | 7.2e-05 | no | - | rejected |
 | A-0129 | 1166529270966594944 | 266 | 11.5 | 1.8 | 0.0077 | no | - | rejected |
@@ -801,7 +801,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0047 | 431228563496224896 | 221 | 11.3 | 4.8 | 0.21 | no | wise_variability_w3w4 | rejected |
 | A-0222 | 2006118544664365824 | 260 | 11.2 | 8.7 | 0.17 | no | - | rejected |
 | A-0049 | 450197926509899648 | 253 | 11.2 | 3.3 | 0.034 | no | - | rejected |
-| A-0246 | 2218657612647052288 | 247 | 7.5 | 11.2 | 0.23 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2218657612647052288 | 247 | 7.5 | 11.2 | 0.23 | no | wise_variability_w3w4 | rejected |
 | A-0240 | 2163555866620657792 | 236 | 11.2 | 4.0 | 0.0072 | no | - | rejected |
 | A-0010 | 95136278680991616 | 216 | -0.4 | 11.2 | 0.00011 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | needs_followup |
 | A-0243 | 2191501466450400768 | 266 | 11.2 | 3.9 | 0.002 | no | wise_variability_w3w4 | rejected |
@@ -877,7 +877,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0219 | 1977664901727894400 | 235 | 10.8 | 3.0 | 0.16 | no | - | rejected |
 | A-0412 | 3715515287954289792 | 120 | -0.6 | 10.8 | 6.3e-05 | no | - | unvetted |
 | A-0353 | 3182353067330838016 | 196 | 10.8 | 1.6 | 0.027 | no | - | unvetted |
-| A-0252 | 2270872255916623744 | 279 | 10.8 | 3.6 | 0.0057 | no | - | unvetted |
+| A-0252 | 2270872255916623744 | 279 | 10.8 | 3.6 | 0.0057 | no | - | needs_followup |
 | A-0335 | 3024115678892633728 | 213 | 10.8 | 3.9 | 0.46 | yes | wise_variability_w3w4 | unvetted |
 | A-0229 | 2070643728137082624 | 198 | 10.8 | nan | 0.0059 | no | - | rejected |
 | A-0114 | 1026833157561784832 | 145 | -0.4 | 10.8 | 8.8e-05 | no | - | needs_followup |
@@ -913,7 +913,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0243 | 2197156490968771712 | 285 | 10.6 | 4.6 | 0.12 | yes | - | rejected |
 | A-0320 | 2885865010960911744 | 223 | 1.5 | 10.6 | 0.00052 | no | wise_variability_w3w4 | unvetted |
 | A-0062 | 564703506967372544 | 296 | 3.8 | 10.6 | 0.00084 | no | - | rejected |
-| A-0248 | 2239915368596916224 | 299 | 1.3 | 10.6 | 0.0084 | no | wise_variability_w3w4 | unvetted |
+| A-0248 | 2239915368596916224 | 299 | 1.3 | 10.6 | 0.0084 | no | wise_variability_w3w4 | needs_followup |
 | A-0318 | 2865971035979516928 | 143 | -1.1 | 10.6 | 5e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0233 | 2107683354300351616 | 197 | 10.6 | nan | 0.06 | no | - | rejected |
 | A-0332 | 2997171394834174976 | 10 | 10.6 | nan | 0.15 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | unvetted |
@@ -1045,7 +1045,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0228 | 2057605036363459712 | 247 | 10.0 | 5.1 | 0.014 | no | - | rejected |
 | A-0007 | 65190838982357760 | 134 | 10.0 | 4.0 | 0.11 | no | - | needs_followup |
 | A-0097 | 881250430700478080 | 11 | 10.0 | nan | 0.17 | no | agn_like_w1w2_colour | rejected |
-| A-0249 | 2250874578947677440 | 91 | 10.0 | 9.1 | 0.048 | no | - | unvetted |
+| A-0249 | 2250874578947677440 | 91 | 10.0 | 9.1 | 0.048 | no | - | rejected |
 | A-0170 | 1534118032724512128 | 69 | -3.3 | 10.0 | 7.3e-05 | no | wise_variability_w3w4 | rejected |
 | A-0095 | 856414421534060032 | 85 | -0.5 | 9.9 | 5.3e-05 | no | wise_variability_w3w4 | rejected |
 | A-0140 | 1265371002616796928 | 278 | 9.9 | 3.0 | 0.043 | no | - | rejected |
@@ -1070,8 +1070,8 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0181 | 1635581274974672768 | 74 | 9.9 | -0.8 | 0.0094 | no | wise_variability_w3w4 | needs_followup |
 | A-0028 | 254092090595748096 | 128 | 3.1 | 9.9 | 0.0062 | no | wise_variability_w3w4 | rejected |
 | A-0302 | 2727659860547687680 | 258 | -0.2 | 9.9 | 5.3e-05 | no | - | unvetted |
-| A-0246 | 2223240518849487232 | 248 | 9.9 | 3.0 | 0.022 | no | - | unvetted |
-| A-0246 | 2218760386922853888 | 184 | 9.9 | 2.4 | 0.044 | no | - | unvetted |
+| A-0246 | 2223240518849487232 | 248 | 9.9 | 3.0 | 0.022 | no | - | rejected |
+| A-0246 | 2218760386922853888 | 184 | 9.9 | 2.4 | 0.044 | no | - | rejected |
 | A-0240 | 2162052456246806528 | 185 | 9.9 | 1.7 | 0.047 | no | - | rejected |
 | A-0049 | 450160233877159424 | 157 | 9.8 | 6.4 | 0.0013 | no | wise_variability_w3w4 | needs_followup |
 | A-0177 | 1597621426298361216 | 182 | 9.8 | 2.7 | 0.072 | no | - | needs_followup |
@@ -1117,7 +1117,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0230 | 2075674273025000576 | 279 | 9.7 | 4.9 | 0.022 | no | - | rejected |
 | A-0220 | 1988037075947296640 | 150 | 9.7 | 7.3 | 0.17 | no | - | needs_followup |
 | A-0109 | 987827226653323520 | 213 | -0.2 | 9.7 | 5.5e-05 | no | wise_variability_w3w4 | rejected |
-| A-0251 | 2268467486545969792 | 88 | -2.6 | 9.7 | 3.7e-05 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0251 | 2268467486545969792 | 88 | -2.6 | 9.7 | 3.7e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0274 | 2473386560989782656 | 180 | -0.6 | 9.7 | 0.00011 | no | - | unvetted |
 | A-0357 | 3216379340141619328 | 268 | 9.7 | 6.8 | 0.41 | no | wise_variability_w3w4 | unvetted |
 | A-0136 | 1227133699053734528 | 9 | 9.7 | nan | 0.03 | no | - | rejected |
@@ -1240,7 +1240,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0228 | 2059235955732236032 | 250 | 2.2 | 9.3 | 0.0061 | no | - | rejected |
 | A-0020 | 181953648093076352 | 247 | 9.3 | 8.2 | 0.069 | no | - | rejected |
 | A-0058 | 528944330816983424 | 145 | 9.3 | 6.1 | 0.062 | no | wise_variability_w3w4 | needs_followup |
-| A-0251 | 2262264248100824448 | 193 | 9.3 | nan | 0.025 | no | - | unvetted |
+| A-0251 | 2262264248100824448 | 193 | 9.3 | nan | 0.025 | no | - | needs_followup |
 | A-0370 | 3340851344966505216 | 294 | 8.5 | 9.3 | 0.38 | yes | - | unvetted |
 | A-0120 | 1086010763155074560 | 256 | -0.7 | 9.3 | 8e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0357 | 3217424121002334720 | 227 | 9.3 | 8.9 | 0.22 | no | wise_variability_w3w4 | unvetted |
@@ -1291,7 +1291,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0360 | 3247907840363586560 | 238 | -0.7 | 9.2 | 9e-05 | no | - | unvetted |
 | A-0298 | 2689931630869716096 | 100 | 0.6 | 9.2 | 7.2e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0229 | 2068470337247794688 | 279 | 9.2 | 3.7 | 0.57 | yes | - | rejected |
-| A-0246 | 2218209084922499328 | 266 | 9.2 | 5.5 | 0.0045 | no | - | unvetted |
+| A-0246 | 2218209084922499328 | 266 | 9.2 | 5.5 | 0.0045 | no | - | rejected |
 | A-0037 | 342099677044782848 | 158 | 9.2 | nan | 0.077 | no | - | needs_followup |
 | A-0230 | 2074958353514998784 | 189 | 9.2 | 4.1 | 0.0038 | no | wise_variability_w3w4 | needs_followup |
 | A-0081 | 729741714122258688 | 131 | -1.7 | 9.2 | 0.0001 | no | - | rejected |
@@ -1353,7 +1353,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0334 | 3016022075016524288 | 221 | 9.0 | 5.2 | 0.3 | yes | - | unvetted |
 | A-0230 | 2079000330051813504 | 178 | 9.0 | 2.3 | 0.0069 | no | wise_variability_w3w4 | needs_followup |
 | A-0099 | 895909806915905536 | 270 | 9.0 | 2.0 | 0.014 | no | - | rejected |
-| A-0248 | 2233874750496246400 | 269 | 9.0 | nan | 0.067 | no | - | unvetted |
+| A-0248 | 2233874750496246400 | 269 | 9.0 | nan | 0.067 | no | - | rejected |
 | A-0335 | 3023113856296490880 | 167 | 9.0 | 6.2 | 0.16 | no | - | unvetted |
 | A-0231 | 2082211281961973760 | 255 | 9.0 | 3.6 | 0.075 | no | wise_variability_w3w4 | rejected |
 | A-0221 | 1999588205814245760 | 232 | 9.0 | 3.1 | 0.0033 | no | - | rejected |
@@ -1394,7 +1394,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0306 | 2764740615318222208 | 189 | -0.2 | 8.9 | 6.2e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0192 | 1730531766253676800 | 257 | 8.9 | nan | 0.012 | no | - | rejected |
 | A-0223 | 2011686819448813568 | 250 | 5.6 | 8.9 | 0.018 | no | - | needs_followup |
-| A-0244 | 2206674241573920384 | 225 | 8.9 | 5.5 | 0.45 | no | - | unvetted |
+| A-0244 | 2206674241573920384 | 225 | 8.9 | 5.5 | 0.45 | no | - | needs_followup |
 | A-0223 | 2012418681873810176 | 264 | 8.9 | 6.6 | 0.17 | yes | - | rejected |
 | A-0230 | 2075003674011356672 | 212 | 8.9 | 7.1 | 0.16 | yes | - | rejected |
 | A-0344 | 3098677376305644928 | 272 | 5.0 | 8.9 | 0.00016 | no | wise_variability_w3w4 | unvetted |
@@ -1420,7 +1420,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0374 | 3368992279929711232 | 210 | 8.8 | 4.8 | 0.0023 | no | wise_variability_w3w4 | unvetted |
 | A-0231 | 2080725768728364416 | 278 | 4.8 | 8.8 | 0.007 | no | - | rejected |
 | A-0056 | 505860702670259200 | 141 | 8.8 | 4.1 | 0.045 | no | - | rejected |
-| A-0245 | 2211045319991107456 | 290 | 8.8 | nan | 0.015 | no | - | unvetted |
+| A-0245 | 2211045319991107456 | 290 | 8.8 | nan | 0.015 | no | - | needs_followup |
 | A-0008 | 79845679711336832 | 160 | -0.9 | 8.8 | 4.3e-05 | no | - | rejected |
 | A-0310 | 2799042079568358784 | 128 | 0.8 | 8.8 | 0.00022 | no | wise_variability_w3w4 | unvetted |
 | A-0338 | 3049673762261493248 | 263 | 8.8 | 5.5 | 0.11 | no | - | unvetted |
@@ -1435,12 +1435,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0020 | 182259136231465600 | 217 | 8.8 | 4.3 | 0.079 | no | - | rejected |
 | A-0017 | 159525363231870848 | 158 | 8.8 | 3.0 | 0.064 | no | - | rejected |
 | A-0024 | 219503069694281984 | 84 | 8.8 | 1.4 | 0.024 | no | wise_variability_w3w4 | needs_followup |
-| A-0250 | 2253481211779065472 | 294 | 8.8 | 2.6 | 0.0063 | no | - | unvetted |
+| A-0250 | 2253481211779065472 | 294 | 8.8 | 2.6 | 0.0063 | no | - | rejected |
 | A-0093 | 844901091682648320 | 286 | 8.8 | nan | 0.0061 | no | - | rejected |
-| A-0245 | 2210049196815263488 | 269 | 8.8 | 3.6 | 0.014 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2210049196815263488 | 269 | 8.8 | 3.6 | 0.014 | no | wise_variability_w3w4 | rejected |
 | A-0230 | 2076052225836225280 | 276 | 8.8 | 3.2 | 0.081 | no | - | rejected |
 | A-0400 | 3609815253741764480 | 97 | 0.4 | 8.8 | 0.00012 | no | - | unvetted |
-| A-0245 | 2212676819149303296 | 279 | 8.7 | 2.9 | 0.067 | no | - | unvetted |
+| A-0245 | 2212676819149303296 | 279 | 8.7 | 2.9 | 0.067 | no | - | needs_followup |
 | A-0116 | 1053660244847204864 | 77 | -1.3 | 8.7 | 7.2e-05 | no | - | rejected |
 | A-0031 | 281974434165919744 | 181 | -0.1 | 8.7 | 7.6e-05 | no | - | needs_followup |
 | A-0222 | 2004012743687892224 | 282 | 8.7 | 6.5 | 0.095 | no | - | rejected |
@@ -1464,7 +1464,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0252 | 2278540176991575424 | 290 | 8.7 | 3.5 | 0.16 | no | - | unvetted |
 | A-0237 | 2141810103579898368 | 192 | 8.7 | 0.3 | 0.0075 | no | wise_variability_w3w4 | needs_followup |
 | A-0229 | 2067050940754838656 | 41 | -0.7 | 8.7 | 0.00013 | no | wise_variability_w3w4 | rejected |
-| A-0248 | 2242102400304584320 | 179 | 8.7 | 0.4 | 0.0043 | no | wise_variability_w3w4 | unvetted |
+| A-0248 | 2242102400304584320 | 179 | 8.7 | 0.4 | 0.0043 | no | wise_variability_w3w4 | rejected |
 | A-0203 | 1835009216579585280 | 183 | 8.7 | 2.2 | 0.042 | no | wise_variability_w3w4 | rejected |
 | A-0020 | 182610911233404160 | 294 | 8.7 | 4.9 | 0.26 | no | wise_variability_w3w4 | rejected |
 | A-0130 | 1174363325674077568 | 147 | 8.7 | -0.2 | 0.0095 | no | - | needs_followup |
@@ -1491,7 +1491,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0020 | 182293289810763264 | 279 | 8.6 | nan | 0.089 | no | - | rejected |
 | A-0284 | 2560499492869284864 | 128 | -0.7 | 8.6 | 5e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0240 | 2166649686173946368 | 277 | 8.6 | 2.5 | 0.023 | no | - | rejected |
-| A-0246 | 2223680701456112768 | 253 | 8.6 | 3.2 | 0.021 | no | - | unvetted |
+| A-0246 | 2223680701456112768 | 253 | 8.6 | 3.2 | 0.021 | no | - | rejected |
 | A-0224 | 2020619217562294272 | 175 | 8.6 | 6.3 | 0.084 | no | wise_variability_w3w4 | rejected |
 | A-0241 | 2179290874433065088 | 182 | 8.6 | 5.6 | 0.26 | no | - | rejected |
 | A-0215 | 1940334665193599104 | 120 | 8.6 | 2.4 | 0.028 | no | wise_variability_w3w4 | needs_followup |
@@ -1558,7 +1558,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0230 | 2078586157766108672 | 179 | 8.4 | 3.7 | 0.082 | no | - | rejected |
 | A-0178 | 1606978888726258176 | 221 | 8.4 | 3.8 | 0.04 | no | - | rejected |
 | A-0335 | 3023827813004521600 | 154 | 8.4 | 4.3 | 0.19 | no | - | unvetted |
-| A-0245 | 2212754751331431808 | 291 | 8.4 | 4.9 | 0.029 | no | - | unvetted |
+| A-0245 | 2212754751331431808 | 291 | 8.4 | 4.9 | 0.029 | no | - | rejected |
 | A-0219 | 1977335258704889216 | 276 | 8.4 | 3.6 | 0.09 | no | wise_variability_w3w4 | rejected |
 | A-0165 | 1487455717019204352 | 172 | -0.1 | 8.4 | 9.8e-05 | no | - | rejected |
 | A-0225 | 2028984916189510528 | 212 | 8.4 | 2.2 | 0.074 | no | wise_variability_w3w4 | rejected |
@@ -1592,7 +1592,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0304 | 2745671097961804160 | 141 | -0.6 | 8.4 | 9.2e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0119 | 1075351478959383296 | 206 | 0.6 | 8.4 | 5.5e-05 | no | - | rejected |
 | A-0335 | 3023579190233305728 | 250 | 8.4 | 4.7 | 0.18 | no | - | unvetted |
-| A-0247 | 2231276986774370688 | 291 | 3.5 | 8.4 | 0.00012 | no | - | unvetted |
+| A-0247 | 2231276986774370688 | 291 | 3.5 | 8.4 | 0.00012 | no | - | needs_followup |
 | A-0230 | 2075850813357237248 | 281 | 8.4 | 4.3 | 0.015 | yes | - | rejected |
 | A-0358 | 3231596585366143360 | 78 | -1.2 | 8.4 | 8e-05 | no | - | unvetted |
 | A-0040 | 367826775961688704 | 226 | -1.4 | 8.4 | 3.8e-05 | no | wise_variability_w3w4 | needs_followup |
@@ -1634,7 +1634,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0054 | 487815723990559104 | 288 | 8.3 | nan | 0.025 | no | elevated_ruwe_possible_binary | rejected |
 | A-0190 | 1714512362873280128 | 274 | 8.3 | 1.4 | 0.015 | no | - | rejected |
 | A-0357 | 3217611415936658688 | 188 | 8.3 | 6.1 | 0.12 | yes | - | unvetted |
-| A-0251 | 2266320239120594816 | 164 | 8.3 | nan | 0.039 | no | - | unvetted |
+| A-0251 | 2266320239120594816 | 164 | 8.3 | nan | 0.039 | no | - | rejected |
 | A-0346 | 3122104361320103680 | 278 | 8.3 | 3.9 | 0.06 | no | wise_variability_w3w4 | unvetted |
 | A-0184 | 1665940268484708608 | 70 | -3.1 | 8.3 | 5.1e-05 | no | - | needs_followup |
 | A-0202 | 1820340563243034752 | 264 | 4.9 | 8.3 | 0.041 | no | - | rejected |
@@ -1645,7 +1645,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0370 | 3335244110543904640 | 287 | 8.3 | 3.3 | 0.092 | yes | - | unvetted |
 | A-0221 | 1998483879521082880 | 276 | 8.3 | 1.9 | 0.15 | no | - | rejected |
 | A-0030 | 272101811883235584 | 285 | 8.3 | 3.9 | 0.18 | no | - | needs_followup |
-| A-0246 | 2218278594673074048 | 262 | 8.3 | 3.4 | 0.032 | no | - | unvetted |
+| A-0246 | 2218278594673074048 | 262 | 8.3 | 3.4 | 0.032 | no | - | rejected |
 | A-0223 | 2010605312321077888 | 227 | 3.5 | 8.3 | 0.017 | no | - | needs_followup |
 | A-0287 | 2589495676077934464 | 160 | 8.3 | nan | 0.028 | no | - | unvetted |
 | A-0034 | 310085338713011072 | 218 | 0.2 | 8.3 | 4.8e-05 | no | elevated_ruwe_possible_binary | needs_followup |
@@ -1719,7 +1719,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0243 | 2191485416150476032 | 258 | 8.1 | 4.6 | 0.1 | no | - | needs_followup |
 | A-0235 | 2119037053105215744 | 132 | 8.1 | 1.1 | 0.012 | no | - | rejected |
 | A-0366 | 3302626582709569024 | 151 | 2.0 | 8.1 | 0.00012 | no | - | unvetted |
-| A-0248 | 2234428874296176384 | 298 | 8.1 | 1.7 | 0.0081 | no | wise_variability_w3w4 | unvetted |
+| A-0248 | 2234428874296176384 | 298 | 8.1 | 1.7 | 0.0081 | no | wise_variability_w3w4 | rejected |
 | A-0289 | 2606536177867556224 | 227 | 0.5 | 8.1 | 7.6e-05 | no | - | unvetted |
 | A-0371 | 3349241816980801280 | 298 | 8.1 | 2.0 | 0.078 | no | - | unvetted |
 | A-0370 | 3337061981222336384 | 291 | 8.1 | 3.1 | 0.041 | no | elevated_ruwe_possible_binary | unvetted |
@@ -1787,7 +1787,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0194 | 1753792931176132608 | 216 | 6.4 | 7.9 | 8.6e-05 | no | wise_variability_w3w4 | rejected |
 | A-0380 | 3424354958130208128 | 280 | 7.9 | 2.1 | 0.062 | no | - | unvetted |
 | A-0041 | 377771171442126976 | 149 | -0.6 | 7.9 | 3.6e-05 | no | wise_variability_w3w4 | rejected |
-| A-0251 | 2262413330711823872 | 221 | 7.9 | 2.6 | 0.05 | no | - | unvetted |
+| A-0251 | 2262413330711823872 | 221 | 7.9 | 2.6 | 0.05 | no | - | rejected |
 | A-0223 | 2017478252128349440 | 215 | 7.9 | 3.6 | 0.27 | no | wise_variability_w3w4 | needs_followup |
 | A-0056 | 507543883172685824 | 255 | 7.9 | nan | 0.11 | no | - | needs_followup |
 | A-0370 | 3341046881941488256 | 236 | 5.0 | 7.9 | 0.39 | no | - | unvetted |
@@ -1838,7 +1838,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0230 | 2074404199661059968 | 280 | 7.9 | 0.9 | 0.023 | no | wise_variability_w3w4 | rejected |
 | A-0373 | 3363751320316439552 | 118 | 7.9 | 0.9 | 0.013 | no | wise_variability_w3w4 | unvetted |
 | A-0353 | 3183093549755727616 | 178 | 7.9 | 2.0 | 0.067 | no | - | unvetted |
-| A-0246 | 2218213753547316480 | 255 | 7.9 | 0.7 | 0.022 | no | - | unvetted |
+| A-0246 | 2218213753547316480 | 255 | 7.9 | 0.7 | 0.022 | no | - | needs_followup |
 | A-0151 | 1365692024083962240 | 276 | 7.9 | 0.7 | 0.0076 | no | wise_variability_w3w4 | needs_followup |
 | A-0379 | 3417967688925113344 | 158 | 7.8 | 2.3 | 0.013 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0205 | 1849441401880717824 | 260 | 7.8 | 1.1 | 0.0018 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
@@ -1882,7 +1882,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0268 | 2419882126159396352 | 187 | 7.8 | nan | 0.01 | no | - | unvetted |
 | A-0136 | 1231707113374615168 | 259 | 7.8 | nan | 0.0012 | no | wise_variability_w3w4 | needs_followup |
 | A-0057 | 513530174229114880 | 243 | 7.8 | 3.6 | 0.016 | no | wise_variability_w3w4 | needs_followup |
-| A-0245 | 2208172742783779072 | 213 | 7.8 | 2.5 | 0.012 | no | - | unvetted |
+| A-0245 | 2208172742783779072 | 213 | 7.8 | 2.5 | 0.012 | no | - | rejected |
 | A-0362 | 3265197076594241664 | 166 | -4.6 | 7.8 | 3.8e-05 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0222 | 2006178747239848064 | 238 | 7.8 | 3.6 | 0.08 | no | - | rejected |
 | A-0221 | 1998689217619923328 | 144 | 7.8 | 2.0 | 0.04 | no | - | rejected |
@@ -1896,7 +1896,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0009 | 82135786337628800 | 181 | 3.0 | 7.7 | 0.00028 | no | - | rejected |
 | A-0335 | 3023478791077987584 | 259 | 7.7 | 1.8 | 0.003 | no | wise_variability_w3w4 | unvetted |
 | A-0216 | 1952271925501095936 | 198 | 7.7 | 3.0 | 0.047 | no | - | rejected |
-| A-0249 | 2251506454536380928 | 260 | 7.7 | 1.4 | 0.018 | no | - | unvetted |
+| A-0249 | 2251506454536380928 | 260 | 7.7 | 1.4 | 0.018 | no | - | rejected |
 | A-0020 | 180964362507643136 | 203 | 7.7 | 6.4 | 0.35 | yes | wise_variability_w3w4 | needs_followup |
 | A-0177 | 1599496849538585216 | 122 | -1.5 | 7.7 | 4.5e-05 | no | wise_variability_w3w4 | rejected |
 | A-0230 | 2073273107116834304 | 265 | 7.7 | 3.2 | 0.041 | no | - | rejected |
@@ -1926,7 +1926,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0022 | 206539823307785216 | 238 | 7.7 | 1.9 | 0.095 | no | - | rejected |
 | A-0102 | 926562473112640256 | 113 | 0.4 | 7.7 | 4.6e-05 | no | - | rejected |
 | A-0335 | 3023178620107706368 | 267 | 7.7 | 7.7 | 0.22 | no | wise_variability_w3w4 | unvetted |
-| A-0250 | 2258474059721395584 | 201 | 7.7 | nan | 0.044 | no | - | unvetted |
+| A-0250 | 2258474059721395584 | 201 | 7.7 | nan | 0.044 | no | - | needs_followup |
 | A-0336 | 3031600299366463360 | 134 | 1.6 | 7.7 | 7e-05 | no | - | unvetted |
 | A-0068 | 615981808706309248 | 161 | 3.2 | 7.7 | 0.13 | no | - | needs_followup |
 | A-0336 | 3026478052647318912 | 200 | 7.7 | 7.1 | 0.3 | no | wise_variability_w3w4 | unvetted |
@@ -1983,7 +1983,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0127 | 1150260106649066752 | 237 | 5.7 | 7.6 | 0.014 | no | - | rejected |
 | A-0366 | 3300738068408117376 | 140 | 1.5 | 7.6 | 0.00014 | no | - | unvetted |
 | A-0164 | 1477500738740430592 | 235 | 0.2 | 7.6 | 3.8e-05 | no | elevated_ruwe_possible_binary | rejected |
-| A-0248 | 2239826716174359040 | 178 | 7.6 | 1.8 | 0.00098 | no | wise_variability_w3w4 | unvetted |
+| A-0248 | 2239826716174359040 | 178 | 7.6 | 1.8 | 0.00098 | no | wise_variability_w3w4 | rejected |
 | A-0005 | 45743605022092288 | 229 | 7.6 | nan | 0.012 | no | - | rejected |
 | A-0057 | 519033745319255040 | 184 | 7.6 | 1.0 | 0.0013 | no | wise_variability_w3w4 | rejected |
 | A-0079 | 719733100294030464 | 286 | 7.6 | 3.2 | 0.015 | no | - | rejected |
@@ -2007,7 +2007,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0255 | 2297986418814346112 | 282 | 7.6 | 5.5 | 0.022 | no | - | unvetted |
 | A-0187 | 1688161226683509504 | 88 | -1.7 | 7.6 | 3.9e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0215 | 1938167596494348160 | 181 | -0.6 | 7.5 | 4.3e-05 | no | elevated_ruwe_possible_binary | rejected |
-| A-0246 | 2218227707900631808 | 186 | 7.5 | 3.8 | 0.11 | yes | - | unvetted |
+| A-0246 | 2218227707900631808 | 186 | 7.5 | 3.8 | 0.11 | yes | - | rejected |
 | A-0372 | 3352913842219792640 | 154 | 7.5 | 0.7 | 0.002 | no | wise_variability_w3w4 | unvetted |
 | A-0016 | 151102790629500288 | 128 | 7.5 | 2.1 | 0.087 | no | - | needs_followup |
 | A-0229 | 2069495842294861824 | 148 | 7.5 | 5.3 | 0.0083 | yes | - | rejected |
@@ -2026,7 +2026,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0027 | 243197098597337600 | 147 | 2.6 | 7.5 | 8.3e-05 | no | - | rejected |
 | A-0296 | 2667802241373118592 | 197 | 7.5 | 0.7 | 0.0056 | no | - | unvetted |
 | A-0218 | 1970836075523810304 | 227 | 7.5 | nan | 0.13 | no | - | rejected |
-| A-0245 | 2210121867661807616 | 292 | 7.5 | 6.2 | 0.081 | no | - | unvetted |
+| A-0245 | 2210121867661807616 | 292 | 7.5 | 6.2 | 0.081 | no | - | needs_followup |
 | A-0348 | 3140685768529465600 | 212 | -2.1 | 7.5 | 4e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0051 | 460899404466441088 | 287 | 7.5 | 2.0 | 0.0018 | no | - | rejected |
 | A-0231 | 2084911613799754624 | 203 | 7.5 | nan | 0.13 | no | - | rejected |
@@ -2042,7 +2042,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0058 | 528602932455938560 | 165 | 7.5 | 0.7 | 0.1 | no | - | rejected |
 | A-0130 | 1175003649462887040 | 14 | 7.5 | nan | 0.039 | no | - | rejected |
 | A-0207 | 1870779903236215040 | 252 | -3.3 | 7.5 | 2.8e-05 | no | wise_variability_w3w4 | rejected |
-| A-0246 | 2218090440748561536 | 267 | 7.5 | 1.1 | 0.0028 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2218090440748561536 | 267 | 7.5 | 1.1 | 0.0028 | no | wise_variability_w3w4 | rejected |
 | A-0219 | 1980135951028823680 | 132 | 7.5 | 0.4 | 0.066 | no | - | rejected |
 | A-0208 | 1880698627673756416 | 158 | 7.5 | nan | 0.063 | no | - | rejected |
 | A-0356 | 3209809899901122688 | 291 | 3.8 | 7.5 | 0.19 | no | wise_variability_w3w4 | unvetted |
@@ -2051,9 +2051,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0347 | 3131704678376089600 | 229 | 7.5 | 5.7 | 0.29 | yes | - | unvetted |
 | A-0058 | 528073204071864960 | 273 | 7.5 | 1.7 | 0.054 | no | - | needs_followup |
 | A-0360 | 3249027864755472896 | 154 | -1.3 | 7.5 | 8.6e-05 | no | wise_variability_w3w4 | unvetted |
-| A-0247 | 2226156423687263104 | 288 | 7.5 | 2.1 | 0.016 | no | - | unvetted |
+| A-0247 | 2226156423687263104 | 288 | 7.5 | 2.1 | 0.016 | no | - | needs_followup |
 | A-0351 | 3162657309385631232 | 130 | 0.6 | 7.5 | 8.3e-05 | no | wise_variability_w3w4 | unvetted |
-| A-0246 | 2221164155560328576 | 292 | 7.5 | 2.7 | 0.21 | no | - | unvetted |
+| A-0246 | 2221164155560328576 | 292 | 7.5 | 2.7 | 0.21 | no | - | rejected |
 | A-0231 | 2083619958216137472 | 272 | 7.5 | 4.3 | 0.13 | no | wise_variability_w3w4 | needs_followup |
 | A-0227 | 2046121702568376320 | 258 | 2.8 | 7.5 | 0.00017 | no | - | rejected |
 | A-0357 | 3216163805798566656 | 284 | 7.5 | 6.2 | 0.017 | no | - | unvetted |
@@ -2086,7 +2086,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0219 | 1978047742233060864 | 281 | 7.4 | 3.0 | 0.072 | no | - | rejected |
 | A-0322 | 2902987980417444608 | 192 | 0.1 | 7.4 | 0.00019 | no | - | unvetted |
 | A-0228 | 2057358917559810816 | 261 | 3.6 | 7.4 | 0.0079 | no | - | rejected |
-| A-0246 | 2224242685040299008 | 285 | 7.4 | 3.6 | 0.12 | no | - | unvetted |
+| A-0246 | 2224242685040299008 | 285 | 7.4 | 3.6 | 0.12 | no | - | rejected |
 | A-0357 | 3220810818677884672 | 260 | 7.4 | 5.0 | 0.15 | no | - | unvetted |
 | A-0338 | 3049646652427863424 | 279 | 7.4 | 6.0 | 0.31 | no | - | unvetted |
 | A-0053 | 480062380305618048 | 151 | 7.4 | 3.0 | 0.016 | no | - | needs_followup |
@@ -2106,12 +2106,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0121 | 1092693010712993792 | 201 | 7.4 | 0.3 | 0.0011 | no | elevated_ruwe_possible_binary | rejected |
 | A-0190 | 1717926105959517056 | 113 | 7.4 | nan | 0.01 | no | wise_variability_w3w4 | needs_followup |
 | A-0123 | 1108497287771782656 | 121 | 7.4 | nan | 0.014 | no | - | rejected |
-| A-0247 | 2229691009970063616 | 167 | 7.4 | 0.9 | 0.037 | no | - | unvetted |
+| A-0247 | 2229691009970063616 | 167 | 7.4 | 0.9 | 0.037 | no | - | needs_followup |
 | A-0225 | 2030089620467721088 | 269 | 7.4 | 3.0 | 0.024 | no | wise_variability_w3w4 | rejected |
 | A-0241 | 2178535028908628608 | 263 | 3.9 | 7.4 | 0.22 | no | - | rejected |
 | A-0335 | 3023107632887692032 | 166 | 7.4 | 2.6 | 0.12 | no | - | unvetted |
 | A-0046 | 422954914597820032 | 193 | 7.4 | nan | 0.015 | no | - | rejected |
-| A-0247 | 2233551395296620160 | 270 | 5.3 | 7.4 | 0.00035 | no | wise_variability_w3w4 | unvetted |
+| A-0247 | 2233551395296620160 | 270 | 5.3 | 7.4 | 0.00035 | no | wise_variability_w3w4 | rejected |
 | A-0101 | 915114598561845376 | 226 | 7.4 | 5.4 | 0.041 | no | - | rejected |
 | A-0191 | 1728250073467782144 | 111 | 7.4 | 1.0 | 0.015 | no | wise_variability_w3w4 | needs_followup |
 | A-0084 | 761722040608034816 | 232 | 7.4 | 1.4 | 0.0046 | no | - | rejected |
@@ -2139,7 +2139,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0151 | 1360545759909975424 | 299 | 7.3 | 2.2 | 0.025 | no | - | needs_followup |
 | A-0084 | 763681404688064512 | 213 | 6.1 | 7.3 | 0.044 | no | - | rejected |
 | A-0221 | 1998568992894207104 | 190 | 0.5 | 7.3 | 9.9e-05 | no | wise_variability_w3w4 | rejected |
-| A-0247 | 2229786289525439104 | 295 | 7.3 | 2.7 | 0.085 | no | - | unvetted |
+| A-0247 | 2229786289525439104 | 295 | 7.3 | 2.7 | 0.085 | no | - | needs_followup |
 | A-0065 | 589733919234988160 | 221 | 1.0 | 7.3 | 0.0001 | no | - | rejected |
 | A-0307 | 2772246294005015296 | 221 | -0.7 | 7.3 | 5.6e-05 | no | - | unvetted |
 | A-0379 | 3417102579432784128 | 292 | 7.3 | -1.1 | 0.0013 | no | wise_variability_w3w4 | unvetted |
@@ -2221,40 +2221,40 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0367 | 3310356282594637440 | 291 | 7.2 | 2.6 | 0.056 | no | - | unvetted |
 | A-0057 | 513788112786754816 | 245 | 7.2 | 2.3 | 0.11 | no | - | needs_followup |
 | A-0252 | 2272939853171275520 | 270 | 7.2 | 3.5 | 0.00067 | no | - | unvetted |
-| A-0247 | 2225272004021704192 | 275 | 7.2 | 3.0 | 0.024 | no | - | unvetted |
+| A-0247 | 2225272004021704192 | 275 | 7.2 | 3.0 | 0.024 | no | - | rejected |
 | A-0218 | 1969151696729364608 | 247 | 7.2 | 5.6 | 0.064 | no | - | rejected |
 | A-0356 | 3207034315940600320 | 256 | 7.2 | 3.8 | 0.26 | yes | - | unvetted |
 | A-0370 | 3340907381402906368 | 283 | 7.2 | 5.7 | 0.018 | no | - | unvetted |
 | A-0229 | 2065958919550743424 | 145 | -1.3 | 7.2 | 3.3e-05 | no | - | rejected |
-| A-0245 | 2207575707971738368 | 263 | 7.2 | 2.7 | 0.0039 | no | - | unvetted |
+| A-0245 | 2207575707971738368 | 263 | 7.2 | 2.7 | 0.0039 | no | - | rejected |
 | A-0006 | 59713415648346752 | 157 | 7.2 | 2.9 | 0.052 | no | - | rejected |
 | A-0030 | 271704617611080192 | 136 | 7.2 | 2.0 | 0.022 | no | - | needs_followup |
 | A-0222 | 2005842399763180288 | 198 | 7.2 | 1.9 | 0.03 | no | - | rejected |
-| A-0247 | 2229814567590099200 | 238 | 7.2 | 2.8 | 0.063 | no | - | unvetted |
+| A-0247 | 2229814567590099200 | 238 | 7.2 | 2.8 | 0.063 | no | - | rejected |
 | A-0357 | 3215884461126468352 | 267 | 7.2 | 6.4 | 0.073 | no | - | unvetted |
 | A-0020 | 182330540063548160 | 178 | 7.2 | 3.3 | 0.054 | no | - | needs_followup |
 | A-0244 | 2205145443675987456 | 206 | 7.2 | 3.8 | 0.0055 | no | - | rejected |
 | A-0208 | 1878291766656816640 | 109 | -2.7 | 7.2 | 3.6e-05 | no | - | needs_followup |
 | A-0114 | 1026983721935724544 | 138 | 0.2 | 7.2 | 0.00011 | no | - | needs_followup |
 | A-0133 | 1203707676111538816 | 260 | 0.1 | 7.2 | 0.00014 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
-| A-0245 | 2207125045641103232 | 246 | 7.2 | 3.7 | 0.11 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
+| A-0245 | 2207125045641103232 | 246 | 7.2 | 3.7 | 0.11 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | needs_followup |
 | A-0272 | 2457106882592567936 | 35 | -1.9 | 7.2 | 9.9e-05 | no | - | unvetted |
 | A-0189 | 1708817545476334336 | 163 | 7.2 | 1.0 | 0.015 | no | - | rejected |
 | A-0089 | 803843712596089216 | 137 | -0.4 | 7.2 | 0.00012 | no | elevated_ruwe_possible_binary | rejected |
 | A-0408 | 3677750366370175104 | 149 | -1.4 | 7.2 | 4.7e-05 | no | - | unvetted |
 | A-0218 | 1966840484626886528 | 221 | 7.2 | 5.0 | 0.21 | no | - | rejected |
-| A-0247 | 2227074099281957120 | 239 | 7.2 | 5.6 | 0.15 | no | - | unvetted |
+| A-0247 | 2227074099281957120 | 239 | 7.2 | 5.6 | 0.15 | no | - | needs_followup |
 | A-0108 | 975401267790305664 | 148 | -1.3 | 7.2 | 4.8e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0374 | 3375744651415170176 | 274 | 7.2 | nan | 0.081 | no | - | unvetted |
 | A-0230 | 2073441710352986496 | 264 | 7.2 | 3.5 | 0.12 | no | - | rejected |
 | A-0209 | 1887808314673612416 | 101 | -0.6 | 7.2 | 8.2e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0016 | 152305248330621184 | 164 | 7.2 | -0.0 | 0.033 | no | - | needs_followup |
-| A-0245 | 2207505644164652288 | 196 | 7.2 | 1.4 | 0.0023 | no | - | unvetted |
+| A-0245 | 2207505644164652288 | 196 | 7.2 | 1.4 | 0.0023 | no | - | rejected |
 | A-0058 | 527425591722562048 | 206 | 7.2 | 3.3 | 0.1 | no | - | needs_followup |
 | A-0227 | 2051865551307698688 | 208 | 7.2 | -0.0 | 0.0021 | no | wise_variability_w3w4 | rejected |
 | A-0356 | 3208058373583072896 | 148 | 7.2 | 4.7 | 0.33 | no | - | unvetted |
 | A-0151 | 1361326344446267776 | 251 | 7.2 | 1.3 | 0.0027 | no | - | rejected |
-| A-0246 | 2217280341195320704 | 276 | 7.2 | 2.6 | 0.00063 | no | - | unvetted |
+| A-0246 | 2217280341195320704 | 276 | 7.2 | 2.6 | 0.00063 | no | - | needs_followup |
 | A-0371 | 3344958982971202304 | 176 | 7.1 | 5.1 | 0.11 | no | wise_variability_w3w4 | unvetted |
 | A-0374 | 3377373822708324096 | 98 | 7.1 | 3.6 | 0.05 | yes | - | unvetted |
 | A-0230 | 2073430685195146624 | 294 | 7.1 | nan | 0.071 | no | - | rejected |
@@ -2277,9 +2277,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0368 | 3319155983389332736 | 270 | 7.1 | 2.5 | 0.083 | no | - | unvetted |
 | A-0227 | 2047622707757657600 | 175 | 7.1 | 0.7 | 0.0086 | no | - | rejected |
 | A-0133 | 1198465513910010880 | 106 | -0.3 | 7.1 | 0.00013 | no | wise_variability_w3w4 | needs_followup |
-| A-0247 | 2225849625582837248 | 133 | 7.1 | nan | 0.039 | no | - | unvetted |
+| A-0247 | 2225849625582837248 | 133 | 7.1 | nan | 0.039 | no | - | rejected |
 | A-0335 | 3022310899274422272 | 93 | 7.1 | 3.7 | 0.12 | no | - | unvetted |
-| A-0247 | 2229815186065372032 | 282 | 7.1 | 1.5 | 0.0029 | no | - | unvetted |
+| A-0247 | 2229815186065372032 | 282 | 7.1 | 1.5 | 0.0029 | no | - | rejected |
 | A-0049 | 449762206370425984 | 169 | 7.1 | nan | 0.15 | no | - | rejected |
 | A-0347 | 3125797041055907840 | 139 | 7.1 | 0.2 | 0.09 | no | - | unvetted |
 | A-0347 | 3127144733077196672 | 87 | 7.1 | -0.1 | 0.078 | no | - | unvetted |
@@ -2292,9 +2292,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0357 | 3218155227514254208 | 250 | 7.1 | 1.8 | 0.057 | no | - | unvetted |
 | A-0252 | 2272363812158491904 | 214 | 7.1 | 1.4 | 0.013 | no | - | unvetted |
 | A-0051 | 466192968840655616 | 91 | 7.1 | 3.7 | 0.0029 | no | - | needs_followup |
-| A-0252 | 2270205092876544512 | 283 | 7.1 | 0.2 | 0.0037 | no | wise_variability_w3w4 | unvetted |
+| A-0252 | 2270205092876544512 | 283 | 7.1 | 0.2 | 0.0037 | no | wise_variability_w3w4 | needs_followup |
 | A-0404 | 3639731487664641280 | 273 | 7.1 | 0.8 | 0.0022 | no | - | unvetted |
-| A-0247 | 2229704719506454400 | 276 | 7.1 | 1.3 | 0.014 | no | - | unvetted |
+| A-0247 | 2229704719506454400 | 276 | 7.1 | 1.3 | 0.014 | no | - | needs_followup |
 | A-0223 | 2011096416062822656 | 282 | 7.1 | 6.0 | 0.013 | no | - | rejected |
 | A-0304 | 2746561358783529344 | 163 | 7.1 | nan | 0.023 | no | - | unvetted |
 | A-0309 | 2789136716752550144 | 259 | 0.5 | 7.1 | 8.4e-05 | no | - | unvetted |
@@ -2334,7 +2334,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0074 | 672099404720596096 | 212 | 7.0 | nan | 0.013 | no | wise_variability_w3w4 | rejected |
 | A-0206 | 1862436735967844864 | 284 | 0.7 | 7.0 | 5.1e-05 | no | - | rejected |
 | A-0231 | 2083823058624328832 | 221 | 7.0 | 1.3 | 0.0026 | no | - | rejected |
-| A-0247 | 2224799141001913088 | 295 | 7.0 | 4.1 | 0.05 | no | - | unvetted |
+| A-0247 | 2224799141001913088 | 295 | 7.0 | 4.1 | 0.05 | no | - | needs_followup |
 | A-0111 | 1004106183496306560 | 102 | -2.3 | 7.0 | 3.6e-05 | no | - | needs_followup |
 | A-0068 | 615540938902909440 | 275 | 1.7 | 7.0 | 0.0001 | no | wise_variability_w3w4 | rejected |
 | A-0143 | 1293485033903228544 | 196 | 7.0 | nan | 0.0063 | no | - | rejected |
@@ -2359,7 +2359,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0119 | 1080477539607113216 | 185 | 7.0 | 7.0 | 0.064 | no | - | needs_followup |
 | A-0219 | 1976043641775257088 | 75 | 7.0 | 1.0 | 0.12 | no | - | rejected |
 | A-0334 | 3016946210244002176 | 221 | 7.0 | nan | 0.1 | no | - | unvetted |
-| A-0250 | 2260521212933544832 | 290 | 7.0 | 1.0 | 0.0027 | no | - | unvetted |
+| A-0250 | 2260521212933544832 | 290 | 7.0 | 1.0 | 0.0027 | no | - | needs_followup |
 | A-0046 | 417200856707830912 | 265 | 7.0 | 2.7 | 0.13 | yes | - | needs_followup |
 | A-0177 | 1602770679769256576 | 238 | 7.0 | nan | 0.012 | no | - | rejected |
 | A-0357 | 3216926007876106368 | 115 | 7.0 | 4.2 | 0.0029 | no | - | unvetted |
@@ -2371,7 +2371,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0057 | 513710665935382528 | 203 | 7.0 | 2.7 | 0.007 | no | - | rejected |
 | A-0291 | 2626227370264744704 | 82 | 1.1 | 7.0 | 0.00014 | no | - | unvetted |
 | A-0369 | 3324650625249457792 | 122 | 7.0 | nan | 0.039 | no | - | unvetted |
-| A-0250 | 2259017596422760064 | 215 | 7.0 | nan | 0.042 | no | - | unvetted |
+| A-0250 | 2259017596422760064 | 215 | 7.0 | nan | 0.042 | no | - | rejected |
 | A-0370 | 3335958586943283840 | 207 | 7.0 | 7.0 | 0.081 | no | wise_variability_w3w4 | unvetted |
 | A-0243 | 2192298371860688000 | 263 | 7.0 | 3.1 | 0.0087 | no | - | needs_followup |
 | A-0041 | 373069831518646528 | 53 | 7.0 | -0.4 | 0.00038 | no | wise_variability_w3w4 | rejected |
@@ -2404,8 +2404,8 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0030 | 271889438640757248 | 283 | 7.0 | 3.9 | 0.092 | yes | wise_variability_w3w4 | rejected |
 | A-0047 | 431821956175511040 | 272 | 7.0 | 4.7 | 0.25 | no | wise_variability_w3w4 | rejected |
 | A-0204 | 1841913428022501760 | 174 | 7.0 | 5.3 | 0.031 | no | - | needs_followup |
-| A-0246 | 2218971424436780544 | 283 | 7.0 | 4.2 | 0.067 | yes | - | unvetted |
-| A-0245 | 2212608069609687808 | 280 | 7.0 | 5.7 | 0.017 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2218971424436780544 | 283 | 7.0 | 4.2 | 0.067 | yes | - | rejected |
+| A-0245 | 2212608069609687808 | 280 | 7.0 | 5.7 | 0.017 | no | wise_variability_w3w4 | needs_followup |
 | A-0056 | 512525358045437568 | 229 | 5.5 | 6.9 | 0.00015 | no | wise_variability_w3w4 | needs_followup |
 | A-0273 | 2467215689418125312 | 174 | 0.7 | 6.9 | 5e-05 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0229 | 2069427771356093952 | 274 | 6.9 | 2.3 | 0.64 | yes | wise_variability_w3w4 | rejected |
@@ -2446,10 +2446,10 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0357 | 3215746438056812288 | 114 | 6.9 | 2.9 | 0.052 | no | - | unvetted |
 | A-0218 | 1971275712686162944 | 290 | 6.9 | 1.4 | 0.024 | no | wise_variability_w3w4 | rejected |
 | A-0045 | 406141732534681216 | 278 | 6.9 | 4.2 | 0.0034 | no | - | rejected |
-| A-0246 | 2218106448087887232 | 297 | 6.9 | 3.4 | 0.14 | no | - | unvetted |
+| A-0246 | 2218106448087887232 | 297 | 6.9 | 3.4 | 0.14 | no | - | rejected |
 | A-0227 | 2047128541681368960 | 286 | 6.9 | 4.3 | 0.14 | no | - | rejected |
 | A-0347 | 3130453502864212992 | 287 | 6.9 | 5.7 | 0.2 | no | - | unvetted |
-| A-0247 | 2225641126393616896 | 236 | 6.9 | 2.3 | 0.19 | no | - | unvetted |
+| A-0247 | 2225641126393616896 | 236 | 6.9 | 2.3 | 0.19 | no | - | rejected |
 | A-0068 | 613053225125738112 | 224 | 3.5 | 6.9 | 0.00011 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
 | A-0039 | 356143051871810688 | 233 | 6.9 | nan | 0.089 | no | wise_variability_w3w4 | rejected |
 | A-0147 | 1329421300146868736 | 299 | 6.9 | 1.8 | 0.0083 | no | wise_variability_w3w4 | rejected |
@@ -2465,7 +2465,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0302 | 2720246918793383424 | 139 | 0.4 | 6.9 | 5.6e-05 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0176 | 1591057651117375104 | 108 | 6.9 | -0.6 | 0.00061 | no | - | rejected |
 | A-0290 | 2617624344612239488 | 181 | 6.9 | 2.5 | 0.0058 | no | - | unvetted |
-| A-0247 | 2232229095125104896 | 199 | 6.9 | nan | 0.019 | no | wise_variability_w3w4 | unvetted |
+| A-0247 | 2232229095125104896 | 199 | 6.9 | nan | 0.019 | no | wise_variability_w3w4 | rejected |
 | A-0049 | 446932613195733376 | 291 | 6.9 | nan | 0.1 | no | - | needs_followup |
 | A-0389 | 3511149474016439808 | 163 | 6.9 | 4.1 | 0.16 | no | - | unvetted |
 | A-0156 | 1407589601854640640 | 205 | 6.9 | 1.4 | 0.019 | no | - | needs_followup |
@@ -2493,7 +2493,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0195 | 1758975234414881664 | 200 | 6.9 | -0.1 | 0.0015 | no | wise_variability_w3w4 | rejected |
 | A-0334 | 3012182924009500928 | 242 | 6.9 | 5.4 | 0.006 | no | wise_variability_w3w4 | unvetted |
 | A-0334 | 3015688682474291456 | 235 | 6.9 | 3.3 | 0.26 | yes | - | unvetted |
-| A-0246 | 2218252511331739904 | 259 | 6.9 | 3.3 | 0.18 | no | - | unvetted |
+| A-0246 | 2218252511331739904 | 259 | 6.9 | 3.3 | 0.18 | no | - | rejected |
 | A-0338 | 3045680061151679488 | 164 | 6.9 | 0.7 | 0.012 | no | - | unvetted |
 | A-0184 | 1665195383716608512 | 212 | -0.3 | 6.9 | 6.5e-05 | no | - | needs_followup |
 | A-0152 | 1373334317091113856 | 293 | 6.9 | nan | 0.015 | no | - | needs_followup |
@@ -2528,15 +2528,15 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0003 | 31600376499220096 | 182 | 0.2 | 6.8 | 0.00021 | no | - | needs_followup |
 | A-0058 | 527791591656369152 | 269 | 6.8 | 3.0 | 0.32 | no | - | needs_followup |
 | A-0099 | 897294882330741248 | 148 | 6.8 | 1.5 | 0.0085 | no | - | rejected |
-| A-0247 | 2226484937140860032 | 286 | 6.8 | 3.7 | 0.18 | no | - | unvetted |
+| A-0247 | 2226484937140860032 | 286 | 6.8 | 3.7 | 0.18 | no | - | rejected |
 | A-0331 | 2982310567473274496 | 259 | 2.0 | 6.8 | 0.00055 | no | - | unvetted |
-| A-0248 | 2242526021515858560 | 104 | 6.8 | 2.6 | 0.053 | no | - | unvetted |
+| A-0248 | 2242526021515858560 | 104 | 6.8 | 2.6 | 0.053 | no | - | rejected |
 | A-0058 | 528821803990153984 | 284 | 6.8 | nan | 0.077 | no | wise_variability_w3w4 | rejected |
 | A-0147 | 1327340989787342592 | 124 | 6.8 | -0.1 | 0.0082 | no | - | rejected |
 | A-0411 | 3704896896143520384 | 90 | -1.2 | 6.8 | 7.9e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0244 | 2206319103618253440 | 277 | 6.8 | 4.6 | 0.0087 | no | - | rejected |
 | A-0410 | 3698328306303747968 | 232 | 5.1 | 6.8 | 0.34 | no | - | unvetted |
-| A-0246 | 2218887548017377664 | 277 | 6.8 | 5.8 | 0.22 | no | - | unvetted |
+| A-0246 | 2218887548017377664 | 277 | 6.8 | 5.8 | 0.22 | no | - | rejected |
 | A-0157 | 1422570001106520320 | 268 | 6.8 | 1.5 | 0.029 | no | - | needs_followup |
 | A-0025 | 226319285871918464 | 292 | 6.8 | 5.4 | 0.00025 | no | - | rejected |
 | A-0138 | 1251844398254952960 | 240 | 6.8 | 1.8 | 0.025 | no | elevated_ruwe_possible_binary | rejected |
@@ -2561,7 +2561,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0058 | 528952130477487232 | 198 | 6.8 | 3.7 | 0.04 | no | - | needs_followup |
 | A-0046 | 418711688764811904 | 270 | 6.8 | 2.8 | 0.08 | no | - | needs_followup |
 | A-0154 | 1394957725079111680 | 284 | 6.8 | 0.9 | 0.017 | no | - | rejected |
-| A-0245 | 2211271956824977792 | 265 | 6.8 | 6.4 | 0.0001 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2211271956824977792 | 265 | 6.8 | 6.4 | 0.0001 | no | wise_variability_w3w4 | rejected |
 | A-0155 | 1402068571718743936 | 202 | 3.7 | 6.8 | 0.17 | no | - | rejected |
 | A-0146 | 1317373367125853696 | 207 | -0.0 | 6.8 | 5.4e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0180 | 1622464547930136448 | 218 | 6.8 | 2.2 | 0.019 | no | - | rejected |
@@ -2578,7 +2578,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0125 | 1128721081881753216 | 263 | 6.7 | 2.2 | 0.0015 | no | - | rejected |
 | A-0229 | 2067497754793083648 | 248 | 6.7 | 4.0 | 0.53 | yes | - | rejected |
 | A-0119 | 1079349475036718080 | 296 | 6.7 | 0.8 | 0.0065 | no | elevated_ruwe_possible_binary | needs_followup |
-| A-0246 | 2222088161942772736 | 266 | 6.7 | 2.3 | 0.023 | no | - | unvetted |
+| A-0246 | 2222088161942772736 | 266 | 6.7 | 2.3 | 0.023 | no | - | needs_followup |
 | A-0386 | 3483274796964470400 | 225 | -0.5 | 6.7 | 8.5e-05 | no | - | unvetted |
 | A-0219 | 1978553517595567616 | 292 | 6.7 | 1.5 | 0.0016 | no | elevated_ruwe_possible_binary | rejected |
 | A-0032 | 294877306194371968 | 258 | 2.1 | 6.7 | 0.00013 | no | wise_variability_w3w4 | rejected |
@@ -2588,7 +2588,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0206 | 1862291604743234560 | 257 | -0.8 | 6.7 | 4.5e-05 | no | wise_variability_w3w4 | rejected |
 | A-0146 | 1320747665232901504 | 258 | 6.7 | nan | 0.034 | no | - | rejected |
 | A-0207 | 1868758652950062080 | 268 | 6.7 | 1.8 | 0.088 | no | - | rejected |
-| A-0246 | 2218248083226332416 | 299 | 6.7 | 3.3 | 0.064 | yes | - | unvetted |
+| A-0246 | 2218248083226332416 | 299 | 6.7 | 3.3 | 0.064 | yes | - | rejected |
 | A-0043 | 390114976170836864 | 201 | 6.7 | 1.3 | 0.02 | no | - | needs_followup |
 | A-0355 | 3201439867634182400 | 270 | 6.7 | nan | 0.0015 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
 | A-0186 | 1675453002569884288 | 86 | 6.7 | 1.1 | 0.0095 | no | - | rejected |
@@ -2603,7 +2603,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0400 | 3607670175275264128 | 217 | 6.7 | nan | 0.0089 | no | - | unvetted |
 | A-0242 | 2179828776137792896 | 99 | 6.7 | 1.1 | 0.03 | no | - | rejected |
 | A-0159 | 1440922533801631360 | 247 | 6.7 | 0.3 | 0.00072 | no | wise_variability_w3w4 | needs_followup |
-| A-0245 | 2209836677533275776 | 275 | 6.7 | 5.0 | 0.0048 | no | - | unvetted |
+| A-0245 | 2209836677533275776 | 275 | 6.7 | 5.0 | 0.0048 | no | - | rejected |
 | A-0021 | 190338175872791808 | 191 | -0.7 | 6.7 | 0.00011 | no | - | rejected |
 | A-0048 | 438548394655437824 | 242 | 6.7 | nan | 0.023 | no | - | rejected |
 | A-0041 | 377435614235872896 | 276 | 6.7 | 1.9 | 0.012 | no | - | rejected |
@@ -2633,19 +2633,19 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0014 | 134925508549895424 | 212 | -0.0 | 6.7 | 4.2e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0218 | 1970160533020164480 | 247 | 6.7 | 1.0 | 0.0051 | no | - | rejected |
 | A-0369 | 3326931871355846144 | 243 | 6.7 | 2.9 | 0.26 | no | - | unvetted |
-| A-0247 | 2225186066018695552 | 247 | 6.7 | 2.3 | 0.14 | no | - | unvetted |
+| A-0247 | 2225186066018695552 | 247 | 6.7 | 2.3 | 0.14 | no | - | needs_followup |
 | A-0357 | 3217129658044984576 | 281 | 6.7 | 1.1 | 0.067 | no | - | unvetted |
-| A-0246 | 2218869650892066432 | 242 | 6.7 | 1.0 | 0.0075 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0246 | 2218869650892066432 | 242 | 6.7 | 1.0 | 0.0075 | no | elevated_ruwe_possible_binary | rejected |
 | A-0388 | 3494890793713301248 | 280 | 6.7 | nan | 0.011 | no | - | unvetted |
 | A-0201 | 1813504379724635264 | 270 | 6.7 | nan | 0.05 | no | - | rejected |
 | A-0058 | 528932957743584000 | 64 | 6.7 | 1.2 | 0.013 | no | - | needs_followup |
-| A-0245 | 2208622820999433216 | 295 | 6.7 | nan | 0.029 | no | - | unvetted |
+| A-0245 | 2208622820999433216 | 295 | 6.7 | nan | 0.029 | no | - | needs_followup |
 | A-0028 | 260466543614309376 | 208 | 2.8 | 6.7 | 0.15 | no | - | rejected |
 | A-0051 | 464696460496853120 | 163 | 6.7 | 3.9 | 0.51 | no | wise_variability_w3w4 | rejected |
 | A-0320 | 2885754239460831744 | 292 | 1.2 | 6.6 | 7.6e-05 | no | - | unvetted |
 | A-0368 | 3320679528549373696 | 194 | 6.6 | 5.9 | 0.23 | no | - | unvetted |
-| A-0249 | 2249616634567712512 | 273 | 6.6 | 2.5 | 0.03 | no | - | unvetted |
-| A-0245 | 2210113483885678464 | 255 | 6.6 | 1.3 | 0.0014 | no | - | unvetted |
+| A-0249 | 2249616634567712512 | 273 | 6.6 | 2.5 | 0.03 | no | - | needs_followup |
+| A-0245 | 2210113483885678464 | 255 | 6.6 | 1.3 | 0.0014 | no | - | needs_followup |
 | A-0381 | 3439001964840000896 | 138 | 6.6 | nan | 0.014 | no | wise_variability_w3w4 | unvetted |
 | A-0231 | 2081532088711643648 | 152 | 6.6 | 1.7 | 0.0033 | no | - | rejected |
 | A-0348 | 3141810598984358656 | 271 | 6.6 | 6.1 | 0.003 | no | - | unvetted |
@@ -2658,7 +2658,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0169 | 1526641731613608064 | 130 | 4.4 | 6.6 | 0.044 | no | - | rejected |
 | A-0370 | 3341363545587446272 | 273 | 6.6 | 3.0 | 0.01 | no | wise_variability_w3w4 | unvetted |
 | A-0223 | 2016562603762141184 | 255 | 6.6 | 1.8 | 0.18 | no | wise_variability_w3w4 | rejected |
-| A-0246 | 2219286262721452288 | 282 | 6.6 | nan | 0.027 | no | - | unvetted |
+| A-0246 | 2219286262721452288 | 282 | 6.6 | nan | 0.027 | no | - | rejected |
 | A-0219 | 1977795984125652352 | 162 | 6.6 | 1.6 | 0.029 | no | - | rejected |
 | A-0370 | 3341129693208756352 | 267 | 6.6 | 2.8 | 0.045 | no | - | unvetted |
 | A-0334 | 3016471908415090560 | 282 | 6.6 | 5.4 | 0.31 | no | wise_variability_w3w4 | unvetted |
@@ -2696,7 +2696,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0167 | 1511447958386156160 | 172 | 6.6 | 1.6 | 0.021 | no | - | needs_followup |
 | A-0334 | 3015929338084543360 | 237 | 6.6 | 2.5 | 0.048 | no | - | unvetted |
 | A-0269 | 2429635378413953536 | 296 | 6.6 | nan | 0.0048 | no | - | unvetted |
-| A-0247 | 2229697911981160192 | 252 | 6.6 | 3.6 | 0.12 | no | - | unvetted |
+| A-0247 | 2229697911981160192 | 252 | 6.6 | 3.6 | 0.12 | no | - | rejected |
 | A-0231 | 2083100786872126720 | 114 | 6.6 | 1.3 | 0.012 | no | - | rejected |
 | A-0206 | 1861626189743007616 | 275 | 6.6 | nan | 0.035 | no | - | rejected |
 | A-0243 | 2192188970454144384 | 295 | 6.6 | 1.3 | 0.028 | no | - | needs_followup |
@@ -2736,7 +2736,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0180 | 1623944795523994624 | 281 | 6.5 | 2.2 | 0.075 | no | - | rejected |
 | A-0347 | 3125620530784757120 | 297 | 6.5 | 2.8 | 0.18 | no | - | unvetted |
 | A-0370 | 3336648839727993984 | 229 | 6.5 | 4.4 | 0.016 | no | - | unvetted |
-| A-0250 | 2252716638882056704 | 268 | 6.5 | 2.2 | 0.012 | no | - | unvetted |
+| A-0250 | 2252716638882056704 | 268 | 6.5 | 2.2 | 0.012 | no | - | rejected |
 | A-0077 | 699919900761074816 | 175 | 6.5 | 1.6 | 0.025 | no | - | needs_followup |
 | A-0207 | 1872718475358056576 | 266 | 6.5 | 3.7 | 0.25 | no | - | rejected |
 | A-0230 | 2074067195029724032 | 299 | 6.5 | 2.1 | 0.076 | no | - | rejected |
@@ -2789,7 +2789,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0352 | 3174880099113738112 | 162 | -0.7 | 6.5 | 4.8e-05 | no | - | unvetted |
 | A-0112 | 1016186483391641216 | 10 | 6.5 | nan | 0.051 | no | elevated_ruwe_possible_binary | rejected |
 | A-0171 | 1548760194713487360 | 292 | 6.5 | 0.1 | 0.0026 | no | - | rejected |
-| A-0246 | 2222597304546597888 | 293 | 6.5 | 2.3 | 0.0092 | no | - | unvetted |
+| A-0246 | 2222597304546597888 | 293 | 6.5 | 2.3 | 0.0092 | no | - | rejected |
 | A-0272 | 2454951736722279936 | 139 | -1.4 | 6.5 | 0.0001 | no | - | unvetted |
 | A-0238 | 2147183004586694272 | 181 | 6.5 | nan | 0.032 | no | - | rejected |
 | A-0315 | 2843401665737223424 | 251 | 6.5 | 0.5 | 0.0021 | no | - | unvetted |
@@ -2813,7 +2813,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0374 | 3373864353391168384 | 115 | 6.4 | nan | 0.098 | no | elevated_ruwe_possible_binary | unvetted |
 | A-0239 | 2158481860950797696 | 297 | 6.4 | 2.2 | 0.00057 | no | - | rejected |
 | A-0056 | 507355797968232448 | 238 | 6.4 | nan | 0.054 | no | - | rejected |
-| A-0245 | 2210129800464415232 | 224 | 3.4 | 6.4 | 0.14 | no | - | unvetted |
+| A-0245 | 2210129800464415232 | 224 | 3.4 | 6.4 | 0.14 | no | - | needs_followup |
 | A-0062 | 560137849354856192 | 286 | 6.4 | 2.0 | 0.059 | no | - | needs_followup |
 | A-0235 | 2120252185251371520 | 147 | 0.3 | 6.4 | 6.6e-05 | no | - | rejected |
 | A-0338 | 3052641412867284736 | 286 | 6.4 | 2.4 | 0.075 | no | - | unvetted |
@@ -2840,7 +2840,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0223 | 2010598852690408960 | 251 | 6.4 | 2.6 | 0.0076 | no | wise_variability_w3w4 | rejected |
 | A-0242 | 2180695152634515072 | 255 | 6.4 | nan | 0.032 | no | - | rejected |
 | A-0229 | 2069618261745575040 | 291 | 0.9 | 6.4 | 0.00064 | no | wise_variability_w3w4 | needs_followup |
-| A-0250 | 2255048114631129984 | 281 | 6.4 | 3.0 | 0.082 | no | - | unvetted |
+| A-0250 | 2255048114631129984 | 281 | 6.4 | 3.0 | 0.082 | no | - | rejected |
 | A-0025 | 229397845412238080 | 239 | 6.4 | 4.7 | 0.078 | no | - | rejected |
 | A-0046 | 422156325558092160 | 256 | 6.4 | 2.1 | 0.027 | no | - | needs_followup |
 | A-0309 | 2786576637071019776 | 185 | 1.0 | 6.4 | 7e-05 | no | elevated_ruwe_possible_binary | unvetted |
@@ -2853,14 +2853,14 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0325 | 2934879147688417408 | 226 | 6.4 | 1.2 | 0.011 | no | - | unvetted |
 | A-0051 | 462194904041616128 | 260 | 6.4 | 2.8 | 0.055 | no | wise_variability_w3w4 | rejected |
 | A-0179 | 1618257163607705600 | 139 | -0.2 | 6.4 | 3.3e-05 | no | wise_variability_w3w4 | needs_followup |
-| A-0246 | 2218059100364908800 | 166 | 6.4 | 2.3 | 0.051 | no | - | unvetted |
+| A-0246 | 2218059100364908800 | 166 | 6.4 | 2.3 | 0.051 | no | - | rejected |
 | A-0230 | 2073579084908664064 | 297 | 6.4 | 2.2 | 0.0081 | no | - | rejected |
 | A-0356 | 3212916325191269504 | 260 | 6.4 | 3.0 | 0.28 | yes | - | unvetted |
-| A-0246 | 2220492392615314048 | 227 | 6.4 | 2.2 | 0.087 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2220492392615314048 | 227 | 6.4 | 2.2 | 0.087 | no | wise_variability_w3w4 | rejected |
 | A-0244 | 2206342846196523776 | 258 | 6.4 | 1.8 | 0.021 | no | - | rejected |
 | A-0152 | 1377769231600674688 | 203 | -1.3 | 6.4 | 3.9e-05 | no | - | needs_followup |
 | A-0231 | 2083553098469080064 | 274 | 6.4 | 3.3 | 0.012 | no | - | needs_followup |
-| A-0246 | 2220733116938747008 | 280 | 6.4 | 2.8 | 0.14 | no | - | unvetted |
+| A-0246 | 2220733116938747008 | 280 | 6.4 | 2.8 | 0.14 | no | - | rejected |
 | A-0230 | 2074464397924369280 | 146 | 6.4 | 3.8 | 0.021 | no | wise_variability_w3w4 | needs_followup |
 | A-0029 | 268536134330778624 | 59 | -0.0 | 6.4 | 7.1e-05 | no | - | rejected |
 | A-0028 | 258953168942129792 | 255 | 6.4 | nan | 0.12 | no | wise_variability_w3w4 | needs_followup |
@@ -2893,8 +2893,8 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0335 | 3023672751800406016 | 180 | 6.4 | 3.6 | 0.04 | no | - | unvetted |
 | A-0377 | 3398038284759401600 | 292 | 6.3 | nan | 0.0035 | no | - | unvetted |
 | A-0168 | 1514581326006224128 | 282 | 6.3 | nan | 0.079 | no | - | rejected |
-| A-0250 | 2258633763785925504 | 125 | 6.3 | nan | 0.012 | no | - | unvetted |
-| A-0245 | 2206783917859993088 | 287 | 3.3 | 6.3 | 0.26 | no | - | unvetted |
+| A-0250 | 2258633763785925504 | 125 | 6.3 | nan | 0.012 | no | - | rejected |
+| A-0245 | 2206783917859993088 | 287 | 3.3 | 6.3 | 0.26 | no | - | rejected |
 | A-0338 | 3052587463775074816 | 239 | 6.3 | nan | 0.092 | no | - | unvetted |
 | A-0041 | 372383495744580992 | 127 | -0.5 | 6.3 | 6.9e-05 | no | - | needs_followup |
 | A-0020 | 182695852803152256 | 246 | 6.3 | 4.0 | 0.076 | no | - | rejected |
@@ -2928,21 +2928,21 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0334 | 3017117326037147392 | 158 | 6.3 | 1.5 | 0.021 | no | - | unvetted |
 | A-0181 | 1632858093909501184 | 274 | 6.3 | 3.1 | 0.0012 | no | - | rejected |
 | A-0379 | 3416890094513036800 | 200 | 6.3 | 5.4 | 0.00024 | no | - | unvetted |
-| A-0245 | 2208591102660265088 | 250 | 4.2 | 6.3 | 0.35 | no | - | unvetted |
+| A-0245 | 2208591102660265088 | 250 | 4.2 | 6.3 | 0.35 | no | - | rejected |
 | A-0376 | 3389189690054381440 | 281 | 6.3 | 2.5 | 0.023 | no | - | unvetted |
 | A-0316 | 2849412390864189696 | 226 | 6.3 | nan | 0.032 | no | - | unvetted |
 | A-0325 | 2934611657125142400 | 292 | 6.3 | nan | 0.036 | no | - | unvetted |
 | A-0174 | 1568968393797419264 | 214 | 0.2 | 6.3 | 4.9e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0370 | 3338955748263706496 | 161 | 6.3 | 0.9 | 0.023 | no | wise_variability_w3w4 | unvetted |
 | A-0260 | 2342601748810281088 | 100 | 6.3 | -1.3 | 0.002 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0247 | 2229801334794209152 | 294 | 6.3 | 2.4 | 0.078 | no | - | unvetted |
+| A-0247 | 2229801334794209152 | 294 | 6.3 | 2.4 | 0.078 | no | - | needs_followup |
 | A-0268 | 2421707452900946176 | 156 | 1.4 | 6.3 | 0.00014 | no | - | unvetted |
 | A-0049 | 444047155385695872 | 221 | 6.3 | 1.0 | 0.051 | no | wise_variability_w3w4 | rejected |
 | A-0343 | 3096229897778570880 | 263 | 2.5 | 6.3 | 0.036 | no | - | unvetted |
 | A-0009 | 83287494703587328 | 277 | 6.3 | nan | 0.009 | no | - | rejected |
 | A-0276 | 2489335801784689280 | 234 | 0.1 | 6.3 | 0.00012 | no | - | unvetted |
 | A-0307 | 2771187601747212928 | 241 | 6.3 | 2.8 | 0.0003 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
-| A-0250 | 2255153637686068096 | 260 | 6.3 | nan | 0.0014 | no | wise_variability_w3w4 | unvetted |
+| A-0250 | 2255153637686068096 | 260 | 6.3 | nan | 0.0014 | no | wise_variability_w3w4 | rejected |
 | A-0331 | 2982652275071888128 | 209 | 1.2 | 6.3 | 0.00013 | no | - | unvetted |
 | A-0026 | 241366480457457920 | 240 | 6.3 | nan | 0.014 | no | wise_variability_w3w4 | rejected |
 | A-0209 | 1890538986161033600 | 236 | 1.2 | 6.3 | 6.8e-05 | no | - | rejected |
@@ -3006,11 +3006,11 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0321 | 2898355085095031808 | 148 | 6.2 | 1.4 | 0.043 | no | - | unvetted |
 | A-0357 | 3220692762912690816 | 299 | 6.2 | 3.7 | 0.057 | no | wise_variability_w3w4 | unvetted |
 | A-0274 | 2468947179714297344 | 106 | -0.5 | 6.2 | 3.3e-05 | no | - | unvetted |
-| A-0249 | 2246685126112163712 | 261 | 6.2 | 4.0 | 0.16 | yes | - | unvetted |
+| A-0249 | 2246685126112163712 | 261 | 6.2 | 4.0 | 0.16 | yes | - | needs_followup |
 | A-0139 | 1257273133837877632 | 209 | 0.4 | 6.2 | 5.9e-05 | no | - | rejected |
 | A-0129 | 1163153632830246400 | 143 | 6.2 | nan | 0.011 | no | elevated_ruwe_possible_binary | needs_followup |
 | A-0344 | 3101092217374878848 | 282 | 3.5 | 6.2 | 0.00013 | no | - | unvetted |
-| A-0245 | 2207456891992880768 | 254 | 6.2 | 2.4 | 0.016 | no | - | unvetted |
+| A-0245 | 2207456891992880768 | 254 | 6.2 | 2.4 | 0.016 | no | - | needs_followup |
 | A-0006 | 61728850526487168 | 156 | -1.0 | 6.2 | 3.5e-05 | no | - | needs_followup |
 | A-0119 | 1078659497130412288 | 151 | 6.2 | 1.6 | 0.00032 | no | wise_variability_w3w4 | rejected |
 | A-0400 | 3608114584131325312 | 138 | 6.2 | nan | 0.014 | no | - | unvetted |
@@ -3029,7 +3029,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0127 | 1145595153689524224 | 271 | 6.2 | 3.2 | 0.00094 | no | wise_variability_w3w4 | needs_followup |
 | A-0047 | 426208163344890112 | 249 | 6.2 | 0.8 | 0.016 | no | wise_variability_w3w4 | needs_followup |
 | A-0235 | 2117959772227268352 | 163 | 6.2 | nan | 0.01 | no | - | needs_followup |
-| A-0246 | 2216609394286310656 | 278 | 6.2 | 2.3 | 0.003 | no | - | unvetted |
+| A-0246 | 2216609394286310656 | 278 | 6.2 | 2.3 | 0.003 | no | - | rejected |
 | A-0086 | 781804066438133376 | 287 | 6.2 | 2.9 | 0.0014 | no | - | rejected |
 | A-0241 | 2171648134746356736 | 195 | 5.0 | 6.2 | 0.0043 | no | - | rejected |
 | A-0356 | 3210813852800094848 | 278 | 6.2 | 5.9 | 0.13 | no | - | unvetted |
@@ -3040,13 +3040,13 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0143 | 1293039972212072320 | 242 | 2.9 | 6.2 | 0.00074 | no | wise_variability_w3w4 | needs_followup |
 | A-0335 | 3022333718436677632 | 147 | 6.2 | 3.5 | 0.024 | no | wise_variability_w3w4 | unvetted |
 | A-0385 | 3468147303671771264 | 195 | 6.2 | 2.1 | 0.0098 | no | - | unvetted |
-| A-0251 | 2261185180517489408 | 281 | 6.2 | nan | 0.014 | no | - | unvetted |
+| A-0251 | 2261185180517489408 | 281 | 6.2 | nan | 0.014 | no | - | needs_followup |
 | A-0405 | 3655441996997005184 | 255 | 6.2 | 1.9 | 0.022 | no | - | unvetted |
-| A-0247 | 2229782097637322624 | 208 | 6.2 | 1.2 | 0.051 | no | - | unvetted |
+| A-0247 | 2229782097637322624 | 208 | 6.2 | 1.2 | 0.051 | no | - | rejected |
 | A-0406 | 3657752861201021184 | 223 | 0.9 | 6.2 | 0.00013 | no | - | unvetted |
 | A-0244 | 2201465378261280128 | 295 | 4.4 | 6.2 | 0.0015 | no | wise_variability_w3w4 | rejected |
 | A-0368 | 3315810345600836992 | 118 | 6.2 | 1.5 | 0.0011 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0246 | 2222987665535109248 | 243 | 1.6 | 6.2 | 5.8e-05 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2222987665535109248 | 243 | 1.6 | 6.2 | 5.8e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0241 | 2172929924788010880 | 294 | 3.6 | 6.2 | 0.062 | no | - | rejected |
 | A-0126 | 1138952316752288256 | 293 | 6.2 | nan | 0.016 | no | - | rejected |
 | A-0176 | 1585671762129235584 | 196 | 6.2 | nan | 0.036 | no | - | needs_followup |
@@ -3128,11 +3128,11 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0028 | 259341880666118656 | 247 | -0.4 | 6.1 | 5.1e-05 | no | elevated_ruwe_possible_binary | needs_followup |
 | A-0221 | 1992856583308121344 | 185 | 2.3 | 6.1 | 6.8e-05 | no | - | rejected |
 | A-0231 | 2082957919080121088 | 132 | 6.1 | 3.0 | 0.06 | no | - | needs_followup |
-| A-0245 | 2207169300984046976 | 197 | 5.3 | 6.1 | 0.2 | no | - | unvetted |
+| A-0245 | 2207169300984046976 | 197 | 5.3 | 6.1 | 0.2 | no | - | rejected |
 | A-0140 | 1268412354857819776 | 168 | 6.1 | 2.5 | 0.1 | no | - | needs_followup |
 | A-0333 | 3004969612336208512 | 115 | 6.1 | 2.6 | 0.014 | no | - | unvetted |
-| A-0249 | 2250607706859680384 | 268 | 6.1 | 2.1 | 0.026 | no | - | unvetted |
-| A-0249 | 2251453265661197056 | 286 | 6.1 | 0.0 | 0.0025 | no | - | unvetted |
+| A-0249 | 2250607706859680384 | 268 | 6.1 | 2.1 | 0.026 | no | - | rejected |
+| A-0249 | 2251453265661197056 | 286 | 6.1 | 0.0 | 0.0025 | no | - | rejected |
 | A-0206 | 1863745262197867008 | 171 | 6.1 | 0.1 | 0.01 | no | wise_variability_w3w4 | rejected |
 | A-0157 | 1421376854896025728 | 224 | 6.1 | 2.0 | 0.032 | no | - | rejected |
 | A-0120 | 1087159679789829760 | 181 | -0.4 | 6.1 | 8e-05 | no | wise_variability_w3w4 | rejected |
@@ -3180,7 +3180,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0047 | 424588578414606208 | 286 | 6.1 | 3.8 | 0.01 | no | - | rejected |
 | A-0380 | 3425144849857431680 | 85 | 6.1 | 2.4 | 0.02 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | unvetted |
 | A-0068 | 613745024098111360 | 282 | 6.1 | 3.0 | 0.029 | no | - | rejected |
-| A-0250 | 2254485134616928128 | 206 | 3.1 | 6.1 | 3.9e-05 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0250 | 2254485134616928128 | 206 | 3.1 | 6.1 | 3.9e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0070 | 634754045605308800 | 260 | 6.1 | 1.3 | 0.0052 | no | - | needs_followup |
 | A-0356 | 3209504716704485632 | 275 | 6.1 | nan | 0.017 | no | - | unvetted |
 | A-0126 | 1140757096369712256 | 268 | -0.0 | 6.1 | 4.4e-05 | no | - | needs_followup |
@@ -3194,7 +3194,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0051 | 461733109155871232 | 271 | 6.1 | nan | 0.0085 | no | - | rejected |
 | A-0158 | 1428543269822919552 | 219 | 1.4 | 6.1 | 0.00026 | no | - | rejected |
 | A-0112 | 1011264588308575232 | 106 | -1.2 | 6.1 | 3.9e-05 | no | - | rejected |
-| A-0250 | 2260723385633365376 | 285 | 6.1 | 1.2 | 0.019 | no | - | unvetted |
+| A-0250 | 2260723385633365376 | 285 | 6.1 | 1.2 | 0.019 | no | - | rejected |
 | A-0126 | 1139932801949992320 | 299 | 3.6 | 6.1 | 0.00045 | no | wise_variability_w3w4 | rejected |
 | A-0334 | 3013079884981255168 | 289 | 4.4 | 6.1 | 0.00051 | no | wise_variability_w3w4 | unvetted |
 | A-0325 | 2933992632075460352 | 209 | 6.1 | 1.8 | 0.05 | no | - | unvetted |
@@ -3214,7 +3214,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0323 | 2909766778840689664 | 227 | 6.1 | nan | 0.029 | no | - | unvetted |
 | A-0202 | 1825374883387692288 | 248 | 1.7 | 6.1 | 0.00029 | no | - | rejected |
 | A-0239 | 2155960371551164416 | 41 | 6.1 | nan | 0.021 | no | - | needs_followup |
-| A-0245 | 2209847608230792448 | 232 | 4.3 | 6.1 | 0.016 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2209847608230792448 | 232 | 4.3 | 6.1 | 0.016 | no | wise_variability_w3w4 | rejected |
 | A-0041 | 376768451197479424 | 199 | 6.1 | nan | 0.016 | no | - | needs_followup |
 | A-0241 | 2174114167534954496 | 271 | 6.1 | 2.8 | 0.096 | no | - | rejected |
 | A-0356 | 3208005189002615168 | 165 | 6.1 | 2.7 | 0.084 | no | - | unvetted |
@@ -3222,7 +3222,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0231 | 2080884171428701696 | 290 | 6.1 | 3.3 | 0.091 | no | - | rejected |
 | A-0325 | 2931714684501861504 | 273 | 6.1 | 2.3 | 0.074 | no | - | unvetted |
 | A-0338 | 3048013018669135488 | 226 | 6.1 | 6.0 | 0.027 | no | wise_variability_w3w4 | unvetted |
-| A-0245 | 2207817871106577792 | 210 | 5.7 | 6.1 | 0.31 | no | - | unvetted |
+| A-0245 | 2207817871106577792 | 210 | 5.7 | 6.1 | 0.31 | no | - | rejected |
 | A-0179 | 1620213916348170240 | 188 | 6.1 | nan | 0.02 | no | elevated_ruwe_possible_binary | rejected |
 | A-0229 | 2071500389443280384 | 277 | 0.1 | 6.1 | 0.36 | yes | elevated_ruwe_possible_binary | rejected |
 | A-0412 | 3714808649869917056 | 281 | 3.1 | 6.1 | 0.12 | no | - | unvetted |
@@ -3232,13 +3232,13 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0097 | 874659339529118720 | 233 | 6.1 | nan | 0.011 | no | - | needs_followup |
 | A-0092 | 830961204091682688 | 159 | 0.2 | 6.0 | 6.3e-05 | no | - | rejected |
 | A-0334 | 3013488349253856384 | 282 | 6.0 | nan | 0.2 | no | - | unvetted |
-| A-0247 | 2226139278177300992 | 179 | 6.0 | 2.7 | 0.0086 | no | - | unvetted |
+| A-0247 | 2226139278177300992 | 179 | 6.0 | 2.7 | 0.0086 | no | - | needs_followup |
 | A-0305 | 2750688959792989056 | 191 | 6.0 | 1.9 | 0.032 | no | - | unvetted |
 | A-0145 | 1309490212352836992 | 232 | -0.6 | 6.0 | 4.3e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0278 | 2510285346584430592 | 126 | -1.8 | 6.0 | 8.3e-05 | no | elevated_ruwe_possible_binary | unvetted |
-| A-0245 | 2210940694586888448 | 244 | 6.0 | 3.1 | 0.13 | no | - | unvetted |
+| A-0245 | 2210940694586888448 | 244 | 6.0 | 3.1 | 0.13 | no | - | rejected |
 | A-0141 | 1270854400248275072 | 247 | 6.0 | nan | 0.023 | no | elevated_ruwe_possible_binary | rejected |
-| A-0249 | 2247129019571675392 | 153 | 6.0 | nan | 0.028 | no | - | unvetted |
+| A-0249 | 2247129019571675392 | 153 | 6.0 | nan | 0.028 | no | - | rejected |
 | A-0356 | 3208061367174775424 | 227 | 6.0 | 0.3 | 0.0047 | no | wise_variability_w3w4 | unvetted |
 | A-0152 | 1372124953083873920 | 154 | 6.0 | nan | 0.043 | no | - | needs_followup |
 | A-0059 | 531617823402663808 | 275 | 6.0 | 4.7 | 0.15 | yes | - | rejected |
@@ -3263,9 +3263,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0022 | 201799931767762816 | 284 | 6.0 | nan | 0.04 | no | - | rejected |
 | A-0255 | 2305341155171366144 | 274 | 6.0 | 1.2 | 0.0097 | no | - | unvetted |
 | A-0374 | 3370317187143026304 | 275 | 6.0 | nan | 0.13 | no | - | unvetted |
-| A-0244 | 2206692422175714816 | 189 | 4.3 | 6.0 | 0.00049 | no | - | unvetted |
+| A-0244 | 2206692422175714816 | 189 | 4.3 | 6.0 | 0.00049 | no | - | needs_followup |
 | A-0320 | 2889704441142345984 | 291 | 0.3 | 6.0 | 5.8e-05 | no | - | unvetted |
-| A-0248 | 2242656451086383488 | 278 | 6.0 | nan | 0.023 | no | - | unvetted |
+| A-0248 | 2242656451086383488 | 278 | 6.0 | nan | 0.023 | no | - | rejected |
 | A-0352 | 3178612769291136512 | 228 | -1.2 | 6.0 | 8.3e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0231 | 2081020751388619264 | 260 | 2.4 | 6.0 | 0.016 | yes | - | rejected |
 | A-0125 | 1133156271269454976 | 177 | -0.3 | 6.0 | 5.3e-05 | no | - | needs_followup |
@@ -3274,14 +3274,14 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0115 | 1039418678754008576 | 291 | 6.0 | nan | 0.12 | no | - | needs_followup |
 | A-0058 | 530379056051812480 | 151 | 5.5 | 6.0 | 0.11 | yes | - | needs_followup |
 | A-0051 | 463308846759259520 | 247 | 6.0 | nan | 0.091 | no | - | rejected |
-| A-0249 | 2248049074583404288 | 237 | 6.0 | 1.5 | 0.001 | no | - | unvetted |
+| A-0249 | 2248049074583404288 | 237 | 6.0 | 1.5 | 0.001 | no | - | needs_followup |
 | A-0335 | 3023277335635130112 | 272 | 6.0 | 2.7 | 0.25 | no | - | unvetted |
 | A-0030 | 272484446228781056 | 204 | 6.0 | nan | 0.069 | no | - | rejected |
 | A-0129 | 1168848896904534784 | 177 | -0.8 | 6.0 | 3.6e-05 | no | - | needs_followup |
 | A-0204 | 1838035759745940864 | 226 | -1.0 | 6.0 | 2.6e-05 | no | wise_variability_w3w4 | rejected |
 | A-0285 | 2575524250543312256 | 249 | -0.9 | 6.0 | 8.3e-05 | no | - | unvetted |
 | A-0155 | 1404075665771696256 | 238 | 6.0 | 2.3 | 0.084 | no | - | rejected |
-| A-0247 | 2232791392243142016 | 262 | 6.0 | nan | 0.0026 | no | - | unvetted |
+| A-0247 | 2232791392243142016 | 262 | 6.0 | nan | 0.0026 | no | - | rejected |
 | A-0369 | 3332171731459373312 | 223 | 3.9 | 6.0 | 0.00032 | no | - | unvetted |
 | A-0080 | 726870992341615744 | 253 | 6.0 | 3.1 | 0.041 | no | - | rejected |
 | A-0335 | 3023312524303437440 | 136 | 6.0 | 1.3 | 0.013 | no | - | unvetted |
@@ -3310,7 +3310,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0222 | 2007563272896978688 | 209 | 6.0 | 1.1 | 0.0033 | no | - | rejected |
 | A-0357 | 3216188510450433408 | 252 | 6.0 | 2.8 | 0.012 | no | wise_variability_w3w4 | unvetted |
 | A-0092 | 833844265314702336 | 131 | 6.0 | nan | 0.0054 | no | - | needs_followup |
-| A-0245 | 2207691569009073408 | 265 | 6.0 | 1.1 | 0.005 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0245 | 2207691569009073408 | 265 | 6.0 | 1.1 | 0.005 | no | elevated_ruwe_possible_binary | rejected |
 | A-0360 | 3243767968631083008 | 223 | 6.0 | nan | 0.096 | no | wise_variability_w3w4 | unvetted |
 | A-0280 | 2522517550881903360 | 217 | -0.6 | 6.0 | 9.5e-05 | no | - | unvetted |
 | A-0134 | 1215697438096030080 | 270 | 6.0 | 2.1 | 0.012 | no | - | rejected |
@@ -3343,7 +3343,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0215 | 1943371722470450688 | 291 | 6.0 | 3.4 | 0.062 | no | - | rejected |
 | A-0374 | 3375302647742539904 | 288 | 4.2 | 6.0 | 0.17 | no | - | unvetted |
 | A-0274 | 2472933871437604736 | 277 | -2.1 | 6.0 | 4.7e-05 | no | wise_variability_w3w4 | unvetted |
-| A-0246 | 2218796425989724160 | 267 | 6.0 | nan | 0.09 | no | - | unvetted |
+| A-0246 | 2218796425989724160 | 267 | 6.0 | nan | 0.09 | no | - | rejected |
 | A-0273 | 2466730392473402112 | 131 | 1.3 | 6.0 | 8.1e-05 | no | - | unvetted |
 | A-0119 | 1072951485594115072 | 294 | 2.4 | 6.0 | 6.7e-05 | no | elevated_ruwe_possible_binary | rejected |
 | A-0014 | 131731289828969216 | 92 | 0.1 | 5.9 | 9.9e-05 | no | wise_variability_w3w4 | needs_followup |
@@ -3376,7 +3376,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0221 | 1999468118526763648 | 244 | 5.9 | 1.8 | 0.0046 | no | - | rejected |
 | A-0219 | 1981079194567790208 | 289 | 5.9 | 1.2 | 0.034 | no | - | rejected |
 | A-0182 | 1644500959974251520 | 270 | 5.9 | 0.3 | 0.0034 | no | - | rejected |
-| A-0250 | 2258833252130434944 | 242 | 5.9 | 2.1 | 0.082 | no | - | unvetted |
+| A-0250 | 2258833252130434944 | 242 | 5.9 | 2.1 | 0.082 | no | - | needs_followup |
 | A-0319 | 2881905325991193600 | 185 | 5.9 | nan | 0.018 | no | - | unvetted |
 | A-0395 | 3560394576895877888 | 165 | -0.4 | 5.9 | 6e-05 | no | - | unvetted |
 | A-0221 | 1999221346885174656 | 241 | 5.9 | nan | 0.029 | no | - | rejected |
@@ -3395,12 +3395,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0218 | 1970648681816475136 | 259 | 5.9 | 2.0 | 0.0045 | no | wise_variability_w3w4 | rejected |
 | A-0338 | 3046361723999677824 | 97 | 5.9 | 1.9 | 0.027 | no | - | unvetted |
 | A-0240 | 2167989681603360640 | 265 | 5.9 | 2.8 | 0.028 | no | - | rejected |
-| A-0246 | 2223666884544556288 | 277 | 5.9 | nan | 0.049 | no | - | unvetted |
+| A-0246 | 2223666884544556288 | 277 | 5.9 | nan | 0.049 | no | - | needs_followup |
 | A-0325 | 2930644103776249216 | 265 | 5.9 | nan | 0.038 | no | - | unvetted |
 | A-0001 | 11040337989170688 | 191 | 1.7 | 5.9 | 7.5e-05 | no | wise_variability_w3w4 | rejected |
 | A-0050 | 457870249934315136 | 205 | 5.9 | 0.4 | 0.0033 | no | wise_variability_w3w4 | rejected |
 | A-0231 | 2082929881533154176 | 226 | 5.9 | -0.1 | 0.0044 | no | - | rejected |
-| A-0247 | 2229378435132742528 | 208 | 5.9 | nan | 0.046 | no | - | unvetted |
+| A-0247 | 2229378435132742528 | 208 | 5.9 | nan | 0.046 | no | - | needs_followup |
 | A-0217 | 1958614179146724096 | 142 | 5.9 | nan | 0.088 | no | - | rejected |
 | A-0178 | 1611004544392791168 | 274 | 5.9 | 1.4 | 0.00048 | no | - | needs_followup |
 | A-0046 | 421372781780103168 | 247 | 5.9 | nan | 0.032 | no | - | rejected |
@@ -3414,7 +3414,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0211 | 1909209690035029888 | 189 | 5.9 | 1.2 | 0.027 | no | - | needs_followup |
 | A-0240 | 2169514772942467456 | 226 | 5.9 | 2.1 | 0.0097 | no | - | needs_followup |
 | A-0370 | 3339504546302263936 | 296 | 5.9 | 4.9 | 0.0087 | no | - | unvetted |
-| A-0246 | 2221157390990576256 | 272 | 5.9 | 2.7 | 0.027 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2221157390990576256 | 272 | 5.9 | 2.7 | 0.027 | no | wise_variability_w3w4 | needs_followup |
 | A-0056 | 507204546399928576 | 274 | 5.9 | nan | 0.045 | no | - | rejected |
 | A-0051 | 466306699572635520 | 245 | 5.9 | 1.4 | 0.0022 | no | - | rejected |
 | A-0235 | 2117865660904368000 | 170 | 5.9 | 0.3 | 0.01 | no | - | rejected |
@@ -3438,7 +3438,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0223 | 2008745969445303424 | 298 | 5.9 | 2.3 | 0.013 | no | elevated_ruwe_possible_binary | rejected |
 | A-0223 | 2016992134848829952 | 298 | 5.9 | 1.4 | 0.0064 | no | - | needs_followup |
 | A-0099 | 893810289463813376 | 53 | 5.9 | nan | 0.047 | no | - | rejected |
-| A-0246 | 2222300402046071936 | 237 | 5.9 | 3.9 | 0.0039 | no | - | unvetted |
+| A-0246 | 2222300402046071936 | 237 | 5.9 | 3.9 | 0.0039 | no | - | rejected |
 | A-0057 | 513882872645703296 | 215 | 5.9 | 2.3 | 0.24 | no | wise_variability_w3w4 | needs_followup |
 | A-0352 | 3178572259159619968 | 212 | -1.5 | 5.9 | 6.5e-05 | no | - | unvetted |
 | A-0028 | 256695184375791488 | 259 | 5.9 | nan | 0.0063 | no | - | rejected |
@@ -3492,12 +3492,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0232 | 2097933061283134848 | 156 | 5.8 | 1.1 | 0.014 | no | - | rejected |
 | A-0407 | 3673684303650329728 | 258 | 5.8 | 1.4 | 0.012 | no | - | unvetted |
 | A-0401 | 3616192352463136768 | 222 | -1.0 | 5.8 | 6.3e-05 | no | wise_variability_w3w4 | unvetted |
-| A-0251 | 2261460294646441728 | 247 | 5.8 | 2.3 | 0.046 | no | - | unvetted |
+| A-0251 | 2261460294646441728 | 247 | 5.8 | 2.3 | 0.046 | no | - | rejected |
 | A-0102 | 926568211188977536 | 107 | 0.1 | 5.8 | 5e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0392 | 3536366605696898560 | 280 | 5.8 | 1.4 | 0.0033 | no | - | unvetted |
 | A-0209 | 1885383032540711680 | 72 | 5.8 | 0.9 | 0.011 | no | - | rejected |
 | A-0176 | 1587432458202711424 | 157 | -3.1 | 5.8 | 1.5e-05 | no | - | rejected |
-| A-0247 | 2224796082985976192 | 194 | 5.8 | 2.1 | 0.095 | no | - | unvetted |
+| A-0247 | 2224796082985976192 | 194 | 5.8 | 2.1 | 0.095 | no | - | needs_followup |
 | A-0279 | 2518811814444363008 | 298 | 5.8 | nan | 0.039 | no | - | unvetted |
 | A-0279 | 2517942551718680576 | 268 | 5.8 | nan | 0.0022 | no | - | unvetted |
 | A-0334 | 3017056161406310784 | 294 | 5.8 | 3.4 | 0.3 | yes | - | unvetted |
@@ -3521,7 +3521,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0272 | 2457628016743545856 | 158 | 5.8 | nan | 0.013 | no | - | unvetted |
 | A-0244 | 2197888323342084736 | 116 | 5.8 | 2.2 | 0.16 | no | - | rejected |
 | A-0384 | 3464445179302409472 | 207 | 0.4 | 5.8 | 0.00011 | no | - | unvetted |
-| A-0245 | 2209827095467449856 | 191 | 5.8 | 0.8 | 0.0028 | no | - | unvetted |
+| A-0245 | 2209827095467449856 | 191 | 5.8 | 0.8 | 0.0028 | no | - | rejected |
 | A-0295 | 2660434860632206976 | 213 | -0.6 | 5.8 | 0.00015 | no | - | unvetted |
 | A-0371 | 3344388611313599360 | 243 | 5.8 | 1.3 | 0.017 | no | - | unvetted |
 | A-0139 | 1256900536834904064 | 161 | 5.8 | 3.0 | 0.032 | no | - | rejected |
@@ -3536,7 +3536,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0173 | 1565510635886015104 | 167 | 5.8 | nan | 0.014 | no | - | rejected |
 | A-0197 | 1780053838688152448 | 197 | 5.8 | 1.1 | 0.011 | no | - | needs_followup |
 | A-0133 | 1202531817147539456 | 185 | 5.8 | 1.3 | 0.011 | no | - | rejected |
-| A-0245 | 2209394128406774784 | 253 | 5.8 | 4.5 | 0.021 | no | - | unvetted |
+| A-0245 | 2209394128406774784 | 253 | 5.8 | 4.5 | 0.021 | no | - | rejected |
 | A-0378 | 3406611589235430784 | 208 | 5.8 | 3.1 | 0.076 | no | - | unvetted |
 | A-0228 | 2062216761785730688 | 264 | 5.8 | 2.0 | 0.046 | no | - | rejected |
 | A-0012 | 111132759821159424 | 159 | 5.8 | 3.0 | 0.043 | no | - | needs_followup |
@@ -3553,7 +3553,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0334 | 3015706652617902336 | 215 | 5.8 | 1.0 | 0.016 | no | - | unvetted |
 | A-0301 | 2718847893326343936 | 219 | 5.8 | 0.6 | 0.0047 | no | - | unvetted |
 | A-0235 | 2124576942440058752 | 164 | 5.8 | 1.0 | 0.014 | no | - | rejected |
-| A-0246 | 2222144546273363456 | 222 | 5.8 | 2.1 | 0.028 | no | - | unvetted |
+| A-0246 | 2222144546273363456 | 222 | 5.8 | 2.1 | 0.028 | no | - | rejected |
 | A-0329 | 2966861943769527680 | 170 | 5.8 | 3.2 | 0.062 | yes | - | unvetted |
 | A-0030 | 272421391810570880 | 231 | 5.8 | nan | 0.034 | no | - | rejected |
 | A-0049 | 450295606948821376 | 247 | 3.2 | 5.8 | 0.23 | no | - | rejected |
@@ -3562,9 +3562,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0222 | 2003797235104671488 | 290 | 5.8 | 3.3 | 0.23 | no | - | rejected |
 | A-0240 | 2161763903167657728 | 228 | 5.8 | 3.7 | 0.0087 | no | - | rejected |
 | A-0219 | 1981553947385318528 | 275 | 5.8 | 1.8 | 0.0008 | no | - | rejected |
-| A-0245 | 2207496886732074624 | 111 | 5.8 | 2.8 | 0.012 | no | - | unvetted |
+| A-0245 | 2207496886732074624 | 111 | 5.8 | 2.8 | 0.012 | no | - | rejected |
 | A-0376 | 3387653569231020416 | 117 | 5.8 | -0.3 | 0.00045 | no | - | unvetted |
-| A-0246 | 2220395459496329216 | 238 | 5.8 | 2.8 | 0.19 | no | - | unvetted |
+| A-0246 | 2220395459496329216 | 238 | 5.8 | 2.8 | 0.19 | no | - | rejected |
 | A-0242 | 2185581936362147072 | 229 | 5.8 | nan | 0.014 | no | - | rejected |
 | A-0229 | 2063652242935048064 | 228 | 5.8 | 2.7 | 0.0039 | no | - | rejected |
 | A-0407 | 3670270968586125440 | 194 | 5.8 | nan | 0.01 | no | - | unvetted |
@@ -3581,7 +3581,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0146 | 1317991601898372352 | 135 | 0.3 | 5.8 | 8.9e-05 | no | wise_variability_w3w4 | rejected |
 | A-0017 | 159459255095411968 | 283 | 1.1 | 5.8 | 0.00048 | no | - | rejected |
 | A-0015 | 142584294230041216 | 158 | 0.2 | 5.8 | 0.00016 | no | - | needs_followup |
-| A-0248 | 2239305345802258048 | 274 | 5.8 | 1.7 | 0.0038 | no | - | unvetted |
+| A-0248 | 2239305345802258048 | 274 | 5.8 | 1.7 | 0.0038 | no | - | rejected |
 | A-0097 | 874360169287906944 | 242 | 5.7 | 5.8 | 0.002 | no | - | rejected |
 | A-0188 | 1700249115784401920 | 258 | 5.8 | 2.7 | 0.071 | no | - | needs_followup |
 | A-0296 | 2670832873376086400 | 126 | 0.3 | 5.8 | 0.00012 | no | - | unvetted |
@@ -3603,7 +3603,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0000 | 2917004348752384 | 173 | 1.0 | 5.7 | 0.00021 | no | - | needs_followup |
 | A-0054 | 486919278415693056 | 237 | 5.7 | 0.6 | 0.0032 | no | - | rejected |
 | A-0049 | 446327645581679488 | 157 | 5.7 | nan | 0.085 | no | - | rejected |
-| A-0246 | 2221030122520042752 | 215 | 5.7 | 1.4 | 0.022 | no | - | unvetted |
+| A-0246 | 2221030122520042752 | 215 | 5.7 | 1.4 | 0.022 | no | - | rejected |
 | A-0372 | 3350822502384421504 | 209 | 5.7 | 4.1 | 0.19 | no | - | unvetted |
 | A-0065 | 592592756842144768 | 183 | -0.3 | 5.7 | 3.8e-05 | no | - | rejected |
 | A-0348 | 3135479821490152704 | 115 | -1.0 | 5.7 | 4.2e-05 | no | - | unvetted |
@@ -3611,11 +3611,11 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0242 | 2180407119252036096 | 266 | 5.7 | nan | 0.002 | no | - | rejected |
 | A-0230 | 2074491778320569472 | 227 | 5.7 | 0.7 | 0.004 | no | - | rejected |
 | A-0380 | 3430908936487123072 | 277 | 2.8 | 5.7 | 0.12 | no | - | unvetted |
-| A-0245 | 2210774737050941696 | 291 | 5.7 | nan | 0.0029 | no | - | unvetted |
-| A-0245 | 2208829151225624704 | 291 | 5.7 | 2.3 | 0.0019 | no | - | unvetted |
-| A-0249 | 2251634100965000832 | 296 | 1.1 | 5.7 | 0.00031 | no | - | unvetted |
+| A-0245 | 2210774737050941696 | 291 | 5.7 | nan | 0.0029 | no | - | rejected |
+| A-0245 | 2208829151225624704 | 291 | 5.7 | 2.3 | 0.0019 | no | - | rejected |
+| A-0249 | 2251634100965000832 | 296 | 1.1 | 5.7 | 0.00031 | no | - | needs_followup |
 | A-0358 | 3230900800663742592 | 109 | 5.7 | 1.0 | 0.023 | no | - | unvetted |
-| A-0245 | 2211232644984660224 | 223 | 5.7 | 0.8 | 0.049 | no | - | unvetted |
+| A-0245 | 2211232644984660224 | 223 | 5.7 | 0.8 | 0.049 | no | - | rejected |
 | A-0051 | 462173012589099776 | 232 | 5.7 | 3.0 | 0.12 | no | - | needs_followup |
 | A-0336 | 3032224203493318912 | 172 | 2.1 | 5.7 | 8.1e-05 | no | - | unvetted |
 | A-0135 | 1221240866487313664 | 272 | 5.7 | nan | 0.014 | no | - | rejected |
@@ -3645,7 +3645,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0167 | 1507899318967623168 | 171 | 5.7 | nan | 0.017 | no | - | rejected |
 | A-0065 | 589125481283408000 | 151 | 5.7 | 4.0 | 0.21 | yes | - | rejected |
 | A-0407 | 3672525006078407808 | 244 | 5.7 | nan | 0.047 | no | - | unvetted |
-| A-0245 | 2207261556882042752 | 271 | 4.0 | 5.7 | 0.019 | no | - | unvetted |
+| A-0245 | 2207261556882042752 | 271 | 4.0 | 5.7 | 0.019 | no | - | rejected |
 | A-0041 | 374881208205867776 | 86 | 5.7 | 0.3 | 0.0093 | no | wise_variability_w3w4 | rejected |
 | A-0390 | 3515073321777501824 | 132 | 0.5 | 5.7 | 0.0001 | no | - | unvetted |
 | A-0046 | 422141924524765056 | 215 | 5.7 | 2.0 | 0.096 | no | - | rejected |
@@ -3666,7 +3666,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0064 | 581488788913395584 | 298 | 0.5 | 5.7 | 5.2e-05 | no | - | needs_followup |
 | A-0370 | 3337211785384710784 | 276 | 5.7 | 2.5 | 0.29 | no | wise_variability_w3w4 | unvetted |
 | A-0056 | 512600640229424768 | 282 | 5.7 | 3.3 | 0.014 | no | - | rejected |
-| A-0248 | 2239509507070720256 | 297 | 5.7 | nan | 0.005 | no | elevated_ruwe_possible_binary | unvetted |
+| A-0248 | 2239509507070720256 | 297 | 5.7 | nan | 0.005 | no | elevated_ruwe_possible_binary | rejected |
 | A-0337 | 3036290300568875264 | 190 | 5.7 | nan | 0.03 | no | wise_variability_w3w4 | unvetted |
 | A-0242 | 2183521241112794112 | 176 | 5.7 | nan | 0.056 | no | - | rejected |
 | A-0205 | 1854624400923683200 | 291 | 5.7 | 1.8 | 0.044 | no | - | needs_followup |
@@ -3739,7 +3739,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0189 | 1710000276390515712 | 257 | 5.6 | nan | 0.012 | no | - | needs_followup |
 | A-0151 | 1362050883953093376 | 168 | 3.3 | 5.6 | 0.046 | no | - | rejected |
 | A-0231 | 2083621985440843904 | 282 | 5.6 | nan | 0.054 | no | - | rejected |
-| A-0246 | 2220743012546329216 | 294 | 5.6 | 1.4 | 0.0052 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2220743012546329216 | 294 | 5.6 | 1.4 | 0.0052 | no | wise_variability_w3w4 | rejected |
 | A-0047 | 425573465953666048 | 257 | 5.1 | 5.6 | 0.00056 | no | - | rejected |
 | A-0207 | 1871286258387561728 | 208 | 5.6 | nan | 0.042 | no | - | rejected |
 | A-0076 | 692366599475454592 | 174 | -0.8 | 5.6 | 5e-05 | no | wise_variability_w3w4 | needs_followup |
@@ -3823,7 +3823,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0051 | 464677429502082176 | 288 | 4.1 | 5.6 | 0.14 | no | - | rejected |
 | A-0158 | 1429784618450329088 | 261 | 5.6 | 1.6 | 0.0021 | no | - | rejected |
 | A-0404 | 3646686173588092928 | 114 | -1.9 | 5.6 | 5e-05 | no | - | unvetted |
-| A-0245 | 2207445312761176320 | 288 | 5.6 | 2.7 | 0.065 | no | - | unvetted |
+| A-0245 | 2207445312761176320 | 288 | 5.6 | 2.7 | 0.065 | no | - | rejected |
 | A-0408 | 3675945311874745856 | 149 | 1.1 | 5.6 | 7.2e-05 | no | - | unvetted |
 | A-0347 | 3131801645857674624 | 279 | 5.6 | 2.9 | 0.02 | no | - | unvetted |
 | A-0242 | 2180271462698751232 | 208 | 5.6 | 2.4 | 0.0024 | no | - | rejected |
@@ -3924,7 +3924,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0119 | 1074403115820517632 | 225 | 5.5 | -0.3 | 0.00089 | no | - | rejected |
 | A-0155 | 1399287636230104704 | 270 | 5.5 | nan | 0.028 | no | - | needs_followup |
 | A-0338 | 3052010769924633728 | 225 | 0.4 | 5.5 | 7.4e-05 | no | - | unvetted |
-| A-0245 | 2212464957001361920 | 259 | 5.5 | 3.4 | 0.28 | no | - | unvetted |
+| A-0245 | 2212464957001361920 | 259 | 5.5 | 3.4 | 0.28 | no | - | rejected |
 | A-0188 | 1697009954530203904 | 262 | 5.5 | nan | 0.027 | no | - | needs_followup |
 | A-0057 | 514375423800095360 | 237 | 5.5 | 1.0 | 0.01 | no | wise_variability_w3w4 | needs_followup |
 | A-0229 | 2067574617526611200 | 137 | 5.5 | 2.3 | 0.0068 | no | - | rejected |
@@ -3939,7 +3939,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0244 | 2206247871580372608 | 264 | 5.5 | 1.2 | 0.002 | no | - | rejected |
 | A-0019 | 177090263348057600 | 152 | 5.5 | 3.2 | 0.25 | no | - | rejected |
 | A-0220 | 1987715576179008768 | 146 | 0.4 | 5.5 | 6.2e-05 | no | - | rejected |
-| A-0252 | 2270823018411096576 | 251 | 5.5 | 1.5 | 0.031 | no | - | unvetted |
+| A-0252 | 2270823018411096576 | 251 | 5.5 | 1.5 | 0.031 | no | - | needs_followup |
 | A-0222 | 2008288916204063360 | 298 | 5.5 | 2.4 | 0.0012 | no | - | rejected |
 | A-0024 | 219253755433206272 | 194 | 5.5 | 1.2 | 0.0077 | no | wise_variability_w3w4 | rejected |
 | A-0124 | 1121823433123443072 | 285 | 5.5 | 2.2 | 0.06 | no | - | rejected |
@@ -3971,7 +3971,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0371 | 3349456015589780352 | 209 | 5.5 | 5.0 | 0.052 | no | - | unvetted |
 | A-0362 | 3260726045703618688 | 288 | 5.5 | 1.9 | 0.037 | no | - | unvetted |
 | A-0242 | 2182903732200719616 | 252 | 5.5 | nan | 0.013 | no | - | rejected |
-| A-0252 | 2271739491416415872 | 261 | 5.5 | 2.5 | 0.014 | no | - | unvetted |
+| A-0252 | 2271739491416415872 | 261 | 5.5 | 2.5 | 0.014 | no | - | rejected |
 | A-0378 | 3409066691324298368 | 177 | 0.4 | 5.5 | 9.9e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0370 | 3338631946385925248 | 73 | 5.5 | 4.1 | 0.12 | no | - | unvetted |
 | A-0183 | 1650076102402590208 | 248 | 5.5 | 1.5 | 0.0027 | no | - | rejected |
@@ -3979,7 +3979,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0059 | 532702702080741760 | 151 | 5.5 | 3.5 | 0.051 | yes | - | rejected |
 | A-0152 | 1371943297443269632 | 156 | 0.4 | 5.5 | 0.00011 | no | - | needs_followup |
 | A-0100 | 908055699551626368 | 101 | 5.5 | 0.8 | 0.0077 | no | - | rejected |
-| A-0247 | 2233222229000888064 | 25 | 5.5 | nan | 0.064 | no | - | unvetted |
+| A-0247 | 2233222229000888064 | 25 | 5.5 | nan | 0.064 | no | - | needs_followup |
 | A-0007 | 65199669435111552 | 293 | 3.9 | 5.5 | 0.018 | no | - | needs_followup |
 | A-0047 | 430484370229326464 | 273 | 5.5 | 4.8 | 0.047 | no | - | needs_followup |
 | A-0357 | 3220822986320986112 | 208 | 5.5 | 2.5 | 0.028 | no | elevated_ruwe_possible_binary | unvetted |
@@ -4006,7 +4006,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0219 | 1980910556975635072 | 295 | 5.5 | 2.8 | 0.18 | no | - | rejected |
 | A-0270 | 2434995978634290816 | 74 | -0.8 | 5.5 | 0.00011 | no | - | unvetted |
 | A-0348 | 3138385280964326656 | 279 | -1.7 | 5.5 | 3.2e-05 | no | wise_variability_w3w4 | unvetted |
-| A-0250 | 2256650652829019264 | 299 | 5.5 | 1.8 | 0.00082 | no | - | unvetted |
+| A-0250 | 2256650652829019264 | 299 | 5.5 | 1.8 | 0.00082 | no | - | rejected |
 | A-0200 | 1802362242426090112 | 237 | 5.4 | nan | 0.0054 | no | wise_variability_w3w4 | rejected |
 | A-0218 | 1971526671903352704 | 194 | 5.4 | 0.9 | 0.0012 | no | - | rejected |
 | A-0309 | 2789687709517035136 | 118 | 5.4 | -0.6 | 0.00044 | no | - | unvetted |
@@ -4014,7 +4014,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0022 | 206450732802936448 | 274 | 5.4 | 1.3 | 0.016 | no | - | rejected |
 | A-0328 | 2957737410306552448 | 155 | -0.8 | 5.4 | 6.4e-05 | no | - | unvetted |
 | A-0056 | 508195820547223808 | 258 | 5.4 | 1.7 | 0.13 | no | - | rejected |
-| A-0246 | 2220493762706811648 | 298 | 5.4 | nan | 0.025 | no | - | unvetted |
+| A-0246 | 2220493762706811648 | 298 | 5.4 | nan | 0.025 | no | - | rejected |
 | A-0147 | 1332568823980421504 | 226 | 5.4 | 1.7 | 0.022 | no | - | needs_followup |
 | A-0056 | 508216062734648448 | 271 | 5.4 | 4.3 | 0.074 | yes | - | rejected |
 | A-0223 | 2013237263978259968 | 277 | 5.4 | 2.4 | 0.2 | no | - | rejected |
@@ -4025,7 +4025,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0175 | 1579166398504813312 | 204 | -2.3 | 5.4 | 4e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0291 | 2629419355599345920 | 203 | 1.2 | 5.4 | 3.5e-05 | no | - | unvetted |
 | A-0294 | 2655740427017542784 | 292 | 5.4 | 2.0 | 0.01 | no | wise_variability_w3w4 | unvetted |
-| A-0252 | 2270306213586908416 | 245 | 5.4 | 1.5 | 0.013 | no | - | unvetted |
+| A-0252 | 2270306213586908416 | 245 | 5.4 | 1.5 | 0.013 | no | - | rejected |
 | A-0140 | 1269067354551032960 | 247 | 5.4 | 1.7 | 0.027 | no | - | rejected |
 | A-0236 | 2127211269224676608 | 211 | 5.4 | nan | 0.023 | no | - | needs_followup |
 | A-0298 | 2690853296491467136 | 230 | -1.3 | 5.4 | 4.3e-05 | no | - | unvetted |
@@ -4057,12 +4057,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0334 | 3017017373558413824 | 195 | 5.4 | 3.6 | 0.044 | no | - | unvetted |
 | A-0132 | 1197243578532843136 | 111 | 5.4 | nan | 0.018 | no | - | needs_followup |
 | A-0082 | 747570290871415680 | 28 | 0.8 | 5.4 | 8.7e-05 | no | - | rejected |
-| A-0248 | 2240486496167843840 | 266 | 5.4 | 0.4 | 0.00099 | no | - | unvetted |
+| A-0248 | 2240486496167843840 | 266 | 5.4 | 0.4 | 0.00099 | no | - | rejected |
 | A-0241 | 2175403276186339840 | 294 | 5.4 | 4.5 | 0.0034 | no | wise_variability_w3w4 | rejected |
 | A-0047 | 426207025170131456 | 161 | 5.4 | 4.3 | 0.37 | no | wise_variability_w3w4 | needs_followup |
 | A-0030 | 276542636268093312 | 137 | 5.4 | nan | 0.051 | no | - | rejected |
 | A-0038 | 343028493789489664 | 293 | 5.4 | nan | 0.0064 | no | - | needs_followup |
-| A-0251 | 2262523457966875776 | 270 | 5.4 | nan | 0.0082 | no | - | unvetted |
+| A-0251 | 2262523457966875776 | 270 | 5.4 | nan | 0.0082 | no | - | rejected |
 | A-0378 | 3405574406172834944 | 113 | 0.7 | 5.4 | 0.0001 | no | wise_variability_w3w4 | unvetted |
 | A-0229 | 2064486020642436096 | 279 | 5.4 | 3.6 | 0.014 | no | - | rejected |
 | A-0231 | 2082373116334279040 | 225 | 5.4 | 1.4 | 0.042 | no | - | rejected |
@@ -4080,11 +4080,11 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0321 | 2896705066034746496 | 196 | 5.4 | 3.5 | 0.024 | no | wise_variability_w3w4 | unvetted |
 | A-0024 | 217641905743704448 | 290 | 5.4 | nan | 0.021 | no | - | needs_followup |
 | A-0230 | 2074703365587377536 | 97 | 5.4 | 1.3 | 0.0025 | no | wise_variability_w3w4 | rejected |
-| A-0245 | 2212973244909975424 | 292 | 4.1 | 5.4 | 0.00052 | no | - | unvetted |
+| A-0245 | 2212973244909975424 | 292 | 4.1 | 5.4 | 0.00052 | no | - | rejected |
 | A-0381 | 3438275771770735104 | 180 | 5.4 | 4.8 | 0.042 | no | - | unvetted |
 | A-0189 | 1708895095406402048 | 267 | 5.4 | nan | 0.0049 | no | - | rejected |
 | A-0306 | 2763425187094235392 | 226 | 5.4 | 0.8 | 0.012 | no | wise_variability_w3w4 | unvetted |
-| A-0250 | 2257348469052456064 | 284 | 5.4 | nan | 0.0035 | no | - | unvetted |
+| A-0250 | 2257348469052456064 | 284 | 5.4 | nan | 0.0035 | no | - | rejected |
 | A-0112 | 1013991514585099264 | 141 | 5.4 | nan | 0.0075 | no | - | rejected |
 | A-0167 | 1512870107956991616 | 128 | 5.4 | nan | 0.024 | no | - | rejected |
 | A-0500 | 4509853722534407552 | 254 | 0.7 | 5.4 | 5.4e-05 | no | - | unvetted |
@@ -4105,7 +4105,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0356 | 3212892891849121536 | 246 | 5.4 | nan | 0.09 | no | - | unvetted |
 | A-0386 | 3482410202867755264 | 234 | 5.4 | 1.2 | 0.0051 | no | wise_variability_w3w4 | unvetted |
 | A-0207 | 1873356677448931584 | 264 | 5.4 | 1.6 | 0.019 | no | - | needs_followup |
-| A-0246 | 2221165495590147200 | 270 | 5.4 | 2.2 | 0.12 | yes | - | unvetted |
+| A-0246 | 2221165495590147200 | 270 | 5.4 | 2.2 | 0.12 | yes | - | needs_followup |
 | A-0221 | 1994405206777823104 | 239 | 5.4 | 3.1 | 0.041 | no | - | rejected |
 | A-0301 | 2711238620026578816 | 219 | 5.4 | -0.6 | 0.00068 | no | - | unvetted |
 | A-0273 | 2460591303659424384 | 291 | 5.4 | 2.3 | 0.051 | no | - | unvetted |
@@ -4121,11 +4121,11 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0041 | 376475637506153984 | 243 | 5.4 | nan | 0.02 | no | - | needs_followup |
 | A-0058 | 527839252911996416 | 232 | 5.4 | 1.4 | 0.042 | no | - | rejected |
 | A-0110 | 996120533623006976 | 95 | 5.4 | 0.0 | 0.00042 | no | - | needs_followup |
-| A-0249 | 2250324067217631872 | 193 | 5.4 | 3.1 | 0.11 | yes | - | unvetted |
+| A-0249 | 2250324067217631872 | 193 | 5.4 | 3.1 | 0.11 | yes | - | needs_followup |
 | A-0368 | 3322842444016422016 | 295 | 5.4 | 2.1 | 0.12 | no | - | unvetted |
 | A-0171 | 1548497617592995328 | 271 | 5.4 | nan | 0.016 | no | - | rejected |
 | A-0046 | 420538394195582080 | 242 | 5.4 | nan | 0.0088 | no | - | rejected |
-| A-0245 | 2207554675509620992 | 196 | 3.6 | 5.4 | 0.00079 | no | - | unvetted |
+| A-0245 | 2207554675509620992 | 196 | 3.6 | 5.4 | 0.00079 | no | - | rejected |
 | A-0370 | 3335893505303723520 | 273 | 5.4 | 4.3 | 0.29 | yes | wise_variability_w3w4 | unvetted |
 | A-0407 | 3669872193758184320 | 156 | -0.8 | 5.4 | 7.5e-05 | no | - | unvetted |
 | A-0231 | 2088575457116318080 | 235 | 5.4 | 1.5 | 0.032 | no | - | rejected |
@@ -4160,13 +4160,13 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0363 | 3276092274752876416 | 262 | -0.5 | 5.4 | 7.4e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0192 | 1733688395417276544 | 232 | 5.4 | nan | 0.0018 | no | - | rejected |
 | A-0179 | 1615228112152211840 | 209 | -0.4 | 5.4 | 7.1e-05 | no | - | rejected |
-| A-0248 | 2241079128638392320 | 292 | 5.4 | nan | 0.035 | no | - | unvetted |
+| A-0248 | 2241079128638392320 | 292 | 5.4 | nan | 0.035 | no | - | rejected |
 | A-0234 | 2113681572483238528 | 295 | 5.4 | nan | 0.02 | no | - | rejected |
 | A-0403 | 3632431245852247808 | 128 | -0.0 | 5.3 | 6.1e-05 | no | - | unvetted |
 | A-0334 | 3017380899602788864 | 296 | 5.3 | nan | 0.06 | no | - | unvetted |
 | A-0030 | 278820618203971840 | 240 | 5.3 | nan | 0.16 | no | - | rejected |
 | A-0395 | 3559587466641942528 | 297 | 0.1 | 5.3 | 0.00012 | no | - | unvetted |
-| A-0245 | 2207608830758397824 | 258 | 2.4 | 5.3 | 0.27 | no | - | unvetted |
+| A-0245 | 2207608830758397824 | 258 | 2.4 | 5.3 | 0.27 | no | - | rejected |
 | A-0384 | 3464604436689520512 | 100 | -0.0 | 5.3 | 9.1e-05 | no | - | unvetted |
 | A-0387 | 3491069922087665536 | 230 | 5.3 | 2.5 | 0.027 | no | - | unvetted |
 | A-0032 | 296813340012423040 | 166 | 0.4 | 5.3 | 4e-05 | no | - | needs_followup |
@@ -4195,7 +4195,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0408 | 3679482028464603776 | 284 | 5.3 | nan | 0.02 | no | - | unvetted |
 | A-0127 | 1147209752156067840 | 295 | 5.3 | 0.4 | 0.0021 | no | - | needs_followup |
 | A-0108 | 978867031520680960 | 156 | 5.3 | 2.1 | 0.026 | no | - | rejected |
-| A-0246 | 2220755691289625600 | 264 | 5.3 | nan | 0.0019 | no | - | unvetted |
+| A-0246 | 2220755691289625600 | 264 | 5.3 | nan | 0.0019 | no | - | needs_followup |
 | A-0190 | 1716580544244870144 | 282 | 5.3 | 2.3 | 0.038 | no | - | rejected |
 | A-0051 | 460012579616823552 | 270 | 4.7 | 5.3 | 0.042 | no | - | rejected |
 | A-0166 | 1500748301498613248 | 134 | -0.8 | 5.3 | 7.7e-05 | no | wise_variability_w3w4 | needs_followup |
@@ -4244,7 +4244,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0007 | 65295430026352512 | 135 | 5.3 | 0.3 | 0.00068 | no | - | needs_followup |
 | A-0207 | 1870668405881627392 | 216 | 5.3 | nan | 0.017 | no | - | rejected |
 | A-0231 | 2083193489447746048 | 250 | 5.3 | 2.2 | 0.045 | no | - | rejected |
-| A-0246 | 2222096094745934592 | 282 | 5.3 | 1.7 | 0.042 | no | - | unvetted |
+| A-0246 | 2222096094745934592 | 282 | 5.3 | 1.7 | 0.042 | no | - | needs_followup |
 | A-0374 | 3374599720510710528 | 202 | 5.3 | 1.8 | 0.0095 | no | wise_variability_w3w4 | unvetted |
 | A-0060 | 546682511386641664 | 275 | 5.3 | 3.0 | 0.068 | no | - | rejected |
 | A-0244 | 2205529448112262528 | 175 | 5.3 | 1.0 | 0.013 | no | - | rejected |
@@ -4273,20 +4273,20 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0231 | 2084326738028905600 | 256 | 5.3 | nan | 0.028 | no | - | needs_followup |
 | A-0242 | 2183384734179485056 | 271 | 5.3 | nan | 0.00081 | no | - | rejected |
 | A-0230 | 2075027347871464192 | 281 | 5.3 | nan | 0.08 | no | - | rejected |
-| A-0245 | 2212763891021738368 | 230 | 5.3 | 0.5 | 0.019 | no | - | unvetted |
+| A-0245 | 2212763891021738368 | 230 | 5.3 | 0.5 | 0.019 | no | - | needs_followup |
 | A-0351 | 3166690111876182016 | 174 | 1.7 | 5.3 | 7.4e-05 | no | - | unvetted |
 | A-0101 | 916773138837599232 | 251 | 5.3 | 4.1 | 0.22 | yes | - | needs_followup |
 | A-0113 | 1025544048896662528 | 153 | 5.3 | -1.5 | 0.00097 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
 | A-0232 | 2098411451918919680 | 282 | 5.3 | nan | 0.037 | no | - | needs_followup |
-| A-0245 | 2210035899596133120 | 260 | 5.3 | 3.5 | 0.0041 | no | - | unvetted |
+| A-0245 | 2210035899596133120 | 260 | 5.3 | 3.5 | 0.0041 | no | - | rejected |
 | A-0046 | 417703062949315072 | 292 | 5.3 | 4.6 | 0.2 | no | - | rejected |
-| A-0246 | 2222228139219539328 | 278 | 5.3 | 4.3 | 0.083 | no | - | unvetted |
+| A-0246 | 2222228139219539328 | 278 | 5.3 | 4.3 | 0.083 | no | - | needs_followup |
 | A-0153 | 1381795230865621760 | 274 | 5.3 | nan | 0.075 | no | - | rejected |
 | A-0183 | 1651032918037030272 | 237 | 5.3 | nan | 0.0058 | no | - | rejected |
-| A-0252 | 2271372842942008320 | 225 | 5.3 | nan | 0.044 | no | - | unvetted |
+| A-0252 | 2271372842942008320 | 225 | 5.3 | nan | 0.044 | no | - | needs_followup |
 | A-0369 | 3327300826228740096 | 266 | 5.3 | nan | 0.015 | no | - | unvetted |
 | A-0224 | 2020697832646694528 | 277 | 4.2 | 5.3 | 0.078 | no | - | rejected |
-| A-0251 | 2261801834742289920 | 186 | 5.3 | 0.5 | 0.0091 | no | - | unvetted |
+| A-0251 | 2261801834742289920 | 186 | 5.3 | 0.5 | 0.0091 | no | - | needs_followup |
 | A-0243 | 2192547097707194624 | 281 | 5.3 | 2.4 | 0.035 | no | - | rejected |
 | A-0028 | 255379614413790592 | 213 | 5.3 | 2.2 | 0.0014 | no | - | needs_followup |
 | A-0230 | 2078728956837614464 | 299 | 5.3 | 1.0 | 0.0067 | no | - | rejected |
@@ -4338,9 +4338,9 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0064 | 585408547866034432 | 237 | 1.0 | 5.3 | 6.7e-05 | no | - | rejected |
 | A-0120 | 1088113476063191040 | 217 | 5.3 | nan | 0.021 | no | - | needs_followup |
 | A-0079 | 714714207670830336 | 285 | 3.2 | 5.3 | 0.051 | no | - | rejected |
-| A-0245 | 2208648831322024576 | 245 | 5.3 | nan | 0.01 | no | - | unvetted |
+| A-0245 | 2208648831322024576 | 245 | 5.3 | nan | 0.01 | no | - | rejected |
 | A-0223 | 2016505669674245504 | 284 | 3.9 | 5.3 | 0.035 | no | - | rejected |
-| A-0251 | 2261150855139000448 | 280 | 5.3 | nan | 0.0054 | no | - | unvetted |
+| A-0251 | 2261150855139000448 | 280 | 5.3 | nan | 0.0054 | no | - | rejected |
 | A-0258 | 2327579288943450112 | 108 | 5.3 | nan | 0.015 | no | wise_variability_w3w4 | unvetted |
 | A-0241 | 2171486777112682368 | 288 | 5.3 | 4.0 | 0.0018 | no | - | rejected |
 | A-0334 | 3015645384908340864 | 195 | 5.3 | 2.4 | 0.078 | no | - | unvetted |
@@ -4418,7 +4418,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0363 | 3272517277119170560 | 190 | 5.2 | nan | 0.05 | no | - | unvetted |
 | A-0044 | 404661476348802432 | 288 | 5.2 | 1.6 | 0.023 | no | - | rejected |
 | A-0151 | 1363844290498362240 | 293 | 5.2 | 1.6 | 0.018 | no | - | rejected |
-| A-0245 | 2208766371683150848 | 225 | 5.2 | 2.9 | 0.0025 | no | - | unvetted |
+| A-0245 | 2208766371683150848 | 225 | 5.2 | 2.9 | 0.0025 | no | - | rejected |
 | A-0309 | 2791349136011020928 | 165 | 5.2 | 0.2 | 0.00074 | no | - | unvetted |
 | A-0010 | 92578604181209984 | 253 | 1.3 | 5.2 | 5.4e-05 | no | - | rejected |
 | A-0375 | 3383198622995439488 | 265 | 5.2 | 3.6 | 0.0015 | no | wise_variability_w3w4 | unvetted |
@@ -4460,8 +4460,8 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0087 | 783646886581527680 | 154 | 5.2 | 1.7 | 0.048 | no | elevated_ruwe_possible_binary | rejected |
 | A-0183 | 1652978877523973120 | 291 | 5.2 | 2.4 | 0.083 | no | - | rejected |
 | A-0262 | 2363551053092084096 | 145 | -0.1 | 5.2 | 0.00017 | no | wise_variability_w3w4 | unvetted |
-| A-0250 | 2256900418065641984 | 285 | 5.2 | nan | 0.024 | no | - | unvetted |
-| A-0251 | 2263388597523355008 | 195 | 5.2 | nan | 0.035 | no | - | unvetted |
+| A-0250 | 2256900418065641984 | 285 | 5.2 | nan | 0.024 | no | - | needs_followup |
+| A-0251 | 2263388597523355008 | 195 | 5.2 | nan | 0.035 | no | - | rejected |
 | A-0237 | 2137320694525826304 | 173 | 5.2 | 1.5 | 0.024 | no | elevated_ruwe_possible_binary | rejected |
 | A-0232 | 2090689783619940608 | 273 | 5.2 | nan | 0.063 | no | - | rejected |
 | A-0237 | 2135282371768942464 | 244 | 5.2 | -1.3 | 0.001 | no | wise_variability_w3w4 | rejected |
@@ -4493,7 +4493,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0159 | 1436161064337246080 | 208 | 5.2 | 0.7 | 0.0061 | no | - | rejected |
 | A-0356 | 3209791414362037760 | 272 | 5.2 | nan | 0.028 | no | - | unvetted |
 | A-0374 | 3377270326878725760 | 231 | 4.0 | 5.2 | 0.12 | no | - | unvetted |
-| A-0248 | 2238845749942237440 | 221 | 5.2 | nan | 0.023 | no | - | unvetted |
+| A-0248 | 2238845749942237440 | 221 | 5.2 | nan | 0.023 | no | - | rejected |
 | A-0400 | 3602900249020086528 | 297 | 5.2 | nan | 0.027 | no | - | unvetted |
 | A-0154 | 1390508757436553600 | 286 | 5.2 | nan | 0.0014 | no | - | rejected |
 | A-0036 | 327534412151770496 | 275 | 5.2 | nan | 0.059 | no | - | rejected |
@@ -4514,7 +4514,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0049 | 449774266637014656 | 233 | 5.2 | 2.9 | 0.099 | no | - | needs_followup |
 | A-0115 | 1038073464933037696 | 297 | 5.2 | nan | 0.027 | no | - | rejected |
 | A-0158 | 1424997173024743936 | 262 | 5.2 | 0.6 | 0.0023 | no | - | rejected |
-| A-0252 | 2271865900892659200 | 292 | 5.2 | nan | 0.037 | no | - | unvetted |
+| A-0252 | 2271865900892659200 | 292 | 5.2 | nan | 0.037 | no | - | needs_followup |
 | A-0228 | 2058580956024009984 | 283 | 4.7 | 5.2 | 0.23 | no | wise_variability_w3w4 | rejected |
 | A-0053 | 478781930297152000 | 264 | 5.2 | nan | 0.0049 | no | - | needs_followup |
 | A-0095 | 858025893263537408 | 247 | 5.2 | 0.5 | 0.00037 | no | - | needs_followup |
@@ -4528,7 +4528,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0143 | 1294317845242245632 | 70 | 5.2 | nan | 0.055 | no | - | rejected |
 | A-0369 | 3330364237423268608 | 271 | 2.5 | 5.2 | 0.00035 | no | - | unvetted |
 | A-0039 | 358025798032760064 | 300 | 5.2 | nan | 0.0035 | no | - | rejected |
-| A-0249 | 2251209964353849344 | 292 | 5.2 | nan | 0.034 | no | - | unvetted |
+| A-0249 | 2251209964353849344 | 292 | 5.2 | nan | 0.034 | no | - | needs_followup |
 | A-0047 | 425779658746540928 | 244 | 5.2 | 3.3 | 0.2 | no | - | needs_followup |
 | A-0029 | 265963311482353792 | 229 | 5.2 | nan | 0.0032 | no | - | rejected |
 | A-0013 | 121215109648958720 | 208 | 5.2 | 1.8 | 0.15 | no | - | needs_followup |
@@ -4541,7 +4541,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0064 | 579486337721068416 | 223 | 5.2 | 2.3 | 0.023 | no | - | needs_followup |
 | A-0241 | 2175096237577298560 | 270 | 5.2 | nan | 0.0019 | no | - | rejected |
 | A-0223 | 2015877985973444736 | 272 | 5.1 | 1.9 | 0.067 | no | - | needs_followup |
-| A-0248 | 2238778778515086080 | 147 | 5.1 | nan | 0.0095 | no | - | unvetted |
+| A-0248 | 2238778778515086080 | 147 | 5.1 | nan | 0.0095 | no | - | rejected |
 | A-0385 | 3470371993652028416 | 156 | 5.1 | 2.5 | 0.016 | no | - | unvetted |
 | A-0015 | 136227708271911296 | 212 | -0.5 | 5.1 | 5.7e-05 | no | - | needs_followup |
 | A-0390 | 3517604676718701696 | 164 | 1.1 | 5.1 | 4.5e-05 | no | wise_variability_w3w4 | unvetted |
@@ -4599,7 +4599,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0218 | 1968819777357726848 | 277 | 5.1 | 2.5 | 0.064 | no | - | rejected |
 | A-0058 | 528824003013367168 | 225 | 5.1 | 1.3 | 0.0041 | no | - | rejected |
 | A-0199 | 1798196841404356864 | 283 | 5.1 | nan | 0.082 | no | - | rejected |
-| A-0246 | 2221589155462887296 | 277 | 5.1 | nan | 0.03 | no | - | unvetted |
+| A-0246 | 2221589155462887296 | 277 | 5.1 | nan | 0.03 | no | - | rejected |
 | A-0334 | 3011624440823211520 | 181 | 5.1 | 1.8 | 0.024 | no | - | unvetted |
 | A-0370 | 3337704130371331456 | 262 | 5.1 | 3.6 | 0.037 | no | - | unvetted |
 | A-0181 | 1633932660368857600 | 248 | 5.1 | nan | 0.013 | no | - | needs_followup |
@@ -4607,7 +4607,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0277 | 2501561885753896704 | 226 | 5.1 | nan | 0.043 | no | - | unvetted |
 | A-0206 | 1864398092917815040 | 253 | 5.1 | 2.8 | 0.046 | no | - | rejected |
 | A-0191 | 1723144388143854848 | 254 | 5.1 | nan | 0.19 | no | - | needs_followup |
-| A-0247 | 2225536569707377280 | 300 | 5.1 | 2.2 | 0.082 | no | - | unvetted |
+| A-0247 | 2225536569707377280 | 300 | 5.1 | 2.2 | 0.082 | no | - | needs_followup |
 | A-0138 | 1251430569566084352 | 181 | -0.2 | 5.1 | 0.0054 | no | - | needs_followup |
 | A-0240 | 2166722219582295296 | 255 | 5.1 | 1.2 | 0.013 | no | - | rejected |
 | A-0244 | 2199691625488280448 | 274 | 5.1 | 2.4 | 0.019 | no | - | rejected |
@@ -4651,7 +4651,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0030 | 270631764839168384 | 270 | 5.1 | 2.8 | 0.12 | yes | - | rejected |
 | A-0223 | 2009945536627173504 | 277 | 5.0 | 5.1 | 0.04 | no | - | rejected |
 | A-0007 | 65209560743193728 | 258 | 5.1 | 2.2 | 0.19 | no | - | rejected |
-| A-0249 | 2251757246267565056 | 265 | 5.1 | 3.5 | 0.03 | no | - | unvetted |
+| A-0249 | 2251757246267565056 | 265 | 5.1 | 3.5 | 0.03 | no | - | rejected |
 | A-0207 | 1873486454174319232 | 292 | 5.1 | nan | 0.019 | no | - | rejected |
 | A-0241 | 2175439315253330304 | 287 | 5.1 | 1.4 | 0.059 | no | - | needs_followup |
 | A-0051 | 464581634553945088 | 94 | 5.1 | 4.1 | 0.14 | yes | wise_variability_w3w4 | needs_followup |
@@ -4659,10 +4659,10 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0231 | 2083702700771959040 | 292 | 5.1 | 1.4 | 0.0031 | no | wise_variability_w3w4 | rejected |
 | A-0047 | 428912858872873472 | 257 | 5.1 | 4.6 | 0.05 | no | wise_variability_w3w4 | rejected |
 | A-0048 | 438193110662183680 | 251 | 5.1 | 4.2 | 0.058 | no | - | rejected |
-| A-0246 | 2216780647520437760 | 292 | 5.1 | 3.2 | 0.0053 | no | wise_variability_w3w4 | unvetted |
+| A-0246 | 2216780647520437760 | 292 | 5.1 | 3.2 | 0.0053 | no | wise_variability_w3w4 | needs_followup |
 | A-0243 | 2192991510860204800 | 262 | 5.1 | nan | 0.029 | no | - | needs_followup |
 | A-0050 | 453683447091970176 | 249 | 5.1 | nan | 0.053 | no | - | needs_followup |
-| A-0246 | 2220540595029779072 | 277 | 5.1 | nan | 0.052 | no | - | unvetted |
+| A-0246 | 2220540595029779072 | 277 | 5.1 | nan | 0.052 | no | - | rejected |
 | A-0368 | 3320657984991979264 | 299 | 5.1 | nan | 0.095 | no | - | unvetted |
 | A-0244 | 2206024503226026112 | 290 | 1.7 | 5.1 | 0.055 | no | - | needs_followup |
 | A-0060 | 545890485057697408 | 211 | 5.1 | 1.3 | 0.0068 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
@@ -4675,7 +4675,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0237 | 2142583506930752768 | 274 | 5.1 | 1.4 | 0.00055 | no | - | rejected |
 | A-0237 | 2141006291860125568 | 159 | 5.1 | nan | 0.013 | no | - | rejected |
 | A-0161 | 1458792170437150336 | 77 | 5.1 | -0.5 | 0.0084 | no | elevated_ruwe_possible_binary | rejected |
-| A-0245 | 2210838611804466176 | 244 | 5.1 | 0.8 | 0.038 | no | - | unvetted |
+| A-0245 | 2210838611804466176 | 244 | 5.1 | 0.8 | 0.038 | no | - | rejected |
 | A-0177 | 1599669335424653952 | 291 | 5.1 | nan | 0.0011 | no | wise_variability_w3w4 | needs_followup |
 | A-0139 | 1254138357467591552 | 132 | -0.4 | 5.1 | 8.9e-05 | no | wise_variability_w3w4 | rejected |
 | A-0203 | 1836504513708994048 | 273 | 5.1 | nan | 0.085 | no | - | rejected |
@@ -4698,7 +4698,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0049 | 445314544395596544 | 142 | 5.1 | nan | 0.075 | no | - | rejected |
 | A-0242 | 2180906538039467008 | 226 | 5.1 | nan | 0.083 | no | - | rejected |
 | A-0368 | 3323607016915881984 | 71 | 5.1 | -0.2 | 0.018 | no | - | unvetted |
-| A-0251 | 2267256164034074112 | 87 | 5.1 | nan | 0.021 | no | - | unvetted |
+| A-0251 | 2267256164034074112 | 87 | 5.1 | nan | 0.021 | no | - | rejected |
 | A-0207 | 1871126966643226240 | 206 | 5.1 | 1.1 | 0.012 | no | - | rejected |
 | A-0051 | 463157285952167680 | 250 | 5.1 | 0.4 | 0.0016 | no | - | needs_followup |
 | A-0255 | 2303955495643646592 | 154 | 5.1 | 2.2 | 0.027 | no | - | unvetted |
@@ -4723,12 +4723,12 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0185 | 1673280917349757440 | 137 | 1.7 | 5.1 | 3.1e-05 | no | - | needs_followup |
 | A-0056 | 512876338471449344 | 227 | 5.1 | 2.1 | 0.26 | no | - | rejected |
 | A-0236 | 2125982599343482624 | 251 | 5.1 | 0.9 | 0.00025 | no | wise_variability_w3w4 | needs_followup |
-| A-0250 | 2258803294734150272 | 267 | 5.1 | nan | 0.019 | no | - | unvetted |
+| A-0250 | 2258803294734150272 | 267 | 5.1 | nan | 0.019 | no | - | needs_followup |
 | A-0225 | 2028690182711333888 | 228 | 5.1 | nan | 0.045 | no | - | rejected |
 | A-0104 | 938065868705249792 | 279 | 5.1 | nan | 0.0011 | no | - | rejected |
 | A-0154 | 1392000829075570432 | 254 | 5.1 | 2.5 | 0.011 | no | - | rejected |
 | A-0377 | 3399867249334955264 | 257 | 5.1 | 1.6 | 0.049 | no | - | unvetted |
-| A-0251 | 2267251461045365376 | 258 | 0.3 | 5.1 | 3.7e-05 | no | - | unvetted |
+| A-0251 | 2267251461045365376 | 258 | 0.3 | 5.1 | 3.7e-05 | no | - | rejected |
 | A-0303 | 2730243987750942848 | 243 | 5.1 | nan | 0.0014 | no | wise_variability_w3w4 | unvetted |
 | A-0388 | 3494797468368648832 | 209 | 1.9 | 5.1 | 9.7e-05 | no | - | unvetted |
 | A-0044 | 398736483065506048 | 180 | 5.1 | nan | 0.063 | no | - | needs_followup |
@@ -4748,7 +4748,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0045 | 407086590979558144 | 219 | 5.1 | 0.5 | 0.00077 | no | - | needs_followup |
 | A-0119 | 1073168707860105984 | 143 | 5.1 | nan | 0.011 | no | - | needs_followup |
 | A-0221 | 1998581568559274752 | 200 | 5.1 | nan | 0.018 | no | - | rejected |
-| A-0247 | 2229697194721481088 | 297 | 5.1 | 1.4 | 0.065 | no | - | unvetted |
+| A-0247 | 2229697194721481088 | 297 | 5.1 | 1.4 | 0.065 | no | - | rejected |
 | A-0029 | 269003426772423680 | 160 | 1.0 | 5.1 | 0.0001 | no | wise_variability_w3w4 | rejected |
 | A-0068 | 616366427322559872 | 249 | 1.0 | 5.1 | 6.5e-05 | no | - | rejected |
 | A-0184 | 1663468836927625344 | 272 | 5.1 | nan | 0.072 | no | - | needs_followup |
@@ -4758,15 +4758,15 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0155 | 1400338799410304896 | 173 | 5.1 | nan | 0.018 | no | - | rejected |
 | A-0152 | 1374565873193980672 | 189 | -0.5 | 5.1 | 7.6e-05 | no | - | rejected |
 | A-0200 | 1809393688018632704 | 219 | 5.1 | -1.3 | 0.00075 | no | - | rejected |
-| A-0245 | 2210810058861622784 | 268 | 5.1 | 0.6 | 0.007 | no | - | unvetted |
+| A-0245 | 2210810058861622784 | 268 | 5.1 | 0.6 | 0.007 | no | - | rejected |
 | A-0084 | 761789420054941952 | 266 | -0.9 | 5.1 | 4.3e-05 | no | - | needs_followup |
 | A-0019 | 178382430029573632 | 146 | 5.1 | nan | 0.055 | no | - | rejected |
 | A-0410 | 3700452395266500096 | 233 | 5.1 | 1.7 | 0.065 | no | - | unvetted |
 | A-0289 | 2605058129297943040 | 202 | 5.1 | nan | 0.12 | no | - | unvetted |
-| A-0248 | 2236380468776797824 | 261 | 5.0 | nan | 0.034 | no | - | unvetted |
+| A-0248 | 2236380468776797824 | 261 | 5.0 | nan | 0.034 | no | - | rejected |
 | A-0235 | 2125637077807966208 | 257 | 3.3 | 5.0 | 0.052 | no | - | rejected |
 | A-0007 | 68306099020642432 | 135 | 5.0 | 4.9 | 0.00021 | no | - | rejected |
-| A-0245 | 2210689112582064768 | 189 | 3.8 | 5.0 | 0.00062 | no | - | unvetted |
+| A-0245 | 2210689112582064768 | 189 | 3.8 | 5.0 | 0.00062 | no | - | rejected |
 | A-0244 | 2199431934588322176 | 207 | 5.0 | 2.8 | 0.0011 | no | - | rejected |
 | A-0202 | 1828275906126595840 | 224 | 5.0 | nan | 0.014 | no | - | rejected |
 | A-0287 | 2590055735518368896 | 293 | 5.0 | nan | 0.035 | no | - | unvetted |
@@ -4775,7 +4775,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0369 | 3329807884539540480 | 189 | 5.0 | 0.4 | 0.002 | no | wise_variability_w3w4 | unvetted |
 | A-0207 | 1871249871427665920 | 285 | 5.0 | 1.8 | 0.11 | no | - | rejected |
 | A-0045 | 408449053389249024 | 226 | 5.0 | 4.2 | 0.4 | yes | - | needs_followup |
-| A-0248 | 2237979266061854336 | 65 | 5.0 | nan | 0.0059 | no | - | unvetted |
+| A-0248 | 2237979266061854336 | 65 | 5.0 | nan | 0.0059 | no | - | rejected |
 | A-0241 | 2179151094711770752 | 199 | 5.0 | 1.6 | 0.14 | no | - | rejected |
 | A-0095 | 858984873561413632 | 158 | 0.5 | 5.0 | 7.2e-05 | no | wise_variability_w3w4 | rejected |
 | A-0090 | 811977212421706624 | 165 | 5.0 | nan | 0.0075 | no | - | rejected |
@@ -4785,16 +4785,16 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0229 | 2068519475970647808 | 202 | 4.3 | 5.0 | 0.0048 | no | wise_variability_w3w4 | rejected |
 | A-0024 | 218462622456815616 | 279 | 5.0 | nan | 0.039 | no | - | needs_followup |
 | A-0113 | 1024677290137389056 | 221 | -1.6 | 5.0 | 4.5e-05 | no | - | needs_followup |
-| A-0246 | 2223955918662656256 | 292 | 5.0 | 2.5 | 0.073 | no | - | unvetted |
+| A-0246 | 2223955918662656256 | 292 | 5.0 | 2.5 | 0.073 | no | - | needs_followup |
 | A-0219 | 1979253489870316800 | 261 | 5.0 | 1.6 | 0.015 | no | - | rejected |
 | A-0385 | 3471036820229396096 | 177 | -0.8 | 5.0 | 7.9e-05 | no | - | unvetted |
 | A-0218 | 1971787397898291072 | 256 | 5.0 | 1.9 | 0.011 | no | - | rejected |
 | A-0357 | 3219494153503672192 | 156 | 5.0 | 1.6 | 0.071 | no | - | unvetted |
-| A-0247 | 2225103022827284864 | 133 | 5.0 | 1.5 | 0.012 | no | - | unvetted |
+| A-0247 | 2225103022827284864 | 133 | 5.0 | 1.5 | 0.012 | no | - | rejected |
 | A-0368 | 3319760027590006272 | 205 | 5.0 | nan | 0.053 | no | - | unvetted |
 | A-0228 | 2062634473127849472 | 281 | 5.0 | nan | 0.0063 | no | - | rejected |
 | A-0227 | 2045841327108397184 | 54 | 5.0 | nan | 0.042 | no | - | rejected |
-| A-0245 | 2209237757234918016 | 293 | 5.0 | 4.0 | 0.00075 | no | wise_variability_w3w4 | unvetted |
+| A-0245 | 2209237757234918016 | 293 | 5.0 | 4.0 | 0.00075 | no | wise_variability_w3w4 | rejected |
 | A-0070 | 635871699174688000 | 113 | 5.0 | nan | 0.011 | no | wise_variability_w3w4 | rejected |
 | A-0380 | 3425676949063278848 | 281 | 3.9 | 5.0 | 0.013 | no | - | unvetted |
 | A-0221 | 1999564119637563904 | 256 | 5.0 | nan | 0.016 | no | - | rejected |
@@ -4804,7 +4804,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0239 | 2157351769156501376 | 227 | 5.0 | nan | 0.0012 | no | wise_variability_w3w4 | needs_followup |
 | A-0380 | 3426919672080957056 | 178 | 5.0 | nan | 0.016 | no | - | unvetted |
 | A-0148 | 1339655863616502656 | 296 | 5.0 | 1.1 | 0.0074 | no | - | rejected |
-| A-0251 | 2263810672549182208 | 202 | 5.0 | 2.3 | 0.12 | no | - | unvetted |
+| A-0251 | 2263810672549182208 | 202 | 5.0 | 2.3 | 0.12 | no | - | rejected |
 | A-0009 | 89382156375974016 | 226 | 2.7 | 5.0 | 0.00014 | no | wise_variability_w3w4 | rejected |
 | A-0139 | 1255832189489991552 | 42 | 5.0 | 3.0 | 0.043 | no | - | rejected |
 | A-0371 | 3342890698519529728 | 257 | 5.0 | 2.4 | 0.041 | no | - | unvetted |
@@ -4814,7 +4814,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0215 | 1937393505948582912 | 264 | 2.0 | 5.0 | 0.00011 | no | wise_variability_w3w4 | rejected |
 | A-0020 | 181186253400855680 | 277 | 5.0 | 4.4 | 0.14 | no | wise_variability_w3w4 | rejected |
 | A-0321 | 2893815618199345920 | 221 | 5.0 | 0.1 | 0.0052 | no | - | unvetted |
-| A-0245 | 2210920181823254784 | 276 | 5.0 | 1.0 | 0.048 | no | - | unvetted |
+| A-0245 | 2210920181823254784 | 276 | 5.0 | 1.0 | 0.048 | no | - | needs_followup |
 | A-0334 | 3010630069994448256 | 65 | 5.0 | 0.9 | 0.013 | no | - | unvetted |
 | A-0157 | 1422868312355201792 | 134 | 5.0 | 0.8 | 0.012 | no | - | rejected |
 | A-0126 | 1139958365595635968 | 145 | 2.7 | 5.0 | 0.13 | no | - | needs_followup |
@@ -4828,7 +4828,7 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0040 | 366140296923048448 | 167 | 5.0 | -0.8 | 0.00058 | no | - | rejected |
 | A-0282 | 2546583661391637760 | 264 | -0.2 | 5.0 | 9.1e-05 | no | wise_variability_w3w4 | unvetted |
 | A-0007 | 65231486552803328 | 136 | 2.1 | 5.0 | 8.5e-05 | no | - | needs_followup |
-| A-0249 | 2249486445517088512 | 200 | 5.0 | nan | 0.012 | no | - | unvetted |
+| A-0249 | 2249486445517088512 | 200 | 5.0 | nan | 0.012 | no | - | rejected |
 | A-0334 | 3017224116105194496 | 242 | 5.0 | 1.4 | 0.021 | no | - | unvetted |
 | A-0333 | 3006387497002359296 | 220 | 5.0 | nan | 0.066 | no | - | unvetted |
 | A-0218 | 1969132180403820160 | 267 | 5.0 | 1.4 | 0.0068 | no | - | rejected |
@@ -4845,8 +4845,8 @@ Every candidate not rejected by the automated vetting (2733 of 4842, 1816 still 
 | A-0234 | 2109854649247004544 | 198 | 5.0 | 4.0 | 0.069 | no | - | needs_followup |
 | A-0370 | 3335886019175673600 | 199 | 5.0 | 3.9 | 0.0068 | no | wise_variability_w3w4 | unvetted |
 | A-0145 | 1307670245730499840 | 222 | 5.0 | nan | 0.0024 | no | - | rejected |
-| A-0248 | 2234466601289533952 | 264 | 5.0 | 0.9 | 0.002 | no | - | unvetted |
-| A-0246 | 2219336565377763968 | 279 | 5.0 | 0.5 | 0.0039 | no | - | unvetted |
+| A-0248 | 2234466601289533952 | 264 | 5.0 | 0.9 | 0.002 | no | - | rejected |
+| A-0246 | 2219336565377763968 | 279 | 5.0 | 0.5 | 0.0039 | no | - | rejected |
 | A-0397 | 3579763672514081792 | 289 | 5.0 | nan | 0.12 | no | - | unvetted |
 | A-0165 | 1493491318596886912 | 279 | 5.0 | 1.5 | 0.023 | no | - | rejected |
 | A-0388 | 3496687223914467584 | 284 | 5.0 | nan | 0.0032 | no | - | unvetted |

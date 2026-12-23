@@ -18623,5 +18623,1199 @@
   "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
   "checked_by": "pipeline.track_a.autovet v3",
   "date": "2026-12-23"
+ },
+ "2206674241573920384": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2206692422175714816": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2206783917859993088": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J224830.51+604536.1 profile fit used nb=3 components; extended Pan-STARRS1 source (type EXT) at 11.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207125045641103232": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207169300984046976": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J224901.21+621315.9 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207261556882042752": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 9.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207445312761176320": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J231003.33+630710.2 at 9.4\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207456891992880768": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207496886732074624": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 7.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207505644164652288": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 4.6\"); Gaia DR3 2207505648461581568 (G=19.6) at 4.6\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 5.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207554675509620992": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2207554679813401216 (G=22.2) at 4.6\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 8.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207575707971738368": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 4.0\"); Gaia DR3 2207575707966050688 (G=20.4) at 4.0\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 10.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207608830758397824": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J230216.95+624538.8 at 10.1\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207691569009073408": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 7.8\"). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2207817871106577792": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J231816.06+642800.4 at 11.1\", inside the W4 beam; AllWISE J231815.77+642811.2 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208172742783779072": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2208172742784027648 (G=20.3) at 5.0\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208591102660265088": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 5.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208622820999433216": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208648831322024576": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 7.3\"). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208766371683150848": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J225938.41+644548.8 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2208829151225624704": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 1.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209150655299272704": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J232755.04+644519.3 at 10.7\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209237757234918016": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2209237757235683712 (G=17.5) at 2.1\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209394128406774784": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 10.5\"). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209827095467449856": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209834173573188992": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209836677533275776": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2209836681830335104 (G=18.4) at 3.9\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 3.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209843313263539200": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 7.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2209847608230792448": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 7.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210035899596133120": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2210035899593841664 (G=21.0) at 5.6\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210049196815263488": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 7.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210113483885678464": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210121867661807616": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210129800464415232": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210689112582064768": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2210677361552364416 (G=20.1) at 5.0\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210774737050941696": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210810058861622784": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2210810054564956544 (G=19.5) at 6.5\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210838611804466176": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.7\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210856513228282496": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210920181823254784": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210940694586888448": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J235028.95+680233.8 profile fit used nb=2 components; extended Pan-STARRS1 source (type EXT) at 10.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2210988866940695552": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2210988866938858112 (G=20.7) at 6.3\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2211045319991107456": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2211232644984660224": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 9.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2211271956824977792": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 9.6\"). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212464957001361920": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J223414.33+652424.4 at 11.1\", inside the W4 beam; AllWISE J223416.00+652420.0 profile fit used nb=3 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212608069609687808": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212676819149303296": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212754751331431808": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2212754751331431424 (G=19.1) at 2.2\", inside the W3 beam; AllWISE J223419.42+662126.9 at 11.8\", inside the W4 beam; AllWISE J223421.37+662126.4 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212763891021738368": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2212973244909975424": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2216609394286310656": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 5 other Gaia DR3 sources within 12\" (nearest 4.0\"); Gaia DR3 2216609398583463552 (G=18.3) at 4.0\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 4.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2216780647520437760": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2217280341195320704": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218059100364908800": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J220308.89+635233.9 at 11.4\", inside the W4 beam; AllWISE J220310.66+635233.8 profile fit used nb=2 components; 6 other Pan-STARRS1 sources within 12\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218090440748561536": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218106448087887232": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 4 other Gaia DR3 sources within 12\" (nearest 1.4\"); Gaia DR3 2218106452378883584 (G=19.9) at 1.4\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218209084922499328": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218213753547316480": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218227707900631808": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2218227707899394304 (G=20.8) at 3.8\", inside the W3 beam; AllWISE J221225.31+650632.1 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218228803113259776": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218248083226332416": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2218248083221141376 (G=20.5) at 4.4\", inside the W3 beam; AllWISE J220715.09+645733.1 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218252511331739904": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J220502.92+645202.1 at 11.2\", inside the W4 beam; AllWISE J220502.59+645212.7 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218278594673074048": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 4.2\"); Gaia DR3 2218278663388479488 (G=19.0) at 4.2\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218657612647052288": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J221219.19+652614.8 at 11.7\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218760386922853888": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J222404.90+662027.5 at 9.1\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218796425989724160": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 10.1\"); AllWISE J222820.64+664538.6 at 10.0\", inside the W4 beam; AllWISE J222819.07+664534.8 profile fit used nb=3 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218869650892066432": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J221205.57+655007.9 at 11.7\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218887548017377664": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 7 other Pan-STARRS1 sources within 12\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2218971424436780544": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 4 other Gaia DR3 sources within 12\" (nearest 0.8\"); Gaia DR3 2218971424432216832 (G=17.7) at 0.8\", inside the W3 beam; AllWISE J221117.79+664258.5 at 6.9\", inside the W4 beam; AllWISE J221118.46+664252.4 profile fit used nb=2 components; extended Pan-STARRS1 source (type EXT) at 5.7\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2219286262721452288": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J215446.22+661516.3 at 7.9\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2219336565377763968": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 6.6\"). The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220395459496329216": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 8 other Pan-STARRS1 sources within 12\"; extended Pan-STARRS1 source (type EXT) at 2.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220492392615314048": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J212335.05+644704.3 at 4.2\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 7.4\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220493762706811648": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J212308.54+645128.6 at 11.9\", inside the W4 beam; AllWISE J212308.02+645139.7 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220540595029779072": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2220540599327615360 (G=20.9) at 5.0\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220733116938747008": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J212353.76+652227.6 at 9.8\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220743012546329216": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 9.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2220755691289625600": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2221030122520042752": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2221030118221883648 (G=19.9) at 5.8\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2221157390990576256": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2221164155560328576": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J213156.63+661955.2 at 11.6\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2221165495590147200": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2221589155462887296": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2221589155461097472 (G=20.4) at 2.5\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222088161942772736": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222096094745934592": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222144546273363456": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2222144546270754944 (G=20.4) at 4.8\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222228139219539328": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222300402046071936": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2222300402043833984 (G=18.4) at 1.4\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 4.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222597304546597888": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2222597304542709760 (G=19.5) at 5.1\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2222987665535109248": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223240518849487232": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J221029.99+690011.3 at 11.6\", inside the W4 beam; AllWISE J221029.98+685959.5 profile fit used nb=2 components; extended Pan-STARRS1 source (type EXT) at 10.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223655447048500864": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223666884544556288": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223680701456112768": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J213632.98+682704.5 at 11.3\", inside the W4 beam; AllWISE J213634.93+682702.5 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223701244281798272": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J214123.95+683800.0 at 11.3\", inside the W4 beam; AllWISE J214123.79+683811.0 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223706299461209472": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J213812.71+683448.0 profile fit used nb=3 components; extended Pan-STARRS1 source (type EXT) at 11.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2223955918662656256": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2224242685040299008": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2224242689337584000 (G=19.5) at 1.5\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2224796082985976192": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2224799141001913088": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2224912291919181952": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225103022827284864": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2225103018528805120 (G=20.7) at 6.1\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 4.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225186066018695552": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225272004021704192": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 7.7\"); AllWISE J223429.54+682312.8 at 11.2\", inside the W4 beam; AllWISE J223431.52+682314.7 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225536569707377280": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225641126393616896": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J224522.84+685703.2 at 9.8\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 11.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2225849625582837248": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 8.2\"); extended Pan-STARRS1 source (type EXT) at 1.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2226139278177300992": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2226156423687263104": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2226484937140860032": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J224207.84+693843.6 at 11.2\", inside the W4 beam; AllWISE J224208.97+693834.0 profile fit used nb=2 components; extended Pan-STARRS1 source (type EXT) at 8.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2227074099281957120": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229378435132742528": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229691009970063616": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229697194721481088": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J221803.92+712502.3 at 8.5\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229697911981160192": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J221900.75+712621.3 at 10.9\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229704719506454400": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229782097637322624": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J222154.31+713122.5 at 10.0\", inside the W4 beam; AllWISE J222152.26+713119.2 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229786289525439104": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229801334794209152": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229814567590099200": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2229815186065372032": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2229815186062538240 (G=19.3) at 4.1\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 3.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2231147618061277696": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2231147622358162304 (G=19.3) at 5.8\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2231276986774370688": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2231753350187215488": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2231753350184051072 (G=17.6) at 4.1\", inside the W3 beam; Gaia DR3 variability classifier: YSO. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2232229095125104896": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2232229095122426368 (G=20.1) at 4.6\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2232791392243142016": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2233222229000888064": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2233551395296620160": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2233874750496246400": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2233874784858885248 (G=19.6) at 5.9\", inside the W3 beam; AllWISE J195543.56+550012.8 at 5.0\", inside the W4 beam; AllWISE J195543.51+550007.9 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2234428874296176384": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 5.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2234466601289533952": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2234466601286447616 (G=20.3) at 2.6\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 11.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2236380468776797824": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2236380468779529088 (G=18.3) at 1.7\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2237979266061854336": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2237979266058589440 (G=20.6) at 2.1\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2238778778515086080": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2238845749942237440": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J193106.22+601232.5 at 11.7\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 4.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2239305345802258048": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J193653.27+605722.9 at 8.8\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 11.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2239509507070720256": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2239826716174359040": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2239826720472146176 (G=17.1) at 5.2\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 5.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2239915368596916224": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2240486496167843840": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2241079128638392320": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J194229.17+630049.1 at 11.5\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2242102400304584320": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2242526021515858560": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 4.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2242656451086383488": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2242656446788304128 at 9.4\" is classified quasar by Gaia DR3 DSC (joint); AllWISE J193423.75+650510.4 at 6.4\", inside the W4 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2246685126112163712": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2247129019571675392": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2247129019571675520 (G=20.1) at 3.9\", inside the W3 beam; 8 other Pan-STARRS1 sources within 12\"; extended Pan-STARRS1 source (type EXT) at 5.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2248049074583404288": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2249486445517088512": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 9.7\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2249616634567712512": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2250324067217631872": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2250505447982215168": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2250505447982215040 (G=18.8) at 5.0\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2250607706859680384": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J201743.51+700131.4 at 7.5\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 6.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2250874578947677440": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J200400.97+692900.8 at 11.9\", inside the W4 beam; AllWISE J200359.10+692854.1 profile fit used nb=2 components; extended Pan-STARRS1 source (type EXT) at 11.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2251209964353849344": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2251453265661197056": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2251506454536380928": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2251634100965000832": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2251757246267565056": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2252716638882056704": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2252716638880453120 (G=20.3) at 1.4\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 11.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2253481211779065472": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J184337.48+644046.2 at 10.7\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 11.2\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2254485134616928128": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 4.2\"); Gaia DR3 2254485134618125824 (G=19.7) at 4.2\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2254811242893165056": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2255048114631129984": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 6.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2255153637686068096": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2255153637684264832 (G=20.4) at 6.2\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 6.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2256650652829019264": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2256650657126330624 (G=18.1) at 2.0\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 9.1\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2256900418065641984": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2257348469052456064": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2257348469052450304 (G=17.9) at 4.3\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2258474059721395584": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2258633763785925504": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J183746.84+670644.6 at 8.7\", inside the W4 beam; AllWISE J183746.43+670652.9 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2258803294734150272": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2258833252130434944": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2259017596422760064": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J183514.16+682839.1 at 10.5\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 9.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2260521212933544832": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2260723385633365376": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J180914.25+714247.3 at 9.1\", inside the W4 beam; extended Pan-STARRS1 source (type EXT) at 9.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2261150855139000448": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 4.6\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2261185180517489408": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2261460294646441728": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 3 other Gaia DR3 sources within 12\" (nearest 5.7\"); Gaia DR3 2261460298942422656 (G=20.4) at 5.7\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 6.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2261801834742289920": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262077159325810816": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 10.4\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262264248100824448": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262275415015759872": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2262275449376021760 (G=19.4) at 4.1\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 7.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262315096217254784": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262413330711823872": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2262413335003944832 (G=19.3) at 1.5\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 4.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2262523457966875776": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2262523556750018176 (G=18.4) at 5.3\", inside the W3 beam; extended Pan-STARRS1 source (type EXT) at 10.3\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2263388597523355008": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J193543.77+705829.3 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2263810672549182208": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.0\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2266320239120594816": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2267251461045365376": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: Gaia DR3 2267251461045425664 (G=18.5) at 5.8\", inside the W3 beam; 6 other Pan-STARRS1 sources within 12\"; extended Pan-STARRS1 source (type EXT) at 5.9\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2267256164034074112": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 7.4\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2268450375396289920": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: AllWISE J185000.08+751721.6 at 8.8\", inside the W4 beam; AllWISE J185002.00+751716.8 profile fit used nb=2 components. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2268467486545969792": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 8.5\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2270205092876544512": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2270306213586908416": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 5.8\". The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2270823018411096576": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2270872255916623744": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2271372842942008320": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2271739491416415872": {
+  "status": "rejected",
+  "reason": "Automated bulk vetting: 4 other Gaia DR3 sources within 12\" (nearest 3.7\"); Gaia DR3 2271739495712745600 (G=19.2) at 3.7\", inside the W3 beam. The excess cannot be assigned to the star.",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
+ },
+ "2271865900892659200": {
+  "status": "needs_followup",
+  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W1-W2 < 0.8, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
+  "checked_by": "pipeline.track_a.autovet v3",
+  "date": "2026-12-23"
  }
 }
