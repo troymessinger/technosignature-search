@@ -9,7 +9,7 @@ ordinary explanation?
 
 1. `pipeline.cross.scores` re-runs the Track A and Track C queries and code for every finished sky unit and keeps
    a score for every star tested, not only the flagged ones. The re-run reproduced 4,829 of 4,830 committed
-   infrared-excess stars. 412 of 414 units finished; two failed at the archive.
+   infrared-excess stars. 412 of 414 units finished; two (A-0079 and A-0233) stopped with errors in the rescoring code and are missing here.
 2. `pipeline.cross.combine` counts, for each pair of searches, only stars tested in both. The chance number is
    summed over cells of alike stars (colour x brightness, or sky unit x colour x brightness), because red or
    crowded or young stars are flagged more often in every search. Stars are ranked by the product of their two
