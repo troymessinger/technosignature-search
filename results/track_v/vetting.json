@@ -2840,16 +2840,16 @@
   "image_verdict": "no_plate_image"
  },
  "1162-0212279": {
-  "status": "survives",
-  "reason": "point source at the position on the DSS1 red plate and a faint one on DSS1 blue; nothing on DSS2 red, PS1 or Legacy DR10. Two brighter sources ~30\" east on the same DSS1 red scan are also absent from the blue plate and all later images, so a red-plate defect or plate-copy flaw is the most likely explanation. Needs an expert look at the original plate scans (SuperCOSMOS/APS) before anything else [image check: results/track_v/followup/rows/1162-0212279.jpg]; auto: passed automatic cuts; needs image check",
-  "checked_by": "Claude (visual check of DSS1/DSS2/PS1/Legacy cutouts)",
+  "status": "rejected",
+  "reason": "Deep vetting 2026-12-19: a single-plate event, not a star that vanished. (1) Only one real detection: POSS-I red plate E1393 (field 323, 1955-04-15 06:28 UT, 50 min). USNO-B1.0 places its B1 and R1 detections 3.3 arcsec apart (B1 xi/eta -0.87/+1.40, R1 +0.86/-1.41), and the 'blue' counterpart on O1393 (12 min, 06:00 UT) is a 7.5 sigma peak about 4 arcsec off, comparable to the grain-noise peaks elsewhere in that cutout. (2) On the DSS1 red scan it is narrower than real stars: second-moment sigma 0.99 px vs 1.2-1.5 px for stars of similar peak in the same 3 arcmin cutout (half-max diameter 3.0 px vs 3.4-3.9 px), the usual signature of an emulsion flaw (or of a sub-second flash, which cannot be told apart from one plate). (3) Not trailed, so not a main-belt asteroid (which would move ~30 arcsec during the red exposure near opposition). (4) It sits 0.24 deg from the edge of field 323, with two more red-only sources 25-30 arcsec WEST on the same scan, one listed in the SVO vanishing-object catalogue vanish-bruehl26 (194.18288 +26.21268, plate XE322, prob 0.50); this one is not in that catalogue. (5) Overlapping POSS-I field 379 (E1581, 1956-03-17) also covers the position and USNO-B lists nothing from it; DSS2 red 1992, PS1 and Legacy DR10 show nothing. Red-only single-plate events are out of scope for Track V [image check: results/track_v/followup/rows/1162-0212279.jpg]",
+  "checked_by": "Claude (DSS1 FITS headers and profiles, USNO-B1.0 plate offsets, POSS-I plate list, SVO vanishing-object catalogues)",
   "date": "2026-12-19",
   "unit_id": "V-19556",
   "ra": 194.191217,
   "dec": 26.210839,
   "R1": 16.82,
   "B1": 19.82,
-  "image_verdict": "survives_first_look"
+  "image_verdict": "red_plate_only"
  },
  "1163-0210284": {
   "status": "rejected",
