@@ -64,8 +64,21 @@ The 15 open stars and the star odd in all three searches were examined one by on
 **The star odd in all three searches is an eclipsing white dwarf binary.** In ZTF, Gaia DR3 1635581274974672768 fades once
 per 2.789 h orbit for about 7 minutes, by 0.92 mag in g, 0.33 in r and 0.09 in i. All 91 points that are more than 0.12 mag
 faint fall in that window. The light lost in eclipse fits a blackbody of about 8,200 K and 1.3 Earth radii, which is a white
-dwarf. VSX lists the star as pulsating with half this period. We found no published eclipse, but the largest catalogue of such
-binaries (van Roestel) is not public, so this is not claimed as new. The 12 micron excess (7 sigma) remains unexplained: SPHEREx
+dwarf. VSX lists the star as pulsating with half this period.
+
+**These eclipses were already published; the search recovered a known binary.** An earlier version
+of this page said that we had found no published eclipse; both papers below were missed.
+
+| source | period | white dwarf | red dwarf |
+|---|---|---|---|
+| this search (ZTF) | 2.789 h | about 8,200 K, 1.3 Earth radii | |
+| [Rebassa-Mansergas et al. 2025](https://doi.org/10.1051/0004-6361/202554700), Fig. 10 and catalogue J/A+A/699/A153 | 0.11620 d = 2.789 h | not given | not given |
+| [Shariat & El-Badry 2026](https://arxiv.org/abs/2601.00439), Table 1 | 2.79 h | 10,734 (+3,835 -2,636) K, 0.89 (+0.70 -0.27) Earth radii | 3,137 K, 0.27 solar radii |
+
+The white dwarf values agree within the errors of Shariat & El-Badry, who had no ultraviolet data for this star.
+
+The 12 micron excess (7 sigma) remains unexplained. Neither paper mentions it: Shariat & El-Badry list W3 among their data, but
+their plotted fit for this star shows no point beyond W2 (4.6 micron), where it matches. SPHEREx
 matches 2MASS and WISE to 5 % up to 5 micron, and the WISE image allows a source up to 3.1" away.
 
 **Chance of a hidden galaxy.** Around the three faint-excess stars AllWISE has about 180 to 210 galaxy-like sources per square

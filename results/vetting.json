@@ -11330,7 +11330,7 @@
  },
  "1635581274974672768": {
   "status": "needs_followup",
-  "reason": "Red dwarf with a white dwarf companion, confirmed by eclipses: ZTF shows a flat-bottomed fading of about 7 min once per 2.789 h orbit, 0.92 mag deep in g, 0.33 in r, 0.09 in i. This explains the faintness and the dips. Still open: W3 is brighter than the pair should be (7.0 sigma with G-Ks); the image cannot place it (up to 3.1\" away). Pan-STARRS images with the star subtracted show no galaxy beyond about 0.8\", down to roughly 6 mag fainter than the star. See docs/cross.md.",
+  "reason": "Red dwarf with a white dwarf companion, confirmed by eclipses: ZTF shows a flat-bottomed fading of about 7 min once per 2.789 h orbit, 0.92 mag deep in g, 0.33 in r, 0.09 in i. This explains the faintness and the dips. The eclipses were already published: Rebassa-Mansergas et al. 2025 (A&A 699, A153, Fig. 10; 0.11620 d) and Shariat & El-Badry 2026 (arXiv:2601.00439, Table 1; 2.79 h). Still open, and not mentioned in either paper: W3 is brighter than the pair should be (7.0 sigma with G-Ks); the image cannot place it (up to 3.1\" away). Pan-STARRS images with the star subtracted show no galaxy beyond about 0.8\", down to roughly 6 mag fainter than the star. See docs/cross.md.",
   "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },

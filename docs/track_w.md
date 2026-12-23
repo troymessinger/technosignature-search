@@ -59,6 +59,8 @@ None is left unexplained. Reasons per star are in `results/track_w/vetting.json`
 groups cleanly: about 5 % of normal epochs fail it, 3 of the 58 dips of the six real dippers, and every dip but one
 (which is in a shallow exposure) of the nine stars marked as distorted. The eclipses were not checked against van Roestel's catalogue of 1,348 ZTF
 eclipsing white dwarfs (doi:10.5281/zenodo.15007293), whose files are restricted, so none is claimed as new.
+Two of the five are in the public catalogue of Rebassa-Mansergas et al. 2025 (A&A 699, A153) with the same periods: PB 8964
+(0.16696 d, credited to Mowlavi et al. 2023) and J0410-0834 (0.08111 d). The other three are not in it.
 
 ## Limitations
 
