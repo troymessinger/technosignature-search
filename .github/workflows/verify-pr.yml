@@ -1,10 +1,10 @@
 # Re-runs every unit a pull request adds or changes and checks that the submitted result matches.
 # This is what makes volunteer submissions trustworthy: nothing is merged on the submitter's word.
 #
-# Security (docs/security.md): for pull requests from forks the re-run uses the pipeline from the BASE
-# branch, never code from the pull request, so a PR cannot change the checker and the result together.
-# A fork's results PR may only touch the files /search-unit produces; anything else (code, workflows,
-# other tracks' results) fails here and must go in a separate PR that a maintainer reviews by hand.
+# Security (docs/security.md): for every pull request except Troy's own, the re-run uses the
+# pipeline from the BASE branch, never code from the pull request, so a PR cannot change the checker and the result together.
+# Such a results PR may only touch the files /search-unit produces; anything else (code, workflows,
+# other tracks' results) fails here before any of it is used.
 name: verify-results
 on:
   pull_request:
@@ -18,9 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Fork PRs: base code only. Same-repo PRs (people with write access) may change the pipeline
-          # and re-run units in one PR, so they are checked with their own code, as before.
-          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.event.pull_request.base.sha }}
+          # Anyone else's PR: base code only. Troy's own PRs may change the pipeline and re-run units in
+          # one PR, so they are checked with their own code.
+          ref: ${{ (github.event.pull_request.user.login == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository) && github.event.pull_request.head.sha || github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Fetch the submitted files (as data only)
@@ -28,7 +28,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           BASE: ${{ github.event.pull_request.base.sha }}
-          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+          OUTSIDE: ${{ !(github.event.pull_request.user.login == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository) }}
         run: |
           git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
           [ "$(git rev-parse pr/head)" = "$HEAD_SHA" ] || { echo "::error::PR head moved; re-run"; exit 1; }
@@ -36,7 +36,7 @@ jobs:
           cat changed.txt
           # Only data files a volunteer run produces are allowed in a results PR.
           bad=$(grep -Ev '^results/(units/A-[0-9]{4}\.json|summary\.json|SUMMARY\.md|catalogue/[a-z_]+\.csv)$' changed.txt || true)
-          if [ "$FROM_FORK" = true ] && [ -n "$bad" ]; then
+          if [ "$OUTSIDE" = true ] && [ -n "$bad" ]; then
             echo "::error::A results pull request may only change results/units/A-*.json and the summary files. Put these in a separate PR:"
             echo "$bad"; exit 1
           fi
