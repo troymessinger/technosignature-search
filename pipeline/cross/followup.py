@@ -19,13 +19,16 @@ import pathlib
 import numpy as np
 import pandas as pd
 
-from pipeline.track_a import analysis, optical, query
+from pipeline.track_a import analysis, autovet, optical, query
 from pipeline.track_w import fetch as wfetch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "cross"
 CATALOGUES = {"vsx": ("B/vsx/vsx", 5), "ritter_kolb_cv": ("B/cb/cbdata", 10), "rosat_2rxs": ("J/A+A/588/A103/cat2rxs", 40),
               "galex_ais": ("II/335/galex_ais", 4), "sdss_wdms": ("J/MNRAS/458/3808", 4)}
+
+
+HEASARC_TABLES = {"rass2rxs": 40, "rittercv": 10, "erassmain": 15}
 
 
 def fetch_targets(ids: list[int]) -> pd.DataFrame:
@@ -63,6 +66,14 @@ def colour_test(calib: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def heasarc_cone(table: str, ra: float, dec: float, r_arcsec: float) -> dict:
+    d = autovet.sync_votable(autovet.HEASARC_TAP, f"SELECT * FROM {table} WHERE CONTAINS(POINT('ICRS', ra, dec), "
+                             f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {r_arcsec / 3600:.6f})) = 1", retries=1)
+    keep = [c for c in d.columns if c.lower() in ("name", "count_rate", "hardness_ratio_1", "orbital_period", "object_type",
+                                                  "alt_name", "ra", "dec")]
+    return {"n": int(len(d)), "rows": d[keep].head(2).to_dict("records")}
+
+
 def light_curve(ra: float, dec: float) -> dict:
     from astropy.timeseries import LombScargle
     lc = wfetch.ztf_lightcurve(ra, dec)
@@ -97,19 +108,38 @@ def main(argv=None):
     except Exception as e:
         print(f"::warning::colour test failed: {e}")
 
+    dead: dict[str, int] = {}
+
+    def guarded(name, fn):
+        """Call an archive, but stop asking one that failed three times in a row."""
+        if dead.get(name, 0) >= 3:
+            return {"error": "skipped: archive down"}
+        try:
+            res = fn()
+        except Exception as e:
+            res = {"error": str(e)[:200]}
+        dead[name] = dead.get(name, 0) + 1 if "error" in res else 0
+        return res
+
     def lookup(item):
         i, r = item
-        r["catalogues"] = {k: wfetch.vizier_cone(c, r["ra"], r["dec"], rad) for k, (c, rad) in CATALOGUES.items()}
-        r["simbad"] = wfetch.simbad_cone(r["ra"], r["dec"], 5.0)
-        try:
-            r["ztf"] = light_curve(r["ra"], r["dec"])
-        except Exception as e:
-            r["ztf"] = {"error": str(e)[:200]}
+        r["ztf"] = guarded("ztf", lambda: light_curve(r["ra"], r["dec"]))
+        r["heasarc"] = {t: guarded("heasarc_" + t, lambda t=t, d=d: heasarc_cone(t, r["ra"], r["dec"], d))
+                        for t, d in HEASARC_TABLES.items()}
+        r["catalogues"] = {k: guarded("vizier_" + k, lambda c=c, rad=rad: wfetch.vizier_cone(c, r["ra"], r["dec"], rad))
+                           for k, (c, rad) in CATALOGUES.items()}
+        r["simbad"] = guarded("simbad", lambda: wfetch.simbad_cone(r["ra"], r["dec"], 5.0))
         print(i, json.dumps(r, default=str)[:600], flush=True)
 
-    with cf.ThreadPoolExecutor(3) as ex:
-        list(ex.map(lookup, rows.items()))
-    (OUT / "followup.json").write_text(json.dumps(rows, indent=1, default=str) + "\n")
+    def save():
+        (OUT / "followup.json").write_text(json.dumps(rows, indent=1, default=str) + "\n")
+
+    save()
+    todo = list(rows.items())
+    with cf.ThreadPoolExecutor(6) as ex:
+        for k in range(0, len(todo), 12):
+            list(ex.map(lookup, todo[k:k + 12]))
+            save()
 
 
 if __name__ == "__main__":
