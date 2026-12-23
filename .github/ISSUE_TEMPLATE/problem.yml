@@ -1,10 +1,10 @@
-name: Problem or method idea
-description: The pipeline fails, a result looks wrong, or you have an idea to improve the method.
+name: Report a mistake
+description: A result looks wrong or the pipeline fails. Contributions of code, results or reviews are closed.
 labels: [question]
 body:
   - type: textarea
     id: what
     attributes:
-      label: What happened or what do you suggest?
-      description: Include the command, unit id and error text. Please do not paste tokens or private paths.
+      label: What looks wrong?
+      description: Include the unit or star id and any error text. Please describe it in words, and do not post code to be run, tokens or private paths.
     validations: {required: true}

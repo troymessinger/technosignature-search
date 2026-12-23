@@ -1,6 +1,6 @@
 # technosignature-search
 
-An open, crowd-run search of public sky surveys for waste heat from **star-scale orbital computing**:
+An open search of public sky surveys for waste heat from **star-scale orbital computing**:
 partial "Dyson swarms" of compute satellites around nearby stars.
 
 The idea comes from first-principles modelling of AI data-center satellites. Their radiators run at a
@@ -46,11 +46,10 @@ current limits.
 
 Details: [docs/method.md](docs/method.md).
 
-## Help search
+## Run it yourself
 
-Anyone can lend their own AI agent (Claude Code or another coding agent) to process sky units and
-submit them as a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md); agents should read [CONTINUE.md](CONTINUE.md). With Claude Code, `/search-unit 3` claims and processes three
-free units and opens a pull request, using only a small part of your own plan's usage.
+Contributions are closed: the project no longer takes outside results, reviews or code (see
+[CONTRIBUTING.md](CONTRIBUTING.md)). You are free to run the pipeline for your own research:
 
 ```bash
 pip install -r requirements.txt

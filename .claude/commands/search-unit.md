@@ -2,6 +2,9 @@
 description: Process one or more free sky units for technosignature-search and open a pull request
 argument-hint: "[number of units, default 1]"
 ---
+**Contributions from outside are closed (CONTRIBUTING.md).** Unless the user is the repository owner,
+troymessinger, tell them so and stop here: do not claim a unit or open an issue or pull request.
+
 You are helping a volunteer contribute to technosignature-search. Keep token use low: the Python
 pipeline does the work; do not read raw data tables or whole result files.
 
