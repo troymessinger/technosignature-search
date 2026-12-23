@@ -30,7 +30,7 @@ def test_eclipse_period_recovered():
     e = _mark(lc, comp)
     assert (e[e.dip].quality == "clean").mean() > 0.8
     p = dv.period_search(e, n_null=4)
-    assert p["significant"] and min(abs(p["period_d"] / P - k) for k in (1, 0.5, 2)) < 1e-4
+    assert p["eclipse_like"] and min(abs(p["period_d"] / P - k) for k in (1, 0.5, 2)) < 1e-4
 
 
 def test_bad_exposures_caught_by_comparison_stars():
@@ -49,4 +49,4 @@ def test_random_dips_have_no_period():
     fade[np.random.default_rng(7).choice(len(t), 8, replace=False)] = 0.6
     e = _mark(_star(1, t, 17.0 + fade), pd.concat([_star(10 + i, t, 16.0, seed=10 + i) for i in range(8)]))
     p = dv.period_search(e, n_null=8)
-    assert p["score"] < p["null_max"] * 1.5
+    assert not p["eclipse_like"]

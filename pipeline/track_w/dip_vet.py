@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from pipeline.track_w import analysis, fetch
+from pipeline.track_w import analysis, fetch, ztf_s3
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 D = ROOT / "results" / "track_w"
@@ -40,6 +40,7 @@ COMP_FADE = 0.10        # median fade of the comparison stars that marks a bad e
 MIN_COMP = 5
 Q_DAYS = (0.004, 0.012, 0.035)  # eclipse windows tried: 6, 17 and 50 min
 P_MIN, P_MAX = 0.05, 5.0
+MAX_EVENTS = 25
 _FAST = None
 
 
@@ -65,16 +66,18 @@ def ztf_cone(ra, dec, r_arcsec) -> pd.DataFrame:
     raise RuntimeError(f"ZTF cone failed: {last}")
 
 
-def fetch_all(shard=0, of=1):
+def fetch_all(shard=0, of=1, s3=False):
     for k in ("epochs", "archives"):
         (OUT / k).mkdir(parents=True, exist_ok=True)
+    known = json.loads((D / "known.json").read_text())
     for f in flagged()[shard::of]:
         gid, ra, dec, t0 = f["gaia_id"], f["ra"], f["dec"], time.time()
         p = OUT / "epochs" / f"{gid}.csv.gz"
         if not p.exists():
             try:
                 # crowded fields have enough comparison stars close by
-                near = ztf_cone(ra, dec, 60 if abs(_glat(ra, dec)) < 15 else 180)
+                r = 60 if abs(_glat(ra, dec)) < 15 else 180
+                near = (ztf_s3.cone if s3 else ztf_cone)(ra, dec, r)
                 own = near[fetch.sep_arcsec(near.ra, near.dec, ra, dec) < 3.0]
                 fade = comparison_fade(near, own.oid.unique())
                 own = own.merge(fade, on=["expid", "filtercode"], how="left")
@@ -84,7 +87,7 @@ def fetch_all(shard=0, of=1):
         js = OUT / "archives" / f"{gid}.json"
         if not js.exists():
             js.write_text(json.dumps({
-                "simbad": fetch.simbad_cone(ra, dec, 10.0),
+                "simbad": known[gid]["simbad"] if gid in known else fetch.simbad_cone(ra, dec, 10.0),
                 "gaia": fetch.vizier_cone("I/355/gaiadr3", ra, dec, 15.0),
                 "catalogues": {c: fetch.vizier_cone(c, ra, dec, 5.0) for c in ECLIPSE_CATS}}, indent=1) + "\n")
         print(gid, "done", round(time.time() - t0), "s", flush=True)
@@ -148,6 +151,19 @@ def _scan(f0, df, n, q, dips, out, need, step):
         for j in range(K):
             x = dips[j] * f
             ph[j] = x - np.floor(x)
+        # a window with `need` dips must hold one of the first K - need + 1: skip hopeless frequencies cheaply
+        ok = False
+        for a in range(K - need + 1):
+            m = 0
+            for j in range(K):
+                d = abs(ph[j] - ph[a])
+                if d <= w or d >= 1.0 - w:
+                    m += 1
+            if m >= need:
+                ok = True
+                break
+        if not ok:
+            continue
         k, s, far = 0, 0.0, 0.0
         for a in range(K):            # window starting at each dip
             m, last = 0, 0.0
@@ -200,10 +216,14 @@ def period_search(e: pd.DataFrame, n_null: int = 20, seed: int = 1) -> dict:
     dips = c.hjd[c.dip].to_numpy(float) - 2450000.0
     u = np.unique(np.round(dips, 2))       # one event per 15 min, so a well-sampled eclipse counts once
     dips = np.array([dips[np.argmin(np.abs(dips - x))] for x in u])
-    if len(dips) < 4:
+    if not 4 <= len(dips) <= MAX_EVENTS:   # an eclipse is rare: dozens of faint epochs are something else
         return {"n_events": int(len(dips)), "searched": False}
-    out = c.hjd[~c.dip].to_numpy(float) - 2450000.0
-    out = out[np.abs(out[:, None] - dips[None, :]).min(axis=1) > 0.01]
+    normal = c.hjd[~c.dip].to_numpy(float) - 2450000.0
+
+    def away(x, ev):
+        return x[np.abs(x[:, None] - ev[None, :]).min(axis=1) > 0.01]
+
+    out = away(normal, dips)
     T = t.max() - t.min()
     rng = np.random.default_rng(seed)
     null = []
@@ -211,12 +231,13 @@ def period_search(e: pd.DataFrame, n_null: int = 20, seed: int = 1) -> dict:
     best = max(_best(g, dips, out) for g in grids)
     for _ in range(n_null):
         d = rng.choice(t, len(dips), replace=False)
-        null.append(max(_best(g, d, out)[0] for g in grids))
+        null.append(max(_best(g, d, away(t, d))[0] for g in grids))
     return {"n_events": int(len(dips)), "searched": True, "score": round(best[0], 2),
             "period_d": round(1 / best[1], 7) if best[1] else None, "n_in_window": best[2],
             "normal_epochs_in_window": best[3], "window_min": round(best[4], 1) if best[4] else None,
             "null_max": round(max(null), 2), "null_median": round(float(np.median(null)), 2),
-            "significant": bool(best[1] and best[0] > max(null))}
+            # an eclipse also leaves (almost) no normal epoch inside the window
+            "eclipse_like": bool(best[1] and best[0] > max(null) and best[3] <= max(1, 0.2 * best[2]))}
 
 
 def summarise(f: dict, n_null=20) -> tuple[dict, pd.DataFrame]:
@@ -237,9 +258,10 @@ def main(argv=None):
     ap.add_argument("step", choices=["fetch", "analyse"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
+    ap.add_argument("--s3", action="store_true", help="light curves from the AWS copy (no detection shapes)")
     a = ap.parse_args(argv)
     if a.step == "fetch":
-        return fetch_all(a.shard, a.of)
+        return fetch_all(a.shard, a.of, a.s3)
     for f in flagged()[a.shard::a.of]:
         if not (OUT / "epochs" / f"{f['gaia_id']}.csv.gz").exists():
             print(f["gaia_id"], "no light curve")
