@@ -29,6 +29,7 @@ import pandas as pd
 from pipeline.track_a import autovet, centroid
 
 OUT = autovet.OUT / "screen.csv"
+PHOTOMETRY = autovet.OUT / "photometry.csv"  # AllWISE magnitudes and 2MASS Ks with its quality flag (IRSA, 2026-12-23)
 KNOWN = autovet.OUT / "known.json"  # source_id -> {"young": [...], "excess": [...], "type": [...]}
 CAL = 0.04  # typical scatter of the photospheric colour, magnitudes
 OFF_MIN, ON_MAX = 1.5, 2.5  # arcsec
@@ -106,6 +107,12 @@ def planted_loss(model: dict, controls: dict, key=autovet.ROOT / "blind_tests" /
     return {k: round(places.count(k) / len(places), 3) for k in ("on_star", "unclear", "off_star")} | {"trials": len(places)}
 
 
+def bad_ks(p: pd.DataFrame) -> pd.Series:
+    """The search predicts the star's W3 from 2MASS Ks.  Where Ks failed (quality D, E, F or U) and reads too faint, an
+    ordinary star looks infrared-bright.  Such a star is recognised by flat WISE colours: W2 - W3 has no excess in it."""
+    return p["ph_qual"].str[2].isin(list("DEFU")) & (p["k_m"] - p["w2mpro"] > 0.25) & (p["w2mpro"] - p["w3mpro"] < 0.15)
+
+
 def run() -> pd.DataFrame:
     checks = autovet.load_checks()
     cen = pd.read_csv(centroid.OUT).set_index("source_id")
@@ -161,7 +168,10 @@ def run() -> pd.DataFrame:
                     "dimming_missing": bool(dM is not None and -2.5 * np.log10(1 - f) - dM > 0.6)})
         rows.append(row)
     d = pd.DataFrame(rows)
+    phot = pd.read_csv(PHOTOMETRY)
+    d["bad_ks"] = d["source_id"].isin(phot.loc[bad_ks(phot), "source_id"])
     alive = ((d["rules"] == "pass") & (d["place"] != "off_star")) | d["restored"]
+    alive &= ~d["bad_ks"]
     natural = (d["young"] != "") | (d["published_excess"] != "") | (d["type"] != "") | d["debris_like"] | d["dimming_missing"] \
         | d["too_dim"] | (d["cloudy"] == True)  # noqa: E712
     d["tier"] = np.select([~alive, alive & ~natural & (d["place"] == "on_star"), alive & ~natural], ["out", "1", "2"], "3")
@@ -176,7 +186,11 @@ def write_vetting(d: pd.DataFrame):
         cur = vetting.get(str(r.source_id), {})
         if cur and not str(cur.get("checked_by", "")).startswith("pipeline.track_a."):
             continue
-        if r.rules == "pass" and r.place == "off_star":
+        if r.bad_ks:
+            v = {"status": "rejected", "reason":
+                 "Bad input: the 2MASS Ks magnitude used to predict the star's infrared light failed (quality flag D, E, F or U) and is "
+                 "too faint. The WISE colours W2 - W3 are those of a bare star, so there is no excess in W3."}
+        elif r.rules == "pass" and r.place == "off_star":
             v = {"status": "rejected", "reason":
                  f"Image position check: the {r.band} light is centred {r.shift:.1f}\" from the star ({r.shift_sigma:.1f} sigma), which puts the "
                  f"source of the excess about {r.excess_offset:.1f}\" away. The excess is not the star's; most likely a background galaxy."}
@@ -189,7 +203,7 @@ def write_vetting(d: pd.DataFrame):
                  "Bulk rules: " + (f"rejected ({r.failed})" if r.failed else "passed") + ". The image position check does not change that."}
         else:
             continue
-        vetting[str(r.source_id)] = {**v, "checked_by": "pipeline.track_a.screen v1", "date": today}
+        vetting[str(r.source_id)] = {**v, "checked_by": "pipeline.track_a.screen v2", "date": today}
     path.write_text(json.dumps(vetting, indent=1) + "\n")
 
 
