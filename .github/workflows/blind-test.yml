@@ -13,7 +13,7 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {name: "${{ steps.p.outputs.name }}", step: "${{ steps.p.outputs.step }}", run: "${{ steps.p.outputs.run }}"}
+    outputs: {name: "${{ steps.p.outputs.name }}", mod: "${{ steps.p.outputs.mod }}", step: "${{ steps.p.outputs.step }}", run: "${{ steps.p.outputs.run }}"}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false, fetch-depth: 2}
@@ -23,7 +23,10 @@ jobs:
           name=$(echo "$f" | cut -d/ -f2)
           case "$name" in ""|*[!a-z0-9-]*) echo "::error::no valid test name in $f"; exit 1;; esac
           case "$f" in *verdicts.json) step=score; run=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['run_id']))" "blind_tests/$name/seal.json");; *) step=plant; run=0;; esac
-          { echo "name=$name"; echo "step=$step"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
+          # each search has its own module; the config names it
+          mod=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('search', 'track_a'))" "blind_tests/$name/config.json")
+          case "$mod" in track_a|transits) ;; *) echo "::error::unknown search in $name"; exit 1;; esac
+          { echo "name=$name"; echo "mod=$mod"; echo "step=$step"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
   search:
     needs: plan
     if: needs.plan.outputs.step == 'plant'
@@ -34,12 +37,12 @@ jobs:
       matrix: {shard: [0, 1, 2, 3]}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, fetch-depth: 0}   # a test can compare with an older version of the rules
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
-      - run: pip install -r requirements.txt
-      - env: {NAME: "${{ needs.plan.outputs.name }}", SHARD: "${{ matrix.shard }}"}
-        run: python -m pipeline.blindtest.track_a search --config "blind_tests/$NAME/config.json" --shard "$SHARD" --shards 4 --out /tmp/found
+      - run: pip install -r requirements.txt && mkdir -p /tmp/lc
+      - env: {BLINDTEST_LC_CACHE: /tmp/lc, MOD: "${{ needs.plan.outputs.mod }}", NAME: "${{ needs.plan.outputs.name }}", SHARD: "${{ matrix.shard }}"}
+        run: python -m "pipeline.blindtest.$MOD" search --config "blind_tests/$NAME/config.json" --shard "$SHARD" --shards 4 --out /tmp/found
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: "sealed-found-${{ matrix.shard }}", path: /tmp/found/*.json, if-no-files-found: ignore}
   vet:
@@ -52,11 +55,11 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt matplotlib
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {pattern: "sealed-found-*", path: /tmp/found, merge-multiple: true}
-      - env: {NAME: "${{ needs.plan.outputs.name }}"}
-        run: python -m pipeline.blindtest.track_a vet --config "blind_tests/$NAME/config.json" --found /tmp/found --pack /tmp/pack --sealed /tmp/sealed
+      - env: {MOD: "${{ needs.plan.outputs.mod }}", NAME: "${{ needs.plan.outputs.name }}"}
+        run: python -m "pipeline.blindtest.$MOD" vet --config "blind_tests/$NAME/config.json" --found /tmp/found --pack /tmp/pack --sealed /tmp/sealed
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: sealed-key, path: /tmp/sealed/key.json}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -75,9 +78,9 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {name: sealed-key, path: /tmp/sealed, run-id: "${{ needs.plan.outputs.run }}", github-token: "${{ github.token }}"}
-      - env: {NAME: "${{ needs.plan.outputs.name }}"}
+      - env: {MOD: "${{ needs.plan.outputs.mod }}", NAME: "${{ needs.plan.outputs.name }}"}
         run: |
-          python -m pipeline.blindtest.track_a score --sealed /tmp/sealed --test "blind_tests/$NAME"
+          python -m "pipeline.blindtest.$MOD" score --sealed /tmp/sealed --test "blind_tests/$NAME"
           mkdir -p /tmp/pub && cp "blind_tests/$NAME/score.json" "blind_tests/$NAME/key.json" /tmp/pub/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: publish, path: /tmp/pub}

@@ -21,10 +21,11 @@ Steps for one star:
 from __future__ import annotations
 
 from bisect import bisect_left, insort
+from math import comb
 
 import numpy as np
 
-VERSION = 3               # bump when results change; older unit files are re-run
+VERSION = 4               # bump when results change; older unit files are re-run
 BIN_DAYS = 0.0208          # 30 min
 GAP_DAYS = 0.5
 SHORT_WINDOW = 1.0         # days; running-median window for transit-length dips
@@ -32,6 +33,10 @@ LONG_WINDOW = 10.0         # days; second pass for multi-day dips
 THRESH = 4.0               # robust sigma per binned point
 MIN_SNR = 8.0              # event SNR = depth_sum / (sigma * sqrt(n))
 RAW_MIN = 0.5              # a dip must keep >= half its depth in raw (SAP) flux
+MIN_PERIOD = 0.3           # days
+MAX_CHANCE = 0.1           # chance alignments allowed when a period is accepted
+ASYM_CHI2, ASYM_FRAC = 6.0, 0.015   # lopsided dip; 0 of 170 known Kepler planets pass both (docs/blind-test.md)
+DEEP = 0.002               # shallowest aperiodic dip that counts as deep
 MAX_EVENTS = 40            # stored per star
 
 
@@ -185,59 +190,113 @@ def _covered_epochs(t_data, P, t0, dur, stop=np.inf):
     return total
 
 
+def _tolerance(P, dur):
+    """How far from an ephemeris an event may lie and still belong to it, in days."""
+    return min(max(0.1, 0.5 * dur), 0.15 * P)
+
+
 def _phase_neighbours(times, P, tol):
     """For each time, how many of the times lie within tol of it once folded on period P (itself included)."""
-    if 2 * tol >= P:
-        return np.full(len(times), len(times))
     ph = times % P
     s = np.sort(ph)
     s = np.concatenate([s - P, s, s + P])
     return s.searchsorted(ph + tol) - s.searchsorted(ph - tol, side="right")
 
 
+def _follow(times, P, t0, tol):
+    """Fit a straight ephemeris outwards from t0: a trial period good to a few minutes goes wrong by days after a
+    few hundred cycles, so the fit is widened step by step. Returns (P, t0, member_mask)."""
+    span, whole = 8 * P, max(times[-1] - t0, t0 - times[0]) + P
+    while True:
+        near = np.abs(times - t0) <= span
+        n = np.round((times - t0) / P)
+        member = near & (np.abs(times - t0 - n * P) < tol)
+        k, x = n[member], times[member]
+        if len(np.unique(k)) >= 3:
+            k0, x0 = k.mean(), x.mean()
+            P_new = float(((k - k0) * (x - x0)).sum() / ((k - k0) ** 2).sum())
+            if abs(P_new / P - 1) < 0.05:
+                P, t0 = P_new, float(x0 + (np.round(k0) - k0) * P_new)
+        if span >= whole:
+            ph = (times - t0) / P
+            return P, t0, np.abs(ph - np.round(ph)) * P < tol
+        span *= 2
+
+
+def _trial_periods(times, max_harmonic, max_diffs=200, max_peaks=30):
+    """Periods worth testing: gaps between events, and for many events the peaks of their Fourier spectrum, each
+    also divided or multiplied by small whole numbers."""
+    d = np.unique(np.round(np.abs(np.subtract.outer(times, times))[np.triu_indices(len(times), 1)], 4))
+    d = d[d > MIN_PERIOD]
+    if len(times) <= 40:
+        P = (d[:max_diffs, None] / np.arange(1, max_harmonic + 1)).ravel()
+    else:
+        step = 0.05
+        k = ((times - times[0]) / step).astype(int)
+        n = 8 * int(2 ** np.ceil(np.log2(k[-1] + 1)))
+        power = np.abs(np.fft.rfft(np.bincount(k, minlength=n))) ** 2 / len(times)
+        f = np.fft.rfftfreq(n, step)
+        ok = (f > 2 / (times[-1] - times[0])) & (f < 1 / MIN_PERIOD)
+        peak = np.zeros(len(f), bool)
+        peak[1:-1] = (power[1:-1] >= power[:-2]) & (power[1:-1] > power[2:]) & ok[1:-1] & (power[1:-1] > 8)
+        best = np.where(peak)[0]
+        best = best[np.argsort(-power[best])][:max_peaks]
+        P = (np.arange(1, max_harmonic + 1) / f[best, None]).ravel()
+    return np.unique(P[(P > MIN_PERIOD) & (P < (times[-1] - times[0]) / 1.9)])
+
+
+def _chance(n_events, n_member, P, tol):
+    """Rough number of ephemerides this good among unrelated events: two events set the period, and each other
+    event lands on it with probability 2 tol / P."""
+    p, rest, need = min(1.0, 2 * tol / P), n_events - 2, n_member - 2
+    tail = sum(comb(rest, k) * p ** k * (1 - p) ** (rest - k) for k in range(need, rest + 1)) if rest < 500 else 0.0
+    return 3 * comb(n_events, 2) * tail
+
+
 def find_period(times, durations, t_data=None, max_harmonic=8, min_hit=0.6):
     """Find a period that places >= 3 events on one ephemeris. Returns (P, t0, member_mask) or None.
 
     With t_data, a period is accepted only if events occur at >= min_hit of the predicted epochs that
-    fall on data, so that a few unrelated dips cannot be fitted by a short period by chance.
+    fall on data and unrelated events would not line up as well by chance.
     """
     times = np.asarray(times, float)
     if len(times) < 3:
         return None
+    order = np.argsort(times)
+    ts = times[order]
     dur = float(np.median(durations))
-    tol = max(0.1, 0.5 * dur)
+    anchors = ts[np.unique(np.linspace(0, len(ts) - 1, 40).astype(int))]
+    gaps = np.subtract.outer(ts, anchors)
     best, n_best = None, 0
-    if t_data is not None:
-        # stretches of unbroken data: whatever t0 is, at least floor(length / P) predicted epochs fall on each one,
-        # so periods far too short for the number of events are skipped without testing every t0
-        unbroken = np.split(t_data, np.where(np.diff(t_data) >= 0.99 * min(max(dur / 2, BIN_DAYS), 0.1))[0] + 1)
-        unbroken = np.array([u[-1] - u[0] for u in unbroken])
-    diffs = np.unique(np.round(np.abs(np.subtract.outer(times, times))[np.triu_indices(len(times), 1)], 4))
-    for d in diffs[diffs > 0.2][:200]:
-        for k in range(1, max_harmonic + 1):
-            P = d / k
-            if P < 0.2:
-                break
-            counts = _phase_neighbours(times, P, tol)
-            if t_data is not None and counts.max() < min_hit * np.floor(unbroken / P).sum():
-                continue
-            for i in np.where(counts >= max(3, n_best))[0]:
-                m, t0 = int(counts[i]), times[i]
-                if m < n_best or (best is not None and m == n_best and P <= best[0]):
-                    continue
-                if t_data is not None and m < min_hit * _covered_epochs(t_data, P, t0, dur, stop=m / min_hit):
-                    continue
-                ph = (times - t0) / P
-                best, n_best = (float(P), float(t0), np.abs(ph - np.round(ph)) * P < tol), m
+    for P0 in _trial_periods(ts, max_harmonic):
+        tol = _tolerance(P0, dur)
+        # start from the event with the most company nearby, where a slightly wrong period does no harm yet
+        dt = np.where(np.abs(gaps) <= 8 * P0, gaps / P0, 0.5)
+        start = anchors[np.argmax((np.abs(dt - np.round(dt)) * P0 < tol).sum(axis=0))]
+        P, t0, member = _follow(ts, P0, start, tol)
+        m = int(len(np.unique(np.round((ts[member] - t0) / P))))
+        if P < MIN_PERIOD or m < 3 or (best is not None and (m < n_best or (m == n_best and P <= best[0]))):
+            continue
+        if t_data is not None and _chance(len(ts), int(member.sum()), P, tol) > MAX_CHANCE:
+            continue
+        if t_data is not None and m < min_hit * _covered_epochs(t_data, P, t0, dur, stop=m / min_hit):
+            continue
+        best, n_best = (P, t0, member), m
     if best is None:
         return None
-    # refine the ephemeris with a straight-line fit to event mid-times
     P, t0, member = best
-    return P, t0, member
+    mask = np.zeros(len(times), bool)
+    mask[order] = member
+    return P, t0, mask
+
+
+def mid_times(events):
+    """Middles of the dips. The deepest point is no guide: in a flat-bottomed dip noise puts it anywhere."""
+    return np.array([e["t_start"] + 0.5 * (e["duration_d"] - BIN_DAYS) for e in events])
 
 
 def refine_ephemeris(events, P, t0):
-    mids = np.array([e["t_start"] + 0.5 * (e["duration_d"] - BIN_DAYS) for e in events])
+    mids = mid_times(events)
     n = np.round((mids - t0) / P)
     if len(np.unique(n)) >= 2:
         P, t0 = np.polyfit(n, mids, 1)
@@ -246,40 +305,72 @@ def refine_ephemeris(events, P, t0):
     return float(P), float(t0)
 
 
-def _asym_chi2(x, r, dur, sigma, nb=10):
-    edges = np.linspace(0, 1.5 * dur, nb + 1)
-    chi, diff = [], []
-    for a, b in zip(edges[:-1], edges[1:]):
-        L = r[(x > -b) & (x <= -a)]
-        R = r[(x >= a) & (x < b)]
-        if len(L) >= 2 and len(R) >= 2:
-            err = sigma * np.sqrt(1 / len(L) + 1 / len(R))
-            chi.append(((np.mean(L) - np.mean(R)) / err) ** 2)
-            diff.append(abs(np.mean(L) - np.mean(R)))
-    if len(chi) < 3:
-        return None, None
-    return float(np.mean(chi)), float(np.max(diff))
+def folded_asymmetry(t, r, P, t0, dur, depth, nb=12):
+    """How lopsided the folded dip is: (chi2, frac).
 
-
-def folded_asymmetry(t, r, P, t0, dur, sigma, depth):
-    """Asymmetry of the folded profile: left half vs mirrored right half.
-
-    Returns (chi2 per bin, largest |left-right| difference as a fraction of the depth), after re-centering
-    within +-1 bin so that a slightly wrong mid-time does not count as asymmetry.
-    ~1 and ~0 for a symmetric transit (planet, EB); larger for a skewed one (comet tail, ring, odd structure).
+    chi2: squared difference between the two sides, bin by bin, over its error. The error comes from the scatter of
+    the points themselves, so depth changes, red noise and timing jitter do not count as asymmetry.
+    frac: typical size of the difference beyond that error, as a fraction of the depth.
+    The middle of the dip is moved to where the two sides agree best. ~1 and ~0 for a symmetric transit (planet, EB);
+    larger for a skewed one (comet tail, ring, odd structure).
     """
-    best = (None, None)
-    for dt in np.linspace(-BIN_DAYS, BIN_DAYS, 21):
-        x = ((t - t0 - dt + 0.5 * P) % P) - 0.5 * P
-        win = np.abs(x) < 1.5 * dur
-        if win.sum() < 10:
+    ok = np.isfinite(r)
+    t, r = t[ok], r[ok]
+    lim, slack = min(0.75 * dur + BIN_DAYS, 0.25 * P), 0.25 * dur + BIN_DAYS
+    x = ((t - t0 + 0.5 * P) % P) - 0.5 * P
+    win = np.abs(x) < lim + slack
+    x, r = x[win], r[win]
+    best = None
+    for shift in np.linspace(-slack, slack, 41):
+        y = x - shift
+        k = np.floor(np.abs(y) / lim * nb).astype(int)
+        k, v = (k + nb * (y > 0))[k < nb], r[k < nb]
+        n = np.bincount(k, minlength=2 * nb)
+        mean = np.bincount(k, v, 2 * nb) / np.maximum(n, 1)
+        err2 = (np.bincount(k, v * v, 2 * nb) / np.maximum(n, 1) - mean ** 2).clip(1e-14) / np.maximum(n - 1, 1)
+        use = (n[:nb] >= 4) & (n[nb:] >= 4)
+        if use.sum() < 4:
             continue
-        c, d = _asym_chi2(x[win], r[win], dur, sigma)
-        if c is not None and (best[0] is None or c < best[0]):
-            best = (c, d)
-    if best[0] is None:
+        d2, e2 = ((mean[nb:] - mean[:nb]) ** 2)[use], (err2[nb:] + err2[:nb])[use]
+        chi = float(np.mean(d2 / e2))
+        if best is None or chi < best[0]:
+            best = chi, float(np.sqrt(max(0.0, np.mean(d2 - e2))))
+    if best is None:
         return None, None
     return round(best[0], 2), round(best[1] / depth, 3)
+
+
+def epoch_depth_scatter(t, r, P, t0, dur, two_depths=False):
+    """(n, cv, scatter / noise) of the depth at every predicted transit that has data, seen or not. A structure being
+    built, shutters, or transits that come early or late leave epochs that the event search misses.
+
+    The noise is that of the same measurement made away from transit. two_depths: primary and secondary eclipses were
+    found as one family at half the period, so odd and even transits are each compared with their own mean.
+    """
+    ok = np.isfinite(r)
+    t, r = t[ok], r[ok]
+    half = max(0.25 * dur, 0.75 * BIN_DAYS)
+    c = np.concatenate([[0], np.cumsum(r)])
+    n = np.arange(np.ceil((t[0] - t0) / P), np.floor((t[-1] - t0) / P) + 1)
+
+    def depths(offset):
+        mid = t0 + (n + offset) * P
+        i, j = t.searchsorted(mid - half), t.searchsorted(mid + half, side="right")
+        return np.where(j - i >= max(2, 1.4 * half / BIN_DAYS), (c[i] - c[j]) / np.maximum(j - i, 1), np.nan)
+
+    off = [robust_sigma(depths(o)) for o in (0.3, 0.4, 0.6, 0.7) if min(o, 1 - o) * P > dur]
+    noise = float(np.nanmedian(off)) if np.isfinite(off).any() else np.nan
+    d = depths(0.0)
+    ok = np.isfinite(d)
+    d, odd = d[ok], n[ok] % 2 == 1
+    mean = d.mean() if len(d) else 0.0
+    if len(d) < 3 or not noise > 0 or mean <= 0:
+        return None
+    if two_depths and odd.sum() >= 3 and (~odd).sum() >= 3:
+        sd = np.sqrt((d[odd].var(ddof=1) + d[~odd].var(ddof=1)) / 2)
+    else:
+        sd = d.std(ddof=1)
+    return len(d), round(float(np.sqrt(max(0.0, sd ** 2 - noise ** 2)) / mean), 3), round(float(sd / noise), 2)
 
 
 def raw_depth_ratio(t, r_raw, e):
@@ -330,7 +421,7 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15, f_raw=None):
     out["n_events_near_gap"] = sum(e["near_gap"] for e in ev)
     # stellar variability left after the 10-day detrend raises the bar for every test below
     sigma_eff = max(sigma, sigma_long)
-    per = find_period([e["t_min"] for e in clean], [e["duration_d"] for e in clean], t) if len(clean) >= 3 else None
+    per = find_period(mid_times(clean), [e["duration_d"] for e in clean], t) if len(clean) >= 3 else None
     periodic, aperiodic = [], clean
     if per:
         P, t0, member = per
@@ -338,17 +429,20 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15, f_raw=None):
         aperiodic = [e for e, m in zip(clean, member) if not m]
         P, t0 = refine_ephemeris(periodic, P, t0)
         # secondary eclipses and other periodic families: peel off up to two more periodic groups
-        out["n_other_periodic_groups"] = 0
+        out["n_other_periodic_groups"] = n_equal = 0
         for _ in range(2):
-            more = find_period([e["t_min"] for e in aperiodic], [e["duration_d"] for e in aperiodic], t) \
+            more = find_period(mid_times(aperiodic), [e["duration_d"] for e in aperiodic], t) \
                 if len(aperiodic) >= 3 else None
             if not more:
                 break
+            family = [e for e, m in zip(aperiodic, more[2]) if m]
+            n_equal += abs(more[0] / P - 1) < 0.01 and \
+                0.75 < np.median([e["depth"] for e in family]) / np.median([e["depth"] for e in periodic]) < 1.33
             aperiodic = [e for e, m in zip(aperiodic, more[2]) if not m]
             out["n_other_periodic_groups"] += 1
         depths = np.array([e["depth"] for e in periodic])
         dur = float(np.median([e["duration_d"] for e in periodic]))
-        n = np.round((np.array([e["t_min"] for e in periodic]) - t0) / P).astype(int)
+        n = np.round((mid_times(periodic) - t0) / P).astype(int)
         odd, even = depths[n % 2 == 1], depths[n % 2 == 0]
         expected = sigma_eff / np.sqrt(max(dur / BIN_DAYS, 1))  # depth error of one event from white noise
         out["periodic"] = {
@@ -357,10 +451,16 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15, f_raw=None):
             "depth_cv": round(float(np.std(depths) / np.mean(depths)), 3),
             "depth_scatter_over_noise": round(float(np.std(depths) / max(sigma_eff, expected)), 2),
             "odd_even_ratio": round(float(np.mean(odd) / np.mean(even)), 3) if len(odd) and len(even) else None,
+            "n_equal_dips_per_orbit": 1 + int(n_equal),
             }
-        out["periodic"]["folded_asymmetry_chi2"], out["periodic"]["folded_asymmetry_frac"] = \
-            folded_asymmetry(t, r, P, t0, dur, sigma_eff, float(np.median(depths)))
-    deep_ap = [e for e in aperiodic if e["depth"] > max(0.005, 10 * sigma_eff)]
+        p = out["periodic"]
+        p["folded_asymmetry_chi2"], p["folded_asymmetry_frac"] = \
+            folded_asymmetry(t, r, P, t0, dur, float(np.median(depths)))
+        ratio = p["odd_even_ratio"]
+        every = epoch_depth_scatter(t, r, P, t0, dur, two_depths=bool(ratio) and not 0.67 <= ratio <= 1.5)
+        if every:
+            p["n_epochs"], p["epoch_depth_cv"], p["epoch_depth_scatter_over_noise"] = every
+    deep_ap = [e for e in aperiodic if e["depth"] > max(DEEP, 10 * sigma_eff)]
     long_ap = [e for e in aperiodic if e["duration_d"] > 0.5]
     out["n_aperiodic"] = len(aperiodic)
     out["aperiodic_max_depth"] = round(max((e["depth"] for e in aperiodic), default=0.0), 6)
@@ -369,10 +469,17 @@ def analyse(t, f, exclude_times=(), exclude_tol=0.15, f_raw=None):
         p = out["periodic"]
         if p["odd_even_ratio"] and (p["odd_even_ratio"] > 1.5 or p["odd_even_ratio"] < 0.67):
             flags.append("odd_even_mismatch_eb_like")
-        if p["depth_scatter_over_noise"] > 3 and p["depth_cv"] > 0.25:
+        # two alternating depths are an eclipsing binary, not a depth that varies
+        two_depths = "odd_even_mismatch_eb_like" in flags and "epoch_depth_cv" in p
+        seen = p["depth_cv"] if p["depth_scatter_over_noise"] > 3 and not two_depths else 0.0
+        every = p.get("epoch_depth_cv", 0.0) if p.get("epoch_depth_scatter_over_noise", 0.0) > 5 else 0.0
+        if max(seen, every) > 0.25:
             flags.append("periodic_variable_depth")
-            score += min(p["depth_cv"], 3.0)
-        if p["folded_asymmetry_chi2"] and p["folded_asymmetry_chi2"] > 4 and p["folded_asymmetry_frac"] > 0.1:
+            score += min(max(seen, every), 3.0)
+        if p["n_equal_dips_per_orbit"] >= 3:
+            flags.append("equal_dips_in_pattern")
+            score += 1.0
+        if p["folded_asymmetry_chi2"] and p["folded_asymmetry_chi2"] > ASYM_CHI2 and p["folded_asymmetry_frac"] > ASYM_FRAC:
             flags.append("periodic_asymmetric")
             score += min(np.log10(p["folded_asymmetry_chi2"]), 3.0)
     if len(deep_ap) >= 2:
