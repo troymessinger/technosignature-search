@@ -20,6 +20,8 @@ Steps for one star:
 """
 from __future__ import annotations
 
+from bisect import bisect_left, insort
+
 import numpy as np
 
 VERSION = 3               # bump when results change; older unit files are re-run
@@ -61,9 +63,17 @@ def _running_median(t, f, window, mask=None):
         return out
     lo = np.searchsorted(tu, t - window / 2)
     hi = np.searchsorted(tu, t + window / 2, side="right")
-    for i in range(len(t)):
-        if hi[i] - lo[i] >= 3:
-            out[i] = np.median(fu[lo[i]:hi[i]])
+    win, vals, a, b = [], fu.tolist(), 0, 0      # the window's values, kept sorted as it slides
+    for i, (l, h) in enumerate(zip(lo.tolist(), hi.tolist())):
+        while b < h:
+            insort(win, vals[b])
+            b += 1
+        while a < l:
+            del win[bisect_left(win, vals[a])]
+            a += 1
+        n = h - l
+        if n >= 3:
+            out[i] = win[n // 2] if n % 2 else (win[n // 2 - 1] + win[n // 2]) / 2
     bad = ~np.isfinite(out)
     if bad.any() and (~bad).sum() >= 2:
         out[bad] = np.interp(t[bad], t[~bad], out[~bad])
@@ -161,12 +171,28 @@ def _merge(short, long_):
     return sorted(out, key=lambda e: e["t_min"])
 
 
-def _covered_epochs(t_data, P, t0, dur):
-    """Number of predicted transit epochs that fall on data (>= 2 binned points within the transit window)."""
-    n = np.round((t_data - t0) / P)
-    near = np.abs(t_data - (t0 + n * P)) < max(dur / 2, BIN_DAYS)
-    ep, cnt = np.unique(n[near], return_counts=True)
-    return int((cnt >= 2).sum())
+def _covered_epochs(t_data, P, t0, dur, stop=np.inf):
+    """Number of predicted transit epochs that fall on data (>= 2 binned points within the transit window).
+    Counting ends early once it passes `stop`."""
+    half = min(max(dur / 2, BIN_DAYS), P / 2)
+    first, last = round((t_data[0] - t0) / P), round((t_data[-1] - t0) / P)
+    total = 0
+    for k in range(first, last + 1, 256):
+        c = t0 + P * np.arange(k, min(k + 256, last + 1))
+        total += int((t_data.searchsorted(c + half) - t_data.searchsorted(c - half, side="right") >= 2).sum())
+        if total > stop:
+            break
+    return total
+
+
+def _phase_neighbours(times, P, tol):
+    """For each time, how many of the times lie within tol of it once folded on period P (itself included)."""
+    if 2 * tol >= P:
+        return np.full(len(times), len(times))
+    ph = times % P
+    s = np.sort(ph)
+    s = np.concatenate([s - P, s, s + P])
+    return s.searchsorted(ph + tol) - s.searchsorted(ph - tol, side="right")
 
 
 def find_period(times, durations, t_data=None, max_harmonic=8, min_hit=0.6):
@@ -180,22 +206,29 @@ def find_period(times, durations, t_data=None, max_harmonic=8, min_hit=0.6):
         return None
     dur = float(np.median(durations))
     tol = max(0.1, 0.5 * dur)
-    best = None
+    best, n_best = None, 0
+    if t_data is not None:
+        # stretches of unbroken data: whatever t0 is, at least floor(length / P) predicted epochs fall on each one,
+        # so periods far too short for the number of events are skipped without testing every t0
+        unbroken = np.split(t_data, np.where(np.diff(t_data) >= 0.99 * min(max(dur / 2, BIN_DAYS), 0.1))[0] + 1)
+        unbroken = np.array([u[-1] - u[0] for u in unbroken])
     diffs = np.unique(np.round(np.abs(np.subtract.outer(times, times))[np.triu_indices(len(times), 1)], 4))
     for d in diffs[diffs > 0.2][:200]:
         for k in range(1, max_harmonic + 1):
             P = d / k
             if P < 0.2:
                 break
-            for t0 in times:
+            counts = _phase_neighbours(times, P, tol)
+            if t_data is not None and counts.max() < min_hit * np.floor(unbroken / P).sum():
+                continue
+            for i in np.where(counts >= max(3, n_best))[0]:
+                m, t0 = int(counts[i]), times[i]
+                if m < n_best or (best is not None and m == n_best and P <= best[0]):
+                    continue
+                if t_data is not None and m < min_hit * _covered_epochs(t_data, P, t0, dur, stop=m / min_hit):
+                    continue
                 ph = (times - t0) / P
-                member = np.abs(ph - np.round(ph)) * P < tol
-                m = int(member.sum())
-                if m < 3 or (best is not None and (m < best[2].sum() or (m == best[2].sum() and P <= best[0]))):
-                    continue
-                if t_data is not None and m < min_hit * _covered_epochs(t_data, P, t0, dur):
-                    continue
-                best = (float(P), float(t0), member)
+                best, n_best = (float(P), float(t0), np.abs(ph - np.round(ph)) * P < tol), m
     if best is None:
         return None
     # refine the ephemeris with a straight-line fit to event mid-times
