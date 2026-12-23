@@ -47,6 +47,12 @@ infrared waste heat and (b) can block a large fraction of the disk when it passe
 * A structure with f → 1 dims the white dwarf, which can move it out of the Gaia white dwarf selection.
 * WISE beams are 6–12″, so a background galaxy or a red neighbour can mimic an excess; check images before any
   claim (docs/cautions.md, step 1).
+  The Gaia-neighbour check misses galaxies too faint or too extended for Gaia. Both of the strongest
+  unexplained W3 excesses (EGGR 298 and LP 549-32, both at 29 pc) turned out on 2026-12-21 to be background
+  galaxies 2–8″ away that Legacy Survey DR10 forced photometry assigns the W3 flux to (see
+  `results/track_w/vetting.json`). The same check of the other 48 (2026-12-21) rejected 10 (neighbours or
+  noise), left 29 `open` (excess persists in forced photometry, which cannot exclude an optically invisible
+  background source) and could not test 9 (no Legacy DR10 data). Batch runs: track-d-followup `targets` input.
 * TESS is not used: most white dwarfs are too faint for TESS photometry.
 
 Earlier work: Zuckerman 2022 (MNRAS 514, 227) on the detectability of Dyson spheres around white dwarfs.
