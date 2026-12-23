@@ -29588,14 +29588,14 @@
  },
  "KIC 1570026": {
   "status": "rejected",
-  "reason": "1 dips, median length 4.6 d, deepest 0.21%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Likely a starspot episode, less certain than most. One 4.6 d dip of 0.2% at day 848.8, on the star itself, with a bump on both sides and starting just after a data gap. Smooth, no flat bottom, no sharp edges. The dip does not come back one rotation (about 22 d) later.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1868457": {
   "status": "rejected",
-  "reason": "2 dips, median length 6.6 d, deepest 0.26%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Likely a starspot episode, less certain than most. A smooth 6.6 d dip of 0.26% at day 827, on the star itself, with bumps on both sides and smaller waves in the weeks after it. Quiet otherwise.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1872084": {
@@ -29654,8 +29654,8 @@
  },
  "KIC 1726231": {
   "status": "rejected",
-  "reason": "9 dips, median length 1.1 d, deepest 0.49%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "The 0.49% dip at day 185 is only 0.10% in the raw pixels, and what is lost is centred about 8 arcsec from the star. The processing made most of it. The other dips are no deeper than the star's usual wiggles.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 2301389": {
@@ -29702,8 +29702,8 @@
  },
  "KIC 2161532": {
   "status": "rejected",
-  "reason": "10 dips, median length 4.7 d, deepest 0.21%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Likely a starspot episode, less certain than most. Dips of 0.21% and 0.12% about 21 d apart (days 620 and 641), close to the star's weak 22 d rotation signal, with bumps in between. Quiet otherwise. The raw flux drifts by several percent at the time.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 2164598": {
@@ -29720,14 +29720,14 @@
  },
  "KIC 2451643": {
   "status": "rejected",
-  "reason": "6 dips, median length 7.3 d, deepest 0.31%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Likely leftover instrument drift, less certain than most. The smooth 9 d dip of 0.2% at day 302 is a bend in a raw flux that rises by 3% over the same weeks. A larger wobble near day 1,160 sits at data gaps.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1293031": {
   "status": "rejected",
-  "reason": "Known KOI false positive. The raw flux jumps in steps next to the dips (about 126 d after the start of the data), so the dips are instrument steps.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Known KOI false positive. The 0.29% dip in the calibrated flux is only 0.03% in the raw pixels and sits next to steps in the raw flux, so the processing made it.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1570275": {
@@ -29762,14 +29762,14 @@
  },
  "KIC 2436593": {
   "status": "rejected",
-  "reason": "Period of 379 d rests on 3 dips of unequal depth in a noisy light curve, with 38% of the light from other stars. The dips are shallower in the raw flux and sit on noise of similar size. No repeatable shape.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "The dips come from a neighbour. In the pixel images of days 227.4 and 1363.4 the lost light sits 3.9 arcsec away, towards a brighter star (G = 14.4) 5.3 arcsec to the north-east. The 379 d period is not real: at day 606 the expected dip is missing.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 2556127": {
   "status": "rejected",
-  "reason": "Regular eclipses about every 0.2 d with two alternating depths: a close pair of stars. The depth changes with the season, as the share of light from a neighbouring star changes when Kepler rotates.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "Close pair of stars: eclipses every 0.4189 d with two alternating depths, about 0.6% and 0.4%, throughout the four years. The pair is this star or a 17th-magnitude star 3 arcsec away; either way it is an ordinary eclipsing binary.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1996679": {
@@ -29779,15 +29779,15 @@
   "date": "2026-12-23"
  },
  "KIC 2162635": {
-  "status": "needs_followup",
-  "reason": "Three short, clean dips of 0.46%, 0.15% and 0.21% at days 175.5, 992.0 and 1351.1, present in the raw flux, no common period. NASA's planet list calls it a candidate; the DR25 table lists a 495.8 d signal as a false positive. Most likely long-period planets or a background binary; needs a check of where on the image the light is lost.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "status": "rejected",
+  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing 4 to 6 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1430333": {
   "status": "needs_followup",
-  "reason": "One double dip of 0.33% lasting about 3 d, seen once in four years, away from gaps. The raw flux drifts at the same time, so an instrument effect is likely, but the double shape is not explained. Check neighbouring stars on the same chip.",
-  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "reason": "A real one-off dimming of the star itself, cause unknown. Around day 894.4 it fades by about 0.3% for 1.2 d, then by 0.15 to 0.2% around day 895.6, and recovers slowly. Every bright pixel loses the same share, and the lost light is centred on the star within 0.5 arcsec, so it is not one bad pixel or a neighbour. 256 quiet stars on the same part of the sky show no such dip (average 0.5% of its size, scatter 4.5%), though a few variable stars on the chip happen to have a smooth low at the same time. No repeat in the 63% of the four years that could be tested. The low around day 1005 is start-of-quarter drift that other stars share. Not in the 2025 list of Kepler exocomet candidates (arXiv:2510.14687). Natural options: two long-period planets, or a comet or dust cloud breaking up. Next: spectrum, and archival images for a close companion.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  }
 }

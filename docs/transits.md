@@ -65,7 +65,9 @@ searched for at all, because each quarter is divided by its own median. Being on
 signal's median place was 71st among 161 real stars.
 
 Real stars, re-run on 2026-12-23 with these rules (4,000 Kepler stars): 183 are on the ranked list, against 143 before. Of the 44
-new ones, a first look by eye found a natural or instrumental cause for 42; KIC 2162635 and KIC 1430333 need a further check.
+new ones, 43 have a natural or instrumental explanation, four of them only a likely one (KIC 1570026, 1868457, 2161532,
+2451643). Kepler's pixel images were compared in and out of the dips to see where the light is lost; for a few stars this gave
+no clear answer. One star is open: KIC 1430333 faded once by 0.3 %, on the star itself, for an unknown and probably natural reason.
 Reasons are in `results/vetting.json`. The other stars on the list have not been vetted.
 
 ## Known eclipsing binaries
