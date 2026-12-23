@@ -74,11 +74,13 @@ def main():
                      ("vizier_mirror_J/AJ/151/68", vizier_mirror), ("koi_fpflag_ss", koi_stellar_eclipses)]:
         try:
             got = fn()
-            sources[name] = len(got)
+            sources[name] = len(got) or "unavailable: no usable answer"
             ids |= got
         except Exception as e:
             sources[name] = f"unavailable: {str(e)[:120]}"
         print(name, sources[name])
+    if ids:
+        ids |= load()            # a source that is down today keeps the stars it gave before
     if not ids:
         raise SystemExit("no eclipsing-binary source was reachable; cache left unchanged")
     CACHE.parent.mkdir(parents=True, exist_ok=True)

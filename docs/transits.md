@@ -64,10 +64,15 @@ Slow dips are the largest blind spot: the trend removal eats them or they touch 
 searched for at all, because each quarter is divided by its own median. Being on the list is not enough either: a surviving
 signal's median place was 71st among 161 real stars.
 
+Real stars, re-run on 2026-12-23 with these rules (4,000 Kepler stars): 183 are on the ranked list, against 143 before. Of the 44
+new ones, a first look by eye found a natural or instrumental cause for 42; KIC 2162635 and KIC 1430333 need a further check.
+Reasons are in `results/vetting.json`. The other stars on the list have not been vetted.
+
 ## Known eclipsing binaries
 
 `python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copies,
-and KOIs flagged as stellar eclipses; until 2026-12-23 only the KOI flags could be reached) in `results/transits/known_ebs.json`. The summary sets them aside
+and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The full catalogue answers only now and then,
+so the list still holds only the 2,199 KOI flags (checked 2026-12-23): some known binaries stay on the ranked list. The summary sets them aside
 (`set_aside` counts), as well as KOI false positives with an odd/even depth mismatch. They stay in the
 unit files.
 
