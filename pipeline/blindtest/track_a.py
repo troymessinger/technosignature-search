@@ -160,6 +160,7 @@ def vet_all(targets: list[dict]) -> dict[int, dict]:
         for i in range(0, len(todo), 200):
             for r in autovet.run_batch(todo.iloc[i:i + 200]):
                 done[r["source_id"]] = r
+            print(f"round {attempt + 1}: {len(done)} checked", flush=True)
         todo = todo[[done[int(s)]["status"] == "pending" or bool(done[int(s)]["missing"]) for s in todo["source_id"]]]
         if todo.empty:
             break
@@ -191,20 +192,49 @@ def pack_entry(cand: dict, ev: dict) -> dict:
     return {"galactic_l_deg": round(float(lon)), "galactic_b_deg": round(lat), **keep, "evidence": e}
 
 
-def fetch_cutouts(cand: dict, stem: pathlib.Path):
+def _get_image(url: str) -> bytes | None:
     import requests
+    for _ in range(2):
+        try:
+            r = requests.get(url, timeout=(10, 30))
+            if r.ok and r.headers.get("content-type", "").startswith("image"):
+                return r.content
+        except requests.RequestException:
+            pass
+    return None
+
+
+def _ps1_url(ra: float, dec: float) -> str | None:
+    """Pan-STARRS1 colour cutout, 34" wide like the Legacy one."""
+    import requests
+    try:
+        r = requests.get("https://ps1images.stsci.edu/cgi-bin/ps1filenames.py",
+                         params={"ra": ra, "dec": dec, "filters": "gri"}, timeout=(10, 30))
+        rows = [line.split() for line in r.text.splitlines()[1:]]
+        f = {x[4]: x[7] for x in rows}
+        return ("https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?size=136&output_size=272&format=jpg"
+                f"&ra={ra}&dec={dec}&red={f['i']}&green={f['r']}&blue={f['g']}")
+    except (requests.RequestException, KeyError, IndexError):
+        return None
+
+
+def fetch_cutouts(jobs: list[tuple[dict, pathlib.Path]]):
+    """Images for the pack, in parallel with short timeouts: legacysurvey.org can hang, and images are optional."""
+    from concurrent.futures import ThreadPoolExecutor
 
     from pipeline.vet import CUTOUTS
-    for name, url in CUTOUTS.items():
-        for attempt in range(3):
-            try:
-                r = requests.get(url.format(ra=cand["ra"], dec=cand["dec"]), timeout=60)
-                if r.ok and r.headers.get("content-type", "").startswith("image"):
-                    stem.with_name(f"{stem.name}_{name}").write_bytes(r.content)
-                    break
-            except requests.RequestException:
-                pass
-            time.sleep(5)
+
+    def one(job):
+        cand, stem = job
+        urls = {n: u.format(ra=cand["ra"], dec=cand["dec"]) for n, u in CUTOUTS.items()}
+        urls["ps1.jpg"] = _ps1_url(cand["ra"], cand["dec"])
+        for name, url in urls.items():
+            img = _get_image(url) if url else None
+            if img:
+                stem.with_name(f"{stem.name}_{name}").write_bytes(img)
+
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(one, jobs))
 
 
 # ---------------------------------------------------------------- commands
@@ -274,14 +304,15 @@ def cmd_vet(a, cfg):
     reals = [c for c in real if ev[c["source_id"]]["status"] == "pass"][:cfg["pack_size"] - len(fakes)]
     entries = [("fake", p["candidate"], p["evidence"]) for p in fakes]
     entries += [("real", c, ev[c["source_id"]]["evidence"]) for c in reals]
-    pack, key = {}, {}
+    pack, key, shots = {}, {}, []
     (pack_dir / "cutouts").mkdir(exist_ok=True)
     for n, i in enumerate(rng.permutation(len(entries)), 1):
         what, cand, evid = entries[i]
         bid = f"{cfg['prefix']}-{n:02d}"
         pack[bid] = pack_entry(cand, evid)
         key[bid] = {"what": what, "source_id": int(cand["source_id"])}
-        fetch_cutouts(cand, pack_dir / "cutouts" / bid)
+        shots.append((cand, pack_dir / "cutouts" / bid))
+    fetch_cutouts(shots)
     (pack_dir / "pack.json").write_text(json.dumps(pack, indent=1, default=autovet._clean) + "\n")
     kp = sealed / "key.json"
     kp.write_text(json.dumps({"config": cfg, "vet_seed": seed, "units": [{"unit": u["unit"], "seed": u["seed"]} for u in found],
