@@ -29780,7 +29780,7 @@
  },
  "KIC 2162635": {
   "status": "rejected",
-  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing 4 to 6 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive.",
+  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing about 4 to 7 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive.",
   "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
