@@ -64,17 +64,18 @@ Slow dips are the largest blind spot: the trend removal eats them or they touch 
 searched for at all, because each quarter is divided by its own median. Being on the list is not enough either: a surviving
 signal's median place was 71st among 161 real stars.
 
-Real stars, re-run on 2026-12-23 with these rules (4,000 Kepler stars): 183 are on the ranked list, against 143 before. Of the 44
-new ones, 43 have a natural or instrumental explanation, four of them only a likely one (KIC 1570026, 1868457, 2161532,
-2451643). Kepler's pixel images were compared in and out of the dips to see where the light is lost; for a few stars this gave
-no clear answer. One star is open: KIC 1430333 faded once by 0.3 %, on the star itself, for an unknown and probably natural reason.
-Reasons are in `results/vetting.json`. The other stars on the list have not been vetted.
+Real stars, re-run on 2026-12-23 with these rules (4,000 Kepler stars): 183 were flagged, against 143 before. Every one of them
+has been looked at, and Kepler's pixel images were compared in and out of the dips to see where the light is lost (for some stars
+this gave no clear answer). Most are ordinary starspot waves; a few are eclipsing pairs, neighbours' light or instrument steps.
+Four explanations are only likely (KIC 1570026, 1868457, 2161532, 2451643). Two stars are open, with probably natural causes:
+KIC 1430333, which faded once by 0.3 %, and KIC 2155012, with irregular dips of up to 0.6 %. Reasons are in
+`results/vetting.json`. With the full eclipsing-binary catalogue, 178 stars remain on the list.
 
 ## Known eclipsing binaries
 
 `python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copies,
-and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The full catalogue answers only now and then,
-so the list still holds only the 2,199 KOI flags (checked 2026-12-23): some known binaries stay on the ranked list. The summary sets them aside
+and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The full catalogue answers only now and
+then; it was last read on 2026-12-23, and the list holds 3,710 stars. The summary sets them aside
 (`set_aside` counts), as well as KOI false positives with an odd/even depth mismatch. They stay in the
 unit files.
 

@@ -17,20 +17,19 @@
   "periodic_asymmetric": 7,
   "download_failed": 1
  },
- "n_flagged": 183,
+ "n_flagged": 178,
  "set_aside": {
-  "known_eclipsing_binary": 22
+  "known_eclipsing_binary": 27
  },
- "known_eb_list_size": 2199,
+ "known_eb_list_size": 3710,
  "flag_counts": {
-  "aperiodic_deep_dips": 84,
-  "multi_day_dips": 172,
-  "periodic_variable_depth": 5,
+  "aperiodic_deep_dips": 83,
+  "multi_day_dips": 170,
+  "periodic_variable_depth": 4,
   "odd_even_mismatch_eb_like": 3,
   "mostly_near_gaps": 84,
-  "strong_stellar_variability": 35,
-  "periodic_asymmetric": 2,
-  "single_deep_dip": 93
+  "strong_stellar_variability": 34,
+  "single_deep_dip": 92
  },
  "top20": [
   {

@@ -29780,14 +29780,848 @@
  },
  "KIC 2162635": {
   "status": "rejected",
-  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing about 4 to 7 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive.",
+  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing about 4 to 7 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive. It is listed in the Kepler eclipsing-binary catalogue.",
   "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  },
  "KIC 1430333": {
   "status": "needs_followup",
-  "reason": "A real one-off dimming of the star itself, cause unknown. Around day 894.4 it fades by about 0.3% for 1.2 d, then by 0.15 to 0.2% around day 895.6, and recovers slowly. Every bright pixel loses the same share, and the lost light is centred on the star within 0.5 arcsec, so it is not one bad pixel or a neighbour. 256 quiet stars on the same part of the sky show no such dip (average 0.5% of its size, scatter 4.5%), though a few variable stars on the chip happen to have a smooth low at the same time. No repeat in the 63% of the four years that could be tested. The low around day 1005 is start-of-quarter drift that other stars share. Not in the 2025 list of Kepler exocomet candidates (arXiv:2510.14687). Natural options: two long-period planets, or a comet or dust cloud breaking up. Next: spectrum, and archival images for a close companion.",
+  "reason": "A real one-off dimming of the star itself, cause unknown. Around day 894.4 it fades by about 0.3% for 1.2 d, then by 0.15 to 0.2% around day 895.6, and recovers slowly. Every bright pixel loses the same share, and the lost light is centred on the star within 0.5 arcsec, so it is not one bad pixel or a neighbour. 256 quiet stars on the same part of the sky show no such dip (average 0.5% of its size, scatter 4.5%), though a few variable stars on the chip happen to have a smooth low at the same time. No repeat in the 63% of the four years that could be tested. The low around day 1005 is start-of-quarter drift that other stars share. Not in the 2025 list of Kepler exocomet candidates (arXiv:2510.14687). Natural options: two long-period planets, or a comet or dust cloud breaking up. Archives: a 2012 LAMOST spectrum shows an ordinary G2 star; Gaia sees one star with no sign of a companion (RUWE 0.98); 8 sectors of TESS data (2019 to 2024) show no clear repeat, but a dip this shallow would be close to TESS's limit. No high-resolution image found. Not in two published lists of long-period Kepler planets (arXiv:1607.08237, 1901.01974). Next: high-resolution imaging and precise radial velocities.",
   "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1435448": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 8 arcsec from the star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2010191": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 7 arcsec from the star. Also a KOI false positive.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2018437": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 5 arcsec from the star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2142730": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 5 arcsec from the star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2439144": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 6 arcsec from the star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2442569": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others. In the pixel images the lost light sits 8 arcsec from the star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2164834": {
+  "status": "rejected",
+  "reason": "A neighbour's light. The variations appear only in the quarters when Kepler was turned one particular way, and are missing in the others.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2017224": {
+  "status": "rejected",
+  "reason": "Not this star. Half the light in the mask is from other stars, the wiggles appear in a few quarters only, and the raw pixels show almost none of the dip (0.06% or less against 0.5%). What is lost sits about 4 arcsec away.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2437781": {
+  "status": "rejected",
+  "reason": "Extra noise in quarter 2 only; the star is quiet in the rest of the four years. The deepest dip is 0.6% in the calibrated flux and 0.07% in the raw pixels.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1572114": {
+  "status": "rejected",
+  "reason": "Swings of up to 10% in one quarter (days 440 to 540) and quiet otherwise. In the raw pixels the change is centred 7 arcsec from the star, so it is a neighbour or an instrument effect in that quarter.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1027016": {
+  "status": "rejected",
+  "reason": "Steady waves every 1.2 d that grow and fade, centred about 6 arcsec from the star in the pixel images: a neighbouring variable star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2140389": {
+  "status": "rejected",
+  "reason": "Known KOI false positive. Regular eclipses whose lost light sits 5.5 arcsec from the star, and whose depth depends on how Kepler was turned: an eclipsing pair next to it.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1720673": {
+  "status": "rejected",
+  "reason": "Jumps of up to 40% that start and stop at quarter edges, with flat light between them. An instrument or mask effect, not dips.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1027740": {
+  "status": "rejected",
+  "reason": "The 0.7% dip at day 1,326 is only 0.04% in the raw pixels, whose flux wobbles strongly at the time. The processing made it. The rest is starspot-like waves.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2012640": {
+  "status": "rejected",
+  "reason": "One sudden step at the restart after a data gap (day 736), then a slow return. A known Kepler effect.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2305871": {
+  "status": "rejected",
+  "reason": "A single half-hour reading, 0.5% low, at day 1077.6. One reading is not a dip that can be tested; most likely a glitch.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2449245": {
+  "status": "rejected",
+  "reason": "A sudden step down in the raw flux at day 200, then a slow return over days: a drop in detector sensitivity, not a dip with two sides.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2570881": {
+  "status": "rejected",
+  "reason": "All the deep dips are in the first ten days of the mission (days 122 to 128), when the raw flux drifts by over 1%. Quiet afterwards.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2020086": {
+  "status": "rejected",
+  "reason": "The 14 d dip at day 151 is a bend in a raw flux that falls steeply at the time, just before the end of quarter 1. Likely leftover instrument drift.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1717717": {
+  "status": "rejected",
+  "reason": "Not this star. One dip at day 1439.2, lasting 1 d, appears at the same moment in KIC 1717717 and KIC 1717722, which are 5.5 arcsec apart. In the pixel images of KIC 1717717 the lost light sits on a third star (G = 17.0) 4.5 arcsec to its west. That star would have to fade by very roughly 20%, which fits an eclipse in a wide pair of stars.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1717722": {
+  "status": "rejected",
+  "reason": "Not this star. One dip at day 1439.2, lasting 1 d, appears at the same moment in KIC 1717717 and KIC 1717722, which are 5.5 arcsec apart. In the pixel images of KIC 1717717 the lost light sits on a third star (G = 17.0) 4.5 arcsec to its west. That star would have to fade by very roughly 20%, which fits an eclipse in a wide pair of stars.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1722276": {
+  "status": "rejected",
+  "reason": "Catalogued eclipsing binary (Kepler EB catalogue, 569.95 d). The three eclipses are on the star itself and get both shallower and shorter: 3.0%, 1.9%, 0.9% at days 248.9, 818.9 and 1388.8. That is what a slowly tilting orbit does, usually because of a third star.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2010607": {
+  "status": "rejected",
+  "reason": "Catalogued eclipsing binary and KOI false positive: a regular 0.12% dip with a small brightening every 18.63 d.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2155012": {
+  "status": "needs_followup",
+  "reason": "Dips of 0.3 to 0.6% lasting 2 to 5 d, in clusters around days 260 to 340 and 510 to 620, with no steady period. The sharpest, at day 575.6, is narrow, stands alone and is in the raw flux; the lost light is on the star within 0.2 arcsec. Too narrow to be a spot on a star turning in 20 d, and the dips do not repeat at any shorter period. The star is an ordinary F0 star in two LAMOST spectra, with no infrared excess in WISE. Not found in the literature. Natural options: short-lived spots, or passing dust or comets. Next: a closer look at the shapes, and new observations.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 892834": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 14 d. The deepest dip counted (2.6%, 8 d wide, day 931) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 892882": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.0%, 8 d wide, day 1079) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 893383": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (0.7%, 6 d wide, day 989) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1026957": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 21 d. The deepest dip counted (2.8%, 12 d wide, day 490) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this. Also in the Kepler eclipsing-binary catalogue and a planet host.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1292666": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (1.0%, 6 d wide, day 367) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1293835": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The deepest dip counted (3.5%, 11 d wide, day 408) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1293907": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 26 d. The deepest dip counted (0.6%, 9 d wide, day 1346) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1295195": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.6%, 11 d wide, day 149) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1297058": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 27 d. The deepest dip counted (1.0%, 11 d wide, day 420) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1432469": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (0.6%, 13 d wide, day 826) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1432745": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (2.1%, 10 d wide, day 697) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1433104": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (2.0%, 10 d wide, day 945) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1434708": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.6%, 11 d wide, day 156) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1570191": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (1.3%, 7 d wide, day 560) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1570711": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (0.6%, 7 d wide, day 922) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1571364": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.3%, 10 d wide, day 1365) is one of these waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1575580": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (0.7%, 10 d wide, day 1209) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1576108": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (0.5%, 10 d wide, day 1225) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1577315": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (2.0%, 7 d wide, day 1546) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1701679": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The dips counted are small breaks on much bigger waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1718985": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 14 d. The deepest dip counted (1.5%, 6 d wide, day 931) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1723157": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (1.5%, 8 d wide, day 1383) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1723908": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (0.7%, 9 d wide, day 750) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1724096": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 35 d. The deepest dip counted (0.4%, 14 d wide, day 1199) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1849547": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 21 d. The deepest dip counted (1.9%, 8 d wide, day 1570) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1864258": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The dips counted are small breaks on much bigger waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1864305": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (2.9%, 9 d wide, day 1519) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1865174": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (1.1%, 8 d wide, day 961) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1865206": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.6%, 14 d wide, day 143) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1865698": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 14 d. The deepest dip counted (2.6%, 8 d wide, day 203) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1866058": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (2.0%, 8 d wide, day 469) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1866366": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The deepest dip counted (3.8%, 8 d wide, day 144) is one of these waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1867210": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (1.3%, 12 d wide, day 1205) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1867462": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (0.9%, 7 d wide, day 420) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1867645": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 12 d. The deepest dip counted (2.6%, 9 d wide, day 467) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1867740": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 10 d. The deepest dip counted (3.9%, 7 d wide, day 792) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1869783": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 26 d. The deepest dip counted (1.8%, 12 d wide, day 587) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1870480": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (2.6%, 7 d wide, day 578) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1870952": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (1.1%, 11 d wide, day 781) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1872802": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (2.1%, 7 d wide, day 1080) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1995443": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (1.3%, 8 d wide, day 925) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1995526": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (1.2%, 8 d wide, day 859) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1995840": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 12 d. The deepest dip counted (2.3%, 9 d wide, day 143) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1996721": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 33 d. The deepest dip counted (0.4%, 12 d wide, day 451) is one of these waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2010152": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (0.6%, 10 d wide, day 198) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this. (KOI: false positive.)",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2010374": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 15 d. The deepest dip counted (1.9%, 6 d wide, day 1568) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2011440": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (1.6%, 9 d wide, day 267) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2013503": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (3.6%, 10 d wide, day 1044) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2014065": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.9%, 11 d wide, day 1449) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2015302": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 30 d. The deepest dip counted (1.5%, 11 d wide, day 1445) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2015703": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.9%, 6 d wide, day 715) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2015767": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (1.8%, 7 d wide, day 751) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2016452": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.5%, 10 d wide, day 526) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2016657": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 10 d. The deepest dip counted (1.3%, 5 d wide, day 146) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2017962": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (1.4%, 11 d wide, day 1534) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2018492": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 30 d. The deepest dip counted (1.4%, 11 d wide, day 853) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2018541": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The dips counted are small breaks on much bigger waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2020185": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (2.4%, 10 d wide, day 820) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2141003": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 29 d. The deepest dip counted (0.6%, 11 d wide, day 652) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2141150": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (1.8%, 11 d wide, day 953) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2141179": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.0%, 8 d wide, day 619) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2141193": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (2.6%, 12 d wide, day 1503) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2141812": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (1.1%, 8 d wide, day 548) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2154965": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 11 d. The deepest dip counted (3.0%, 5 d wide, day 1547) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2156061": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 30 d. The deepest dip counted (0.6%, 9 d wide, day 822) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2156718": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (0.9%, 6 d wide, day 1495) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2156807": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 29 d. The deepest dip counted (1.6%, 11 d wide, day 1396) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2156848": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (2.7%, 5 d wide, day 1510) is one of these waves. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2157184": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 29 d. The deepest dip counted (1.3%, 9 d wide, day 425) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2157676": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (0.9%, 10 d wide, day 862) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2158543": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.7%, 10 d wide, day 156) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2158781": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The deepest dip counted (2.4%, 11 d wide, day 619) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2163634": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 30 d. The deepest dip counted (0.9%, 11 d wide, day 342) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2164522": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.1%, 12 d wide, day 862) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2164604": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (0.9%, 8 d wide, day 1573) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2167151": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (0.8%, 8 d wide, day 1449) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2282652": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 15 d. The deepest dip counted (2.2%, 9 d wide, day 1083) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2283092": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 34 d. The deepest dip counted (0.7%, 15 d wide, day 825) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2298305": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 15 d. The deepest dip counted (3.0%, 9 d wide, day 779) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2298664": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (2.5%, 9 d wide, day 512) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2300253": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (2.1%, 9 d wide, day 1351) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2302281": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.1%, 7 d wide, day 668) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2302288": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (0.6%, 7 d wide, day 1109) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2302787": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 21 d. The deepest dip counted (1.3%, 9 d wide, day 1018) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2302997": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 26 d. The deepest dip counted (2.1%, 10 d wide, day 1048) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this. (KOI: candidate.)",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2303102": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 21 d. The deepest dip counted (1.7%, 9 d wide, day 1312) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2304422": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (2.2%, 12 d wide, day 363) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2304757": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (2.2%, 11 d wide, day 221) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2305167": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (0.9%, 10 d wide, day 1463) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2305311": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 29 d. The deepest dip counted (1.0%, 10 d wide, day 555) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this. (KOI: false positive.)",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2309478": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (1.9%, 7 d wide, day 1354) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2422296": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (1.7%, 8 d wide, day 671) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2423836": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 26 d. The deepest dip counted (0.8%, 12 d wide, day 1045) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2424793": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (3.6%, 9 d wide, day 244) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2425184": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (3.2%, 9 d wide, day 785) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2425537": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.0%, 10 d wide, day 1320) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2437317": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 37 d. The deepest dip counted (2.1%, 15 d wide, day 1385) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2437359": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 16 d. The deepest dip counted (1.9%, 6 d wide, day 1542) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2437996": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 15 d. The deepest dip counted (1.6%, 8 d wide, day 820) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2438151": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 49 d. The deepest dip counted (5.5%, 16 d wide, day 748) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2441989": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 38 d. The deepest dip counted (2.0%, 11 d wide, day 754) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2443309": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes. The deepest dip counted (0.6%, 13 d wide, day 1234) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2445329": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (2.2%, 10 d wide, day 677) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2445598": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 19 d. The deepest dip counted (1.6%, 6 d wide, day 1209) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2448299": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (0.9%, 6 d wide, day 677) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2448311": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 24 d. The deepest dip counted (2.1%, 10 d wide, day 1574) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2448426": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 13 d. The deepest dip counted (0.5%, 6 d wide, day 1310) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2448874": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.7%, 13 d wide, day 207) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2449047": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 12 d. The deepest dip counted (1.8%, 7 d wide, day 1170) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2449818": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 21 d. The deepest dip counted (1.5%, 10 d wide, day 1136) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2451734": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 22 d. The deepest dip counted (1.5%, 8 d wide, day 744) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2553816": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (0.8%, 9 d wide, day 834) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2555004": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 17 d. The deepest dip counted (0.8%, 8 d wide, day 144) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2558016": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 20 d. The deepest dip counted (1.6%, 8 d wide, day 585) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2572490": {
+  "status": "rejected",
+  "reason": "The light goes up and down in smooth waves all the time or in long episodes, repeating about every 18 d. The deepest dip counted (1.4%, 11 d wide, day 153) is one of these waves. In the pixel images the light is lost at the star itself. Slow rotation with changing starspots, or another slow change of the star, explains this.",
+  "checked_by": "Claude, light curves by eye plus Kepler pixel images (in-dip minus out-of-dip)",
   "date": "2026-12-23"
  }
 }
