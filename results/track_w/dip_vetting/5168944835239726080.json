@@ -1,0 +1,96 @@
+{
+ "gaia_id": "5168944835239726080",
+ "ra": 51.666946,
+ "dec": -6.601897,
+ "G": 15.76,
+ "n_epochs": 949,
+ "n_dips": 11,
+ "n_rises": 0,
+ "normal_epochs_not_clean": 0.061,
+ "quality": {
+  "suspect_psf": 11
+ },
+ "dips": [
+  {
+   "hjd": 2458713.98392,
+   "filter": "zg",
+   "depth": 0.256,
+   "comp_fade": 0.001,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2458715.00559,
+   "filter": "zg",
+   "depth": 0.399,
+   "comp_fade": -0.021,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2458871.65116,
+   "filter": "zg",
+   "depth": 0.4,
+   "comp_fade": -0.021,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2459092.94278,
+   "filter": "zg",
+   "depth": 0.31,
+   "comp_fade": 0.002,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2459182.73099,
+   "filter": "zg",
+   "depth": 0.258,
+   "comp_fade": 0.005,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460596.94971,
+   "filter": "zg",
+   "depth": 0.36,
+   "comp_fade": -0.004,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2458862.69641,
+   "filter": "zr",
+   "depth": 0.315,
+   "comp_fade": 0.001,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460576.91725,
+   "filter": "zr",
+   "depth": 0.223,
+   "comp_fade": 0.007,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460591.97577,
+   "filter": "zr",
+   "depth": 0.234,
+   "comp_fade": 0.006,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460925.94074,
+   "filter": "zr",
+   "depth": 0.17,
+   "comp_fade": 0.005,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460943.0019,
+   "filter": "zr",
+   "depth": 0.266,
+   "comp_fade": -0.023,
+   "quality": "suspect_psf"
+  }
+ ],
+ "period": {
+  "n_events": 0,
+  "searched": false
+ }
+}

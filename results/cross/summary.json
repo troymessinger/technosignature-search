@@ -1,0 +1,638 @@
+{
+ "date": "2026-12-23T08:17:17+00:00",
+ "units": 412,
+ "stars": 2231803,
+ "rerun_vs_committed": {
+  "stars": 2231803,
+  "ir_tested": 596900,
+  "dip_tested": 684762,
+  "ir_committed": 4830,
+  "ir_rerun": 4835,
+  "ir_same": 4829,
+  "ir_tested_committed": 596613,
+  "dip_committed": 4142,
+  "dip_rerun": 4141,
+  "dip_tested_committed": 684762
+ },
+ "tested": {
+  "IR": 596900,
+  "FAINT": 2104159,
+  "DIP": 683255
+ },
+ "pairs": [
+  {
+   "pair": "IR+FAINT",
+   "tested_in_both": 596752,
+   "levels": {
+    "strong_IR+strong_FAINT": {
+     "n_a": 4760,
+     "n_b": 342,
+     "observed": 58,
+     "expected_unmatched": 2.73,
+     "expected_matched_type": 12.18,
+     "sd_matched_type": 3.22,
+     "expected_matched_place": 10.37,
+     "sd_matched_place": 2.97
+    },
+    "strong_IR+weak_FAINT": {
+     "n_a": 4760,
+     "n_b": 737,
+     "observed": 108,
+     "expected_unmatched": 5.88,
+     "expected_matched_type": 28.41,
+     "sd_matched_type": 4.85,
+     "expected_matched_place": 20.55,
+     "sd_matched_place": 4.17
+    },
+    "weak_IR+strong_FAINT": {
+     "n_a": 12537,
+     "n_b": 342,
+     "observed": 87,
+     "expected_unmatched": 7.18,
+     "expected_matched_type": 33.08,
+     "sd_matched_type": 4.74,
+     "expected_matched_place": 24.71,
+     "sd_matched_place": 4.29
+    },
+    "weak_IR+weak_FAINT": {
+     "n_a": 12537,
+     "n_b": 737,
+     "observed": 166,
+     "expected_unmatched": 15.48,
+     "expected_matched_type": 73.96,
+     "sd_matched_type": 6.87,
+     "expected_matched_place": 50.0,
+     "sd_matched_place": 6.08
+    }
+   },
+   "observed_at_expected": {
+    "0.1": 0,
+    "0.3": 0,
+    "1": 2,
+    "3": 8,
+    "10": 33,
+    "30": 90,
+    "100": 265
+   }
+  },
+  {
+   "pair": "IR+DIP",
+   "tested_in_both": 290833,
+   "levels": {
+    "strong_IR+strong_DIP": {
+     "n_a": 1653,
+     "n_b": 978,
+     "observed": 38,
+     "expected_unmatched": 5.56,
+     "expected_matched_type": 7.23,
+     "sd_matched_type": 2.57,
+     "expected_matched_place": 9.38,
+     "sd_matched_place": 2.97
+    },
+    "strong_IR+weak_DIP": {
+     "n_a": 1653,
+     "n_b": 5862,
+     "observed": 69,
+     "expected_unmatched": 33.32,
+     "expected_matched_type": 30.36,
+     "sd_matched_type": 5.24,
+     "expected_matched_place": 43.28,
+     "sd_matched_place": 6.33
+    },
+    "weak_IR+strong_DIP": {
+     "n_a": 4616,
+     "n_b": 978,
+     "observed": 59,
+     "expected_unmatched": 15.52,
+     "expected_matched_type": 20.28,
+     "sd_matched_type": 4.21,
+     "expected_matched_place": 23.88,
+     "sd_matched_place": 4.66
+    },
+    "weak_IR+weak_DIP": {
+     "n_a": 4616,
+     "n_b": 5862,
+     "observed": 126,
+     "expected_unmatched": 93.04,
+     "expected_matched_type": 81.06,
+     "sd_matched_type": 8.44,
+     "expected_matched_place": 112.92,
+     "sd_matched_place": 10.08
+    }
+   },
+   "observed_at_expected": {
+    "0.1": 0,
+    "0.3": 0,
+    "1": 2,
+    "3": 8,
+    "10": 25,
+    "30": 79,
+    "100": 206
+   }
+  },
+  {
+   "pair": "FAINT+DIP",
+   "tested_in_both": 585468,
+   "levels": {
+    "strong_FAINT+strong_DIP": {
+     "n_a": 295,
+     "n_b": 1742,
+     "observed": 6,
+     "expected_unmatched": 0.88,
+     "expected_matched_type": 0.54,
+     "sd_matched_type": 0.73,
+     "expected_matched_place": 0.54,
+     "sd_matched_place": 0.73
+    },
+    "strong_FAINT+weak_DIP": {
+     "n_a": 295,
+     "n_b": 9155,
+     "observed": 15,
+     "expected_unmatched": 4.61,
+     "expected_matched_type": 1.91,
+     "sd_matched_type": 1.37,
+     "expected_matched_place": 2.42,
+     "sd_matched_place": 1.54
+    },
+    "weak_FAINT+strong_DIP": {
+     "n_a": 600,
+     "n_b": 1742,
+     "observed": 9,
+     "expected_unmatched": 1.79,
+     "expected_matched_type": 1.18,
+     "sd_matched_type": 1.08,
+     "expected_matched_place": 1.41,
+     "sd_matched_place": 1.18
+    },
+    "weak_FAINT+weak_DIP": {
+     "n_a": 600,
+     "n_b": 9155,
+     "observed": 20,
+     "expected_unmatched": 9.38,
+     "expected_matched_type": 4.18,
+     "sd_matched_type": 2.02,
+     "expected_matched_place": 5.46,
+     "sd_matched_place": 2.31
+    }
+   },
+   "observed_at_expected": {
+    "0.1": 0,
+    "0.3": 2,
+    "1": 3,
+    "3": 9,
+    "10": 17,
+    "30": 30,
+    "100": 72
+   }
+  }
+ ],
+ "triple": {
+  "tested_in_all_three": 290801,
+  "strong": {
+   "observed": 1,
+   "expected_matched_type": 0.0016,
+   "source_ids": [
+    "1635581274974672768"
+   ]
+  },
+  "weak": {
+   "observed": 1,
+   "expected_matched_type": 0.0325,
+   "source_ids": [
+    "1635581274974672768"
+   ]
+  }
+ },
+ "other_searches": [
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "strong",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.003,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "IR",
+   "level": "strong",
+   "in_both_samples": 617,
+   "observed": 33,
+   "expected_matched_type": 29.261,
+   "source_ids": [
+    "18512103615307648",
+    "2316976663956746624",
+    "2320998853585525632",
+    "2338377459496220032",
+    "2340329539312677888",
+    "2348351713587309568",
+    "2451838022871837312",
+    "2457106882592567936",
+    "2518079166038469504",
+    "2612171866450404992",
+    "2677228629435903104",
+    "2728099321601525504",
+    "2781872793183604096",
+    "2900979348769551744",
+    "2907397747897070336",
+    "2961556048549735552",
+    "2967287596507432704",
+    "3010113299530081664",
+    "3289902690554574464",
+    "3463905353452403840",
+    "3507659250447827840",
+    "3532027383058513664",
+    "3587107658569000960",
+    "3632431245852247808",
+    "3654244525755119872",
+    "3708936226985984128",
+    "3712858597278688000",
+    "598227272898162944",
+    "601994405893360768",
+    "647092490213961344",
+    "65113559634339200",
+    "653239928447149056",
+    "669263008318337408"
+   ]
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "strong",
+   "in_both_samples": 19,
+   "observed": 0,
+   "expected_matched_type": 0.056,
+   "source_ids": []
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "strong",
+   "in_both_samples": 19,
+   "observed": 1,
+   "expected_matched_type": 0.161,
+   "source_ids": [
+    "145203159127518336"
+   ]
+  },
+  {
+   "list": "white dwarf infrared excess (not rejected)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "strong",
+   "in_both_samples": 9,
+   "observed": 9,
+   "expected_matched_type": 0.078,
+   "source_ids": [
+    "1037258898615762048",
+    "1145515812758308096",
+    "1429618420396285952",
+    "1923682286712356992",
+    "254092090595748096",
+    "2660358032257156736",
+    "3251748915515143296",
+    "3338631946385925248",
+    "3455921181049073280"
+   ]
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "weak",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.005,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "IR",
+   "level": "weak",
+   "in_both_samples": 617,
+   "observed": 48,
+   "expected_matched_type": 42.229,
+   "source_ids": [
+    "1808282768947879808",
+    "18512103615307648",
+    "2316976663956746624",
+    "2320998853585525632",
+    "2338377459496220032",
+    "2340329539312677888",
+    "2348351713587309568",
+    "2380618737730042752",
+    "2451838022871837312",
+    "2457106882592567936",
+    "2494336311948357504",
+    "2518079166038469504",
+    "2547964815499312768",
+    "2612171866450404992",
+    "2677228629435903104",
+    "2728099321601525504",
+    "2748803984545576320",
+    "2781872793183604096",
+    "2845296369086334720",
+    "2900979348769551744",
+    "2907308172059100544",
+    "2907397747897070336",
+    "2961556048549735552",
+    "2967287596507432704",
+    "2974295368225211776",
+    "2988329637719192960",
+    "3010113299530081664",
+    "3289902690554574464",
+    "3310634944368705664",
+    "3408814357702682368",
+    "3463905353452403840",
+    "3496266901235127808",
+    "3507659250447827840",
+    "3532027383058513664",
+    "3587107658569000960",
+    "3632431245852247808",
+    "3654244525755119872",
+    "3708936226985984128",
+    "3712858597278688000",
+    "598227272898162944",
+    "598314443554350464",
+    "600004977042474240",
+    "601994405893360768",
+    "647092490213961344",
+    "65113559634339200",
+    "653239928447149056",
+    "660248627877592320",
+    "669263008318337408"
+   ]
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "weak",
+   "in_both_samples": 19,
+   "observed": 0,
+   "expected_matched_type": 0.168,
+   "source_ids": []
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "weak",
+   "in_both_samples": 19,
+   "observed": 1,
+   "expected_matched_type": 0.559,
+   "source_ids": [
+    "145203159127518336"
+   ]
+  },
+  {
+   "list": "white dwarf infrared excess (not rejected)",
+   "subset": "flagged",
+   "channel": "IR",
+   "level": "weak",
+   "in_both_samples": 9,
+   "observed": 9,
+   "expected_matched_type": 0.16,
+   "source_ids": [
+    "1037258898615762048",
+    "1145515812758308096",
+    "1429618420396285952",
+    "1923682286712356992",
+    "254092090595748096",
+    "2660358032257156736",
+    "3251748915515143296",
+    "3338631946385925248",
+    "3455921181049073280"
+   ]
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "strong",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.0,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "FAINT",
+   "level": "strong",
+   "in_both_samples": 678,
+   "observed": 0,
+   "expected_matched_type": 0.038,
+   "source_ids": []
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "strong",
+   "in_both_samples": 35,
+   "observed": 0,
+   "expected_matched_type": 0.008,
+   "source_ids": []
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "strong",
+   "in_both_samples": 21,
+   "observed": 0,
+   "expected_matched_type": 0.002,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "weak",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.0,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "FAINT",
+   "level": "weak",
+   "in_both_samples": 678,
+   "observed": 0,
+   "expected_matched_type": 0.066,
+   "source_ids": []
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "weak",
+   "in_both_samples": 35,
+   "observed": 0,
+   "expected_matched_type": 0.024,
+   "source_ids": []
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "FAINT",
+   "level": "weak",
+   "in_both_samples": 21,
+   "observed": 0,
+   "expected_matched_type": 0.005,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "DIP",
+   "level": "strong",
+   "in_both_samples": 205,
+   "observed": 1,
+   "expected_matched_type": 0.91,
+   "source_ids": [
+    "3676806160759988352"
+   ]
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "strong",
+   "in_both_samples": 26,
+   "observed": 1,
+   "expected_matched_type": 0.077,
+   "source_ids": [
+    "298278851573463040"
+   ]
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "strong",
+   "in_both_samples": 14,
+   "observed": 0,
+   "expected_matched_type": 0.065,
+   "source_ids": []
+  },
+  {
+   "list": "white dwarf infrared excess (not rejected)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "strong",
+   "in_both_samples": 37,
+   "observed": 0,
+   "expected_matched_type": 0.101,
+   "source_ids": []
+  },
+  {
+   "list": "white dwarf ZTF dips",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "strong",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.003,
+   "source_ids": []
+  },
+  {
+   "list": "HARPS odd elements (passed, all odd everywhere)",
+   "subset": "tested",
+   "channel": "DIP",
+   "level": "weak",
+   "in_both_samples": 205,
+   "observed": 13,
+   "expected_matched_type": 5.19,
+   "source_ids": [
+    "1228635253980613504",
+    "144171233106399104",
+    "1772187382746856320",
+    "2371914419569515136",
+    "2412909087839981568",
+    "2468730472844294016",
+    "2470272812780609280",
+    "2748803984545576320",
+    "2893146943331155712",
+    "3304412601908736512",
+    "3601912720075891968",
+    "3676806160759988352",
+    "599730751970496640"
+   ]
+  },
+  {
+   "list": "fast stars (possibly unbound or > 350 km/s)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "weak",
+   "in_both_samples": 26,
+   "observed": 4,
+   "expected_matched_type": 0.597,
+   "source_ids": [
+    "298278851573463040",
+    "3120252616236231680",
+    "3294619629797088384",
+    "958663883317793920"
+   ]
+  },
+  {
+   "list": "star lifting (chemistry or age unlike siblings)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "weak",
+   "in_both_samples": 14,
+   "observed": 1,
+   "expected_matched_type": 0.341,
+   "source_ids": [
+    "2388125515929640064"
+   ]
+  },
+  {
+   "list": "white dwarf infrared excess (not rejected)",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "weak",
+   "in_both_samples": 37,
+   "observed": 1,
+   "expected_matched_type": 0.909,
+   "source_ids": [
+    "3096525945581800576"
+   ]
+  },
+  {
+   "list": "white dwarf ZTF dips",
+   "subset": "flagged",
+   "channel": "DIP",
+   "level": "weak",
+   "in_both_samples": 1,
+   "observed": 0,
+   "expected_matched_type": 0.025,
+   "source_ids": []
+  },
+  {
+   "list": "white dwarf infrared excess (not rejected)",
+   "subset": "flagged",
+   "channel": "white dwarf ZTF dips",
+   "level": "flagged",
+   "in_both_samples": null,
+   "observed": 5,
+   "expected_matched_type": null,
+   "source_ids": [
+    "2466766946939761280",
+    "3137060403815299584",
+    "3195473019892503552",
+    "3788606324138190848",
+    "6882642799298498304"
+   ]
+  }
+ ]
+}

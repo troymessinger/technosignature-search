@@ -2,7 +2,7 @@
 
 Sky units done: **414 / 768**. Stars analysed: **600,136**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 4843 (1197 not yet rejected; 48 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 4843 (1195 not yet rejected; 48 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
@@ -38,7 +38,7 @@ Every candidate not rejected by the automated vetting (1710 of 4843, 0 still pen
 | A-0356 | 3215095114856015232 | 283 | 64.4 | 27.5 | 0.089 | yes | wise_variability_w3w4 | needs_followup |
 | A-0386 | 3481965995873045888 | 47 | 63.5 | 34.7 | 0.67 | yes | agn_like_w1w2_colour, elevated_ruwe_possible_binary | rejected |
 | A-0016 | 152098299625634816 | 155 | 63.4 | 21.8 | 0.061 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | rejected |
-| A-0024 | 217510685903279872 | 290 | 61.5 | 59.6 | 0.023 | no | wise_variability_w3w4 | needs_followup |
+| A-0024 | 217510685903279872 | 290 | 61.5 | 59.6 | 0.023 | no | wise_variability_w3w4 | rejected |
 | A-0018 | 164738521519622656 | 130 | 61.3 | 34.1 | 0.21 | yes | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
 | A-0013 | 121318330598494464 | 297 | 60.6 | 21.5 | 0.065 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
 | A-0016 | 149623711269425408 | 130 | 60.5 | 21.0 | 0.044 | no | elevated_ruwe_possible_binary | rejected |
@@ -3530,7 +3530,7 @@ Every candidate not rejected by the automated vetting (1710 of 4843, 0 still pen
 | A-0105 | 951066361047747968 | 186 | 2.0 | 5.8 | 0.042 | no | - | rejected |
 | A-0225 | 2030693836464343040 | 102 | 5.8 | 1.1 | 0.048 | no | wise_variability_w3w4 | rejected |
 | A-0243 | 2191455115162421632 | 291 | 5.8 | 4.9 | 0.073 | no | - | needs_followup |
-| A-0119 | 1074721664954807040 | 196 | 5.8 | nan | 0.009 | no | elevated_ruwe_possible_binary | needs_followup |
+| A-0119 | 1074721664954807040 | 196 | 5.8 | nan | 0.009 | no | elevated_ruwe_possible_binary | rejected |
 | A-0046 | 421887632403034240 | 240 | 5.8 | nan | 0.028 | no | - | rejected |
 | A-0020 | 182292400754039552 | 166 | 5.8 | 5.2 | 0.38 | yes | wise_variability_w3w4 | rejected |
 | A-0370 | 3332851298362527232 | 223 | 5.8 | 0.7 | 0.0033 | no | - | rejected |

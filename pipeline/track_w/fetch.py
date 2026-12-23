@@ -12,7 +12,7 @@ import requests
 
 from pipeline.track_d import tap
 
-UA = {"User-Agent": "technosignature-search/track-w"}
+UA = {"User-Agent": "python-requests"}
 # CDS itself answers 404 from GitHub Actions and the CfA mirror's database drops out for hours, so try the
 # other official VizieR mirrors too.
 VIZIER_MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.iucaa.in", "https://vizier.nao.ac.jp",
