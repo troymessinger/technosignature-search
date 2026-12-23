@@ -1,0 +1,70 @@
+# Do the unexplained infrared-excess stars cluster in space?  Fetches the list of stars Track A searched (only units
+# not saved yet) and the maps of known look-alikes, then runs the test and commits results/clustering.
+# Re-run after more units land: Actions > star-clustering > Run workflow.
+name: star-clustering
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/clustering/searched.py", "pipeline/clustering/context.py", ".github/workflows/star-clustering.yml"]
+concurrency: {group: "star-clustering-${{ github.ref }}", cancel-in-progress: false}
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.clustering.context
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: context, path: results/clustering/context.*}
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5]}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {SHARD: "${{ matrix.shard }}"}
+        run: |
+          touch /tmp/start
+          python -m pipeline.clustering.searched --shard "$SHARD" --shards 6
+          mkdir -p out && find results/clustering/searched -name '*.npz' -newer /tmp/start -exec cp {} out/ \;
+          ls out | wc -l
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "searched-${{ matrix.shard }}", path: out/*.npz, if-no-files-found: ignore}
+  commit:
+    needs: [context, fetch]
+    if: "!cancelled()"
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "searched-*", path: results/clustering/searched, merge-multiple: true}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: context, path: results/clustering}
+      - env: {REF: "${{ github.ref_name }}"}
+        run: |
+          if [ -f pipeline/clustering/run.py ]; then python -m pipeline.clustering.run; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/clustering
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Clustering test: searched-star lists and results"
+          for i in 1 2 3; do git pull --rebase -q origin "$REF" && git push -q origin "HEAD:$REF" && exit 0; sleep 20; done
+          exit 1
