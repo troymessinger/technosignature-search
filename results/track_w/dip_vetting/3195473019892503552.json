@@ -1,0 +1,140 @@
+{
+ "gaia_id": "3195473019892503552",
+ "ra": 62.570054,
+ "dec": -8.572133,
+ "G": 17.428,
+ "n_epochs": 1083,
+ "n_dips": 16,
+ "n_rises": 0,
+ "normal_epochs_not_clean": 0.054,
+ "quality": {
+  "clean": 15,
+  "suspect_psf": 1
+ },
+ "dips": [
+  {
+   "hjd": 2459164.84311,
+   "filter": "zg",
+   "depth": 0.363,
+   "comp_fade": -0.008,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459198.82747,
+   "filter": "zg",
+   "depth": 0.921,
+   "comp_fade": -0.025,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459199.79527,
+   "filter": "zg",
+   "depth": 0.769,
+   "comp_fade": -0.014,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459211.71823,
+   "filter": "zg",
+   "depth": 0.675,
+   "comp_fade": -0.005,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459248.71011,
+   "filter": "zg",
+   "depth": 0.447,
+   "comp_fade": 0.015,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460287.71418,
+   "filter": "zg",
+   "depth": 0.657,
+   "comp_fade": -0.009,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458368.01903,
+   "filter": "zr",
+   "depth": 0.445,
+   "comp_fade": 0.003,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458913.64718,
+   "filter": "zr",
+   "depth": 0.826,
+   "comp_fade": -0.002,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459477.92236,
+   "filter": "zr",
+   "depth": 0.935,
+   "comp_fade": 0.017,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460211.96241,
+   "filter": "zr",
+   "depth": 0.965,
+   "comp_fade": 0.009,
+   "quality": "suspect_psf"
+  },
+  {
+   "hjd": 2460632.75294,
+   "filter": "zr",
+   "depth": 0.392,
+   "comp_fade": 0.02,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460650.76502,
+   "filter": "zr",
+   "depth": 0.949,
+   "comp_fade": 0.03,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459623.67325,
+   "filter": "zi",
+   "depth": 0.805,
+   "comp_fade": -0.005,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460262.73781,
+   "filter": "zi",
+   "depth": 0.795,
+   "comp_fade": -0.014,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460285.68948,
+   "filter": "zi",
+   "depth": 0.806,
+   "comp_fade": -0.01,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2458749.96887,
+   "filter": "zg",
+   "depth": 0.515,
+   "comp_fade": -0.008,
+   "quality": "clean"
+  }
+ ],
+ "period": {
+  "n_events": 15,
+  "searched": true,
+  "score": 63.29,
+  "period_d": 0.0811093,
+  "n_in_window": 15,
+  "normal_epochs_in_window": 0,
+  "window_min": 9.3,
+  "null_max": 11.97,
+  "null_median": 7.11,
+  "eclipse_like": true
+ }
+}

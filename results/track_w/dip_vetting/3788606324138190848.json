@@ -1,0 +1,77 @@
+{
+ "gaia_id": "3788606324138190848",
+ "ra": 166.677943,
+ "dec": -4.170413,
+ "G": 17.696,
+ "n_epochs": 59,
+ "n_dips": 7,
+ "n_rises": 0,
+ "normal_epochs_not_clean": 0.038,
+ "quality": {
+  "clean": 6,
+  "suspect_psf": 1
+ },
+ "dips": [
+  {
+   "hjd": 2459202.97466,
+   "filter": "zi",
+   "depth": 0.707,
+   "comp_fade": -0.006,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459260.88018,
+   "filter": "zi",
+   "depth": 0.771,
+   "comp_fade": -0.008,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2459636.86291,
+   "filter": "zi",
+   "depth": 0.743,
+   "comp_fade": 0.011,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460058.66511,
+   "filter": "zi",
+   "depth": 0.758,
+   "comp_fade": -0.028,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460260.00238,
+   "filter": "zi",
+   "depth": 0.717,
+   "comp_fade": -0.002,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460398.78842,
+   "filter": "zi",
+   "depth": 0.708,
+   "comp_fade": -0.009,
+   "quality": "clean"
+  },
+  {
+   "hjd": 2460450.71587,
+   "filter": "zi",
+   "depth": 0.721,
+   "comp_fade": -0.007,
+   "quality": "suspect_psf"
+  }
+ ],
+ "period": {
+  "n_events": 6,
+  "searched": true,
+  "score": 13.4,
+  "period_d": 0.1328093,
+  "n_in_window": 6,
+  "normal_epochs_in_window": 0,
+  "window_min": 3.6,
+  "null_max": 13.4,
+  "null_median": 13.4,
+  "eclipse_like": false
+ }
+}
