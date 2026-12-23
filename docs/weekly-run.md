@@ -16,4 +16,4 @@ Budget rules for the Claude session:
 * Stop reviewing after 10 candidates, even if more are waiting; they roll to next week.
 * If the plan's usage page shows the weekly run used more than the target share, lower the review cap.
 
-At 30 units a week the 768-unit sky takes about 6 months; volunteers shorten that.
+At 30 units a week the 768-unit sky takes about 6 months.
