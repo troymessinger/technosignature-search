@@ -74,3 +74,12 @@ def test_colour_test_clears_white_dwarf_plus_red_dwarf():
     o = followup.colour_test(star, t).iloc[0]
     assert o["dM_sig_bprp"] > 4 and o["chi_W3_bprp"] > 3
     assert abs(o["dM_sig_gk"]) < 3 and o["chi_W3_gk"] < 3
+
+
+def test_period_needs_two_filters_and_no_daily_alias():
+    from pipeline.cross.rank import common_period
+    ok = {"zr": {"period_d": 0.0581, "power": 0.64}, "zi": {"period_d": 0.0581, "power": 0.87}}
+    assert common_period(ok) == 0.0581
+    assert common_period({"zr": ok["zr"], "zi": {"period_d": 0.1162, "power": 0.5}}) == 0.1162
+    assert common_period({"zr": ok["zr"]}) is None
+    assert common_period({"zr": {"period_d": 0.4994, "power": 0.6}, "zi": {"period_d": 0.4994, "power": 0.6}}) is None
