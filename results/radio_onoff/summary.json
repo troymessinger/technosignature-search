@@ -1,0 +1,255 @@
+{
+ "units": 222,
+ "events_total": 12328,
+ "dense_channels": 55,
+ "channels": 2220,
+ "recurrent_events": 5506,
+ "primary": {
+  "cadences": 159,
+  "cadences_with_events": 84,
+  "on_events": 498,
+  "off_events": 1200,
+  "per_scan": [
+   170,
+   107,
+   298,
+   622,
+   30,
+   471
+  ],
+  "cadences_more_on": 36,
+  "cadences_more_off": 38,
+  "statistic": 0.392,
+  "p_toward_star": 0.46806,
+  "p_two_sided": 0.93377,
+  "excess_per_on_scan_upper95": 0.0596
+ },
+ "primary_without_trend_correction": {
+  "p_toward_star": 0.6717632823671763,
+  "p_two_sided": 0.6569934300656993
+ },
+ "primary_middle_scans_only": {
+  "p_toward_star": 0.21847781522184778,
+  "p_two_sided": 0.4377356226437736
+ },
+ "hint": false,
+ "p_hint": 0.01,
+ "p_middle_scans": 0.05,
+ "secondary": {
+  "OFF scans on other stars": {
+   "cadences": 63,
+   "cadences_with_events": 43,
+   "on_events": 124,
+   "off_events": 73,
+   "per_scan": [
+    50,
+    21,
+    8,
+    11,
+    66,
+    41
+   ],
+   "cadences_more_on": 17,
+   "cadences_more_off": 22,
+   "statistic": -1.044,
+   "p_toward_star": 0.62162,
+   "p_two_sided": 0.75656
+  },
+  "all cadences": {
+   "cadences": 222,
+   "cadences_with_events": 127,
+   "on_events": 622,
+   "off_events": 1273,
+   "per_scan": [
+    220,
+    128,
+    306,
+    633,
+    96,
+    512
+   ],
+   "cadences_more_on": 53,
+   "cadences_more_off": 60,
+   "statistic": -0.652,
+   "p_toward_star": 0.54357,
+   "p_two_sided": 0.9106
+  },
+  "blank OFF, recurring frequencies kept": {
+   "cadences": 159,
+   "cadences_with_events": 144,
+   "on_events": 869,
+   "off_events": 2405,
+   "per_scan": [
+    390,
+    180,
+    377,
+    1001,
+    102,
+    1224
+   ],
+   "cadences_more_on": 69,
+   "cadences_more_off": 57,
+   "statistic": 2.827,
+   "p_toward_star": 0.30573,
+   "p_two_sided": 0.61178
+  },
+  "blank OFF, found by summed power": {
+   "cadences": 159,
+   "cadences_with_events": 28,
+   "on_events": 46,
+   "off_events": 882,
+   "per_scan": [
+    24,
+    47,
+    17,
+    509,
+    5,
+    326
+   ],
+   "cadences_more_on": 11,
+   "cadences_more_off": 15,
+   "statistic": -2.277,
+   "p_toward_star": 0.77749,
+   "p_two_sided": 0.4446
+  },
+  "blank OFF, found by two brightest integrations": {
+   "cadences": 159,
+   "cadences_with_events": 78,
+   "on_events": 452,
+   "off_events": 318,
+   "per_scan": [
+    146,
+    60,
+    281,
+    113,
+    25,
+    145
+   ],
+   "cadences_more_on": 37,
+   "cadences_more_off": 33,
+   "statistic": 2.432,
+   "p_toward_star": 0.30042,
+   "p_two_sided": 0.60192
+  },
+  "blank OFF, drifting (|drift| >= 0.02 Hz/s)": {
+   "cadences": 159,
+   "cadences_with_events": 82,
+   "on_events": 480,
+   "off_events": 927,
+   "per_scan": [
+    164,
+    79,
+    290,
+    511,
+    26,
+    337
+   ],
+   "cadences_more_on": 37,
+   "cadences_more_off": 36,
+   "statistic": 1.503,
+   "p_toward_star": 0.37805,
+   "p_two_sided": 0.75615
+  },
+  "blank OFF, signal may repeat in its own role": {
+   "cadences": 159,
+   "cadences_with_events": 86,
+   "on_events": 514,
+   "off_events": 1261,
+   "per_scan": [
+    172,
+    108,
+    307,
+    646,
+    35,
+    507
+   ],
+   "cadences_more_on": 38,
+   "cadences_more_off": 39,
+   "statistic": 0.956,
+   "p_toward_star": 0.42332,
+   "p_two_sided": 0.84334
+  }
+ },
+ "one_scan_injection_recovery": {
+  "scan_long_snr15": {
+   "on": [
+    631,
+    660
+   ],
+   "off": [
+    617,
+    660
+   ]
+  },
+  "scan_long_snr25": {
+   "on": [
+    648,
+    660
+   ],
+   "off": [
+    648,
+    660
+   ]
+  },
+  "two_integrations_snr15": {
+   "on": [
+    644,
+    660
+   ],
+   "off": [
+    639,
+    660
+   ]
+  },
+  "two_integrations_snr25": {
+   "on": [
+    654,
+    660
+   ],
+   "off": [
+    653,
+    660
+   ]
+  }
+ },
+ "check_against_first_search": {
+  "same": 52,
+  "differ": [
+   [
+    "R-0160",
+    871,
+    858
+   ],
+   [
+    "R-0164",
+    2,
+    3
+   ],
+   [
+    "R-0166",
+    153,
+    150
+   ],
+   [
+    "R-0193",
+    3,
+    2
+   ],
+   [
+    "R-0204",
+    3,
+    2
+   ],
+   [
+    "R-0213",
+    4,
+    5
+   ],
+   [
+    "R-0225",
+    2,
+    3
+   ]
+  ]
+ }
+}
