@@ -1,0 +1,668 @@
+{
+ "planted": 1440,
+ "archives_failed": 0,
+ "overall": {
+  "planted": 1440,
+  "stages": [
+   {
+    "stage": "quality_cuts",
+    "entered": 1440,
+    "lost": 523,
+    "kept": {
+     "k": 917,
+     "n": 1440,
+     "fraction": 0.6368,
+     "ci95": [
+      0.6116,
+      0.6613
+     ]
+    }
+   },
+   {
+    "stage": "five_sigma",
+    "entered": 917,
+    "lost": 133,
+    "kept": {
+     "k": 784,
+     "n": 917,
+     "fraction": 0.855,
+     "ci95": [
+      0.8307,
+      0.8763
+     ]
+    }
+   },
+   {
+    "stage": "vetting_rules",
+    "entered": 784,
+    "lost": 440,
+    "kept": {
+     "k": 344,
+     "n": 784,
+     "fraction": 0.4388,
+     "ci95": [
+      0.4044,
+      0.4737
+     ]
+    }
+   }
+  ],
+  "survived": {
+   "k": 344,
+   "n": 1440,
+   "fraction": 0.2389,
+   "ci95": [
+    0.2176,
+    0.2616
+   ]
+  }
+ },
+ "by_covering_fraction": {
+  "0.003-0.01": {
+   "planted": 318,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 318,
+     "lost": 197,
+     "kept": {
+      "k": 121,
+      "n": 318,
+      "fraction": 0.3805,
+      "ci95": [
+       0.3289,
+       0.435
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 121,
+     "lost": 59,
+     "kept": {
+      "k": 62,
+      "n": 121,
+      "fraction": 0.5124,
+      "ci95": [
+       0.4243,
+       0.5997
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 62,
+     "lost": 31,
+     "kept": {
+      "k": 31,
+      "n": 62,
+      "fraction": 0.5,
+      "ci95": [
+       0.3792,
+       0.6208
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 31,
+    "n": 318,
+    "fraction": 0.0975,
+    "ci95": [
+     0.0695,
+     0.135
+    ]
+   }
+  },
+  "0.01-0.03": {
+   "planted": 303,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 303,
+     "lost": 168,
+     "kept": {
+      "k": 135,
+      "n": 303,
+      "fraction": 0.4455,
+      "ci95": [
+       0.3906,
+       0.5018
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 135,
+     "lost": 40,
+     "kept": {
+      "k": 95,
+      "n": 135,
+      "fraction": 0.7037,
+      "ci95": [
+       0.6219,
+       0.7742
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 95,
+     "lost": 45,
+     "kept": {
+      "k": 50,
+      "n": 95,
+      "fraction": 0.5263,
+      "ci95": [
+       0.4269,
+       0.6237
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 50,
+    "n": 303,
+    "fraction": 0.165,
+    "ci95": [
+     0.1275,
+     0.211
+    ]
+   }
+  },
+  "0.03-0.1": {
+   "planted": 331,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 331,
+     "lost": 111,
+     "kept": {
+      "k": 220,
+      "n": 331,
+      "fraction": 0.6647,
+      "ci95": [
+       0.6122,
+       0.7134
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 220,
+     "lost": 27,
+     "kept": {
+      "k": 193,
+      "n": 220,
+      "fraction": 0.8773,
+      "ci95": [
+       0.8273,
+       0.9143
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 193,
+     "lost": 82,
+     "kept": {
+      "k": 111,
+      "n": 193,
+      "fraction": 0.5751,
+      "ci95": [
+       0.5046,
+       0.6427
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 111,
+    "n": 331,
+    "fraction": 0.3353,
+    "ci95": [
+     0.2866,
+     0.3878
+    ]
+   }
+  },
+  "0.1-0.3": {
+   "planted": 265,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 265,
+     "lost": 31,
+     "kept": {
+      "k": 234,
+      "n": 265,
+      "fraction": 0.883,
+      "ci95": [
+       0.8387,
+       0.9164
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 234,
+     "lost": 6,
+     "kept": {
+      "k": 228,
+      "n": 234,
+      "fraction": 0.9744,
+      "ci95": [
+       0.9452,
+       0.9882
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 228,
+     "lost": 118,
+     "kept": {
+      "k": 110,
+      "n": 228,
+      "fraction": 0.4825,
+      "ci95": [
+       0.4184,
+       0.5471
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 110,
+    "n": 265,
+    "fraction": 0.4151,
+    "ci95": [
+     0.3574,
+     0.4752
+    ]
+   }
+  },
+  "0.3-0.7": {
+   "planted": 223,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 223,
+     "lost": 16,
+     "kept": {
+      "k": 207,
+      "n": 223,
+      "fraction": 0.9283,
+      "ci95": [
+       0.8866,
+       0.9554
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 207,
+     "lost": 1,
+     "kept": {
+      "k": 206,
+      "n": 207,
+      "fraction": 0.9952,
+      "ci95": [
+       0.9731,
+       0.9991
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 206,
+     "lost": 164,
+     "kept": {
+      "k": 42,
+      "n": 206,
+      "fraction": 0.2039,
+      "ci95": [
+       0.1545,
+       0.2641
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 42,
+    "n": 223,
+    "fraction": 0.1883,
+    "ci95": [
+     0.1425,
+     0.2448
+    ]
+   }
+  }
+ },
+ "by_kind": {
+  "broad": {
+   "planted": 288,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 288,
+     "lost": 108,
+     "kept": {
+      "k": 180,
+      "n": 288,
+      "fraction": 0.625,
+      "ci95": [
+       0.5678,
+       0.6789
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 180,
+     "lost": 22,
+     "kept": {
+      "k": 158,
+      "n": 180,
+      "fraction": 0.8778,
+      "ci95": [
+       0.8219,
+       0.9179
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 158,
+     "lost": 99,
+     "kept": {
+      "k": 59,
+      "n": 158,
+      "fraction": 0.3734,
+      "ci95": [
+       0.3018,
+       0.451
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 59,
+    "n": 288,
+    "fraction": 0.2049,
+    "ci95": [
+     0.1623,
+     0.2552
+    ]
+   }
+  },
+  "cool": {
+   "planted": 317,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 317,
+     "lost": 132,
+     "kept": {
+      "k": 185,
+      "n": 317,
+      "fraction": 0.5836,
+      "ci95": [
+       0.5286,
+       0.6365
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 185,
+     "lost": 36,
+     "kept": {
+      "k": 149,
+      "n": 185,
+      "fraction": 0.8054,
+      "ci95": [
+       0.7424,
+       0.856
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 149,
+     "lost": 70,
+     "kept": {
+      "k": 79,
+      "n": 149,
+      "fraction": 0.5302,
+      "ci95": [
+       0.4503,
+       0.6086
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 79,
+    "n": 317,
+    "fraction": 0.2492,
+    "ci95": [
+     0.2048,
+     0.2996
+    ]
+   }
+  },
+  "hot": {
+   "planted": 275,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 275,
+     "lost": 114,
+     "kept": {
+      "k": 161,
+      "n": 275,
+      "fraction": 0.5855,
+      "ci95": [
+       0.5264,
+       0.6421
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 161,
+     "lost": 33,
+     "kept": {
+      "k": 128,
+      "n": 161,
+      "fraction": 0.795,
+      "ci95": [
+       0.7261,
+       0.8502
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 128,
+     "lost": 94,
+     "kept": {
+      "k": 34,
+      "n": 128,
+      "fraction": 0.2656,
+      "ci95": [
+       0.1968,
+       0.3482
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 34,
+    "n": 275,
+    "fraction": 0.1236,
+    "ci95": [
+     0.0898,
+     0.1678
+    ]
+   }
+  },
+  "template": {
+   "planted": 560,
+   "stages": [
+    {
+     "stage": "quality_cuts",
+     "entered": 560,
+     "lost": 169,
+     "kept": {
+      "k": 391,
+      "n": 560,
+      "fraction": 0.6982,
+      "ci95": [
+       0.659,
+       0.7348
+      ]
+     }
+    },
+    {
+     "stage": "five_sigma",
+     "entered": 391,
+     "lost": 42,
+     "kept": {
+      "k": 349,
+      "n": 391,
+      "fraction": 0.8926,
+      "ci95": [
+       0.858,
+       0.9195
+      ]
+     }
+    },
+    {
+     "stage": "vetting_rules",
+     "entered": 349,
+     "lost": 177,
+     "kept": {
+      "k": 172,
+      "n": 349,
+      "fraction": 0.4928,
+      "ci95": [
+       0.4407,
+       0.5451
+      ]
+     }
+    }
+   ],
+   "survived": {
+    "k": 172,
+    "n": 560,
+    "fraction": 0.3071,
+    "ci95": [
+     0.2704,
+     0.3466
+    ]
+   }
+  }
+ },
+ "quality_cuts_that_lost_signals": {
+  "w3_ph_qual_AB": 319,
+  "snr_gt5_w3_or_w4": 142,
+  "point_source": 38,
+  "clean_cc_flags_w3w4": 24
+ },
+ "vetting_rules_that_lost_signals": {
+  "gaia_neighbour": {
+   "hit": 124,
+   "only_reason": 39,
+   "caused_by_signal": 0
+  },
+  "galaxy_in_beam": {
+   "hit": 208,
+   "only_reason": 101,
+   "caused_by_signal": 0
+  },
+  "ir_neighbour": {
+   "hit": 107,
+   "only_reason": 38,
+   "caused_by_signal": 0
+  },
+  "agn_colour": {
+   "hit": 186,
+   "only_reason": 104,
+   "caused_by_signal": 186
+  },
+  "crowded": {
+   "hit": 42,
+   "only_reason": 1,
+   "caused_by_signal": 0
+  },
+  "known_object": {
+   "hit": 1,
+   "only_reason": 0,
+   "caused_by_signal": 0
+  }
+ },
+ "review": {
+  "fake": {
+   "kept": {
+    "k": 18,
+    "n": 20,
+    "fraction": 0.9,
+    "ci95": [
+     0.699,
+     0.9721
+    ]
+   },
+   "rejected": {
+    "BT1-06": "Second Pan-STARRS source at 6.1\", inside the W3 beam, with no CatWISE match and W1-W2 = 0.76, close to the AGN colour cut: probably an obscured galaxy in the beam.",
+    "BT1-33": "Pan-STARRS source with i = 20.5 at 6.2\", inside the W3 beam."
+   }
+  },
+  "real": {
+   "kept": {
+    "k": 10,
+    "n": 20,
+    "fraction": 0.5,
+    "ci95": [
+     0.2993,
+     0.7007
+    ]
+   },
+   "rejected": {
+    "BT1-03": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc; the CatWISE motion also disagrees by 4.4 sigma.",
+    "BT1-07": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc; a star with i = 13.6 also sits 6.6\" away.",
+    "BT1-13": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc; W3/W4 variability flag and elevated RUWE.",
+    "BT1-14": "Four Pan-STARRS sources within 10\", one at 4.9\" inside the W3 beam, in the Galactic plane.",
+    "BT1-19": "Faint blue-green blobs around the star in the image, one at 5.8\" inside the W3 beam: probable background galaxies.",
+    "BT1-27": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc.",
+    "BT1-28": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc; W3/W4 variability flag.",
+    "BT1-29": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc.",
+    "BT1-31": "W3 profile fit is poor (reduced chi2 2.7), so the W3 source looks extended or blended.",
+    "BT1-40": "Cold (60-160 K) weak excess at 22 um only, around a hot bright A/F star: the usual signature of a natural debris disc."
+   }
+  }
+ },
+ "review_queue": {
+  "real_candidates": 4842,
+  "median_rank_of_surviving_signal": 751.0,
+  "in_top_10": {
+   "k": 23,
+   "n": 344,
+   "fraction": 0.0669,
+   "ci95": [
+    0.045,
+    0.0983
+   ]
+  },
+  "in_top_100": {
+   "k": 66,
+   "n": 344,
+   "fraction": 0.1919,
+   "ci95": [
+    0.1537,
+    0.2368
+   ]
+  }
+ }
+}
