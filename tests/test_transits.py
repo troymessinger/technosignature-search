@@ -163,3 +163,57 @@ def test_slightly_lopsided_dips_are_flagged_and_symmetric_ones_are_not():
         p["full_width"] = float(p["profile"][0][-1])
         f = (1 + rng.normal(0, 2e-4, len(t))) * (1 - artificial.dip(t, p, 0.0204))
         assert ("periodic_asymmetric" in shapes.analyse(t, f)["flags"]) == want, kind
+
+
+# ---------- the first look by fixed rules (autovet) ----------
+
+def _spotted(rng, depth=0.0):
+    t = np.arange(0, 1400, 0.0204)
+    grow = 1 + 0.5 * np.sin(2 * np.pi * t / 170)
+    f = 1 + 0.004 * grow * np.sin(2 * np.pi * t / 18.0) + rng.normal(0, 1e-4, len(t))
+    f[np.abs(t - 200) < 2.5] -= depth
+    return t, f
+
+
+def test_autovet_calls_a_wave_starspots_but_never_a_dip_that_stands_out():
+    from pipeline.transits import autovet
+    rng = np.random.default_rng(5)
+    for depth, want in ((0.0, "starspots"), (0.06, "look")):
+        t, f = _spotted(rng, depth)
+        e = {"t_min": 200.0, "t_start": 197.5, "duration_d": 5.0, "depth": depth or 0.005, "near_gap": False}
+        m = autovet.light_curve_part(t, f, {"events": [e]})
+        assert abs(m["rot_d"] / 18 - 1) < 0.05 and m["rot"] > 0.5
+        assert autovet.decide(m) == want
+        assert "18 d" in autovet.reason(m, "starspots")
+
+
+def _pixels(fader, depth=0.3):
+    """A star at pixel (4, 4) and a neighbour at (6, 4); one of them fades around day 10."""
+    t = np.arange(5, 15, 0.0204)
+    y, x = np.mgrid[:9, :9]
+    psf = lambda a: np.exp(-((x - a) ** 2 + (y - 4) ** 2) / 1.2)  # noqa: E731
+    low = np.where(np.abs(t - 10) < 0.5, 1 - depth, 1.0)[:, None, None]
+    drift = 1 + 0.002 * (t - 10)[:, None, None]
+    star, other = 1000 * psf(4), 300 * psf(6)
+    cube = drift * (star * (low if fader == "star" else 1) + other * (low if fader == "other" else 1))
+    return t, cube + np.random.default_rng(1).normal(0, 0.5, cube.shape)
+
+
+def test_autovet_finds_which_star_lost_the_light():
+    from pipeline.transits import autovet
+    e = {"t_min": 10.0, "t_start": 9.5, "duration_d": 1.0}
+    d = autovet.lost_light(*_pixels("star"), 4.0, 4.0, e)
+    assert d["off"] < 1.0 and not autovet.off_star(d)
+    d = autovet.lost_light(*_pixels("other"), 4.0, 4.0, e)
+    assert abs(d["off"] - 2 * autovet.PIXEL) < 1.0 and autovet.off_star(d)
+    dip = dict(d, t=10.0, dur=1.0, depth=0.01, wave=9.0)
+    assert autovet.decide({"rot": 0.0, "dips": [dip, dip]}) == "neighbour"
+    assert autovet.decide({"rot": 0.0, "dips": [dip]}) == "look"                       # one dip is not enough
+    assert autovet.decide({"rot": 0.9, "dips": [dict(dip, dur=5.0, wave=1.0)]}) == "look"  # never spots when off the star
+
+
+def test_autovet_picks_the_pixel_file_of_the_right_quarter():
+    from pipeline.transits import autovet
+    files = [f"kepler/public/x/kplr001430333-{q}095331_lpd-targ.fits.gz" for q in autovet.QUARTERS]
+    assert "2011271" in autovet.file_for(files, 950.0)
+    assert autovet.file_for(files, 725.0) is None
