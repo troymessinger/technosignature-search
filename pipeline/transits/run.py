@@ -84,6 +84,11 @@ def main(argv=None):
 
     with ThreadPoolExecutor(a.workers) as ex:
         done = list(ex.map(work, tg))
+    again = [i for i, (_, _, r) in enumerate(done) if r["label"] == "download_failed"]
+    if again:                                    # archives fail in bursts: try these once more, a few at a time
+        with ThreadPoolExecutor(4) as ex:
+            for i, res in zip(again, ex.map(work, [tg[i] for i in again])):
+                done[i] = res
     bad = shapes.common_mode_times([r for _, _, r in done if "events" in r])
     stars = []
     for tid, lc, res in done:

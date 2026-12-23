@@ -122,6 +122,21 @@ def ir_motion_check(c, tap_fn=tap, irsa_fn=irsa):
     return out
 
 
+def priority(c) -> tuple:
+    """Sort key of the review queue: smaller is reviewed earlier."""
+    eb = bool((c.get("energy_balance") or {}).get("consistent_within_3x"))
+    sw = c["prefers_swarm_template"]
+    return (not (eb and sw), not eb, not sw, -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0))
+
+
+def awaiting_review(entry: dict | None) -> bool:
+    """True until a person or Claude has judged the candidate.  Passing the bulk rules is not a judgement: those
+    candidates used to drop out of this queue, so nobody ever looked at them.  A review of the WISE images alone also
+    leaves a candidate here, because the sharper optical images still have to be checked."""
+    return entry is None or (entry["status"] == "needs_followup"
+                             and str(entry.get("checked_by", "")).startswith(("pipeline.track_a.", "Claude WISE image review")))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=15)
@@ -136,16 +151,17 @@ def main(argv=None):
             if a.sources:
                 if sid in a.sources:
                     cands.append(c)
-            elif sid not in vetting and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
+            elif awaiting_review(vetting.get(sid)) and not (ROOT / "results" / "vetting_auto" / sid / "checks.json").exists():
                 cands.append(c)
-    eb = lambda c: bool((c.get("energy_balance") or {}).get("consistent_within_3x"))
-    cands.sort(key=lambda c: (not (eb(c) and c["prefers_swarm_template"]), not eb(c), not c["prefers_swarm_template"], -max(c["chi_W3"], c["chi_W4"] if c["chi_W4"] == c["chi_W4"] else 0)))
+    spath = ROOT / "results" / "vetting_auto" / "screen.csv"
+    tier = dict(pd.read_csv(spath)[["source_id", "tier"]].astype(str).values) if spath.exists() else {}
+    cands.sort(key=lambda c: (tier.get(str(c["source_id"]), "2"), priority(c)))  # best tier of screen.py first
     for c in (cands if a.sources else cands[: a.max]):
         auto = check(c)
         if auto == "skipped":
             print(c["source_id"], "skipped: archive unavailable, will retry", flush=True)
             continue
-        if auto and str(c["source_id"]) not in vetting:
+        if auto and awaiting_review(vetting.get(str(c["source_id"]))):
             vetting[str(c["source_id"])] = auto
         print(c["source_id"], auto["status"] if auto else "needs review", flush=True)
     vpath.write_text(json.dumps(vetting, indent=1) + "\n")
