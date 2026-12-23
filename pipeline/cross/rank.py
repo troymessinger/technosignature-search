@@ -11,6 +11,9 @@ Reads results/cross/{pairs.csv,followup.json,motions.csv} and writes ranked.csv.
   marginal            every signal is below its own search's threshold
   open                none of the above.  Not a detection: it still needs images, spectra and a literature check
 
+Stars examined one by one get two more columns, deep_verdict and deep_reason, from results/cross/deep_vetting.json, which is
+written by hand.
+
   python -m pipeline.cross.rank
 """
 from __future__ import annotations
@@ -98,6 +101,9 @@ def main():
                                       if {"Name", "Type"} <= set(x)),
                      "ritter_kolb": "; ".join(x["Name"].strip() for x in fu[i]["catalogues"]["ritter_kolb_cv"].get("rows", []) if "Name" in x)})
     d = pd.DataFrame(rows).sort_values("expected_by_chance")
+    deep = json.loads((OUT / "deep_vetting.json").read_text())
+    for c in ("deep_verdict", "deep_reason"):
+        d[c] = [deep.get(i, {}).get(c) for i in d["source_id"]]
     d.to_csv(OUT / "ranked.csv", index=False)
     print(d.groupby(["pair", "verdict"]).size())
     print(d[d.verdict == "open"].drop(columns=["ra", "dec", "vsx", "ritter_kolb"]).to_string(index=False))
