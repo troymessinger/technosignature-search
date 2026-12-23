@@ -56,9 +56,9 @@ The 15 open stars and the star odd in all three searches were examined one by on
 
 | result | stars |
 |---|---|
-| natural explanation found | 6 |
+| natural explanation found | 7 |
 | both signals weak, probably noise | 2 |
-| 12 micron excess only, probably a galaxy hidden behind the star, not proven | 3 |
+| 12 micron excess only, probably a galaxy hidden behind the star, not proven | 2 |
 | also among the 40 stars of the infrared second screen (PR 45), which gives the verdict | 4 |
 
 **The star odd in all three searches is an eclipsing white dwarf binary.** In ZTF, Gaia DR3 1635581274974672768 fades once
@@ -71,6 +71,17 @@ matches 2MASS and WISE to 5 % up to 5 micron, and the WISE image allows a source
 **Chance of a hidden galaxy.** Around the three faint-excess stars AllWISE has about 180 to 210 galaxy-like sources per square
 degree brighter than W3 = 11.5. Within the 3.6" to 4.6" that the images allow, that is a chance of about 1 in 1,000 to 1 in
 1,800 per star, or a few hundred among the 596,752 stars searched.
+
+**Looking for the galaxies.** The star's light was subtracted from Pan-STARRS stack images, using nearby stars as the model.
+In 120 ordinary stars treated the same way, a comparable galaxy within about 3" showed up in only 1 or 2.
+Brightnesses are good to 0.3 mag at best.
+
+* 1088113476063191040: a large galaxy (i about 18.7) centred 2.6" from the star, in all five bands. Now rejected
+  (`results/cross/galaxy_behind_1088113476063191040.png`; g, r, i, z, y, north up, east left).
+* 1708956221381004928: two faint blobs 2.3" and 2.7" away in r, i and z. Not proven to be the source.
+* 1686229006796424960: a hint of a blob 2.2" away, insecure (2 to 3 comparison stars).
+* 1635581274974672768 (the eclipsing binary): nothing beyond about 0.8" down to roughly 6 mag fainter than the star, so its
+  12 micron excess stays unexplained.
 
 **Tools.** `pipeline/spherex.py` measures a 0.75-5 micron spectrum of any star from the public SPHEREx images in about 35 s.
 Against 2MASS and AllWISE it agrees to about 10 % or better for steady stars. One of five control stars seemed

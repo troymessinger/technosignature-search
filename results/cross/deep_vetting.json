@@ -1,7 +1,7 @@
 {
  "1635581274974672768": {
   "deep_verdict": "binary_confirmed",
-  "deep_reason": "Red dwarf eclipsing a white dwarf once per 2.789 h orbit. The eclipse is total for about 6 min, 0.92 mag deep in g, 0.33 in r and 0.09 in i. The hidden star fits a blackbody of about 8,200 K (7,750-8,700) and 1.3 Earth radii at the Gaia distance. This explains the faintness and the dips. The 12 micron excess is not explained.",
+  "deep_reason": "Red dwarf eclipsing a white dwarf once per 2.789 h orbit. The eclipse is total for about 6 min, 0.92 mag deep in g, 0.33 in r and 0.09 in i. The hidden star fits a blackbody of about 8,200 K (7,750-8,700) and 1.3 Earth radii at the Gaia distance. This explains the faintness and the dips. The 12 micron excess is not explained. Pan-STARRS images with the star subtracted show no galaxy beyond about 0.8\", down to roughly 6 mag fainter than the star.",
   "date": "2026-12-23"
  },
  "3639874080579124736": {
@@ -46,17 +46,17 @@
  },
  "1708956221381004928": {
   "deep_verdict": "hidden_galaxy_likely",
-  "deep_reason": "Metal-poor (Gaia [Fe/H] -1.45, 83 km/s), which makes it faint for its colour. Nothing shows at 0.75-5 micron in SPHEREx, so the excess is only seen at 12 micron, where the image cannot place it on the star. A galaxy hidden behind the star is expected for a few hundred of the 597,000 stars searched.",
+  "deep_reason": "Metal-poor (Gaia [Fe/H] -1.45, 83 km/s), which makes it faint for its colour. Nothing shows at 0.75-5 micron in SPHEREx, so the excess is only seen at 12 micron, where the image cannot place it on the star. A galaxy hidden behind the star is expected for a few hundred of the 597,000 stars searched. Pan-STARRS images with the star subtracted show two faint blobs in r, i and z, 2.3\" and 2.7\" from the star and about 5.5 mag fainter than it in i. Either could be the source, not proven.",
   "date": "2026-12-23"
  },
  "1686229006796424960": {
   "deep_verdict": "hidden_galaxy_likely",
-  "deep_reason": "Probably metal-poor (Gaia [Fe/H] -0.64), which makes it faint for its colour. Nothing shows at 0.75-5 micron in SPHEREx, so the excess is only seen at 12 micron, where the image cannot place it on the star. A galaxy hidden behind the star is expected for a few hundred of the 597,000 stars searched.",
+  "deep_reason": "Probably metal-poor (Gaia [Fe/H] -0.64), which makes it faint for its colour. Nothing shows at 0.75-5 micron in SPHEREx, so the excess is only seen at 12 micron, where the image cannot place it on the star. A galaxy hidden behind the star is expected for a few hundred of the 597,000 stars searched. Pan-STARRS images with the star subtracted hint at a blob 2.2\" north, about 4.7 mag fainter than the star in i. Insecure: only 2 to 3 comparison stars, and an artefact in g.",
   "date": "2026-12-23"
  },
  "1088113476063191040": {
-  "deep_verdict": "hidden_galaxy_likely",
-  "deep_reason": "Active red dwarf that turns every 2.60 days, with flares and ultraviolet light, which explains the dips. The 12 micron source is 1.6 times broader than a star. Nothing shows at 0.75-5 micron in SPHEREx, so the excess is only seen at 12 micron, where the image cannot place it on the star. A galaxy hidden behind the star is expected for a few hundred of the 597,000 stars searched.",
+  "deep_verdict": "explained",
+  "deep_reason": "Active red dwarf that turns every 2.60 days, with flares and ultraviolet light, which explains the dips. Pan-STARRS images with the star subtracted show a large galaxy centred 2.6\" south-east of the star (g 19.3, r 18.9, i 18.7, rough), about 6\" across, seen in all five bands. It is the natural source of the 12 micron excess, which is 1.6 times broader than a star and absent at 0.75-5 micron.",
   "date": "2026-12-23"
  },
  "5628404318169472": {
