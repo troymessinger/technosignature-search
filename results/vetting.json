@@ -241,7 +241,7 @@
  },
  "1227155036451758208": {
   "status": "needs_followup",
-  "reason": "Hidden galaxy favoured. The excess is about 430 K (swarm chi2 4.2, dust 5.0); SPHEREx shows no clear step up towards 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Among the 600,136 searched stars, about 8 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection.",
+  "reason": "Hidden galaxy favoured. The excess is about 430 K (swarm chi2 4.2, dust 5.0); SPHEREx shows no clear step up towards 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Among the 600,136 searched stars, about 8 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. Published: the 12 um excess is listed in the warm debris disc catalogue of Mizuki et al. 2024 (arXiv 2404.03907, VizieR J/AJ/167/275).",
   "checked_by": "Claude (deep vetting: Pan-STARRS, SPHEREx, NEOWISE)",
   "date": "2026-12-23"
  },
@@ -20678,7 +20678,7 @@
  },
  "2509789638638978176": {
   "status": "needs_followup",
-  "reason": "Hidden galaxy favoured. SPHEREx shows no clear excess below 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection.",
+  "reason": "Hidden galaxy favoured. SPHEREx shows no clear excess below 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. Published: the 12 um excess is listed in the warm debris disc catalogue of Mizuki et al. 2024 (arXiv 2404.03907, VizieR J/AJ/167/275).",
   "checked_by": "Claude (deep vetting: Pan-STARRS, SPHEREx, NEOWISE)",
   "date": "2026-12-23"
  },
@@ -21247,9 +21247,9 @@
   "date": "2026-12-23"
  },
  "2660349163149053824": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "Published: candidate D of Project Hephaistos (Suazo et al. 2024, arXiv 2405.02927). JWST images show a dusty galaxy at z = 0.92 about 1 arcsec from the star that supplies the infrared excess (Zackrisson et al. 2026, arXiv 2607.09460); a radio source fits the same galaxy (Rodriguez 2026, arXiv 2612.25796).",
+  "checked_by": "Claude (literature check)",
   "date": "2026-12-23"
  },
  "2660358032257156736": {
@@ -22838,7 +22838,7 @@
  },
  "2981818948336660224": {
   "status": "needs_followup",
-  "reason": "Hidden galaxy favoured. A second star 6 arcsec north-west (0.9 mag fainter in i) is blended in WISE and explains the double image and part of the light. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is blended with that neighbour, so its W1 and W2 changes mean little. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection.",
+  "reason": "Hidden galaxy favoured. A second star 6 arcsec north-west (0.9 mag fainter in i) is blended in WISE and explains the double image and part of the light. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is blended with that neighbour, so its W1 and W2 changes mean little. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. Published: Torlakcik 2026 (arXiv 2609.12034) reports the same excess, about 300-350 K and 2 % of the starlight, and also leaves open a hidden source behind the star.",
   "checked_by": "Claude (deep vetting: Pan-STARRS, SPHEREx, NEOWISE)",
   "date": "2026-12-23"
  },
@@ -24986,8 +24986,8 @@
  },
  "3190232820489766656": {
   "status": "rejected",
-  "reason": "Automated bulk vetting: extended Pan-STARRS1 source (type EXT) at 11.6\". A neighbour or blend could supply the excess, so it can't be assigned to the star; not proof that it does.",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "Published: candidate E of Project Hephaistos (Suazo et al. 2024, arXiv 2405.02927). JWST images show a dusty star-forming galaxy at z = 0.41 about 1 arcsec from the star that supplies the infrared excess (Zackrisson et al. 2026, arXiv 2607.09460).",
+  "checked_by": "Claude (literature check)",
   "date": "2026-12-23"
  },
  "3192744139408470272": {
@@ -28658,8 +28658,8 @@
  },
  "3496509309189181184": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "Published: candidate A of Project Hephaistos (Suazo et al. 2024, arXiv 2405.02927). Background galaxy favoured: the WISE positions are shifted and a flat-spectrum radio source lies beside the star (Ren et al. 2026, arXiv 2607.03619, who call the evidence suggestive). Not a detection.",
+  "checked_by": "Claude (literature check)",
   "date": "2026-12-23"
  },
  "3496687223914467584": {
@@ -28712,7 +28712,7 @@
  },
  "3507313007364356608": {
   "status": "needs_followup",
-  "reason": "Hidden galaxy favoured. The excess is cold (290 K; swarm chi2 0.5, dust 0.9) and SPHEREx shows nothing extra below 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Best fit of the swarm model among the bright stars, but a galaxy is just as likely. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection.",
+  "reason": "Hidden galaxy favoured. The excess is cold (290 K; swarm chi2 0.5, dust 0.9) and SPHEREx shows nothing extra below 5 um. The star is too bright in Pan-STARRS to see a galaxy within about 2 arcsec. Debris disc also possible. Best fit of the swarm model among the bright stars, but a galaxy is just as likely. Among the 600,136 searched stars, about 3 chance galaxies this bright and this close are expected, so this one is not unusual. The star is steady in W1 and W2 for 14 years. A sharper mid-infrared image or spectrum would be needed to go further. Not a detection. Published: the 12 um excess is listed in the warm debris disc catalogue of Mizuki et al. 2024 (arXiv 2404.03907, VizieR J/AJ/167/275).",
   "checked_by": "Claude (deep vetting: Pan-STARRS, SPHEREx, NEOWISE)",
   "date": "2026-12-23"
  },
