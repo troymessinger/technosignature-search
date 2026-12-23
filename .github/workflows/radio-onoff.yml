@@ -31,7 +31,10 @@ jobs:
             i=$((i + 1)); [ "$i" -gt "$COUNT" ] && break
             [ $(( (i - 1) % 8 )) -ne "$SHARD" ] && continue
             [ $(( $(date +%s) - start )) -gt 17400 ] && break
-            timeout 3000 python -m pipeline.track_r.onoff "$u" --contributor github-actions || echo "::warning::$u failed"
+            for try in 1 2; do          # the archive sometimes drops a connection
+              timeout 3000 python -m pipeline.track_r.onoff "$u" --contributor github-actions && break
+              echo "::warning::$u failed (try $try)"
+            done
           done
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
