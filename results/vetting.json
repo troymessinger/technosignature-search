@@ -1159,9 +1159,9 @@
  },
  "1088113476063191040": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "Low priority. Active red dwarf rotating every 2.60 d (ZTF r and i), with flares and ultraviolet light (GALEX), which explains the dips. W3 excess 5.3 sigma may lie up to 4.6\" from the star and looks broader than a point source (1.6 times), as for a galaxy behind it. See docs/cross.md.",
+  "checked_by": "Claude (deep vetting of the cross-match)",
+  "date": "2026-12-23"
  },
  "1089545860540274560": {
   "status": "rejected",
@@ -1873,9 +1873,9 @@
  },
  "1686229006796424960": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-15"
+  "reason": "Low priority. Too faint for its colour probably because it is metal-poor (Gaia [Fe/H] -0.64). W3 excess 6.3 sigma may lie up to 3.6\" from the star. No excess at 3-5 micron in SPHEREx. Hidden galaxies this bright are expected behind hundreds of the stars searched. See docs/cross.md.",
+  "checked_by": "Claude (deep vetting of the cross-match)",
+  "date": "2026-12-23"
  },
  "1687479048437789824": {
   "status": "rejected",
@@ -11330,8 +11330,8 @@
  },
  "1635581274974672768": {
   "status": "needs_followup",
-  "reason": "Probably a red dwarf with a close white dwarf companion: ZTF shows the same 0.0581 d signal in g, r and i, and it is no longer too faint once G-Ks replaces BP-RP (5.2 -> 0.9 sigma). W3 excess stays at 7.0 sigma in that test, so a spectrum is needed. See docs/cross.md.",
-  "checked_by": "Claude (cross-match review)",
+  "reason": "Red dwarf with a white dwarf companion, confirmed by eclipses: ZTF shows a flat-bottomed fading of about 7 min once per 2.789 h orbit, 0.92 mag deep in g, 0.33 in r, 0.09 in i. This explains the faintness and the dips. Still open: W3 is brighter than the pair should be (7.0 sigma with G-Ks); the image cannot place it (up to 3.1\" away). See docs/cross.md.",
+  "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
  "1636698310067813504": {
@@ -11660,8 +11660,8 @@
  },
  "1708956221381004928": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "reason": "Low priority. Too faint because it is metal-poor (Gaia [Fe/H] -1.45, 83 km/s). W3 excess 5.8 sigma may lie up to 4.0\" from the star. Nothing at 0.75-5 micron (SPHEREx agrees with 2MASS and WISE). Hidden galaxies this bright are expected behind hundreds of the stars searched. See docs/cross.md.",
+  "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
  "1710000276390515712": {
@@ -26323,9 +26323,9 @@
   "date": "2026-12-23"
  },
  "3297078447035834240": {
-  "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
+  "status": "rejected",
+  "reason": "Natural: XY Tau, a known variable star and a listed member (probability 1.0) of the young cluster HSC 1495 (Hunt & Reffert 2023, about 50 Myr). The W3/W4 excess is centred on the star (within 0.7\"), as for a dusty disc around a young star.",
+  "checked_by": "Claude (deep vetting of the cross-match)",
   "date": "2026-12-23"
  },
  "3297121568507394688": {
