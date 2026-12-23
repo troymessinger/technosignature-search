@@ -97,11 +97,21 @@ def fit_probability(marked, X, ridge=1.0, iters=40):
 
 
 def group_rate(marked, p, group, prior=3.0):
-    """Rescale p so each group's (sky unit's) expected number follows its observed one, shrunk by `prior` stars."""
+    """Shift p (in log-odds, one offset per group) so each sky unit's expected number follows its observed one, shrunk
+    by `prior` stars towards the model.  Working in log-odds keeps p below 1 without losing any expected stars."""
     obs = np.bincount(group, weights=np.asarray(marked, float))
-    exp = np.bincount(group, weights=p)
-    q = p * ((obs + prior) / (exp + prior))[group]
-    return np.minimum(q * (np.sum(marked) / q.sum()), 0.95)
+    exp = np.bincount(group, weights=p, minlength=len(obs))
+    target = exp * (obs + prior) / (exp + prior)
+    target *= np.sum(marked) / target.sum()
+    p = np.clip(p, 1e-12, 1 - 1e-12)
+    logit = np.log(p / (1 - p))
+    lo, hi = np.full(len(obs), -30.0), np.full(len(obs), 30.0)
+    for _ in range(50):  # bisection, all groups at once
+        mid = (lo + hi) / 2
+        q = 1 / (1 + np.exp(-(logit + mid[group])))
+        low = np.bincount(group, weights=q, minlength=len(obs)) < target
+        lo, hi = np.where(low, mid, lo), np.where(low, hi, mid)
+    return q
 
 
 # ------------------------------------------------------------------ pair counts
@@ -182,3 +192,70 @@ class Scan:
 
 def draw(p, rng):
     return rng.random(len(p)) < p
+
+
+class Independent:
+    """Chance draws in which star i is marked with probability p_i."""
+
+    def __init__(self, p):
+        self.p = p
+
+    def draw(self, rng):
+        return draw(self.p, rng)
+
+
+class SkyMatched:
+    """Chance draws that keep the pattern of marks on the sky but not in distance.
+
+    Each marked star is replaced by a searched star (possibly itself) at most `deg` away on the sky, at any distance,
+    with odds p_j.  Whatever sits along a line of sight (dust emission behind the stars, crowding, survey depth,
+    calibration) is kept; a real group in space, which shares a distance as well as a direction, is not.
+    """
+
+    def __init__(self, xyz, marked, p, deg=1.0):
+        u = xyz / np.linalg.norm(xyz, axis=1)[:, None]
+        nb = cKDTree(u).query_ball_point(u[marked], 2 * np.sin(np.radians(deg) / 2))
+        self.n = np.array([len(b) for b in nb])
+        self.j = np.concatenate([np.asarray(b, int) for b in nb])
+        self.start = np.concatenate([[0], np.cumsum(self.n)[:-1]])
+        w = p[self.j] / (1 - np.minimum(p[self.j], 0.999))
+        self.cum = np.cumsum(w)
+        self.base = self.cum[self.start] - w[self.start]
+        self.tot = np.add.reduceat(w, self.start)
+        self.size = len(xyz)
+        # expected number of marks landing on each star
+        self.p = np.bincount(self.j, weights=w / np.repeat(self.tot, self.n), minlength=self.size)
+
+    def draw(self, rng, rounds=60):
+        """Without replacement: when two marks land on one star, the later one draws again.  (Letting them merge would
+        thin out exactly the dense patches of sky this null has to keep.)"""
+        m = np.zeros(self.size, bool)
+        left = rng.permutation(len(self.n))
+        for _ in range(rounds):
+            k = np.searchsorted(self.cum, self.base[left] + rng.random(len(left)) * self.tot[left])
+            j = self.j[np.clip(k, self.start[left], self.start[left] + self.n[left] - 1)]
+            first = np.zeros(len(left), bool)
+            first[np.unique(j, return_index=True)[1]] = True
+            ok = first & ~m[j]
+            m[j[ok]] = True
+            left = left[~ok]
+            if not len(left):
+                return m
+        for i in left:  # crowded out of the likely stars: any free star in the circle
+            b = self.j[self.start[i]:self.start[i] + self.n[i]]
+            b = b[~m[b]]
+            if len(b):
+                m[rng.choice(b)] = True
+        return m
+
+
+ANGLES_DEG = np.array([0.05, 0.5, 1.0, 2.0, 4.0])
+
+
+def sightline_pairs(xyz, min_gap_pc=40.0, edges=ANGLES_DEG):
+    """Pairs close on the sky but at least min_gap_pc apart in distance: unrelated stars seen through the same patch."""
+    d = np.linalg.norm(xyz, axis=1)
+    u = xyz / d[:, None]
+    a, b = cKDTree(u).query_pairs(2 * np.sin(np.radians(edges[-1]) / 2), output_type="ndarray").T
+    th = np.degrees(2 * np.arcsin(np.linalg.norm(u[a] - u[b], axis=1) / 2))
+    return np.histogram(th[np.abs(d[a] - d[b]) > min_gap_pc], edges)[0]

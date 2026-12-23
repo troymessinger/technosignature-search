@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipeline.clustering import searched, stats
+from pipeline.clustering import run, searched, stats
 
 
 def sky(rng, n=40000):
@@ -68,3 +68,41 @@ def test_group_rate_absorbs_a_bad_unit():
     m[:80] = True
     q = stats.group_rate(m, p, g)
     assert q.sum() == pytest.approx(80) and q[:500].sum() > 65
+
+
+def test_chance_model_does_not_use_the_excess_itself():
+    """Marks set only by an extra-bright W3 must look random to the model; otherwise clustering is hidden."""
+    rng = np.random.default_rng(2)
+    n = 30000
+    c = rng.uniform(0.5, 3, n)
+    g = rng.uniform(8, 15, n)
+    m = rng.random(n) < 0.02
+    df = pd.DataFrame(dict(bp_rp=c, g=g, w3=g - 2 * c - 1 - 2.0 * m + rng.normal(0, 0.05, n), dist_pc=rng.uniform(20, 300, n),
+                           ra=rng.uniform(0, 360, n), dec=rng.uniform(-80, 80, n), abs_b=np.nan, log_density=np.nan, log_a0=np.nan))
+    p = run.chance_model(df, m)
+    assert p[m].mean() < 0.05
+
+
+def test_sky_matched_null_ignores_sightline_patches_but_sees_groups():
+    rng = np.random.default_rng(4)
+    xyz = sky(rng, 120000)
+    p = np.full(len(xyz), 0.01)
+    u = xyz / np.linalg.norm(xyz, axis=1)[:, None]
+    m = stats.draw(p, rng)
+    beam = np.flatnonzero(u @ (np.array([1, 0.3, 0.8]) / np.linalg.norm([1, 0.3, 0.8])) > np.cos(np.radians(4)))
+    m[rng.choice(beam, 40, replace=False)] = True  # a bad patch of sky: marks at every distance
+
+    def ratio(m, null, k=2):
+        sim = np.mean([stats.pairs(xyz[null.draw(rng)])[k] for _ in range(60)])
+        return stats.pairs(xyz[m])[k] / sim
+    assert ratio(m, stats.Independent(p)) > 1.15
+    null = stats.SkyMatched(xyz, m, p)
+    assert abs(ratio(m, null) - 1) < 0.35
+    assert null.draw(rng).sum() == m.sum()
+    kept = np.mean([stats.sightline_pairs(xyz[null.draw(rng)])[3] for _ in range(30)])
+    assert kept == pytest.approx(stats.sightline_pairs(xyz[m])[3], rel=0.15)
+    # a real group shares a distance too: planted among fewer background marks so 14 stars stand out
+    m = stats.draw(p * 0.3, rng)
+    near = np.argsort(np.linalg.norm(xyz - np.array([120.0, 90.0, 60.0]), axis=1))[:14]
+    m[near] = True
+    assert ratio(m, stats.SkyMatched(xyz, m, p), 1) > 2

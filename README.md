@@ -32,6 +32,7 @@ current limits.
 | B | "Clarke belt" shoulders around transiting planets (Kepler/TESS); see [docs/clarke.md](docs/clarke.md) | built, first runs pending |
 | R | Narrowband radio signals in Breakthrough Listen Green Bank data: wide drift rates, intermittent tones ([docs/track-r.md](docs/track-r.md)) | first slice |
 | V | Stars on the 1950s POSS-I plates (USNO-B1.0) missing from Gaia DR3 and Pan-STARRS1, after VASCO ([docs/track_v.md](docs/track_v.md)) | built, first runs pending |
+| A3 | Do Track A's unexplained stars cluster in 3D more than the stars searched? ([docs/clustering.md](docs/clustering.md), [results](results/clustering/SUMMARY.md)) | preliminary; re-run as units finish |
 
 ## How it works
 

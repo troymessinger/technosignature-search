@@ -68,32 +68,69 @@ def load() -> tuple[pd.DataFrame, dict]:
     return df, info
 
 
+def expected_w3(df):
+    """Photospheric W3 magnitude from G and BP-RP (median colour relation of the sample).  The *observed* W3 must stay
+    out of the chance model: compared with G it is the excess itself, and the model would then simply re-draw the
+    observed candidates and hide any clustering."""
+    x, y = df["bp_rp"].to_numpy(), (df["g"] - df["w3"]).to_numpy()
+    e = np.unique(np.nanquantile(x, np.linspace(0, 1, 41)))
+    b = np.clip(np.searchsorted(e, x) - 1, 0, len(e) - 2)
+    med = pd.Series(y).groupby(b).median()
+    mid = pd.Series(x).groupby(b).median()
+    return df["g"].to_numpy() - np.interp(x, mid, med)
+
+
+def ecliptic_lat(ra, dec):
+    a, d, e = np.radians(ra), np.radians(dec), np.radians(23.4393)
+    return np.degrees(np.arcsin(np.sin(d) * np.cos(e) - np.cos(d) * np.sin(e) * np.sin(a)))
+
+
 def chance_model(df, marked):
-    cols = [df["bp_rp"], df["w3"], df["g"] - df["w3"], np.log10(df["dist_pc"])]
+    """Probability of being marked from things that do not depend on the star's own infrared excess: colour, G,
+    expected W3, distance, WISE depth (ecliptic latitude), and crowding and dust along the line of sight."""
+    cols = [df["bp_rp"], df["g"], pd.Series(expected_w3(df)), np.log10(df["dist_pc"]),
+            pd.Series(np.abs(ecliptic_lat(df["ra"], df["dec"])))]
     cols += [df[c] for c in ("abs_b", "log_density", "log_a0") if df[c].notna().any()]
-    return stats.fit_probability(marked, np.hstack([stats.hinge_basis(c.to_numpy()) for c in cols]))
+    B = [stats.hinge_basis(c.to_numpy()) for c in cols]
+    cross = (B[0][:, :, None] * B[2][:, None, :]).reshape(len(df), -1)  # colour x expected brightness
+    return stats.fit_probability(marked, np.hstack(B + [cross]))
 
 
-def test(df, marked, p, rng, sims=400, scan_sims=200):
+def _table(key, edges, obs, sim):
+    m, rows = sim.mean(0), []
+    for lo, hi, o, x, mm in zip(edges[:-1], edges[1:], obs, sim.T, m):
+        rows.append({key: [float(lo), float(hi)], "observed": int(o), "expected": round(float(mm), 1),
+                     "chance_95pct_range": [round(float(v), 1) for v in np.percentile(x, [2.5, 97.5])],
+                     "ratio": round(float(o / mm), 3) if mm else None,
+                     "p_value": round(float((1 + (x >= o).sum()) / (1 + len(x))), 4)})
+    return rows
+
+
+def test(df, marked, null, rng, sims=400, scan_sims=200):
+    """Compare the marked stars with chance draws from `null` (stats.Independent or stats.SkyMatched)."""
     xyz = df[["x", "y", "z"]].to_numpy()
     marked = np.asarray(marked)
-    obs = stats.pairs(xyz[marked])
-    sim = np.array([stats.pairs(xyz[stats.draw(p, rng)]) for _ in range(sims)])
-    # draws vary in number; pair counts scale with number squared
-    m = sim.mean(0)
-    res = {"n_marked": int(marked.sum()), "n_searched": len(df), "pairs": []}
-    for lo, hi, o, s, mm in zip(stats.SHELLS_PC[:-1], stats.SHELLS_PC[1:], obs, sim.T, m):
-        res["pairs"].append({"separation_pc": [float(lo), float(hi)], "observed": int(o), "expected": round(float(mm), 1),
-                             "chance_95pct_range": [float(v) for v in np.percentile(s, [2.5, 97.5])],
-                             "ratio": round(float(o / mm), 3) if mm else None,
-                             "p_value": round(float((1 + (s >= o).sum()) / (1 + sims)), 4)})
-    sc = stats.Scan(xyz, p)
-    null = np.sort([sc.best(stats.draw(p, rng)) for _ in range(scan_sims)])
+    n = int(marked.sum())
+    space, sight = [], []
+    for k in range(sims):  # draws vary a little in number; pair counts scale with number squared
+        d = null.draw(rng)
+        f = (n / d.sum()) ** 2
+        space.append(stats.pairs(xyz[d]) * f)
+        if k < scan_sims:
+            sight.append(stats.sightline_pairs(xyz[d]) * f)
+    res = {"n_marked": n, "n_searched": len(df),
+           "expected_from_stars_with_p_above_half": round(float(null.p[null.p > 0.5].sum() / null.p.sum()), 4),
+           "pairs": _table("separation_pc", stats.SHELLS_PC, stats.pairs(xyz[marked]), np.array(space)),
+           "same_sightline_different_distance": _table("separation_deg", stats.ANGLES_DEG, stats.sightline_pairs(xyz[marked]),
+                                                       np.array(sight))}
+    sc = stats.Scan(xyz, null.p)
+    best0 = np.sort([sc.best(null.draw(rng)) for _ in range(scan_sims)])
     best = sc.best(marked)
-    res["scan"] = {"best": round(best, 2), "chance_median": round(float(np.median(null)), 2),
-                   "chance_95th": round(float(np.quantile(null, 0.95)), 2), "chance_99th": round(float(np.quantile(null, 0.99)), 2),
-                   "p_value": round(float((1 + (null >= best).sum()) / (1 + scan_sims)), 4)}
-    return res, sc, float(np.quantile(null, 0.95))
+    thr = float(np.quantile(best0, 0.95))
+    res["scan"] = {"best": round(best, 2), "chance_median": round(float(np.median(best0)), 2),
+                   "chance_95th": round(thr, 2), "chance_99th": round(float(np.quantile(best0, 0.99)), 2),
+                   "p_value": round(float((1 + (best0 >= best).sum()) / (1 + scan_sims)), 4)}
+    return res, sc, thr
 
 
 def describe(df, marked, p, patches):
@@ -129,8 +166,9 @@ def describe(df, marked, p, patches):
     return out
 
 
-def power(df, p, sc, threshold, rng, sizes=(5, 10, 20, 40), radius=15.0, trials=60):
-    """How often a planted patch of k extra marked stars inside `radius` pc is found by the scan."""
+def power(df, marked, p, threshold, rng, sizes=(5, 10, 20, 40), radius=10.0, trials=40):
+    """How often a planted patch of k extra marked stars inside `radius` pc is found, with the sky-matched chance
+    model rebuilt each time from the marks including the planted ones (as it would be for a real patch)."""
     from scipy.spatial import cKDTree
     xyz = df[["x", "y", "z"]].to_numpy()
     tree = cKDTree(xyz)
@@ -142,9 +180,9 @@ def power(df, p, sc, threshold, rng, sizes=(5, 10, 20, 40), radius=15.0, trials=
             if len(i) < 2 * k:
                 continue
             n += 1
-            m = stats.draw(p, rng)
+            m = stats.SkyMatched(xyz, marked, p).draw(rng)
             m[rng.choice(i, k, replace=False)] = True
-            hit += sc.best(m) > threshold
+            hit += stats.Scan(xyz, stats.SkyMatched(xyz, m, p).p).best(m) > threshold
         out[str(k)] = round(hit / trials, 2)
     return {"radius_pc": radius, "trials": trials, "found_fraction_by_extra_stars": out}
 
@@ -156,6 +194,8 @@ def samples(df):
         "passed_vetting": (v, df["passed"]),
         "passed_vetting_no_known_young": (v & ~df["young"], df["passed"]),
         "failed_vetting": (v, df["cand"] & ~df["passed"]),
+        # must come out strongly clustered, or the test is broken: 1 in 5 of the known young stars
+        "control_known_young": (np.ones(len(df), bool), df["young"] & (df["source_id"] % 5 == 0)),
     }
 
 
@@ -179,12 +219,13 @@ def main(argv=None):
         p1 = chance_model(sub, m)
         p2 = stats.group_rate(m, p1, sub["unit_idx"].to_numpy())
         res = {}
-        for null, p in (("star_and_environment", p1), ("plus_sky_unit_rate", p2)):
-            r, sc, thr = test(sub, m, p, rng, a.sims, a.scan_sims)
-            pt = describe(sub, m, p, sc.patches(m, thr))
+        for null, model in (("star_and_environment", stats.Independent(p1)), ("plus_sky_unit_rate", stats.Independent(p2)),
+                            ("sky_matched", stats.SkyMatched(sub[["x", "y", "z"]].to_numpy(), m, p1))):
+            r, sc, thr = test(sub, m, model, rng, a.sims, a.scan_sims)
+            pt = describe(sub, m, model.p, sc.patches(m, thr))
             r["patches"] = len(pt)
-            if name == "passed_vetting_no_known_young":
-                r["power"] = power(sub, p, sc, thr, rng)
+            if name == "passed_vetting_no_known_young" and null == "sky_matched":
+                r["power"] = power(sub, m, p1, thr, rng)
             rows += [{"sample": name, "chance_model": null, **x} for x in pt]
             res[null] = r
             print(name, null, json.dumps(r), flush=True)
@@ -192,15 +233,24 @@ def main(argv=None):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     pd.DataFrame(rows).to_csv(OUT / "patches.csv", index=False)
-    write_md(out, rows)
+    write_md(out)
 
 
-def write_md(out, rows):
+def write_md(out):
     L = ["# Do the unexplained infrared-excess stars cluster?", "",
          "Archival candidates only: nothing here is a detection (docs/cautions.md, docs/clustering.md).", "",
          f"Run {out['run_utc']}: {out['units_with_star_list']} of {out['units_done']} finished units have a searched-star list, "
          f"{out['units_fully_vetted']} of them are fully vetted. The survey has 768 units, so this is preliminary.", "",
-         "Ratio = observed pairs / pairs expected if the marked stars were random searched stars. 1 means no clustering.", ""]
+         "Ratio = observed pairs / pairs expected if the marked stars were random searched stars. 1 means no clustering. "
+         "`sky_matched` is the headline: it keeps false patches on the sky and tests only for grouping in 3D.", ""]
+    h = out["tests"].get("passed_vetting_no_known_young", {}).get("sky_matched")
+    if h:
+        q = h["pairs"][1]
+        L += [f"**Vetted stars, known young stars removed, sky-matched:** {q['observed']} pairs {q['separation_pc'][0]:g}–"
+              f"{q['separation_pc'][1]:g} pc apart against {q['expected']} expected (ratio {q['ratio']}, p = {q['p_value']}); "
+              f"strongest patch p = {h['scan']['p_value']}. Planted patches of extra marked stars within "
+              f"{h['power']['radius_pc']:g} pc were found this often: "
+              + ", ".join(f"{k} stars {v:.0%}" for k, v in h["power"]["found_fraction_by_extra_stars"].items()) + ".", ""]
     for name, t in out["tests"].items():
         L += [f"## {name}", ""]
         if "skipped" in t:
@@ -212,6 +262,9 @@ def write_md(out, rows):
                   "| separation (pc) | observed pairs | expected | ratio | p |", "|---|---|---|---|---|"]
             L += [f"| {q['separation_pc'][0]:g}–{q['separation_pc'][1]:g} | {q['observed']} | {q['expected']} | {q['ratio']} | {q['p_value']} |"
                   for q in r["pairs"]]
+            L += ["", "| angle on the sky (deg), > 40 pc apart in distance | observed pairs | expected | ratio | p |", "|---|---|---|---|---|"]
+            L += [f"| {q['separation_deg'][0]:g}–{q['separation_deg'][1]:g} | {q['observed']} | {q['expected']} | {q['ratio']} | {q['p_value']} |"
+                  for q in r["same_sightline_different_distance"]]
             L.append("")
     (OUT / "SUMMARY.md").write_text("\n".join(L) + "\n")
 
