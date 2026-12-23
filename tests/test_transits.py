@@ -118,3 +118,48 @@ def test_dips_missing_from_raw_flux_are_set_aside():
     assert "aperiodic_deep_dips" not in res["flags"]
     both = shapes.analyse(t, f, f_raw=f * (1 + 0.002 * np.sin(t / 5)))   # real dips survive a raw-flux trend
     assert "aperiodic_deep_dips" in both["flags"]
+
+
+def test_fast_dips_keep_one_period_over_years():
+    t = np.arange(0, 1400, 0.0204)
+    t = t[(t % 90) > 2]                                      # quarterly gaps, as in Kepler data
+    P = 2.21337
+    f = box(t, 1 + np.random.default_rng(1).normal(0, 3e-4, len(t)), P=P, t0=0.7, dur=0.2, depth=0.02)
+    res = shapes.analyse(t, f)
+    assert abs(res["periodic"]["period_d"] - P) < 1e-3
+    assert res["label"] == "periodic_regular" and res["n_aperiodic"] == 0
+
+
+def test_unrelated_dips_get_no_period():
+    rng = np.random.default_rng(2)
+    t = np.arange(0, 1400, 0.0208)
+    found = [shapes.find_period(np.sort(rng.uniform(0, 1400, rng.integers(3, 20))), np.full(20, 1.0), t) for _ in range(30)]
+    assert sum(x is not None for x in found) <= 2
+
+
+def test_growing_dips_are_flagged_even_when_the_first_are_too_shallow_to_see():
+    t = np.arange(0, 1400, 0.0208)
+    f = 1 + np.random.default_rng(4).normal(0, 3e-4, len(t))
+    for k in range(1, 60):
+        f = box(t, f, P=1e5, t0=23.0 * k, dur=0.3, depth=0.004 * k / 60)
+    assert "periodic_variable_depth" in shapes.analyse(t, f)["flags"]
+
+
+def test_equal_dips_in_a_pattern_are_flagged():
+    t = np.arange(0, 700, 0.0208)
+    f = 1 + np.random.default_rng(5).normal(0, 3e-4, len(t))
+    for off in (0.0, 2.0, 5.0, 10.0):                       # gaps of 2, 3 and 5 days in a 31-day orbit
+        f = box(t, f, P=31.0, t0=1.0 + off, dur=0.2, depth=0.01)
+    res = shapes.analyse(t, f)
+    assert "equal_dips_in_pattern" in res["flags"] and res["anomaly_score"] > 0
+
+
+def test_slightly_lopsided_dips_are_flagged_and_symmetric_ones_are_not():
+    from pipeline.blindtest import artificial
+    t = np.arange(0, 700, 0.0208)
+    for kind, want in (("wedge", True), ("round", False)):
+        rng = np.random.default_rng(6)
+        p = {"profile": artificial.profile(kind, 1.0, 0.2, rng), "events": [(3 + 11.3 * k, 0.3, 0.02) for k in range(62)]}
+        p["full_width"] = float(p["profile"][0][-1])
+        f = (1 + rng.normal(0, 2e-4, len(t))) * (1 - artificial.dip(t, p, 0.0204))
+        assert ("periodic_asymmetric" in shapes.analyse(t, f)["flags"]) == want, kind

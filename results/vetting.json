@@ -29519,5 +29519,275 @@
   "reason": "Image position check: the W3 light is centred 3.3\" from the star (5.8 sigma), which puts the source of the excess about 7.5\" away. The excess is not the star's; most likely a background galaxy.",
   "checked_by": "pipeline.track_a.screen v1",
   "date": "2026-12-23"
+ },
+ "KIC 2017246": {
+  "status": "rejected",
+  "reason": "10 dips, median length 7.0 d, deepest 0.89%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2568982": {
+  "status": "rejected",
+  "reason": "23 dips, median length 7.0 d, deepest 0.46%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2301872": {
+  "status": "rejected",
+  "reason": "11 dips, median length 8.8 d, deepest 0.31%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2570469": {
+  "status": "rejected",
+  "reason": "16 dips, median length 3.9 d, deepest 0.30%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1864894": {
+  "status": "rejected",
+  "reason": "17 dips, median length 3.2 d, deepest 0.29%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2142490": {
+  "status": "rejected",
+  "reason": "6 dips, median length 5.4 d, deepest 0.22%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1849590": {
+  "status": "rejected",
+  "reason": "22 dips, median length 4.5 d, deepest 1.64%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2422998": {
+  "status": "rejected",
+  "reason": "27 dips, median length 6.6 d, deepest 0.53%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2445004": {
+  "status": "rejected",
+  "reason": "15 dips, median length 2.8 d, deepest 0.32%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2285598": {
+  "status": "rejected",
+  "reason": "22 dips, median length 4.5 d, deepest 0.40%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1433714": {
+  "status": "rejected",
+  "reason": "20 dips, median length 3.3 d, deepest 0.41%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1570026": {
+  "status": "rejected",
+  "reason": "Likely a starspot episode, less certain than most. One 4.6 d dip of 0.2% at day 848.8, on the star itself, with a bump on both sides and starting just after a data gap. Smooth, no flat bottom, no sharp edges. The dip does not come back one rotation (about 22 d) later.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1868457": {
+  "status": "rejected",
+  "reason": "Likely a starspot episode, less certain than most. A smooth 6.6 d dip of 0.26% at day 827, on the star itself, with bumps on both sides and smaller waves in the weeks after it. Quiet otherwise.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1872084": {
+  "status": "rejected",
+  "reason": "17 dips, median length 5.3 d, deepest 0.26%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2016056": {
+  "status": "rejected",
+  "reason": "13 dips, median length 4.0 d, deepest 0.27%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2160105": {
+  "status": "rejected",
+  "reason": "16 dips, median length 5.6 d, deepest 1.81%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2284676": {
+  "status": "rejected",
+  "reason": "24 dips, median length 3.1 d, deepest 0.22%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2423466": {
+  "status": "rejected",
+  "reason": "13 dips, median length 2.6 d, deepest 0.29%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2438863": {
+  "status": "rejected",
+  "reason": "23 dips, median length 1.0 d, deepest 0.31%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2442687": {
+  "status": "rejected",
+  "reason": "13 dips, median length 2.8 d, deepest 0.24%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1430163": {
+  "status": "rejected",
+  "reason": "18 dips, median length 0.8 d, deepest 0.11%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1296779": {
+  "status": "rejected",
+  "reason": "40 dips, median length 7.0 d, deepest 0.56%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1726231": {
+  "status": "rejected",
+  "reason": "The 0.49% dip at day 185 is only 0.10% in the raw pixels, and what is lost is centred about 8 arcsec from the star. The processing made most of it. The other dips are no deeper than the star's usual wiggles.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2301389": {
+  "status": "rejected",
+  "reason": "18 dips, median length 3.4 d, deepest 1.15%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2304915": {
+  "status": "rejected",
+  "reason": "18 dips, median length 2.6 d, deepest 0.45%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2165356": {
+  "status": "rejected",
+  "reason": "37 dips, median length 0.9 d, deepest 1.27%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2310370": {
+  "status": "rejected",
+  "reason": "40 dips, median length 1.0 d, deepest 1.08%. The dips are smooth, wave-like and rounded, and sit in stretches where the star's light goes up and down by a similar amount. That is what rotating starspots look like; no sharp edges.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1026838": {
+  "status": "rejected",
+  "reason": "13 dips, median length 5.7 d, deepest 0.52%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2012631": {
+  "status": "rejected",
+  "reason": "24 dips, median length 4.3 d, deepest 0.62%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2012816": {
+  "status": "rejected",
+  "reason": "6 dips, median length 8.2 d, deepest 0.44%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2161532": {
+  "status": "rejected",
+  "reason": "Likely a starspot episode, less certain than most. Dips of 0.21% and 0.12% about 21 d apart (days 620 and 641), close to the star's weak 22 d rotation signal, with bumps in between. Quiet otherwise. The raw flux drifts by several percent at the time.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2164598": {
+  "status": "rejected",
+  "reason": "14 dips, median length 3.0 d, deepest 0.50%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2423804": {
+  "status": "rejected",
+  "reason": "5 dips, median length 1.3 d, deepest 0.25%. The raw flux shows a steady slope or bend where the calibrated flux shows the deepest dip, so that dip is mostly left over from removing a slow instrument drift. The remaining wiggles look like starspots.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2451643": {
+  "status": "rejected",
+  "reason": "Likely leftover instrument drift, less certain than most. The smooth 9 d dip of 0.2% at day 302 is a bend in a raw flux that rises by 3% over the same weeks. A larger wobble near day 1,160 sits at data gaps.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1293031": {
+  "status": "rejected",
+  "reason": "Known KOI false positive. The 0.29% dip in the calibrated flux is only 0.03% in the raw pixels and sits next to steps in the raw flux, so the processing made it.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1570275": {
+  "status": "rejected",
+  "reason": "One sudden brightening of over 1.5% about 1,240 d after the start of the data, next to a gap, then a slow return. The 'dip' is the undershoot after it, in the raw flux too. Quiet for the rest of the four years. Looks like an instrument effect; about a third of the light in the aperture is from other stars.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 1872948": {
+  "status": "rejected",
+  "reason": "The dip is a step of 0.3% in the raw flux about 200 d after the start of the data: a sudden drop in sensitivity followed by recovery, not a dip with two sides.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2445385": {
+  "status": "rejected",
+  "reason": "One dip, right at the restart after a data gap about 980 d after the start of the data, recovering within hours. Warm-up after a gap is a known Kepler effect.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2438264": {
+  "status": "rejected",
+  "reason": "Host of a confirmed planet. The extra dips look like short planet transits on top of slow, smooth starspot waves; the deepest long dip follows a drift in the raw flux.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2444412": {
+  "status": "rejected",
+  "reason": "Host of a confirmed planet. The regular 14.9 d dips are a planet's; the irregular ones are smooth starspot waves.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2436593": {
+  "status": "rejected",
+  "reason": "The dips come from a neighbour. In the pixel images of days 227.4 and 1363.4 the lost light sits 3.9 arcsec away, towards a brighter star (G = 14.4) 5.3 arcsec to the north-east. The 379 d period is not real: at day 606 the expected dip is missing.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 2556127": {
+  "status": "rejected",
+  "reason": "Close pair of stars: eclipses every 0.4189 d with two alternating depths, about 0.6% and 0.4%, throughout the four years. The pair is this star or a 17th-magnitude star 3 arcsec away; either way it is an ordinary eclipsing binary.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1996679": {
+  "status": "rejected",
+  "reason": "Known KOI false positive (blind-test item kept by mistake). Dips of 0.2% every 145.57 d, but missing in quarter 4 and weak in quarters 6 and 12. A dip that depends on how Kepler was turned comes from a neighbouring star's light, not from this star.",
+  "checked_by": "Claude, by eye on the calibrated (PDCSAP) and raw (SAP) Kepler light curves",
+  "date": "2026-12-23"
+ },
+ "KIC 2162635": {
+  "status": "rejected",
+  "reason": "The lost light does not come from this star. In the pixel images of all three dips (days 176.2, 992.3, 1351.4) it is missing about 4 to 7 arcsec to the side, not at the star, with an error of about 0.6 arcsec. All three dips fall in quarters 2, 10 and 14, when Kepler was turned the same way, and none is seen in the other orientations. So it is stray light or a faint neighbour spilling into the mask; which one is not settled. The DR25 table also calls the signal here a false positive.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
+ },
+ "KIC 1430333": {
+  "status": "needs_followup",
+  "reason": "A real one-off dimming of the star itself, cause unknown. Around day 894.4 it fades by about 0.3% for 1.2 d, then by 0.15 to 0.2% around day 895.6, and recovers slowly. Every bright pixel loses the same share, and the lost light is centred on the star within 0.5 arcsec, so it is not one bad pixel or a neighbour. 256 quiet stars on the same part of the sky show no such dip (average 0.5% of its size, scatter 4.5%), though a few variable stars on the chip happen to have a smooth low at the same time. No repeat in the 63% of the four years that could be tested. The low around day 1005 is start-of-quarter drift that other stars share. Not in the 2025 list of Kepler exocomet candidates (arXiv:2510.14687). Natural options: two long-period planets, or a comet or dust cloud breaking up. Next: spectrum, and archival images for a close companion.",
+  "checked_by": "Claude, light curves plus Kepler pixel images (in-dip minus out-of-dip)",
+  "date": "2026-12-23"
  }
 }

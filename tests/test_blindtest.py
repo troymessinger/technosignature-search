@@ -87,7 +87,7 @@ def test_no_planted_signal_in_real_results():
         for p in (core.ROOT / d).rglob("*"):
             if p.suffix in (".json", ".jsonl", ".csv", ".md"):
                 t = p.read_text(errors="ignore")
-                assert f'"kind": "{core.MARK}"' not in t and "BT1-" not in t, p
+                assert f'"kind": "{core.MARK}"' not in t and "BT1-" not in t and "BT2-" not in t, p
 
 
 def test_workflow_cannot_commit_real_results():

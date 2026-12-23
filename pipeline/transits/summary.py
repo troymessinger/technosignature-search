@@ -31,6 +31,15 @@ def free_units(n: int) -> list[str]:
     return [r["unit_id"] for r in units.load() if r["unit_id"] not in done][:n]
 
 
+def set_aside(mission: str, star_id: int, star: dict, ebs: set[int]) -> str | None:
+    """Why a flagged star is left out of the ranking, or None."""
+    if mission == "Kepler" and star_id in ebs:
+        return "known_eclipsing_binary"
+    if "FALSE POSITIVE" in (star.get("known") or "") and "odd_even_mismatch_eb_like" in star["flags"]:
+        return "koi_false_positive_eb_like"
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--next", type=int)
@@ -40,7 +49,7 @@ def main(argv=None):
             print(u)
         return
     labels, flagged, n_t, n_a = Counter(), [], 0, 0
-    ebs, set_aside = known.load(), Counter()
+    ebs, set_aside_n = known.load(), Counter()
     files = [p for p in sorted(RES.glob("[KT]*-*.json")) if current(p)]
     for p in files:
         d = json.loads(p.read_text())
@@ -48,14 +57,11 @@ def main(argv=None):
         n_t += d["n_targets"]
         n_a += d["n_analysed"]
         for s in d["stars"]:
-            if s.get("anomaly_score", 0) > 0 and d["mission"] == "Kepler" and s["id"] in ebs:
-                set_aside["known_eclipsing_binary"] += 1
-                continue
-            if s.get("anomaly_score", 0) > 0 and "FALSE POSITIVE" in (s.get("known") or "") and \
-                    "odd_even_mismatch_eb_like" in s["flags"]:
-                set_aside["koi_false_positive_eb_like"] += 1
-                continue
             if s.get("anomaly_score", 0) > 0:
+                why = set_aside(d["mission"], s["id"], s, ebs)
+                if why:
+                    set_aside_n[why] += 1
+                    continue
                 per = s.get("periodic") or {}
                 flagged.append([d["mission"], d["id_type"], s["id"], d["unit_id"], d.get("sector") or "",
                                 s["anomaly_score"], ";".join(s["flags"]), s.get("known", ""), s["n_events"],
@@ -71,7 +77,7 @@ def main(argv=None):
         w.writerows(flagged)
     total_units = len(units.load()) if units.UNITS.exists() else None
     summ = {"units_done": len(files), "units_total": total_units, "targets": n_t, "analysed": n_a,
-            "labels": dict(labels), "n_flagged": len(flagged), "set_aside": dict(set_aside),
+            "labels": dict(labels), "n_flagged": len(flagged), "set_aside": dict(set_aside_n),
             "known_eb_list_size": len(ebs),
             "flag_counts": dict(Counter(fl for r in flagged for fl in r[6].split(";") if fl)),
             "top20": [{"mission": r[0], "id": f"{r[1]} {r[2]}", "score": r[5], "flags": r[6], "known": r[7]}

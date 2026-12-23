@@ -10,10 +10,11 @@ shape. This search ranks stars whose dips break those rules:
 
 | Flag | What it means | Natural explanations to rule out first |
 |---|---|---|
-| `aperiodic_deep_dips` | two or more deep dips (> 0.5 % and > 10× the star's own variability) that fit no period, after up to three periodic families (e.g. primary and secondary eclipses) are removed, as on Boyajian's star (KIC 8462852) | dusty young stars ("dippers"), occulting disks, comet swarms, background blends |
+| `aperiodic_deep_dips` | two or more deep dips (> 0.2 % and > 10× the star's own variability) that fit no period, after up to three periodic families (e.g. primary and secondary eclipses) are removed, as on Boyajian's star (KIC 8462852) | dusty young stars ("dippers"), occulting disks, comet swarms, background blends |
 | `multi_day_dips` | an aperiodic deep dip lasting more than half a day | the same, and long-period eclipses |
-| `periodic_variable_depth` | dips repeat on one period but the depth changes far more than the noise | disintegrating planets (KIC 12557548), spotted EBs, blends |
+| `periodic_variable_depth` | dips repeat on one period but the depth changes far more than the noise, counting transits that are missing or too shallow to be found | disintegrating planets (KIC 12557548), spotted EBs, blends |
 | `periodic_asymmetric` | the folded dip is lopsided (e.g. sharp ingress, slow egress), as in comet tails or the non-spherical "artificial transiters" of Arnold (2005, ApJ 627, 534) | comet-like tails, gravity darkening, spot crossings, timing variations |
+| `equal_dips_in_pattern` | three or more equal dips per orbit at uneven gaps, a possible timing code | several planets by chance, hierarchical binaries |
 | `odd_even_mismatch_eb_like` | alternate dips differ in depth: almost always an eclipsing binary | (this one lowers interest) |
 | `single_deep_dip` | one deep dip only | systematics, single eclipses, long-period planets |
 
@@ -28,13 +29,16 @@ Down-weighting flags: `strong_stellar_variability` and `mostly_near_gaps` halve 
    dips). Dips found in a first pass are masked and the trend refitted, so the trend does not eat them.
 3. Events: runs of ≥ 2 binned points more than 4 robust σ low, total SNR ≥ 8. Each event keeps depth,
    duration, SNR, an asymmetry statistic and a flag if it touches a data gap.
-4. Period finding from the events themselves: a period is accepted only if ≥ 3 events lie on one
-   ephemeris and events occur at ≥ 60 % of the predicted epochs that fall on data.
+4. Period finding from the events themselves (trial periods from their gaps, or from their Fourier spectrum when
+   there are many, each followed step by step across the whole light curve). A period is accepted only if ≥ 3 events
+   lie on one ephemeris, events occur at ≥ 60 % of the predicted epochs that fall on data, and unrelated events would
+   rarely line up as well.
 5. Events left over are searched again for up to two more periodic families (secondary eclipses, a second
    planet), so only truly aperiodic dips count as aperiodic. Noise for every test is the larger of the
    short-window scatter and the star's 10-day variability.
-6. For periodic events: depth scatter against the noise, odd/even depth ratio, and the folded profile's
-   left-vs-mirrored-right χ² after re-centring within ±1 bin.
+6. For periodic events: depth at every predicted transit against the noise, odd/even depth ratio, and the folded
+   profile's left-vs-mirrored-right χ² after re-centring. Its error comes from the scatter of the points themselves.
+   A dip is lopsided when χ² > 6 and the difference is > 1.5 % of the depth: 0 of 170 known Kepler planets pass.
 7. **Raw-flux check:** every dip must keep at least half its depth in SAP (raw) flux. Dips that exist only
    after the pipeline's systematics correction (PDCSAP) are set aside as `pdc_only`.
 8. **Unit-level systematics filter:** dips that ≥ 3 % of a unit's stars (≥ 4 stars) share at the same
@@ -42,10 +46,35 @@ Down-weighting flags: `strong_stellar_variability` and `mostly_near_gaps` halve 
 
 The anomaly score only ranks stars for a person to look at. It is not a probability.
 
+## Would it catch a real signal?
+
+In a sealed test (`blind_tests/transits-1`, [blind-test.md](blind-test.md)) 61 % of 1,280 clear planted signals (95 %
+interval 58-64 %) got a place in the ranked list; under the older rules (shapes version 3) 44 % did. What is still lost:
+
+| Planted signal | Older rules | Now |
+|---|---|---|
+| equal dips in coded timing | 63 % | 88 % |
+| depth that changes on purpose | 71 % | 85 % |
+| irregular swarms | 67 % | 72 % |
+| triangular sheets | 24 % | 57 % |
+| slatted screens | 19 % | 40 % |
+| smooth dips of days to weeks | 27 % | 29 % |
+
+Slow dips are the largest blind spot: the trend removal eats them or they touch data gaps. Fading over months is not
+searched for at all, because each quarter is divided by its own median. Being on the list is not enough either: a surviving
+signal's median place was 71st among 161 real stars.
+
+Real stars, re-run on 2026-12-23 with these rules (4,000 Kepler stars): 183 are on the ranked list, against 143 before. Of the 44
+new ones, 43 have a natural or instrumental explanation, four of them only a likely one (KIC 1570026, 1868457, 2161532,
+2451643). Kepler's pixel images were compared in and out of the dips to see where the light is lost; for a few stars this gave
+no clear answer. One star is open: KIC 1430333 faded once by 0.3 %, on the star itself, for an unknown and probably natural reason.
+Reasons are in `results/vetting.json`. The other stars on the list have not been vetted.
+
 ## Known eclipsing binaries
 
-`python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copy,
-and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The summary sets them aside
+`python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copies,
+and KOIs flagged as stellar eclipses) in `results/transits/known_ebs.json`. The full catalogue answers only now and then,
+so the list still holds only the 2,199 KOI flags (checked 2026-12-23): some known binaries stay on the ranked list. The summary sets them aside
 (`set_aside` counts), as well as KOI false positives with an odd/even depth mismatch. They stay in the
 unit files.
 
@@ -54,7 +83,7 @@ unit files.
 `work_units/transit_units.csv` (built by the `transit-units` workflow) splits targets into units of 250:
 `K-0000`… for Kepler DR25 targets (long cadence, all quarters) and `T014-0003` for TESS sector 14,
 chunk 3 (SPOC 2-minute light curves). Each row stores its first and last target id, so a unit always means
-the same stars. Light curves come from MAST by plain HTTP (`pipeline/transits/fetch.py`): PDCSAP flux,
+the same stars. Light curves come from MAST's public copy on AWS, or from MAST itself (`pipeline/transits/fetch.py`): PDCSAP flux,
 quality = 0, each quarter or sector normalised by its median.
 
 ```bash
