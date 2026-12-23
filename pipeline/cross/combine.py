@@ -217,7 +217,7 @@ def explain(p: pd.DataFrame) -> dict[str, dict]:
             except Exception as x:
                 simbad_fail += 1
                 e["simbad"] = f"unavailable: {str(x)[:100]}"
-        out[str(sid) if sid else f"dr4:{r['source_id_dr4']}"] = e
+        out[str(sid)] = e
     return out
 
 
@@ -242,7 +242,7 @@ def main(argv=None):
         print(json.dumps(s), flush=True)
     res["other_searches"] = small_overlaps(t, small_lists())
     p = pd.concat(rows, ignore_index=True)
-    cols = ["pair", "expected_by_chance", "source_id", "source_id_dr4", "unit_id", "ra", "dec", "parallax", "ruwe",
+    cols = ["pair", "expected_by_chance", "source_id", "unit_id", "ra", "dec", "parallax", "ruwe",
             "phot_g_mean_mag", "bp_rp", "ks_m", "chi_W2", "chi_W3", "chi_W4", "dM", "dM_sig", "skew", "range", "scatter",
             "n_epochs", "dip_flags"] + [f"{lv}_{c}" for c in ("IR", "FAINT", "DIP") for lv in LEVELS]
     p = p[cols].sort_values("expected_by_chance")

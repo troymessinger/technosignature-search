@@ -67,7 +67,7 @@ def score(a: pd.DataFrame, c: pd.DataFrame, unit: str) -> pd.DataFrame:
     for col in ("chi_W2", "chi_W3", "chi_W4"):
         out[col] = out.get(col, np.nan)
     out["ir_tested"] = out["ir_tested"].eq(True) if "ir_tested" in out else False
-    d = pd.DataFrame({"source_id": match_dr4(a, c), "source_id_dr4": c["source_id"], "dr4_ra": c["ra"],
+    d = pd.DataFrame({"source_id": match_dr4(a, c), "source_id_dr4": c["source_id"].astype("Int64"), "dr4_ra": c["ra"],
                       "dr4_dec": c["dec"], "dr4_plx": c["parallax"], "dr4_g": c["phot_g_mean_mag"],
                       "dr4_bp_rp": c["bp_rp"], "n_epochs": c["num_selected_g_fov"], "skew": c["skewness_mag_g_fov"],
                       "range": c["trimmed_range_mag_g_fov"], "scatter": c["std_dev_over_rms_err_mag_g_fov"],
@@ -79,6 +79,7 @@ def score(a: pd.DataFrame, c: pd.DataFrame, unit: str) -> pd.DataFrame:
                                                   "dr4_g": "phot_g_mean_mag", "dr4_bp_rp": "bp_rp"})
     if len(only):
         out = pd.concat([out, only.assign(ir_tested=False)], ignore_index=True)
+    out["source_id_dr4"] = out["source_id_dr4"].astype("Int64")
     out["dip_tested"] = out["skew"].notna()
     out["unit_id"] = unit
     return out

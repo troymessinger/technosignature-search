@@ -55,3 +55,22 @@ def test_match_dr4_by_id_then_moved_position():
 
 def test_dr4_query_gets_proper_motion():
     assert "g.pmra, g.pmdec" in scores.DR4_ADQL
+
+
+def test_colour_test_clears_white_dwarf_plus_red_dwarf():
+    from pipeline.cross import followup
+    r = np.random.default_rng(3)
+    n = 3000
+    c = r.uniform(1.0, 3.2, n)
+    mg = 4 + 2.9 * c + r.normal(0, 0.15, n)
+    gk = 1.1 + 1.05 * c + r.normal(0, 0.03, n)
+    ks = mg - gk + 5  # 100 pc
+    star = pd.DataFrame({"source_id": np.arange(n), "parallax": 10.0, "bp_rp": c, "phot_g_mean_mag": mg + 5, "ks_m": ks,
+                         "w2mpro": ks - 0.15 * c, "w2mpro_error": 0.02, "w3mpro": ks - 0.2 * c, "w3mpro_error": 0.03,
+                         "w4mpro": ks - 0.2 * c, "w4mpro_error": 0.15, "teff_gspphot": 3500.0, "cc_flags": "0000",
+                         "ext_flg": 0, "ph_qual": "AAAB"})
+    t = star[star["bp_rp"].between(3.0, 3.1)].head(1).copy()
+    t["source_id"], t["bp_rp"] = 10**6, 2.2  # blue light from a white dwarf
+    o = followup.colour_test(star, t).iloc[0]
+    assert o["dM_sig_bprp"] > 4 and o["chi_W3_bprp"] > 3
+    assert abs(o["dM_sig_gk"]) < 3 and o["chi_W3_gk"] < 3

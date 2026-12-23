@@ -1,14 +1,11 @@
 # Which stars are odd in more than one search?  Re-scores every star of the finished Track A units (scores only,
 # results/units is not touched), then counts overlaps against chance and commits results/cross.
-# Runs on dispatch, or on a push to a claude/** branch that touches pipeline/cross.
+# Runs on dispatch only: scoring 414 units takes about 3 h on 4 machines.
 name: cross-match
 on:
   workflow_dispatch:
     inputs:
       from_run: {description: "Reuse the scores of this earlier run id (only redo the matching)", default: ""}
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/cross/**", ".github/workflows/cross-match.yml"]
 concurrency: {group: "cross-match-${{ github.ref }}", cancel-in-progress: true}
 permissions:
   contents: read
