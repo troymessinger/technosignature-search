@@ -208,11 +208,12 @@ def _sig(x, n=3):
 
 
 def pack_entry(s: dict) -> dict:
-    """What the reviewer may see: the search's numbers and the star's known status, but no name, position or date."""
+    """What the reviewer may see: the search's numbers, but no name, position, date or catalogue status
+    (a known binary among the entries tests whether the reviewer can tell one by its light curve)."""
     ev = [e for e in s["events"] if not e["near_gap"] and not e.get("pdc_only")]
     out = {k: s.get(k) for k in ("mission", "label", "flags", "anomaly_score", "n_events", "n_events_near_gap",
                                  "n_events_pdc_only", "n_aperiodic", "n_other_periodic_groups")}
-    out.update(known=s.get("known") or "none", target_share=_sig(s.get("target_share")), sigma_ppm=_sig(s["sigma_ppm"], 2),
+    out.update(target_share=_sig(s.get("target_share")), sigma_ppm=_sig(s["sigma_ppm"], 2),
                rms_long_ppm=_sig(s["rms_long_ppm"], 2), aperiodic_max_depth=_sig(s["aperiodic_max_depth"]))
     if ev:
         out["raw_depth_ratio_median"] = _sig(float(np.median([e["raw_depth_ratio"] for e in ev if e.get("raw_depth_ratio") is not None] or [np.nan])), 2)
@@ -269,12 +270,13 @@ def draw_plot(path, s: dict, t, f, raw):
 
 def giveaways(pack: dict, fake_ids: set) -> dict:
     """Values that would tell fakes from real stars by themselves: a number that several fakes share and no real star
-    has. (In the first Track A test one repeated number gave seven fakes away.)"""
+    has. (In the first Track A test one repeated number gave seven fakes away.) Round values such as 0, 1 or 0.12
+    repeat by chance and are left out."""
     def flat(d, pre=""):
         for k, v in d.items():
             if isinstance(v, dict):
                 yield from flat(v, f"{pre}{k}.")
-            elif isinstance(v, float) or v is None:
+            elif isinstance(v, float) and len(f"{v:.6e}".split("e")[0].replace(".", "").rstrip("0")) >= 3:
                 yield pre + k, v
     seen = {}
     for i, e in pack.items():
@@ -322,7 +324,11 @@ def cmd_vet(a, cfg):
     n_fake = min(len(passed), int(rng.integers(round(0.3 * n), round(0.7 * n) + 1)))
     entries = [("fake", dict(p["result"], **{k: p[k] for k in ("id", "unit", "mission", "known", "target_share")}), p)
                for p in (passed[i] for i in rng.permutation(len(passed))[:n_fake])]
-    entries += [("real", real[i], None) for i in rng.permutation(len(real))[:n - n_fake]]
+    # known binaries that the summary sets aside: natural periodic dips, so that "periodic" does not mean "fake"
+    listed = [s for u in found for s in u["real"] if s.get("anomaly_score", 0) > 0 and not not_set_aside(s, ebs)]
+    listed = [listed[i] for i in rng.permutation(len(listed))[:cfg.get("binaries", 0)]]
+    entries += [("binary", s, None) for s in listed]
+    entries += [("real", real[i], None) for i in rng.permutation(len(real))[:n - n_fake - len(listed)]]
     (pack_dir / "plots").mkdir(exist_ok=True)
     refs = {}
     pack, key = {}, {}
@@ -382,7 +388,7 @@ def summarise(key: dict, verdicts: dict) -> dict:
 
     by = lambda f: {k: funnels([p for p in strong if f(p) == k]) for k in sorted({f(p) for p in strong})}  # noqa: E731
     review = {}
-    for what in ("fake", "real"):
+    for what in ("fake", "real", "binary"):
         ids = [i for i, k in key["pack"].items() if k["what"] == what]
         kept = [i for i in ids if verdicts[i]["verdict"] == "keep"]
         review[what] = {"kept": core.rate(len(kept), len(ids)),

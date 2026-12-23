@@ -32,7 +32,8 @@ versions, diluted in raw flux by the neighbours' light as a real dip would be.
 
 A fake survives when the star gets a place in the ranked list. `strong` fakes are those with at least three planted dips
 (two for swarms, one for slow dips) well above the search's thresholds. The same fakes also go through the older rules
-(`baseline_commit` in the config), and the pack is refused if some number is shared by several fakes and by no real star.
+(`baseline_commit` in the config), and the pack is refused if some number is shared by several fakes and by no real star. The pack also
+holds a few known binaries as natural periodic dips, and no entry shows its catalogue status.
 
 The rules were changed on units K-0000 to K-0003 and on 340 known planets and eclipsing binaries; the sealed test uses other
 units.
