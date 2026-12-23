@@ -2,21 +2,21 @@
 
 Sky units done: **414 / 768**. Stars analysed: **600,136**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 4843 (1193 not yet rejected; 48 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 4843 (1197 not yet rejected; 48 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
 ## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)
 
-Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
+Every candidate not rejected by the automated vetting (1710 of 4843, 0 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
 
 | T_rad (K) | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 |
 |---|---|---|---|---|---|
-| 300 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
-| 320 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
-| 340 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
-| 360 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0038 (k=905) | 0.0023 (k=584) |
-| 380 | 0.016 (k=1215) | 0.0087 (k=1144) | 0.0053 (k=1047) | 0.0039 (k=905) | 0.0023 (k=584) |
+| 300 | 0.016 (k=1219) | 0.0087 (k=1148) | 0.0053 (k=1051) | 0.0039 (k=909) | 0.0023 (k=588) |
+| 320 | 0.016 (k=1219) | 0.0087 (k=1148) | 0.0053 (k=1051) | 0.0039 (k=909) | 0.0023 (k=588) |
+| 340 | 0.016 (k=1219) | 0.0087 (k=1148) | 0.0053 (k=1051) | 0.0039 (k=909) | 0.0023 (k=588) |
+| 360 | 0.016 (k=1219) | 0.0087 (k=1148) | 0.0053 (k=1051) | 0.0039 (k=909) | 0.0023 (k=588) |
+| 380 | 0.016 (k=1219) | 0.0088 (k=1148) | 0.0053 (k=1051) | 0.0039 (k=909) | 0.0023 (k=588) |
 
 ## Candidates
 
@@ -474,7 +474,7 @@ Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pen
 | A-0374 | 3377453533004339200 | 170 | 14.3 | 8.0 | 0.29 | yes | - | rejected |
 | A-0025 | 231698852668047872 | 138 | 2.3 | 14.3 | 0.00014 | no | - | needs_followup |
 | A-0245 | 2209150655299272704 | 257 | 14.3 | 7.8 | 0.0039 | no | elevated_ruwe_possible_binary, wise_variability_w3w4 | rejected |
-| A-0115 | 1037131492704550656 | 14 | 14.3 | 2.1 | 0.08 | no | elevated_ruwe_possible_binary | rejected |
+| A-0115 | 1037131492704550656 | 14 | 14.3 | 2.1 | 0.08 | no | elevated_ruwe_possible_binary | needs_followup |
 | A-0358 | 3231791027126172160 | 218 | -0.4 | 14.3 | 7.5e-05 | no | - | needs_followup |
 | A-0309 | 2787467726821164672 | 284 | 0.7 | 14.3 | 8.2e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0346 | 3119828410906246144 | 181 | 14.3 | 9.3 | 0.088 | no | - | rejected |
@@ -601,7 +601,7 @@ Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pen
 | A-0159 | 1440934486694285056 | 181 | 12.8 | nan | 0.064 | no | - | needs_followup |
 | A-0223 | 2014841352665845760 | 214 | 12.8 | 8.0 | 0.0099 | no | wise_variability_w3w4 | rejected |
 | A-0238 | 2145398806452461312 | 207 | 8.4 | 12.8 | 0.0012 | no | - | rejected |
-| A-0366 | 3303349202364648320 | 9 | 12.8 | -2.1 | 0.048 | no | elevated_ruwe_possible_binary | rejected |
+| A-0366 | 3303349202364648320 | 9 | 12.8 | -2.1 | 0.048 | no | elevated_ruwe_possible_binary | needs_followup |
 | A-0231 | 2081059298712101504 | 266 | 12.7 | 9.5 | 0.29 | yes | wise_variability_w3w4 | rejected |
 | A-0097 | 882269158287767040 | 214 | 12.7 | 0.6 | 0.00067 | no | - | needs_followup |
 | A-0246 | 2223655447048500864 | 271 | 12.7 | 5.9 | 0.1 | no | - | rejected |
@@ -916,7 +916,7 @@ Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pen
 | A-0248 | 2239915368596916224 | 299 | 1.3 | 10.6 | 0.0084 | no | wise_variability_w3w4 | rejected |
 | A-0318 | 2865971035979516928 | 143 | -1.1 | 10.6 | 5e-05 | no | wise_variability_w3w4 | needs_followup |
 | A-0233 | 2107683354300351616 | 197 | 10.6 | nan | 0.06 | no | - | rejected |
-| A-0332 | 2997171394834174976 | 10 | 10.6 | nan | 0.15 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | rejected |
+| A-0332 | 2997171394834174976 | 10 | 10.6 | nan | 0.15 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | needs_followup |
 | A-0072 | 652759819823047936 | 254 | 10.6 | nan | 0.056 | no | - | needs_followup |
 | A-0223 | 2009671788287992960 | 277 | 10.6 | 7.5 | 0.34 | no | - | rejected |
 | A-0330 | 2972487461871846912 | 184 | 10.6 | nan | 0.034 | no | - | needs_followup |
@@ -3371,7 +3371,7 @@ Every candidate not rejected by the automated vetting (1706 of 4843, 0 still pen
 | A-0235 | 2124860582079652608 | 223 | 5.9 | 2.4 | 0.028 | no | - | rejected |
 | A-0115 | 1037258898615762048 | 132 | 5.9 | nan | 0.043 | no | - | needs_followup |
 | A-0228 | 2062379115859379840 | 272 | 5.9 | 4.9 | 0.22 | no | wise_variability_w3w4 | rejected |
-| A-0194 | 1749030362195988096 | 10 | 5.9 | nan | 0.081 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | rejected |
+| A-0194 | 1749030362195988096 | 10 | 5.9 | nan | 0.081 | no | agn_like_w1w2_colour, elevated_ruwe_possible_binary | needs_followup |
 | A-0090 | 811910137915737472 | 118 | 5.9 | nan | 0.097 | no | - | needs_followup |
 | A-0345 | 3108637753362265344 | 248 | 5.9 | 4.7 | 0.18 | yes | wise_variability_w3w4 | rejected |
 | A-0221 | 1999468118526763648 | 244 | 5.9 | 1.8 | 0.0046 | no | - | rejected |
