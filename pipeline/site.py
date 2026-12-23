@@ -205,7 +205,8 @@ likely) new upper limits in physical units.
 {adql}
 ```
 
-3. Quality cuts: W3 and W4 cc_flags '0', ext_flg 0, W3 ph_qual A or B, S/N > 5 in W3 or W4.
+3. Quality cuts: W3 and W4 cc_flags '0', ext_flg 0, W3 ph_qual A or B, 2MASS Ks ph_qual A, B or C
+   (units run before 2026-12-24 lack this one), S/N > 5 in W3 or W4.
 4. Photosphere: Ks-W2, Ks-W3, Ks-W4 colours as a running median against BP-RP over the unit's own stars
    (3-sigma clipped, 12 quantile bins); robust scatter (min 0.02 mag) added to the errors. Excess = observed
    minus predicted flux (Vega zero points: W1 309.54, W2 171.787, W3 31.674, W4 8.363 Jy; Ks 666.7 Jy).

@@ -33,6 +33,14 @@ def test_clean_sample_has_no_candidates_and_sane_limits():
     assert all(1e-4 < m < 0.5 for m in med)
 
 
+def test_star_with_a_failed_ks_is_left_out():
+    df = synthetic().assign(tmass_ph_qual="AAA")
+    df.loc[0, ["ks_m", "tmass_ph_qual"]] = [df.loc[0, "ks_m"] + 2, "AAU"]  # too faint a Ks makes a bare star look hot
+    df.loc[1, "tmass_ph_qual"] = np.nan
+    clean, counts = analysis.quality_cuts(df)
+    assert not {0, 1} & set(clean.index) and counts["ks_ph_qual_ABC"] == counts["w3_ph_qual_AB"] - 2
+
+
 def test_injected_swarm_is_found_and_prefers_swarm_template():
     df = synthetic()
     teff = analysis._teff_from_bprp(df.loc[0, "bp_rp"])
