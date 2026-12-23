@@ -104,6 +104,23 @@ pipeline.transits.gaia_dippers --max 300` looks up Kepler/TESS light curves with
 unclassified dipper (nearest first) and runs the same analysis. A dipper with continuous coverage and no
 dips is not ruled out, since dips can be rare, but it moves down the list.
 
+## First look by fixed rules
+
+The full Kepler list has thousands of flagged stars, too many to look at one by one. `python -m pipeline.transits.autovet
+measure` reads each flagged star's light curve and the pixel images of its three deepest dips, and `autovet verdicts` writes
+the clear cases to `results/vetting.json`:
+
+* **starspots**: the light repeats with a steady rhythm, and the deepest dip is at least 3.5 days wide, less than 3 times the
+  star's usual change at that time, and not lost at another star;
+* **neighbour**: in every measured dip (two or more) the light is lost at least 4″ from the star;
+* anything else is left for a person to look at. The rules never call a star interesting.
+
+Checked on 2026-12-23. Of the 184 stars vetted before, the rules settle 132 and leave 52, including both open stars
+(KIC 1430333 and 2155012). Six of the 132 get another reason than before: KIC 1570275 and four slow instrument
+drifts are called starspots, and KIC 1430163 is blamed on a neighbour (it was judged before without pixel images). The thresholds were chosen with these stars in view. Of 545 artificial signals that the search had flagged in Kepler light curves,
+the rules dismissed 3 as starspots and left 542 to look at. That covers the light-curve rule only: the artificial signals
+have no pixel images.
+
 ## Mimics and vetting
 
 Before calling a star interesting, check and record in `results/vetting.json`:
