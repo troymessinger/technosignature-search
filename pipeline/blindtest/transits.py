@@ -220,7 +220,8 @@ def pack_entry(s: dict) -> dict:
         out["deepest"] = _sig(max(e["depth"] for e in ev))
         out["durations_d"] = [_sig(x, 2) for x in np.percentile([e["duration_d"] for e in ev], [0, 50, 100])]
     if s.get("periodic"):
-        out["periodic"] = {k: v if v is None or isinstance(v, int) else _sig(v) for k, v in s["periodic"].items() if k != "t0"}
+        out["periodic"] = {k: v if v is None or isinstance(v, int)
+                           else _sig(v, 2 if k in ("duration_d", "odd_even_ratio") else 3) for k, v in s["periodic"].items() if k != "t0"}
     return out
 
 
@@ -268,21 +269,23 @@ def draw_plot(path, s: dict, t, f, raw):
     plt.close(fig)
 
 
-def giveaways(pack: dict, fake_ids: set) -> dict:
+def giveaways(pack: dict, fake_ids: set, natural: list | None = None) -> dict:
     """Values that would tell fakes from real stars by themselves: a number that several fakes share and no real star
     has. (In the first Track A test one repeated number gave seven fakes away.) Round values such as 0, 1 or 0.12
-    repeat by chance and are left out."""
+    repeat by chance and are left out, and so are values that real stars outside the pack have (natural: their entries),
+    such as a duration of so many 30-minute steps."""
     def flat(d, pre=""):
         for k, v in d.items():
             if isinstance(v, dict):
                 yield from flat(v, f"{pre}{k}.")
             elif isinstance(v, float) and len(f"{v:.6e}".split("e")[0].replace(".", "").rstrip("0")) >= 3:
                 yield pre + k, v
+    usual = {kv for e in natural or [] for kv in flat(e)}
     seen = {}
     for i, e in pack.items():
         for kv in flat(e):
             seen.setdefault(kv, set()).add(i)
-    return {f"{k}={v}": len(ids) for (k, v), ids in seen.items() if len(ids) >= 3 and ids <= fake_ids and len(fake_ids) < len(pack)}
+    return {f"{k}={v}": len(ids) for (k, v), ids in seen.items() if len(ids) >= 3 and ids <= fake_ids and len(fake_ids) < len(pack) and (k, v) not in usual}
 
 
 # ---------------------------------------------------------------- commands
@@ -320,15 +323,23 @@ def cmd_vet(a, cfg):
     real = [s for u in found for s in u["real"] if not_set_aside(s, ebs)]
     passed = [p for p in plants if p["died_at"] is None]
     n = cfg["pack_size"]
-    # the number of fakes in the pack is random, so the reviewer can't work it out by counting
-    n_fake = min(len(passed), int(rng.integers(round(0.3 * n), round(0.7 * n) + 1)))
-    entries = [("fake", dict(p["result"], **{k: p[k] for k in ("id", "unit", "mission", "known", "target_share")}), p)
-               for p in (passed[i] for i in rng.permutation(len(passed))[:n_fake])]
     # known binaries that the summary sets aside: natural periodic dips, so that "periodic" does not mean "fake"
     listed = [s for u in found for s in u["real"] if s.get("anomaly_score", 0) > 0 and not not_set_aside(s, ebs)]
-    listed = [listed[i] for i in rng.permutation(len(listed))[:cfg.get("binaries", 0)]]
-    entries += [("binary", s, None) for s in listed]
-    entries += [("real", real[i], None) for i in rng.permutation(len(real))[:n - n_fake - len(listed)]]
+    natural = [pack_entry(s) for u in found for s in u["real"] if s.get("events")]
+    for _ in range(20):
+        # the number of fakes in the pack is random, so the reviewer can't work it out by counting
+        n_fake = min(len(passed), int(rng.integers(round(0.3 * n), round(0.7 * n) + 1)))
+        entries = [("fake", dict(p["result"], **{k: p[k] for k in ("id", "unit", "mission", "known", "target_share")}), p)
+                   for p in (passed[i] for i in rng.permutation(len(passed))[:n_fake])]
+        chosen = [("binary", listed[i], None) for i in rng.permutation(len(listed))[:cfg.get("binaries", 0)]]
+        entries += chosen + [("real", real[i], None) for i in rng.permutation(len(real))[:n - n_fake - len(chosen)]]
+        trial = {str(i): pack_entry(e[1]) for i, e in enumerate(entries)}
+        gave = giveaways(trial, {str(i) for i, e in enumerate(entries) if e[0] == "fake"}, natural)
+        if not gave:
+            break
+    else:
+        # the field names help to mend the test; the values stay private because the log is public
+        raise SystemExit(f"numbers in {sorted({g.split('=')[0] for g in gave})} would tell the fakes apart; no pack published")
     (pack_dir / "plots").mkdir(exist_ok=True)
     refs = {}
     pack, key = {}, {}
@@ -344,10 +355,6 @@ def cmd_vet(a, cfg):
         pack[bid] = pack_entry(s)
         key[bid] = {"what": what, "id": s["id"], "unit": s["unit"]}
         draw_plot(pack_dir / "plots" / f"{bid}.png", s, t, f, raw)
-    gave = giveaways(pack, {b for b, k in key.items() if k["what"] == "fake"})
-    if gave:
-        # do not print the values: the log is public
-        raise SystemExit("some numbers would tell the fakes apart; the pack was not published")
     (pack_dir / "pack.json").write_text(json.dumps(pack, indent=1) + "\n")
     for p in plants:                           # the key keeps the outcome, not every dip
         p["result"] = {k: v for k, v in p["result"].items() if k != "events"}

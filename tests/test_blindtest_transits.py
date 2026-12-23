@@ -57,3 +57,4 @@ def test_pack_entry_hides_the_star_and_giveaways_are_found():
     assert "8462852" not in text and "K-0099" not in text and "t0" not in text
     pack = {f"x{i}": {"a": 1.25 if i < 3 else 2.0 + i} for i in range(6)}
     assert B.giveaways(pack, {"x0", "x1", "x2"}) and not B.giveaways(pack, {"x0", "x1", "x4"})
+    assert not B.giveaways(pack, {"x0", "x1", "x2"}, natural=[{"a": 1.25}])
