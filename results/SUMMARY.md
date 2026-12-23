@@ -2,7 +2,7 @@
 
 Sky units done: **414 / 768**. Stars analysed: **600,136**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 4843 (1165 not yet rejected; 47 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 4843 (1164 not yet rejected; 47 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
@@ -4336,7 +4336,7 @@ Every candidate not rejected by the automated vetting (1710 of 4843, 0 still pen
 | A-0068 | 615533036163086592 | 143 | 1.1 | 5.3 | 0.00012 | no | wise_variability_w3w4 | needs_followup |
 | A-0009 | 86582215655990912 | 258 | 5.3 | nan | 0.041 | no | - | rejected |
 | A-0064 | 585408547866034432 | 237 | 1.0 | 5.3 | 6.7e-05 | no | - | rejected |
-| A-0120 | 1088113476063191040 | 217 | 5.3 | nan | 0.021 | no | - | needs_followup |
+| A-0120 | 1088113476063191040 | 217 | 5.3 | nan | 0.021 | no | - | rejected |
 | A-0079 | 714714207670830336 | 285 | 3.2 | 5.3 | 0.051 | no | - | rejected |
 | A-0245 | 2208648831322024576 | 245 | 5.3 | nan | 0.01 | no | - | rejected |
 | A-0223 | 2016505669674245504 | 284 | 3.9 | 5.3 | 0.035 | no | - | rejected |
