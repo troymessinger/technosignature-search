@@ -73,6 +73,10 @@ and drift appear in other units' events (other stars, other days)? That is almos
 drift sign and size plausible for Earth's rotation and orbit toward that star? Then ask BL for a re-observation.
 Never announce an event publicly; open an issue. See [cautions.md](cautions.md).
 
+## Related test
+
+[track-r-onoff.md](track-r-onoff.md): do one-scan signals turn up more often toward the target stars than away from them?
+
 ## Possible next steps
 
 * Test material: the ~100 SETI@home signals selected for FAST re-observation (if their list is published) and
