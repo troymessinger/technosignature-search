@@ -12,6 +12,10 @@ anonymous request) and kept only if it shows real, repeated dimming:
     because a companion falling in or out of the window at different scan angles fakes repeated dips
   * no single epoch carries most of the skewness: depth of the 2nd-deepest dip >= 30 % of the deepest
 
+A download or lookup that fails is never a result: a star whose light curve could not be fetched is left
+out of the results file (so the next run retries it), and a star whose close-pair lookup failed is graded
+multi_dip_close_pair_untested until the lookup works.
+
   python -m pipeline.track_c.lightcurves --probe 4499509963810414592   # print the light-curve columns
   python -m pipeline.track_c.lightcurves --max 5000                     # run on results/catalogue/dippers.csv
 """
@@ -27,10 +31,11 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BATCH = 20
+MAX_FAILED_BATCHES = 3
 DATA_URL = "https://gea.esac.esa.int/data-server/data"
 
 
-def _load(ids):
+def _load(ids, attempts=3):
     """Download DR4 epoch photometry for up to 50 ids; returns {name: [astropy Table]}.
 
     Direct HTTP with a hard timeout (astroquery's load_data can block indefinitely on large requests).
@@ -41,12 +46,13 @@ def _load(ids):
     import requests
     from astropy.io.votable import parse
     err = None
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             r = requests.post(DATA_URL, data={"RETRIEVAL_TYPE": "EPOCH_PHOTOMETRY", "RELEASE": "Gaia DR4",
                                               "DATA_STRUCTURE": "DATAMODEL_STANDARD", "FORMAT": "votable",
                                               "ID": ",".join(str(i) for i in ids)}, timeout=(30, 300))
-            r.raise_for_status()
+            if not r.ok:
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
             out = {}
             if r.content[:2] == b"PK":
                 with zipfile.ZipFile(io.BytesIO(r.content)) as z:
@@ -57,7 +63,8 @@ def _load(ids):
             return out
         except Exception as e:
             err = e
-            time.sleep(15 * (attempt + 1))
+            if attempt + 1 < attempts:
+                time.sleep(15 * (attempt + 1))
     raise RuntimeError(err)
 
 
@@ -148,12 +155,19 @@ def assess(tab) -> dict:
     return out
 
 
-ARTEFACT_ADQL = """SELECT source_id, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude, phot_bp_rp_excess_factor, bp_rp
+# DR4's gaia_source has no phot_bp_rp_excess_factor column; it is (BP flux + RP flux) / G flux by definition.
+ARTEFACT_ADQL = """SELECT source_id, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude,
+phot_g_mean_flux, phot_bp_mean_flux, phot_rp_mean_flux, bp_rp
 FROM gaiadr4.gaia_source WHERE source_id IN ({ids})"""
+UNTESTED = "multi_dip_close_pair_untested"
+ARTEFACT = "likely_close_pair_or_scan_artefact"
 
 
-def artefact_flags(ids) -> dict:
-    """Close-pair / scan-angle indicators from gaiadr4.gaia_source, queried in chunks of 500."""
+def artefact_metrics(ids) -> dict:
+    """Close-pair / scan-angle indicators from gaiadr4.gaia_source, queried in chunks of 500.
+
+    Returns {source_id string: metrics}.  Stars the archive did not answer for are simply absent.
+    """
     import io
 
     import pandas as pd
@@ -163,29 +177,93 @@ def artefact_flags(ids) -> dict:
     ids = [int(i) for i in ids]
     for k in range(0, len(ids), 500):
         q = ARTEFACT_ADQL.format(ids=",".join(map(str, ids[k:k + 500])))
+        why = ""
         for attempt in range(5):
-            r = requests.post(TAP_SYNC, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
-                              timeout=600)
-            if r.ok and not r.text.lstrip().startswith("<"):
-                break
+            try:
+                r = requests.post(TAP_SYNC, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
+                                  timeout=600)
+            except requests.RequestException as e:
+                why = str(e)
+            else:
+                if r.ok and not r.text.lstrip().startswith("<"):
+                    break
+                why = f"HTTP {r.status_code}: {r.text[-400:]}"
+                if "Cannot parse query" in r.text:   # a mistake in the query: retrying cannot help
+                    raise RuntimeError(f"close-pair query rejected by the archive: {why}")
             time.sleep(60 * (attempt + 1))
         else:
-            print(f"::warning::artefact query chunk {k} failed")
+            print(f"::error::close-pair lookup failed for stars {k}-{k + 499}, left untested: {why}")
             continue
-        df = pd.read_csv(io.StringIO(r.text))
-        for _, row in df.iterrows():
-            c = row["bp_rp"] if row["bp_rp"] == row["bp_rp"] else 1.0
-            # Riello et al. 2021 expected excess factor C* ~ 0: approximate the locus by 1.15 + 0.06 (bp_rp)^2
-            excess = row["phot_bp_rp_excess_factor"] - (1.15 + 0.06 * c * c)
-            f = []
-            if row["ipd_frac_multi_peak"] > 2:
-                f.append("multi_peak")
-            if row["ipd_gof_harmonic_amplitude"] > 0.1:
-                f.append("scan_angle_harmonic")
-            if excess > 0.15:
-                f.append("bp_rp_flux_excess")
-            out[str(int(row["source_id"]))] = f
+        # 19-digit ids do not fit in a float, so read them as text and never go through DataFrame.iterrows
+        df = pd.read_csv(io.StringIO(r.text), dtype={"source_id": str})
+        for row in df.to_dict("records"):
+            g = row["phot_g_mean_flux"]
+            excess = (row["phot_bp_mean_flux"] + row["phot_rp_mean_flux"]) / g if g > 0 else float("nan")
+            out[row["source_id"]] = {"multi_peak_pct": _num(row["ipd_frac_multi_peak"]),
+                                     "scan_angle_amplitude": _num(row["ipd_gof_harmonic_amplitude"]),
+                                     "bp_rp_excess": _num(excess), "bp_rp": _num(row["bp_rp"])}
     return out
+
+
+def _num(x):
+    return round(float(x), 4) if x == x else None
+
+
+def artefact_flags(metrics: dict) -> list[str]:
+    """Reasons to suspect a close pair or scan-angle artefact.  A missing value raises no flag."""
+    f = []
+    if (metrics["multi_peak_pct"] or 0) > 2:
+        f.append("multi_peak")
+    if (metrics["scan_angle_amplitude"] or 0) > 0.1:
+        f.append("scan_angle_harmonic")
+    c = 1.0 if metrics["bp_rp"] is None else metrics["bp_rp"]
+    # Riello et al. 2021 expected excess factor C* ~ 0: approximate the locus by 1.15 + 0.06 (bp_rp)^2
+    if metrics["bp_rp_excess"] is not None and metrics["bp_rp_excess"] - (1.15 + 0.06 * c * c) > 0.15:
+        f.append("bp_rp_flux_excess")
+    return f
+
+
+def grade(v: dict) -> None:
+    """Combine the light-curve verdict of one star with its close-pair lookup, if that has been done."""
+    if v.get("artefact_flags") == ["not_found"]:     # written by older versions when the lookup failed
+        del v["artefact_flags"]
+    if v.get("verdict") not in ("multi_dip", UNTESTED, ARTEFACT):
+        return
+    if v.get("dips_confirmed_in_bp_or_rp", 0) < 3:
+        v["verdict"] = "unconfirmed_in_bp_rp"
+    elif "artefact_flags" not in v:
+        v["verdict"] = UNTESTED
+    else:
+        v["verdict"] = ARTEFACT if v["artefact_flags"] else "multi_dip"
+
+
+def reassess(done: dict) -> None:
+    """Look up the close-pair indicators of every star that still needs them, and re-grade everything."""
+    for v in done.values():
+        grade(v)
+    metrics = artefact_metrics([k for k, v in done.items() if v["verdict"] == UNTESTED])
+    for k, m in metrics.items():
+        done[k].update(close_pair=m, artefact_flags=artefact_flags(m))
+        grade(done[k])
+
+
+def fetch_and_assess(ids, attempts=3) -> dict:
+    """Assess a batch.  Stars missing from a successful answer have no light curve; stars whose download
+    failed are absent.  A failed batch is halved, so one star that breaks the server can't take 19 with it."""
+    try:
+        got = {str(int(ids[0]) if sid is None and len(ids) == 1 else sid): assess(tab)
+               for sid, tab in _tables(_load([int(x) for x in ids], attempts)) if sid is not None or len(ids) == 1}
+        if not got:     # every dipper has epoch photometry, so an empty answer is a failure, not a result
+            raise RuntimeError("the archive returned no light curves")
+    except Exception as e:
+        print(f"::warning::download of {len(ids)} stars failed: {e}")
+        if len(ids) == 1:
+            return {}
+        h = len(ids) // 2
+        first = fetch_and_assess(ids[:h], 1)
+        second = fetch_and_assess(ids[h:], 1)
+        return {**first, **second}
+    return {str(x): got.get(str(x), {"verdict": "no_light_curve", "archive_answered": True}) for x in ids}
 
 
 def main(argv=None):
@@ -208,15 +286,7 @@ def main(argv=None):
     if a.reassess:
         out_path = ROOT / "results" / "dippers_lc.json"
         done = json.loads(out_path.read_text())
-        need = [k for k, v in done.items() if "artefact_flags" not in v]
-        flags = artefact_flags(need)
-        for k in need:
-            v = done[k]
-            v["artefact_flags"] = flags.get(k, ["not_found"])
-            if v.get("verdict") == "multi_dip" and v.get("dips_confirmed_in_bp_or_rp", 0) < 3:
-                v["verdict"] = "unconfirmed_in_bp_rp"
-            if v.get("verdict") == "multi_dip" and v["artefact_flags"]:
-                v["verdict"] = "likely_close_pair_or_scan_artefact"
+        reassess(done)
         out_path.write_text(json.dumps(done, indent=0) + "\n")
         from collections import Counter
         print(Counter(v["verdict"] for v in done.values()))
@@ -224,24 +294,23 @@ def main(argv=None):
     rows = rows[: a.max]
     out_path = ROOT / "results" / "dippers_lc.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {}
+    # older versions recorded failed downloads as no_light_curve: only believe it if the archive answered
+    done = {k: v for k, v in done.items() if v["verdict"] != "no_light_curve" or v.get("archive_answered")}
     todo = [r["source_id_dr4"] for r in rows if r["source_id_dr4"] not in done]
-    t0 = time.time()
+    t0, failed = time.time(), 0
     for i in range(0, len(todo), BATCH):
+        if failed == MAX_FAILED_BATCHES:
+            print(f"::error::{failed} batches in a row failed, so the archive looks down; "
+                  f"{len(todo) - i} stars not reached and the failed ones will be retried next run")
+            break
         if time.time() - t0 > a.time_limit:
             print(f"time limit reached after {i} stars; progress saved, run again to resume")
             break
         ids = todo[i:i + BATCH]
         tb = time.time()
-        try:
-            for sid, tab in _tables(_load([int(x) for x in ids])):
-                if sid is None and len(ids) == 1:
-                    sid = int(ids[0])
-                if sid is not None:
-                    done[str(sid)] = assess(tab)
-        except Exception as e:
-            print(f"::warning::batch {i} failed: {e}")
-        for x in ids:
-            done.setdefault(x, {"verdict": "no_light_curve"})
+        got = fetch_and_assess(ids)
+        done.update(got)
+        failed = 0 if got else failed + 1
         print(f"batch {i // BATCH}: {len(ids)} stars in {time.time() - tb:.0f}s, {len(done)} done", flush=True)
         if (i // BATCH) % 10 == 0:
             out_path.write_text(json.dumps(done, indent=0) + "\n")
