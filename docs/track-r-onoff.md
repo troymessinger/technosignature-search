@@ -37,6 +37,24 @@ before any were computed.
 * **Checks:** the ON role must reproduce the stored r0.2.0 event counts, and tones injected into single scans must be
   recovered equally in both roles.
 
+## Result (2026-12-23): no preference for the target stars
+
+All 231 cadences were run. In the 168 primary cadences the one-sided p-value is **0.49** (0.27 with the four middle
+scans only), so there is no hint of an excess. More cadences have extra events in the OFF scans (42) than in the ON
+scans (39). None of the secondary samples shows an excess either (one-sided p from 0.20 to 0.79).
+
+* **Raw totals mislead.** The primary sample has 506 ON and 1,196 OFF events, but three cadences (R-0228, R-0160,
+  R-0212) hold 944 of these 1,702, each in a single scan. Without the ten busiest cadences it is 149 ON and 125 OFF
+  (p = 0.21; this check was added after seeing the counts).
+* **Limit:** averaged over these stars, fewer than 0.057 extra one-scan events per 5-minute ON scan (95 %), about one
+  per 17 scans. This is for signals that pass the cuts and are strong enough to be found (SNR 15 or more). It is an
+  average and does not rule out a rare or unusual single star.
+* **Equal sensitivity:** 97.6 % of injected one-scan tones were recovered in ON scans and 96.9 % in OFF scans.
+* **Not an exact reproduction:** 58 of the 67 cadences first run with r0.2.0 give the same number of ON events; nine
+  differ, by 1 to 3 events in eight of them and by 13 of 871 in R-0160. The search code is the same. Different
+  library versions or processors could cause this, but that was not checked. Both roles are measured in the same run.
+* 56 of 2,310 coarse channels were dropped as flooded, and 5,719 of 12,516 events as recurring frequencies.
+
 ## What it cannot see
 
 * Beacons in interference-flooded channels, outside 1400–1427 MHz, or shorter than one 18 s integration unless strong.
