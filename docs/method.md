@@ -65,6 +65,10 @@ repository. Young stars: Zari 2018, Kerr 2021 and 2022, Prisinzano 2022, BANYAN,
 excess: Cotten 2016, Chen 2014, Patel 2014, McDonald 2017, Moór 2021, Contardo & Hogg 2024, Theissen & West. Spectral types: Skiff.
 Lists of young stars chosen by infrared excess are left out, because a swarm would be in them too.
 
+The screen also rejects stars whose 2MASS Ks failed (`bad_ks`): the search predicts W3 from Ks, so a Ks that is too faint makes an
+ordinary star look infrared-bright. `pipeline/track_a/hidden.py` subtracts a star from the Pan-STARRS images to show what hides in its
+glare; its result is read by eye. The 40 tier 1 stars of 2026-12-23 were vetted one by one with it: docs/track-a-top40.md.
+
 The upper limits still use the bulk rules alone, so this screen does not change them. After `autovet`, run
 `python -m pipeline.track_a.centroid`, `python -m pipeline.track_a.screen` and `python -m pipeline.aggregate`.
 

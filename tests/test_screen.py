@@ -1,7 +1,9 @@
 """Position check and second screen of Track A candidates (offline)."""
 import numpy as np
+import pandas as pd
 
 from pipeline.track_a import centroid as C
+from pipeline.track_a import hidden
 from pipeline.track_a import screen as S
 
 SCALE = 1.375
@@ -53,3 +55,19 @@ def test_nearest_neighbour_ignores_the_star_itself():
     ev = {"gaia": [{"source_id": 1, "sep": 0.0}, {"source_id": 2, "sep": 9.0}], "allwise": [{"sep": 0.3}],
           "optical": {"sources": [{"sep": 0.1}, {"sep": 7.0}]}, "xsc": []}
     assert S.nearest_neighbour(ev, 1) == 7.0
+
+
+def test_bad_ks_needs_a_failed_flag_and_bare_star_colours():
+    p = pd.DataFrame({"ph_qual": ["UUD", "AAA", "AAU", "AAF"], "k_m": [13.2, 13.2, 14.1, 6.29],
+                      "w2mpro": [9.26, 9.26, 13.6, 6.25], "w3mpro": [9.19, 9.19, 11.1, 6.35]})
+    assert S.bad_ks(p).tolist() == [True, False, False, False]  # third: real excess in W3; fourth: Ks agrees with W2
+
+
+def test_hidden_source_is_found_after_the_star_is_removed():
+    yy, xx = np.mgrid[-hidden.R:hidden.R + 1, -hidden.R:hidden.R + 1]
+    star = lambda x, y, s: np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / 2 / s**2)
+    psf = star(0, 0, 2.0) / star(0, 0, 2.0).sum()
+    sky = np.random.default_rng(1).normal(0, 1, psf.shape)
+    res, flux = hidden.subtract(1e5 * psf + 40 * star(0, 8, 2.5) + sky, psf, 1.0)
+    assert abs(flux / 1e5 - 1) < 0.02
+    assert res[hidden.R + 8, hidden.R] > 25 and abs(res[hidden.R - 8, hidden.R]) < 5
