@@ -56,8 +56,8 @@
   "date": "2026-12-15"
  },
  "1466002264291305472": {
-  "status": "needs_followup",
-  "reason": "Reopened. The earlier 'blend' reason is withdrawn: the Legacy DR10 check looked 17.5 arcsec away because the candidate list had rounded positions. At the right position the AllWISE source is 0.4 arcsec from the galaxy, with W3 S/N about 15. Extra infrared is 36% of the missing starlight, so the balance is poor. It is a radio source (FIRST 7.5 mJy, 0.4 arcsec away; about 4e23 W/Hz at z = 0.142), which points to an active nucleus or a starburst. Needs the Legacy and SPHEREx checks repeated at the right position.",
+  "status": "rejected",
+  "reason": "Most likely a radio-loud active nucleus, with a poor energy balance. The checks were repeated at the right position on 2026-12-23. The heat is real and on the galaxy: Legacy DR10 forced photometry gives it 75% of the W3 light within 12 arcsec (S/N 21). But the galaxy is a compact radio source (FIRST 7.5 mJy, 0.4 arcsec away, about 4e23 W/Hz at z = 0.142). Star formation would have to run at about 200 Msun/yr to make that much radio, against 0.3 Msun/yr from its SDSS spectrum, so the radio comes from an active nucleus, which can also heat dust. Waste heat makes no radio. The extra infrared is only 36% of the missing starlight. Not proven: it is not in the Milliquas or Assef AGN lists, W1-W2 = 0.34 is not AGN-like, SIMBAD did not answer, the W4 value is unusable, and there is no mid-infrared spectrum.",
   "ra": 139.335095,
   "dec": 8.391493,
   "checked_by": "Claude (dimming-star and galaxy vetting thread)",
@@ -65,7 +65,7 @@
  },
  "_note": {
   "status": "info",
-  "reason": "All 8 flag_both candidates of run 2 (v1.1) were rejected on 2026-12-15; one was reopened on 2026-12-23. The top 10 high_fmax galaxies are AGN or starbursts by SIMBAD type (Sy1, Sy2, LINER, FIR), W1-W2 > 0.7 or radio; see followup_high_fmax_brief.json. 2026-12-23: the follow-up of the first run used positions rounded to 5 significant figures (up to 18 arcsec off), so its Legacy, SIMBAD and AGN-catalogue results are unreliable; see the entries dated 2026-12-23.",
+  "reason": "All 8 flag_both candidates of run 2 (v1.1) were rejected on 2026-12-15; one was reopened and, after the follow-up was repeated at the right positions, rejected again on 2026-12-23. The top 10 high_fmax galaxies are AGN or starbursts by SIMBAD type (Sy1, Sy2, LINER, FIR), W1-W2 > 0.7 or radio; see followup_high_fmax_brief.json. 2026-12-23: the follow-up of the first run used positions rounded to 5 significant figures (up to 18 arcsec off), so its Legacy, SIMBAD and AGN-catalogue results are unreliable; see the entries dated 2026-12-23.",
   "date": "2026-12-15"
  },
  "846836196897220608": {
