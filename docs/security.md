@@ -1,5 +1,9 @@
 # Security: how volunteers can donate compute safely
 
+> **Contributions are closed (since 2026-12-23).** Pull requests are limited to collaborators, so the
+> volunteer routes below are not on offer. They are kept as the design to follow if that ever changes.
+> The rules, above all rule 7, still apply.
+
 Crowd computing has one core risk: someone gets code into the project, and that code then runs on
 other people's machines. This page says how technosignature-search avoids that, what is already
 enforced, and what is still to build. It follows the model BOINC volunteers have relied on for two

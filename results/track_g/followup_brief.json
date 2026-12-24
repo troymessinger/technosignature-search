@@ -4,11 +4,11 @@
   "ra": 190.86841,
   "dec": -1.23515,
   "z": 0.0682,
-  "ls_others12": 9,
-  "ls_w3_share": 0.035,
-  "ls_w3": 12.907093745156747,
-  "ls_w3_snr": 1.318427995805273,
-  "ls_w12": 0.01816411269622975,
+  "ls_others12": null,
+  "ls_w3_share": null,
+  "ls_w3": null,
+  "ls_w3_snr": null,
+  "ls_w12": null,
   "allwise_w3": 9.916,
   "allwise_w12": 0.173,
   "allwise_ext": 0,
@@ -28,6 +28,7 @@
    ]
   ],
   "errors": [
+   "legacy",
    "simbad"
   ]
  },
@@ -36,11 +37,11 @@
   "ra": 186.1331,
   "dec": -2.70738,
   "z": 0.1131,
-  "ls_others12": 5,
-  "ls_w3_share": 1.0,
-  "ls_w3": 9.019484441333777,
-  "ls_w3_snr": 41.41631206918246,
-  "ls_w12": 0.3546296943333509,
+  "ls_others12": null,
+  "ls_w3_share": null,
+  "ls_w3": null,
+  "ls_w3_snr": null,
+  "ls_w12": null,
   "allwise_w3": 9.684,
   "allwise_w12": 0.356,
   "allwise_ext": 0,
@@ -60,6 +61,7 @@
    ]
   ],
   "errors": [
+   "legacy",
    "simbad"
   ]
  },
@@ -400,7 +402,16 @@
   "assef_agn": 0,
   "nvss": 1,
   "first": 0,
-  "simbad": [],
+  "simbad": [
+   [
+    "Z 209-26",
+    "G"
+   ],
+   [
+    "MCG+07-19-026",
+    "GiP"
+   ]
+  ],
   "ned": [
    [
     "WISEA J090640.71+414838.5",
@@ -411,9 +422,7 @@
     null
    ]
   ],
-  "errors": [
-   "simbad"
-  ]
+  "errors": []
  },
  {
   "specObjID": "1931020665482143744",
@@ -432,7 +441,12 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [],
+  "simbad": [
+   [
+    "LEDA 3837224",
+    "G"
+   ]
+  ],
   "ned": [
    [
     "WISEA J145658.34+102529.7",
@@ -443,9 +457,7 @@
     null
    ]
   ],
-  "errors": [
-   "simbad"
-  ]
+  "errors": []
  },
  {
   "specObjID": "772538077536086016",
@@ -624,16 +636,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "SDSS J162013.19+424436.2",
-    "EmG"
-   ],
-   [
-    "SDSS J162014.26+424406.6",
-    "G"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J162013.18+424436.3",
@@ -644,7 +647,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "2984768425236129792",
@@ -702,16 +707,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "SDSS J142341.00+193619.8",
-    "G"
-   ],
-   [
-    "TYC 1472-1277-1",
-    "*"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "WISEA J142341.00+193619.9",
@@ -722,7 +718,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "2285640641268443136",
@@ -741,16 +739,7 @@
   "assef_agn": 0,
   "nvss": 0,
   "first": 0,
-  "simbad": [
-   [
-    "NGC  3545B",
-    "GiP"
-   ],
-   [
-    "NGC  3545",
-    "GiP"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "NGC 3545B",
@@ -761,7 +750,9 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  },
  {
   "specObjID": "2021092662978832384",
@@ -812,16 +803,7 @@
   "assef_agn": 0,
   "nvss": 1,
   "first": 0,
-  "simbad": [
-   [
-    "2MASX J15523257+4620181",
-    "BiC"
-   ],
-   [
-    "[YSS2008] 869",
-    "ClG"
-   ]
-  ],
+  "simbad": [],
   "ned": [
    [
     "[YSS2008] 869",
@@ -832,6 +814,8 @@
     null
    ]
   ],
-  "errors": []
+  "errors": [
+   "simbad"
+  ]
  }
 ]

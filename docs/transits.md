@@ -71,6 +71,10 @@ Four explanations are only likely (KIC 1570026, 1868457, 2161532, 2451643). Two 
 KIC 1430333, which faded once by 0.3 %, and KIC 2155012, with irregular dips of up to 0.6 %. Reasons are in
 `results/vetting.json`. With the full eclipsing-binary catalogue, 178 stars remain on the list.
 
+One rejected star is a check on the search. The three dips of KIC 2162635 (KOI-1032) are the ones that
+[Uehara et al. (2016)](https://arxiv.org/abs/1602.07848) found by eye and suspected of being detector cross-talk. They are: each
+falls in an eclipse of KIC 3644542, a star about 150 times brighter on the same pixels of another output of the same detector module.
+
 ## Known eclipsing binaries
 
 `python -m pipeline.transits.known` caches known Kepler EBs (Villanova Kepler EB Catalog, its VizieR copies,
@@ -112,14 +116,32 @@ the clear cases to `results/vetting.json`:
 
 * **starspots**: the light repeats with a steady rhythm, and the deepest dip is at least 3.5 days wide, less than 3 times the
   star's usual change at that time, and not lost at another star;
-* **neighbour**: in every measured dip (two or more) the light is lost at least 4″ from the star;
+* **variable**: no steady rhythm, but the deepest dip is at least a day wide and none of the three deepest dips reaches 3 times
+  the star's usual change;
+* **neighbour**: in every measured dip (two or more) the light is lost at least 4″ from the star. Not used for overexposed
+  stars: their light spills along the detector column, and changes then show only at the ends of the spill;
+* **detector**: the light is missing evenly along one whole detector column;
 * anything else is left for a person to look at. The rules never call a star interesting.
 
-Checked on 2026-12-23. Of the 184 stars vetted before, the rules settle 132 and leave 52, including both open stars
-(KIC 1430333 and 2155012). Six of the 132 get another reason than before: KIC 1570275 and four slow instrument
-drifts are called starspots, and KIC 1430163 is blamed on a neighbour (it was judged before without pixel images). The thresholds were chosen with these stars in view. Of 545 artificial signals that the search had flagged in Kepler light curves,
-the rules dismissed 3 as starspots and left 542 to look at. That covers the light-curve rule only: the artificial signals
-have no pixel images.
+Checked on 2026-12-23 against the 184 stars vetted before: the rules settle 140 and leave 44, including both open stars
+(KIC 1430333 and 2155012). The thresholds were chosen with these stars in view. Of 545 artificial signals that the search had
+flagged in Kepler light curves, the rules dismissed 8 (3 as starspots, 5 as variable) and left 537 to look at. That covers the
+light-curve rules only: the artificial signals have no pixel images. The overexposed and detector rules were added on 2026-12-24, after a look at the pixel images showed that
+the first version had blamed neighbours for dips of overexposed stars.
+
+### Result for units K-0000 to K-0415
+
+The search flagged 4,865 of 103,988 stars. The first 184 were vetted one by one, and the
+4,687 others on 2026-12-24: the rules settled 3,765, and the light curves of the other 922 were looked at. Three of these stay open
+(`needs_followup`), and none is a detection:
+
+* **KIC 8110811**, a red giant: one clean 0.52 % dip of 3 days. A small companion star is the likely answer.
+* **KIC 5023843**, a faint Sun-like star, probably double: one clean 0.33 % dip of 5 hours. A planet or small star is likely.
+* **KIC 4450472**: several irregular dips up to 0.4 %, like KIC 2155012. Starspots or dust are likely.
+
+As a check, 18 of the 922 turned out to be on the list of long-period transits by Kawahara & Masuda (2019), so the search does
+find such events. The weak point is slow dips: 386 stars were set aside because a smooth dip of days looks like starspots or
+drift. The reason in `results/vetting.json` says so, and a slow dip from another cause could be among them.
 
 ## Mimics and vetting
 

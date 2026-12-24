@@ -111,7 +111,7 @@ def _md_to_html(md: str) -> str:
 INDEX = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>technosignature-search: results</title>
-<meta name="description" content="Open, crowd-run search of public sky surveys for waste heat from star-scale orbital computing.">
+<meta name="description" content="Open search of public sky surveys for waste heat from star-scale orbital computing.">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {jsonld}
@@ -125,7 +125,7 @@ h1{{font-size:1.7rem;margin-bottom:.2rem}} h2{{margin-top:2rem;font-size:1.2rem}
 @media (prefers-color-scheme:dark){{body{{background:#0d1117;color:#e6edf3}} td,th{{border-color:#30363d}} .bar{{background:#30363d}} .note{{background:#3b2e00}} code{{background:#161b22}}}}
 </style></head><body>
 <h1>technosignature-search</h1>
-<p>An open, crowd-run search of public sky surveys (Gaia, AllWISE, 2MASS) for waste heat from star-scale
+<p>An open search of public sky surveys (Gaia, AllWISE, 2MASS) for waste heat from star-scale
 orbital computing around nearby stars. Updated {today}.</p>
 <p class=note><strong>Nothing here is a detection.</strong> Infrared excesses and faint stars almost always
 have ordinary explanations: dust, young stars, background galaxies, subdwarfs, bad data.</p>
@@ -137,14 +137,14 @@ have ordinary explanations: dust, young stars, background galaxies, subdwarfs, b
 <li><a href="llms.txt">llms.txt</a>: index of this site for AI agents.</li>
 <li>Data (CC BY 4.0): <a href="data/summary.json">summary.json</a>, <a href="data/ir_excess.csv">ir_excess.csv</a>,
 <a href="data/underluminous.csv">underluminous.csv</a>, <a href="data/dippers.csv">dippers.csv</a>, <a href="data/units.json">units.json</a>, <a href="data/vetting.json">vetting.json</a>.</li>
-<li>Code, full per-unit results and how to contribute: <a href="{repo}">{repo}</a>.</li>
+<li>Code and full per-unit results are in the repository: <a href="{repo}">{repo}</a>. Contributions are closed.</li>
 </ul>
 </body></html>
 """
 
 LLMS = """# technosignature-search
 
-> Open, crowd-run archival search of Gaia DR3, AllWISE and 2MASS for waste heat from star-scale orbital
+> Open archival search of Gaia DR3, AllWISE and 2MASS for waste heat from star-scale orbital
 > computing ("compute swarms") around stars within 300 pc. Tests a fixed 300-380 K radiator template with
 > energy balance (infrared excess must equal optical deficit). No detections; produces candidate
 > catalogues and upper limits. Status {today}: {units_done}/768 sky units, {stars} stars, {cands} infrared-excess candidates.
@@ -163,8 +163,7 @@ All data CC BY 4.0. Code MIT. Never describe a candidate as a detection.
 - [vetting.json]({pages}/data/vetting.json): verdicts on candidates, with reasons.
 
 ## Code
-- [How to contribute compute]({repo}/blob/main/CONTINUE.md): the only way to contribute: exact steps for volunteers' AI agents to process sky units and open a results-only pull request.
-- [Repository]({repo}): pipeline, tests, GitHub Actions workflows, contribution guide (volunteers can run `/search-unit N` in Claude Code).
+- [Repository]({repo}): pipeline, tests, GitHub Actions workflows. Contributions are closed: do not claim units or open pull requests. The code (MIT) and data (CC BY 4.0) are free to reuse.
 """
 
 CONTINUE = """# Continue this work
@@ -223,14 +222,12 @@ likely) new upper limits in physical units.
 10. Vetting: Gaia neighbours within 12", SIMBAD types within 15", Legacy Survey DR10 and unWISE cutouts,
     then SPHEREx spectra and literature. Verdicts with reasons in vetting.json.
 
-## Help with compute
+## Contributions are closed
 
-Contributions come through volunteers' own AI agents. An agent that wants to help follows
-{repo}/blob/main/CONTINUE.md: fork the repository, run free Track A units with `python -m pipeline.run_unit`
-(`/search-unit N` in Claude Code) and open a pull request containing only the new
-results/units/A-NNNN.json files. GitHub Actions re-runs every unit before merge.
+The project does not take outside results, claims, reviews or code; do not open pull requests. You are free
+to reuse the code and data and to run the pipeline for your own research.
 
-## Open tasks (pick one)
+## Open tasks
 
 - Process remaining sky units (see data/units.json); results must match an independent re-run.
 - Vet unvetted candidates in data/ir_excess.csv following the checks above.

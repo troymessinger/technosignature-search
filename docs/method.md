@@ -62,7 +62,7 @@ one in 16 of the excesses within 1″ of their star is expected to be one. **Tie
 
 `results/vetting_auto/known.json` was collected once (2026-12-23) by position match in VizieR, not by code in this
 repository. Young stars: Zari 2018, Kerr 2021 and 2022, Prisinzano 2022, BANYAN, Kounkel 2018, Hunt 2023 clusters. Published
-excess: Cotten 2016, Chen 2014, Patel 2014, McDonald 2017, Moór 2021, Contardo & Hogg 2024, Theissen & West. Spectral types: Skiff.
+excess: Cotten 2016, Chen 2014, Patel 2014, McDonald 2017, Moór 2021, Contardo & Hogg 2024, Theissen & West, Mizuki 2024. Spectral types: Skiff.
 Lists of young stars chosen by infrared excess are left out, because a swarm would be in them too.
 
 The screen also rejects stars whose 2MASS Ks failed (`bad_ks`): the search predicts W3 from Ks, so a Ks that is too faint makes an
@@ -80,6 +80,8 @@ The upper limits still use the bulk rules alone, so this screen does not change 
 * Gaia DR3 is the default until the DR4 table names are verified (`GAIA_RELEASE=gaiadr4`).
 
 ## Prior work
+
+Every search and open object: docs/prior-work.md.
 
 Suazo et al. 2022, 2024 (MNRAS 531, 695; Project Hephaistos); Ren et al. 2026 (arXiv:2607.03619);
 Socas-Navarro 2018 (ApJ 855, 110); Sallmen et al. 2019 (arXiv:1909.10061); Zuckerman et al. 2023

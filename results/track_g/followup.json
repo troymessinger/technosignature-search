@@ -5,146 +5,8 @@
   "dec": -1.235152,
   "z": 0.068203,
   "legacy": {
-   "n_within_15": 12,
-   "n_others_within_12": 9,
-   "self_sep": 0.14,
-   "self_type": "SER",
-   "self_w3_vega": 12.907093745156747,
-   "self_w4_vega": 8.56589005464194,
-   "self_w3_snr": 1.318427995805273,
-   "self_w4_snr": 1.2565632708558874,
-   "self_w12_vega": 0.01816411269622975,
-   "self_share_of_w3_within_12": 0.035,
-   "rows": [
-    {
-     "ra": 190.8684404942,
-     "dec": -1.2351745539,
-     "type": "SER",
-     "flux_r": 126.24339,
-     "flux_w1": 136.8673,
-     "flux_w2": 77.190765,
-     "flux_w3": 58.5548,
-     "flux_ivar_w3": 0.0005069765,
-     "flux_w4": 842.6437,
-     "flux_ivar_w4": 2.2237e-06,
-     "shape_r": 2.110844,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 0.1365585259
-    },
-    {
-     "ra": 190.8679198009,
-     "dec": -1.2349308937,
-     "type": "EXP",
-     "flux_r": 15.260632,
-     "flux_w1": 6.9650717,
-     "flux_w2": 12.386707,
-     "flux_w3": 631.9616,
-     "flux_ivar_w3": 0.0006931768,
-     "flux_w4": -3393.0044,
-     "flux_ivar_w4": 2.5927e-06,
-     "shape_r": 1.1242592,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 1.9355534757
-    },
-    {
-     "ra": 190.8676285252,
-     "dec": -1.2354968412,
-     "type": "SER",
-     "flux_r": 137.125,
-     "flux_w1": 159.90569,
-     "flux_w2": 108.07491,
-     "flux_w3": 516.2526,
-     "flux_ivar_w3": 0.0006430015,
-     "flux_w4": 5798.537,
-     "flux_ivar_w4": 2.5361e-06,
-     "shape_r": 1.5197572,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 3.0744394645
-    },
-    {
-     "ra": 190.8682588902,
-     "dec": -1.233788226,
-     "type": "EXP",
-     "flux_r": 2.2763534,
-     "flux_w1": 1.5413274,
-     "flux_w2": -0.69593316,
-     "flux_w3": -154.47081,
-     "flux_ivar_w3": 0.0005481977,
-     "flux_w4": -895.6096,
-     "flux_ivar_w4": 2.2934e-06,
-     "shape_r": 3.166705,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 4.9396185084
-    },
-    {
-     "ra": 190.8674137134,
-     "dec": -1.2337490599,
-     "type": "REX",
-     "flux_r": 0.43918782,
-     "flux_w1": -3.1438043,
-     "flux_w2": -3.6689684,
-     "flux_w3": 3.3967507,
-     "flux_ivar_w3": 0.0007415448,
-     "flux_w4": 929.01776,
-     "flux_ivar_w4": 2.5517e-06,
-     "shape_r": 0.56068444,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 6.1940587742
-    },
-    {
-     "ra": 190.8696408869,
-     "dec": -1.233782738,
-     "type": "EXP",
-     "flux_r": 1.1443143,
-     "flux_w1": -5.72452,
-     "flux_w2": -3.220185,
-     "flux_w3": -149.48386,
-     "flux_ivar_w3": 0.0006465158,
-     "flux_w4": 605.2884,
-     "flux_ivar_w4": 2.5164e-06,
-     "shape_r": 1.5119313,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 6.6275768184
-    },
-    {
-     "ra": 190.8703131703,
-     "dec": -1.2369144802,
-     "type": "EXP",
-     "flux_r": 0.88748395,
-     "flux_w1": 4.157207,
-     "flux_w2": 1.2728015,
-     "flux_w3": 56.625084,
-     "flux_ivar_w3": 0.0007401489,
-     "flux_w4": -255.21109,
-     "flux_ivar_w4": 2.594e-06,
-     "shape_r": 0.91953164,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 9.33692332
-    },
-    {
-     "ra": 190.8698296814,
-     "dec": -1.2329509876,
-     "type": "REX",
-     "flux_r": 25.61529,
-     "flux_w1": 51.102608,
-     "flux_w2": 30.00331,
-     "flux_w3": 169.70432,
-     "flux_ivar_w3": 0.000700498,
-     "flux_w4": -153.84734,
-     "flux_ivar_w4": 2.5965e-06,
-     "shape_r": 0.53543985,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 9.4283004055
-    }
-   ]
+   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
+   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
   },
   "allwise": {
    "n": 1,
@@ -200,8 +62,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: </html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: \\n<INFO  name=\\\"REQ_ID\\\" value=\\\"S1798064584667\\\"/>\\n<INFO  name=\\\"ERROR_TYPE\\\" value=\\\"fatal\\\"/>\\n<INFO  name=\\\"USER\\\" value=\\\"20.29.62.13 (anonymous)\\\"/>\\n<INFO  name=\\\"ACTION\\\" value=\\\"sync\\\"/>\\n</RESOURCE>\\n</VOTABLE>\\n\"}",
+   "trace": "tions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: \\n<INFO  name=\\\"REQ_ID\\\" value=\\\"S1798064584667\\\"/>\\n<INFO  name=\\\"ERROR_TYPE\\\" value=\\\"fatal\\\"/>\\n<INFO  name=\\\"USER\\\" value=\\\"20.29.62.13 (anonymous)\\\"/>\\n<INFO  name=\\\"ACTION\\\" value=\\\"sync\\\"/>\\n</RESOURCE>\\n</VOTABLE>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -606,16 +468,18 @@
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W22_1B_0050_2/D3"
    ],
    "n_images": 150,
-   "n_points": 150,
-   "n_errors": 0,
-   "first_errors": [],
+   "n_points": 149,
+   "n_errors": 1,
+   "first_errors": [
+    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=120) @ 742"
+   ],
    "binned": [
     {
      "lo": 0.75,
      "hi": 1.0,
-     "n": 20,
-     "flux_mJy_raw": 1.369,
-     "err_mJy_raw": 0.0194
+     "n": 19,
+     "flux_mJy_raw": 1.3733,
+     "err_mJy_raw": 0.0198
     },
     {
      "lo": 1.0,
@@ -766,146 +630,8 @@
   "dec": -2.707378,
   "z": 0.11311,
   "legacy": {
-   "n_within_15": 10,
-   "n_others_within_12": 5,
-   "self_sep": 0.14,
-   "self_type": "SER",
-   "self_w3_vega": 9.019484441333777,
-   "self_w4_vega": 8.110147742734107,
-   "self_w3_snr": 41.41631206918246,
-   "self_w4_snr": 1.7367067761158925,
-   "self_w12_vega": 0.3546296943333509,
-   "self_share_of_w3_within_12": 1.0,
-   "rows": [
-    {
-     "ra": 186.1330687048,
-     "dec": -2.7073558958,
-     "type": "SER",
-     "flux_r": 114.33662,
-     "flux_w1": 415.55902,
-     "flux_w2": 319.5101,
-     "flux_w3": 2101.8718,
-     "flux_ivar_w3": 0.0003882669,
-     "flux_w4": 1282.1561,
-     "flux_ivar_w4": 1.8347e-06,
-     "shape_r": 4.524559,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 0.1378323882
-    },
-    {
-     "ra": 186.1318213307,
-     "dec": -2.7076306338,
-     "type": "SER",
-     "flux_r": 1.9845343,
-     "flux_w1": -7.7421603,
-     "flux_w2": -4.7306585,
-     "flux_w3": -240.06012,
-     "flux_ivar_w3": 0.0006492378,
-     "flux_w4": 397.02264,
-     "flux_ivar_w4": 2.4741e-06,
-     "shape_r": 2.282879,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 4.6871538304
-    },
-    {
-     "ra": 186.1342024227,
-     "dec": -2.7088712438,
-     "type": "PSF",
-     "flux_r": 0.01308017,
-     "flux_w1": -14.337152,
-     "flux_w2": -13.972038,
-     "flux_w3": -138.5803,
-     "flux_ivar_w3": 0.0007347469,
-     "flux_w4": -709.4186,
-     "flux_ivar_w4": 2.6326e-06,
-     "shape_r": 0.0,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 6.6793332858
-    },
-    {
-     "ra": 186.1351909003,
-     "dec": -2.7072296813,
-     "type": "PSF",
-     "flux_r": 0.09959055,
-     "flux_w1": -10.4147,
-     "flux_w2": -10.052643,
-     "flux_w3": -22.185236,
-     "flux_ivar_w3": 0.0007474209,
-     "flux_w4": 796.32324,
-     "flux_ivar_w4": 2.5495e-06,
-     "shape_r": 0.0,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 7.5377743642
-    },
-    {
-     "ra": 186.1316448376,
-     "dec": -2.7093996919,
-     "type": "EXP",
-     "flux_r": 0.3163731,
-     "flux_w1": -25.848661,
-     "flux_w2": -21.33337,
-     "flux_w3": -124.30174,
-     "flux_ivar_w3": 0.0006136222,
-     "flux_w4": 162.04286,
-     "flux_ivar_w4": 2.4048e-06,
-     "shape_r": 2.4014907,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 8.9639333131
-    },
-    {
-     "ra": 186.1357190136,
-     "dec": -2.7055936306,
-     "type": "REX",
-     "flux_r": 0.68390507,
-     "flux_w1": -16.79182,
-     "flux_w2": -14.327929,
-     "flux_w3": -194.33757,
-     "flux_ivar_w3": 0.0006255398,
-     "flux_w4": -1037.7383,
-     "flux_ivar_w4": 2.3406e-06,
-     "shape_r": 1.5611001,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 11.4000763976
-    },
-    {
-     "ra": 186.1335468055,
-     "dec": -2.7037395688,
-     "type": "PSF",
-     "flux_r": 0.15514904,
-     "flux_w1": -11.693745,
-     "flux_w2": -11.031829,
-     "flux_w3": 70.55565,
-     "flux_ivar_w3": 0.0007436767,
-     "flux_w4": 1690.8314,
-     "flux_ivar_w4": 2.4689e-06,
-     "shape_r": 0.0,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 13.1965278527
-    },
-    {
-     "ra": 186.13536828,
-     "dec": -2.7103030724,
-     "type": "PSF",
-     "flux_r": 0.4343996,
-     "flux_w1": -1.1541535,
-     "flux_w2": 1.6943924,
-     "flux_w3": -50.501457,
-     "flux_ivar_w3": 0.0007556267,
-     "flux_w4": 865.721,
-     "flux_ivar_w4": 2.6896e-06,
-     "shape_r": 0.0,
-     "maskbits": 0,
-     "brick_primary": 1,
-     "sep": 13.3198300144
-    }
-   ]
+   "error": "ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)",
+   "trace": "/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=180)\n"
   },
   "allwise": {
    "n": 1,
@@ -961,8 +687,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: </html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: \\n<INFO  name=\\\"REQ_ID\\\" value=\\\"S1798064586490\\\"/>\\n<INFO  name=\\\"ERROR_TYPE\\\" value=\\\"fatal\\\"/>\\n<INFO  name=\\\"USER\\\" value=\\\"20.29.62.13 (anonymous)\\\"/>\\n<INFO  name=\\\"ACTION\\\" value=\\\"sync\\\"/>\\n</RESOURCE>\\n</VOTABLE>\\n\"}",
+   "trace": "tions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: \\n<INFO  name=\\\"REQ_ID\\\" value=\\\"S1798064586490\\\"/>\\n<INFO  name=\\\"ERROR_TYPE\\\" value=\\\"fatal\\\"/>\\n<INFO  name=\\\"USER\\\" value=\\\"20.29.62.13 (anonymous)\\\"/>\\n<INFO  name=\\\"ACTION\\\" value=\\\"sync\\\"/>\\n</RESOURCE>\\n</VOTABLE>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -1602,8 +1328,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
+   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -1864,11 +1590,9 @@
     "https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?2025W42_2A_0698_2/D1"
    ],
    "n_images": 150,
-   "n_points": 148,
-   "n_errors": 1,
-   "first_errors": [
-    "ReadTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=180) @ 742"
-   ],
+   "n_points": 149,
+   "n_errors": 0,
+   "first_errors": [],
    "binned": [
     {
      "lo": 0.75,
@@ -2006,9 +1730,9 @@
     {
      "lo": 4.8,
      "hi": 5.0,
-     "n": 10,
-     "flux_mJy_raw": 0.9469,
-     "err_mJy_raw": 0.0798
+     "n": 11,
+     "flux_mJy_raw": 0.9462,
+     "err_mJy_raw": 0.0766
     }
    ]
   }
@@ -5223,8 +4947,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
+   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -5837,8 +5561,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
+   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -6099,8 +5823,26 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+   "n_within_60": 2,
+   "rows": [
+    {
+     "main_id": "Z 209-26",
+     "otype": "G",
+     "ra": 136.6692783304,
+     "dec": 41.810558855,
+     "nbref": 9,
+     "sep": 0.1553866664
+    },
+    {
+     "main_id": "MCG+07-19-026",
+     "otype": "GiP",
+     "ra": 136.6734166667,
+     "dec": 41.8142555556,
+     "nbref": 5,
+     "sep": 17.2103020373
+    }
+   ]
   },
   "ned": {
    "via": "astroquery",
@@ -6625,8 +6367,18 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
-   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
+   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+   "n_within_60": 1,
+   "rows": [
+    {
+     "main_id": "LEDA 3837224",
+     "otype": "G",
+     "ra": 224.2431130097,
+     "dec": 10.4249453937,
+     "nbref": 2,
+     "sep": 0.1077908508
+    }
+   ]
   },
   "ned": {
    "via": "astroquery",
@@ -8820,8 +8572,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
-   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -9098,34 +8850,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 3,
-   "rows": [
-    {
-     "main_id": "SDSS J162013.19+424436.2",
-     "otype": "EmG",
-     "ra": 245.0549651563,
-     "dec": 42.7434104726,
-     "nbref": 5,
-     "sep": 0.1841368823
-    },
-    {
-     "main_id": "SDSS J162014.26+424406.6",
-     "otype": "G",
-     "ra": 245.059422,
-     "dec": 42.73518,
-     "nbref": 2,
-     "sep": 31.9393705109
-    },
-    {
-     "main_id": "SDSS J162015.67+424343.8",
-     "otype": "QSO",
-     "ra": 245.065328,
-     "dec": 42.72884,
-     "nbref": 5,
-     "sep": 59.2131373739
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -10042,26 +9768,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 2,
-   "rows": [
-    {
-     "main_id": "SDSS J142341.00+193619.8",
-     "otype": "G",
-     "ra": 215.9208572312,
-     "dec": 19.6055110749,
-     "nbref": 2,
-     "sep": 0.043853693
-    },
-    {
-     "main_id": "TYC 1472-1277-1",
-     "otype": "*",
-     "ra": 215.9181453807,
-     "dec": 19.5925349243,
-     "nbref": 0,
-     "sep": 47.6260711396
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -10378,26 +10086,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 2,
-   "rows": [
-    {
-     "main_id": "NGC  3545B",
-     "otype": "GiP",
-     "ra": 167.555211975,
-     "dec": 36.9665399058,
-     "nbref": 18,
-     "sep": 0.0408378003
-    },
-    {
-     "main_id": "NGC  3545",
-     "otype": "GiP",
-     "ra": 167.5509166667,
-     "dec": 36.9646666667,
-     "nbref": 9,
-     "sep": 14.0559152161
-    }
-   ]
+   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
+   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -10778,8 +10468,8 @@
    }
   },
   "simbad": {
-   "error": "RuntimeError:  our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}",
-   "trace": "u00a9es astronomiques de Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 504: <html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.29.0</center>\\r\\n</body>\\r\\n</html>\\r\\n\"}\n"
+   "error": "RuntimeError: er>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 502:  Gateway</h1>\\n<p>The proxy server received an invalid\\r\\nresponse from an upstream server.<br />\\r\\n</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
+   "trace": "asbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 502:  Gateway</h1>\\n<p>The proxy server received an invalid\\r\\nresponse from an upstream server.<br />\\r\\n</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",
@@ -11144,42 +10834,8 @@
    }
   },
   "simbad": {
-   "server": "https://simbad.harvard.edu/simbad/sim-tap/sync",
-   "n_within_60": 4,
-   "rows": [
-    {
-     "main_id": "2MASX J15523257+4620181",
-     "otype": "BiC",
-     "ra": 238.1357681784,
-     "dec": 46.3383444373,
-     "nbref": 9,
-     "sep": 0.0418711697
-    },
-    {
-     "main_id": "[YSS2008] 869",
-     "otype": "ClG",
-     "ra": 238.13575,
-     "dec": 46.3383611111,
-     "nbref": 1,
-     "sep": 0.0530048321
-    },
-    {
-     "main_id": "KPAIR J1552+4620",
-     "otype": "PaG",
-     "ra": 238.1386,
-     "dec": 46.3391,
-     "nbref": 2,
-     "sep": 7.5264321538
-    },
-    {
-     "main_id": "Z 250-15",
-     "otype": "G",
-     "ra": 238.1413825615,
-     "dec": 46.3399374546,
-     "nbref": 17,
-     "sep": 15.0665208848
-    }
-   ]
+   "error": "RuntimeError: ooter>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}",
+   "trace": "Strasbourg - Questions? <a href=\\\"mailto:cds-question@unistra.fr\\\">Contact our support team</a> </footer>\\n</body>\\n</html>\\n\\n\", \"https://simbad.harvard.edu/simbad/sim-tap/sync\": \"HTTP 503: o service your\\nrequest due to maintenance downtime or capacity\\nproblems. Please try again later.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at simbad.harvard.edu Port 80</address>\\n</body></html>\\n\"}\n"
   },
   "ned": {
    "via": "astroquery",

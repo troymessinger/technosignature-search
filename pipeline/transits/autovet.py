@@ -6,7 +6,9 @@
 `measure` downloads each star's light curve and, for its deepest dips, Kepler's pixel images, and appends one line per
 star to results/transits/autovet.jsonl. `decide` turns the numbers into one of
   starspots   a wave among similar waves on a star that turns with changing spots
-  neighbour   the lost light is not at the star, in at least two dips
+  variable    no dip is much larger than the star's usual changes at the time, but there is no steady rhythm
+  neighbour   the lost light is not at the star, in at least two dips (never for an overexposed star)
+  detector    the lost light is spread evenly along a whole detector column
   look        anything else: a person has to look; the rules never decide that a dip is interesting or not
 Checked against 139 stars vetted by eye and against hidden artificial signals: docs/transits.md.
 """
@@ -32,9 +34,11 @@ VETTING = ROOT / "results" / "vetting.json"
 N_DIPS = 3                     # deepest dips examined per star
 ROT_MIN = 0.3                  # strength of the repeat in the light curve (1 = perfect)
 WIDE_DAYS = 3.5                # a starspot dip is at least this wide ...
+SLOW_DAYS = 1.0                # irregular changes: the deepest dip is at least this wide
 WAVE_RATIO = 3.0               # ... and not much deeper than the star's other waves at the time
 PIXEL = 3.98                   # arcsec
 OFF_ARCSEC, OFF_SIGMA = PIXEL, 4.0   # light lost farther from the star than this is not the star's
+OVEREXPOSED = 1.2e5            # electrons per second in the brightest pixel: near full, so light spills along the column
 BY = "Claude, by fixed rules (pipeline/transits/autovet.py) on the light curve and Kepler pixel images"
 # last day (year + day of year) in the pixel files' names -> Kepler day range of that quarter
 QUARTERS = {"2009166": (131, 165.4), "2009259": (169, 259.1), "2009350": (259.2, 350.3), "2010078": (352, 442.7),
@@ -158,8 +162,21 @@ def lost_light(t, cube, x, y, e):
     sx, sy = _centre(full)
     if PIXEL * np.hypot(sx - x, sy - y) > 3.0:     # a brighter star is in the image: use the catalogue position
         sx, sy = x, y
-    return {"off": round(float(PIXEL * np.hypot(at[0][0] - sx, at[0][1] - sy)), 2), "err": round(float(max(err, 0.2)), 2),
-            "raw_depth": round(float(np.nansum(full - dip) / np.nansum(full)), 5)}
+    out = {"off": round(float(PIXEL * np.hypot(at[0][0] - sx, at[0][1] - sy)), 2), "err": round(float(max(err, 0.2)), 2),
+           "raw_depth": round(float(np.nansum(full - dip) / np.nansum(full)), 5), "peak": round(float(np.nanmax(full)))}
+    if whole_column(full, full - dip):
+        out["column"] = True
+    return out
+
+
+def whole_column(full, lost) -> bool:
+    """True when the light is lost evenly along one whole detector column, although the star fills only part of it."""
+    if full.shape[0] < 4:
+        return False
+    i = int(np.argmax(np.nansum(lost, axis=0)))
+    a, b = lost[:, i][np.isfinite(lost[:, i])], full[:, i][np.isfinite(full[:, i])]
+    return bool(a.size >= 4 and a.sum() > 0.45 * np.nansum(np.abs(lost)) and np.median(a) > 0.55 * a.max()
+                and np.median(b) < 0.35 * b.max())
 
 
 # ---------------------------------------------------------------- one star
@@ -194,6 +211,10 @@ def measure(star):
 
 
 def off_star(d) -> bool:
+    """An overexposed star spills light up and down its column, and a change in brightness then shows only at the ends
+    of the spill, arcseconds away from the star. So the position says nothing for such a star."""
+    if d.get("peak", 0) > OVEREXPOSED:
+        return False
     return d.get("off", 0) > OFF_ARCSEC and d["off"] > OFF_SIGMA * d["err"]
 
 
@@ -202,19 +223,30 @@ def decide(m) -> str:
     if not dips:
         return "look"
     off = [off_star(d) for d in dips]
+    if dips[0].get("column") and dips[0].get("peak", 0) < OVEREXPOSED:
+        return "detector"
     if sum("off" in d for d in dips) >= 2 and all(o for o, d in zip(off, dips) if "off" in d):
         return "neighbour"
     e = dips[0]
     if m["rot"] >= ROT_MIN and e["dur"] >= WIDE_DAYS and e["wave"] is not None and e["wave"] < WAVE_RATIO and not any(off):
         return "starspots"
+    if e["dur"] >= SLOW_DAYS and all(d["wave"] is not None and d["wave"] < WAVE_RATIO for d in dips) and not any(off):
+        return "variable"
     return "look"
 
 
 def reason(m, what) -> str:
     e = m["dips"][0]
+    if what == "detector":
+        return (f"A detector fault. In the deepest dip ({100 * e['depth']:.1f}%, {e['dur']:.2f} d wide, day {e['t']:.1f}) light "
+                "is missing evenly along one whole column of pixels, above and below the star too, and not in the shape of the star.")
     if what == "neighbour":
         return (f"A neighbour's light. In the pixel images of {sum(map(off_star, m['dips']))} of the deepest dips the lost "
                 f"light sits {np.median([d['off'] for d in m['dips'] if off_star(d)]):.0f} arcsec from the star.")
+    if what == "variable":
+        return (f"The light goes up and down irregularly, with no steady rhythm. The deepest dip counted ({100 * e['depth']:.1f}%, "
+                f"{e['dur']:.1f} d wide, day {e['t']:.0f}) is {e['wave']:.1f} times the star's usual change at that time, and none of "
+                "the deepest dips stands out from those changes. An ordinary variable star explains this.")
     at_star = any(d.get("off", 99) < 1.5 for d in m["dips"])
     return (f"The light goes up and down in smooth waves that repeat about every {m['rot_d']:.0f} d. The deepest dip counted "
             f"({100 * e['depth']:.1f}%, {e['dur']:.0f} d wide, day {e['t']:.0f}) is {e['wave']:.1f} times the star's usual "
@@ -262,7 +294,7 @@ def main(argv=None):
         m = done.get(s["id"])
         what = decide(m) if m and "error" not in m else "not measured"
         n[what] = n.get(what, 0) + 1
-        if what in ("starspots", "neighbour"):
+        if what != "look" and what != "not measured":
             v[f"KIC {s['id']}"] = {"status": "rejected", "reason": reason(m, what), "checked_by": BY, "date": today}
     VETTING.write_text(json.dumps(v, indent=1) + "\n")
     print(n)

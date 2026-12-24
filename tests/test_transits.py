@@ -212,6 +212,37 @@ def test_autovet_finds_which_star_lost_the_light():
     assert autovet.decide({"rot": 0.9, "dips": [dict(dip, dur=5.0, wave=1.0)]}) == "look"  # never spots when off the star
 
 
+def test_autovet_irregular_changes_need_every_dip_to_be_ordinary():
+    from pipeline.transits import autovet
+    dip = {"t": 10.0, "dur": 2.0, "depth": 0.004, "wave": 1.5, "off": 0.5, "err": 0.2}
+    assert autovet.decide({"rot": 0.1, "dips": [dip, dip]}) == "variable"
+    assert "no steady rhythm" in autovet.reason({"rot": 0.1, "dips": [dip]}, "variable")
+    for odd in ({"wave": 5.0}, {"wave": None}, {"off": 9.0}):
+        assert autovet.decide({"rot": 0.1, "dips": [dip, dict(dip, **odd)]}) == "look"
+    assert autovet.decide({"rot": 0.1, "dips": [dict(dip, dur=0.3)]}) == "look"           # short dips are left to a person
+
+
+def test_autovet_does_not_trust_the_position_for_an_overexposed_star():
+    from pipeline.transits import autovet
+    far = {"t": 900.0, "dur": 3.0, "depth": 0.005, "wave": 9.0, "off": 6.0, "err": 0.2}
+    m = {"rot": 0.0, "rot_d": 0.0, "dips": [dict(far, peak=3e4), dict(far, peak=3e4)]}
+    assert autovet.decide(m) == "neighbour"
+    m["dips"] = [dict(far, peak=1.8e5), dict(far, peak=1.8e5)]
+    assert autovet.decide(m) == "look"
+
+
+def test_autovet_knows_a_column_fault_from_a_star():
+    from pipeline.transits import autovet
+    ys, xs = np.mgrid[0:6, 0:6]
+    star = 1000 * np.exp(-((xs - 2.5) ** 2 + (ys - 2.4) ** 2) / 1.5) + 1
+    assert not autovet.whole_column(star, 0.05 * star)
+    lost = np.zeros((6, 6))
+    lost[:, 3] = 20
+    assert autovet.whole_column(star, lost)
+    m = {"rot": 0.0, "rot_d": 0.0, "dips": [{"t": 1.0, "dur": 0.1, "depth": 0.01, "wave": 9.0, "column": True, "peak": 1e3}]}
+    assert autovet.decide(m) == "detector" and "column" in autovet.reason(m, "detector")
+
+
 def test_autovet_picks_the_pixel_file_of_the_right_quarter():
     from pipeline.transits import autovet
     files = [f"kepler/public/x/kplr001430333-{q}095331_lpd-targ.fits.gz" for q in autovet.QUARTERS]

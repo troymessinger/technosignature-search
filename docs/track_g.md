@@ -73,10 +73,12 @@ Results: `results/track_g/` (`SUMMARY.md`, `summary.json`, `candidates.csv`, `fo
 - **Twin test:** 623 clean, non-AGN galaxies have a W3 excess > 3σ over their twins; 8 of these are also
   > 2σ too faint for their dynamics; 1 balanced its energy. See
   `results/track_g/vetting.json`: 5 fail the energy balance (the extra infrared is 6–23% of the missing
-  starlight), 1 is an edge-on dusty disk, 1 a known IRAS starburst, and 1 is open again.
+  starlight), 1 is an edge-on dusty disk, 1 a known IRAS starburst, and 1 is most likely a
+  radio-loud active nucleus (its infrared excess is 36% of the missing starlight).
 - **Correction, 2026-12-23:** four of these were first rejected as blends. The candidate list had positions
   rounded to 5 significant figures, so the follow-up looked up to 17.5″ away from the galaxy. Those blend
-  reasons are withdrawn; `run.py` now writes positions in full and the follow-up is being repeated.
+  reasons are withdrawn; `run.py` now writes positions in full and the follow-up was repeated the same day at
+  the right positions. Legacy did not answer for two of the four, which fail the energy balance anyway.
 - Five AGN-like galaxies outside the clean sample also show both signs. All are IRAS far-infrared sources
   whose power peaks at 60–100 μm, which is cold dust, not 150–600 K waste heat.
 - Compared with G-HAT (none > 85% among ~10⁵ galaxies), this tightens the per-galaxy bound to < 75% at

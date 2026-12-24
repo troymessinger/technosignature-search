@@ -1,7 +1,7 @@
 # Volunteer quickstart: run the signed release on your own computer
 
-> **Parked.** For now the project takes contributions only through volunteers' own AI agents; see
-> [CONTINUE.md](../CONTINUE.md). This container route is kept for later and is not offered yet.
+> **Closed.** The project no longer takes outside contributions ([CONTRIBUTING.md](../CONTRIBUTING.md)),
+> and this container route was never opened. The page is kept as a record of the design.
 
 You can lend your computer to the search by running the project's **release image**: a container
 that holds only code the maintainer reviewed and released. It never runs code from pull requests,
