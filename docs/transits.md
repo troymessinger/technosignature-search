@@ -129,19 +129,23 @@ flagged in Kepler light curves, the rules dismissed 8 (3 as starspots, 5 as vari
 light-curve rules only: the artificial signals have no pixel images. The overexposed and detector rules were added on 2026-12-24, after a look at the pixel images showed that
 the first version had blamed neighbours for dips of overexposed stars.
 
-### Result for units K-0000 to K-0415
+### Result for all 801 Kepler units
 
-The search flagged 4,865 of 103,988 stars. The first 184 were vetted one by one, and the
-4,687 others on 2026-12-24: the rules settled 3,765, and the light curves of the other 922 were looked at. Three of these stay open
-(`needs_followup`), and none is a detection:
+The search flagged 9,756 of 200,038 stars, besides those already known as eclipsing pairs. The first 184 were vetted one by one,
+and the 9,572 others on 2026-12-24: the rules settled 7,795, and the light curves of the other 1,777 were looked at. Eight stars
+stay open (`needs_followup`). None is a detection, and an ordinary cause is likely for each:
 
-* **KIC 8110811**, a red giant: one clean 0.52 % dip of 3 days. A small companion star is the likely answer.
+* **KIC 1430333**, a Sun-like star: one double dip of 0.3 % and 0.2 %.
+* **KIC 2155012** and **KIC 4450472**: several irregular dips up to 0.6 % and 0.4 %. Starspots or dust are likely.
+* **KIC 8110811** and **KIC 9266912**, red giants: one dip of 3 days each, 0.52 % and 0.3 %. A small companion star is likely.
 * **KIC 5023843**, a faint Sun-like star, probably double: one clean 0.33 % dip of 5 hours. A planet or small star is likely.
-* **KIC 4450472**: several irregular dips up to 0.4 %, like KIC 2155012. Starspots or dust are likely.
+* **KIC 11246081**, a fast-spinning F star: one clean 0.32 % dip of 11 hours. A red dwarf companion is likely.
+* **KIC 9413755**, an F star, probably double: two unequal dips, 0.95 % and 0.18 %, 88 days apart. A small companion star is likely.
 
-As a check, 18 of the 922 turned out to be on the list of long-period transits by Kawahara & Masuda (2019), so the search does
-find such events. The weak point is slow dips: 386 stars were set aside because a smooth dip of days looks like starspots or
-drift. The reason in `results/vetting.json` says so, and a slow dip from another cause could be among them.
+As a check, 35 of the 1,777 are on the list of long-period transits by Kawahara & Masuda (2019), and the search also flagged
+Boyajian's Star (KIC 8462852) by itself, so it does find such events. The weak point is slow dips: 806 stars were set aside because
+a smooth dip of days looks like starspots or drift. The reason in `results/vetting.json` says so, and a slow dip from another
+cause could be among them.
 
 ## Mimics and vetting
 
