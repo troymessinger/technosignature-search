@@ -34,7 +34,7 @@ Papers marked (abstract) were not read in full.
 | 116 Track A candidates | Same catalogue | Marked in `results/vetting_auto/known.json`; 28 of the open ones had no published excess on file before |
 | 1635581274974672768 | [Shariat & El-Badry 2026](https://arxiv.org/abs/2601.00439) and Rebassa-Mansergas 2025 (found by Troy) | Eclipses are known; the 12 um excess is not explained |
 | KIC 2162635 | [Uehara 2016](https://arxiv.org/abs/1602.07848) (found by Troy): cross-talk suspected. Kawahara & Masuda 2019 reject the dip at day 176 | Known false positive |
-| The four best open infrared stars; KIC 1430333; KIC 2155012; Gaia DR4 6002374271156332288 | None found by name | Still open |
+| The four best open infrared stars; KIC 1430333, 2155012, 8110811, 5023843, 4450472, 11246081, 9266912 and 9413755; Gaia DR4 6002374271156332288 | None found by name | Still open |
 
 Names were searched on the web and in the papers above. SIMBAD did not answer and NASA ADS does not allow automatic reading, so a paper that names a
 star only in a table can have been missed.
