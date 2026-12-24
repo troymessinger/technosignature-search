@@ -1,0 +1,35 @@
+{
+  "searches": {
+    "any technosignature work": ["technosignature", "\\bSETI\\b", "extraterrestrial intelligence", "Dysonian", "megastructure", "Hephaistos", "alien"],
+    "A infrared excess / Dyson swarms": ["Dyson (sphere|swarm|structure)", "extreme debris dis[ck]", "warm debris dis[ck]", "(mid-infrared|infrared|12 ?(um|micron)) excess.*(main.sequence|M dwarf|FGK|field star)", "planetesimal collision", "hot dust.obscured galax"],
+    "B Clarke belts": ["Clarke (exo)?belt", "exobelt", "satellite (belt|ring)s? around (exo)?planet"],
+    "C odd dips": ["\\bdippers?\\b", "Boyajian", "KIC 8462852", "exocomet", "dusty (disk|disc|companion).*(eclips|occult)", "(eclips|occult).*dusty (disk|disc|companion)", "single.transit (event|search|candidate)", "deep dimming", "dimming event", "long.period.*(exo)?planet.*Kepler"],
+    "D fully covered spheres": ["no optical counterpart.*infrared", "infrared.*no optical counterpart", "optically (invisible|dark).*WISE"],
+    "G galaxy waste heat": ["waste.heat", "Kardashev"],
+    "L star lifting": ["star.lifting", "blue straggler.*wide binar", "chemically (anomalous|inhomogeneous).*(twin|binar)"],
+    "N odd elements": ["Przybylski", "promethium", "technetium", "HD 101065"],
+    "R radio": ["narrow.?band (signal|search|radio)", "Breakthrough Listen", "drift rate.*(technosignature|narrow)"],
+    "S stellar engines": ["stellar engine", "Shkadov", "proper motion anomal.*(catalog|limit|unexplained)"],
+    "V vanishing stars": ["vanish(ing|ed) (star|source|object)", "\\bVASCO\\b", "POSS.?I\\b", "failed supernova", "disappearing star"],
+    "W white dwarfs": ["white dwarf.*infrared excess", "infrared excess.*white dwarf", "white dwarf.*(transiting|debris|dips?\\b|obscuration)", "eclipsing white dwarf", "white dwarf.main.sequence binar"]
+  },
+  "objects": {
+    "437461286893880064": ["J025555", "J02555500+4722201"],
+    "878865864858858752": ["TYC 1924-1119-1", "J074544", "J07454416+2931492"],
+    "1281536228726977024": ["J145218", "J14521891+2901340"],
+    "3379144070790097920": ["J063802", "J06380289+2148355"],
+    "5628404318169472": ["J025411", "J02541155+0552593"],
+    "1382999264817481088": ["ELG-1\\b", "J155337"],
+    "1227155036451758208": ["ELG-4\\b", "J141635"],
+    "2981818948336660224": [],
+    "3496509309189181184": ["Dyson.*Candidate A\\b"],
+    "6002374271156332288": ["J153139", "J153140"],
+    "1635581274974672768": ["J1705\\+6607", "J170512"],
+    "KIC 1430333": [],
+    "KIC 2155012": [],
+    "KIC 2162635": ["KOI-1032"],
+    "WISEA J093730": ["J0937.*obscured"],
+    "HIP 30365": [],
+    "HD 17378": []
+  }
+}
