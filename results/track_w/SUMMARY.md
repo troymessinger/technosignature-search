@@ -9,15 +9,15 @@ Units 112/112, 41253 deg². **Nothing here is a detection.** See docs/track_w.md
 | infrared excess | 3432 |
 | rejected (blend or WISE artefact) | 1277 |
 | not rejected | 2155 |
-| already published / known binary | 102 |
+| already published / known binary | 107 |
 
 ## Unexplained excess sources by spectrum class
 
 | class | n |
 |---|---|
 | waste_heat_compatible | 38 |
-| warm_dust_like | 892 |
-| companion_like | 1110 |
+| warm_dust_like | 890 |
+| companion_like | 1107 |
 | unfit | 0 |
 
 ## Observed against chance alignments
@@ -44,14 +44,14 @@ A structure intercepting a fraction f of the white dwarf's light and re-radiatin
 | 500 | f<=0.1 | 104524 | 38 | 0.00048 |
 | 500 | f<=0.5 | 301389 | 38 | 0.00017 |
 | 500 | f<=0.9 | 301434 | 38 | 0.00017 |
-| 700 | f<=0.01 | 18209 | 892 | 0.052 |
-| 700 | f<=0.1 | 142237 | 892 | 0.0066 |
-| 700 | f<=0.5 | 301428 | 892 | 0.0031 |
-| 700 | f<=0.9 | 301433 | 892 | 0.0031 |
-| 1000 | f<=0.01 | 17715 | 892 | 0.053 |
-| 1000 | f<=0.1 | 139843 | 892 | 0.0067 |
-| 1000 | f<=0.5 | 301427 | 892 | 0.0031 |
-| 1000 | f<=0.9 | 301433 | 892 | 0.0031 |
+| 700 | f<=0.01 | 18209 | 890 | 0.052 |
+| 700 | f<=0.1 | 142237 | 890 | 0.0066 |
+| 700 | f<=0.5 | 301428 | 890 | 0.0031 |
+| 700 | f<=0.9 | 301433 | 890 | 0.0031 |
+| 1000 | f<=0.01 | 17715 | 890 | 0.053 |
+| 1000 | f<=0.1 | 139843 | 890 | 0.0067 |
+| 1000 | f<=0.5 | 301427 | 890 | 0.0031 |
+| 1000 | f<=0.9 | 301433 | 890 | 0.0031 |
 
 ## ZTF dips
 
