@@ -1,0 +1,63 @@
+{
+ "source_id": 5541649727694018816,
+ "ra": 123.60680100944855,
+ "dec": -36.26791539320462,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 5541649727690591872,
+   "phot_g_mean_mag": 21.029,
+   "parallax": NaN,
+   "sep": 3.763
+  },
+  {
+   "source_id": 5541649723386496128,
+   "phot_g_mean_mag": 19.737,
+   "parallax": 0.486,
+   "sep": 8.801
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "ir_motion": {
+  "chi_W2": 2.3063,
+  "catwise_offset_arcsec": 0.115,
+  "catwise_pm_masyr": [
+   -30.9,
+   29.4
+  ],
+  "catwise_pm_err_masyr": [
+   4.4,
+   4.6
+  ],
+  "gaia_pm_masyr": [
+   -22.11,
+   27.16
+  ],
+  "pm_difference_sigma": 0.83,
+  "kappa": 1.208,
+  "stationary_rejected_sigma": 3.19,
+  "verdict": "comoving",
+  "tests_excess": false,
+  "note": "W1/W2 source moves with the star, but the excess is not seen in W1/W2 (or chi_W2 unknown), so this does not rule out a background source in W3/W4.",
+  "catwise_source": "J081425.63-361604.6",
+  "catwise_n_within_5arcsec": 1,
+  "allwise_profile": [
+   {
+    "designation": "J081425.63-361604.7",
+    "ra": 123.607,
+    "dec": -36.268,
+    "w1rchi2": 1.941,
+    "w2rchi2": 1.176,
+    "w3rchi2": 2.339,
+    "w4rchi2": 0.885,
+    "nb": 2,
+    "na": 0,
+    "ext_flg": 0
+   }
+  ]
+ },
+ "cutouts": [
+  "legacy_dr10.jpg",
+  "unwise_neo7.jpg"
+ ],
+ "auto_verdict": null
+}

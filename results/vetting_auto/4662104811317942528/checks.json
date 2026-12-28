@@ -1,0 +1,110 @@
+{
+ "source_id": 4662104811317942528,
+ "ra": 74.63125346393167,
+ "dec": -66.49660812163107,
+ "gaia_neighbours_12arcsec": [
+  {
+   "source_id": 4662104815629616384,
+   "phot_g_mean_mag": 20.564,
+   "parallax": -0.55,
+   "sep": 2.102
+  },
+  {
+   "source_id": 4662104815629616256,
+   "phot_g_mean_mag": 20.88,
+   "parallax": NaN,
+   "sep": 3.097
+  },
+  {
+   "source_id": 4662104815629422720,
+   "phot_g_mean_mag": 19.927,
+   "parallax": -0.432,
+   "sep": 11.484
+  },
+  {
+   "source_id": 4662104815629618176,
+   "phot_g_mean_mag": 20.789,
+   "parallax": NaN,
+   "sep": 10.932
+  },
+  {
+   "source_id": 4662104815629423104,
+   "phot_g_mean_mag": 19.486,
+   "parallax": NaN,
+   "sep": 6.331
+  },
+  {
+   "source_id": 4662104815629531904,
+   "phot_g_mean_mag": 20.447,
+   "parallax": -0.872,
+   "sep": 7.894
+  },
+  {
+   "source_id": 4662104815645104768,
+   "phot_g_mean_mag": 19.517,
+   "parallax": -0.071,
+   "sep": 10.913
+  },
+  {
+   "source_id": 4662104880052342784,
+   "phot_g_mean_mag": 18.15,
+   "parallax": -0.041,
+   "sep": 11.956
+  },
+  {
+   "source_id": 4662104884349364864,
+   "phot_g_mean_mag": 20.987,
+   "parallax": NaN,
+   "sep": 7.554
+  },
+  {
+   "source_id": 4662104815629575680,
+   "phot_g_mean_mag": 20.521,
+   "parallax": 0.388,
+   "sep": 11.463
+  }
+ ],
+ "simbad_15arcsec": "unavailable: https://simbad.cds.unistra.fr/simbad/sim-tap/sync: HTTP 404",
+ "ir_motion": {
+  "chi_W2": 2.1918,
+  "catwise_offset_arcsec": 0.152,
+  "catwise_pm_masyr": [
+   -4.4,
+   2.5
+  ],
+  "catwise_pm_err_masyr": [
+   6.0,
+   5.6
+  ],
+  "gaia_pm_masyr": [
+   -10.75,
+   -0.71
+  ],
+  "pm_difference_sigma": 0.62,
+  "kappa": 0.389,
+  "stationary_rejected_sigma": 0.92,
+  "verdict": "star_too_slow",
+  "tests_excess": false,
+  "catwise_source": "J045831.48-662947.6",
+  "catwise_n_within_5arcsec": 1,
+  "allwise_profile": [
+   {
+    "designation": "J045831.50-662947.6",
+    "ra": 74.631,
+    "dec": -66.497,
+    "w1rchi2": 1.615,
+    "w2rchi2": 0.946,
+    "w3rchi2": 1.005,
+    "w4rchi2": 0.959,
+    "nb": 1,
+    "na": 0,
+    "ext_flg": 0
+   }
+  ]
+ },
+ "cutouts": [
+  "legacy_dr10.jpg",
+  "unwise_neo7.jpg"
+ ],
+ "auto_verdict": null
+}
