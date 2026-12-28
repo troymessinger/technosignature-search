@@ -1,0 +1,288 @@
+{
+ "unit_id": "A-0663",
+ "track": "A",
+ "counts": {
+  "input": 1242,
+  "has_photometry": 1228,
+  "clean_cc_flags_w3w4": 700,
+  "point_source": 425,
+  "w3_ph_qual_AB": 272,
+  "ks_ph_qual_ABC": 268,
+  "snr_gt5_w3_or_w4": 225
+ },
+ "eta": 0.25,
+ "T_rad_grid_K": [
+  300.0,
+  320.0,
+  340.0,
+  360.0,
+  380.0
+ ],
+ "T_arr_grid_K": [
+  150.0,
+  250.0,
+  350.0,
+  500.0
+ ],
+ "f_bins": [
+  0.0001,
+  0.0003,
+  0.001,
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  0.3
+ ],
+ "optical_deficit": {
+  "n_stars": 1228,
+  "criteria": {
+   "dM_min": 0.75,
+   "dM_max": 3.0,
+   "nsig": 4.0
+  },
+  "n_underluminous": 1,
+  "underluminous": [
+   {
+    "source_id": 5978091037175914112,
+    "bp_rp": 2.3481,
+    "M_G": 11.2527,
+    "dM": 2.0778,
+    "dM_sig": 4.5196,
+    "f_opt": 0.8525
+   }
+  ]
+ },
+ "limits": {
+  "n_stars": 225,
+  "n_sensitive_by_Trad_and_f": [
+   [
+    2,
+    12,
+    91,
+    160,
+    202,
+    211,
+    222,
+    225
+   ],
+   [
+    2,
+    12,
+    91,
+    160,
+    202,
+    211,
+    221,
+    225
+   ],
+   [
+    2,
+    12,
+    90,
+    160,
+    201,
+    211,
+    221,
+    225
+   ],
+   [
+    2,
+    12,
+    89,
+    160,
+    201,
+    211,
+    221,
+    225
+   ],
+   [
+    2,
+    10,
+    89,
+    159,
+    201,
+    211,
+    221,
+    225
+   ]
+  ],
+  "median_f_max_by_Trad": [
+   0.0012669726986628113,
+   0.001291150998626013,
+   0.0013081450839948535,
+   0.0013291999516725139,
+   0.0013661128617787261
+  ]
+ },
+ "candidates": [
+  {
+   "source_id": 5971915045972905728,
+   "ra": 259.4122913622191,
+   "dec": -40.921331179538946,
+   "dist_pc": 119.01311615804228,
+   "bp_rp": 1.4369526,
+   "teff_K": 4618.6396,
+   "chi_W2": 0.3752,
+   "chi_W3": 5.240166873279917,
+   "chi_W4": -0.2038857280383117,
+   "swarm_fit": {
+    "f": 0.003441787682427567,
+    "T_rad_K": 380.0,
+    "T_arr_K": 350.0,
+    "chi2": 1.3918417198122361,
+    "compute_TW": 82605634323.13205,
+    "mass_kg": 1.4042957834932448e+21
+   },
+   "dust_fit": {
+    "L_ir_over_L": 0.0037371639545078074,
+    "T_dust_K": 400.4768436033948,
+    "chi2": 1.2560629836500663
+   },
+   "prefers_swarm_template": false,
+   "flags": [],
+   "optical_dM": 0.1477,
+   "energy_balance": {
+    "f_opt": 0.1272,
+    "f_ir": 0.0034,
+    "ratio": 36.951,
+    "consistent_within_3x": false
+   },
+   "status": "unvetted"
+  },
+  {
+   "source_id": 5976540386506088448,
+   "ra": 256.78387577482533,
+   "dec": -36.6635773640013,
+   "dist_pc": 191.01625041915733,
+   "bp_rp": 2.513402,
+   "teff_K": 3536.5627,
+   "chi_W2": -3.8642,
+   "chi_W3": 5.890758560261702,
+   "chi_W4": 4.94338659800514,
+   "swarm_fit": {
+    "f": 0.09579966620694719,
+    "T_rad_K": 300.0,
+    "T_arr_K": 150.0,
+    "chi2": 18.092337473254307,
+    "compute_TW": 244938539142.5366,
+    "mass_kg": 4.163955165423122e+21
+   },
+   "dust_fit": {
+    "L_ir_over_L": 0.1002132927973391,
+    "T_dust_K": 175.44106429277193,
+    "chi2": 15.033832718306936
+   },
+   "prefers_swarm_template": false,
+   "flags": [],
+   "optical_dM": 0.1538,
+   "energy_balance": {
+    "f_opt": 0.1321,
+    "f_ir": 0.0958,
+    "ratio": 1.379,
+    "consistent_within_3x": true
+   },
+   "status": "unvetted"
+  },
+  {
+   "source_id": 5978966385844418560,
+   "ra": 258.90947894713867,
+   "dec": -33.83405722350775,
+   "dist_pc": 136.70936291570038,
+   "bp_rp": 0.17419577,
+   "teff_K": 9590.08,
+   "chi_W2": 1.1481,
+   "chi_W3": 26.963917806501932,
+   "chi_W4": 13.490835514728234,
+   "swarm_fit": {
+    "f": 0.0010680499022825102,
+    "T_rad_K": 300.0,
+    "T_arr_K": 150.0,
+    "chi2": 7.3635425567082,
+    "compute_TW": 1579638965821.8098,
+    "mass_kg": 2.685386241897077e+22
+   },
+   "dust_fit": {
+    "L_ir_over_L": 0.0012295995550402352,
+    "T_dust_K": 161.54243974680645,
+    "chi2": 2.6686886618062013
+   },
+   "prefers_swarm_template": false,
+   "flags": [],
+   "optical_dM": 1.1231,
+   "energy_balance": {
+    "f_opt": 0.6446,
+    "f_ir": 0.0011,
+    "ratio": 603.5,
+    "consistent_within_3x": false
+   },
+   "status": "unvetted"
+  }
+ ],
+ "status": "ok",
+ "injection_recovery": {
+  "T_arr_K": 250.0,
+  "f_injected": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "T_rad_grid_K": [
+   300.0,
+   320.0,
+   340.0,
+   360.0,
+   380.0
+  ],
+  "recovered_fraction": [
+   [
+    0.5,
+    0.6363636363636364,
+    0.6818181818181818,
+    0.9545454545454546,
+    0.9545454545454546
+   ],
+   [
+    0.3181818181818182,
+    0.8181818181818182,
+    0.7272727272727273,
+    1.0,
+    1.0
+   ],
+   [
+    0.36363636363636365,
+    0.6363636363636364,
+    0.9090909090909091,
+    0.9545454545454546,
+    1.0
+   ],
+   [
+    0.36363636363636365,
+    0.7727272727272727,
+    0.8181818181818182,
+    0.9090909090909091,
+    0.7727272727272727
+   ],
+   [
+    0.2727272727272727,
+    0.7727272727272727,
+    0.9545454545454546,
+    0.9090909090909091,
+    1.0
+   ]
+  ],
+  "n_injected_per_cell": 22
+ },
+ "provenance": {
+  "pipeline_version": "0.2.0",
+  "git_commit": "5b458af21f27e6841babc55b2cfae2372f9d69b4",
+  "gaia_release": "gaiadr3",
+  "query": "\nSELECT g.source_id, g.ra, g.dec, g.parallax, g.parallax_over_error, g.ruwe,\n       g.phot_g_mean_mag, g.bp_rp, g.teff_gspphot,\n       aw.w1mpro, aw.w1mpro_error, aw.w2mpro, aw.w2mpro_error,\n       aw.w3mpro, aw.w3mpro_error, aw.w4mpro, aw.w4mpro_error,\n       aw.ph_qual, aw.cc_flags, aw.ext_flag AS ext_flg, aw.var_flag AS var_flg,\n       awn.number_of_neighbours AS allwise_neighbours, awn.angular_distance AS allwise_sep_arcsec,\n       tm.ks_m, tm.ks_msigcom, tm.ph_qual AS tmass_ph_qual\nFROM gaiadr3.gaia_source AS g\nJOIN gaiadr3.allwise_best_neighbour AS awn ON awn.source_id = g.source_id\nJOIN gaiadr1.allwise_original_valid AS aw ON aw.allwise_oid = awn.allwise_oid\nJOIN gaiadr3.tmass_psc_xsc_best_neighbour AS tmn ON tmn.source_id = g.source_id\nJOIN gaiadr3.tmass_psc_xsc_join AS tmj ON tmj.clean_tmass_psc_xsc_oid = tmn.clean_tmass_psc_xsc_oid\nJOIN gaiadr1.tmass_original_valid AS tm ON tm.designation = tmj.original_psc_source_id\nWHERE g.source_id >= 5971773105893277696 AND g.source_id < 5980780305148018688\n  AND g.parallax > 3.3333333333333335 AND g.parallax_over_error > 10 AND g.ruwe < 1.4\n",
+  "input_rows": 1242,
+  "input_sha256": "b8ef1d025b049382a0656909527a638ca584ae6de08d23fe584c48cb1d993be5",
+  "run_utc": "2026-12-28T13:16:42+00:00",
+  "contributor": "troymessinger"
+ }
+}
