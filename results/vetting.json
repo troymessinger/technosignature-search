@@ -1939,9 +1939,9 @@
  },
  "4505690902799634304": {
   "status": "needs_followup",
-  "reason": "Restored: rejected earlier only for a neighbour (nearest 4.0\"), but the W4 image puts the excess within 1.3\" of the star, so the neighbour is not its source. Rank tier 3 (screen.py).",
-  "checked_by": "pipeline.track_a.screen v2",
-  "date": "2026-12-23"
+  "reason": "Blue star (BP-RP 0.20) with a W4-only excess (17.8 sigma, W3 3.8 sigma) centred within 1.3\" of the star in the W4 image, a pattern typical of a cool dust disc. A G=16.4 Gaia star lies 4.0\" away and the unWISE image is dominated by the bright star. No Legacy image here. SIMBAD did not answer; no match in VSX, Mizuki 2024 or docs/prior-work.md. Next: literature search for a known debris disc.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
  },
  "155649614856576": {
   "status": "needs_followup",
@@ -27668,9 +27668,9 @@
  },
  "3377373822708324096": {
   "status": "needs_followup",
-  "reason": "Automated bulk vetting passed: fewer than 3 Gaia neighbours within 12\" and none within 6.5\", no other AllWISE source within 12\", no extended source in Pan-STARRS1 or 2MASS XSC, no Gaia galaxy/quasar/YSO class, no Milliquas match, W3/W4 profile fits fine, CatWISE position consistent. Still needs SPHEREx, literature and NEOWISE checks (docs/cautions.md).",
-  "checked_by": "pipeline.track_a.autovet v5",
-  "date": "2026-12-23"
+  "reason": "No Gaia source within 12\" and one clean source in unWISE, but the unWISE image has bright diffuse background and a diffraction spike from a bright star pointing at the target, either of which could affect W3/W4. No Legacy image here, no CatWISE match. SIMBAD did not answer; no match in VSX, Mizuki 2024 or docs/prior-work.md. Next: W3/W4 image position and SPHEREx spectrum.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
  },
  "3377380003162696832": {
   "status": "rejected",
@@ -88055,5 +88055,47 @@
   "reason": "The light goes up and down in smooth waves that repeat about every 30 d. The deepest dip counted (0.3%, 9 d wide, day 838) is 2.6 times the star's usual change at that time, so it is one of these waves. Slow rotation with changing starspots explains this.",
   "checked_by": "Claude, by fixed rules (pipeline/transits/autovet.py) on the light curve and Kepler pixel images",
   "date": "2026-12-24"
+ },
+ "5201157944658575360": {
+  "status": "rejected",
+  "reason": "Known young star with a disc: IK Cha = 2MASS J11105359-7725004 in Chamaeleon I, listed under this Gaia id as a classical T Tauri star in VizieR J/A+A/674/A21 and as spectral type M4.5e in VSX. Its disc explains the excess.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "4134665784938766464": {
+  "status": "rejected",
+  "reason": "Crowded field: 8 other Gaia sources within 12\", the nearest at 5.0\", 6.3\" and 6.8\", so the W3/W4 light cannot be assigned to this star. No Legacy image here.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "4337587321631319808": {
+  "status": "rejected",
+  "reason": "The Legacy image shows two fainter sources about 3\" from the star, on opposite sides. Both are inside the W3 and W4 beams and are not in the Gaia list, so the excess cannot be assigned to the star.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "4575745461516967168": {
+  "status": "rejected",
+  "reason": "Other sources in the beam: a G=18.2 Gaia star at 4.9\" (seen in the Legacy image) and a much brighter extended-looking object about 12\" to the south-east, which is also bright and red in the unWISE image.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "4662104811317942528": {
+  "status": "rejected",
+  "reason": "Star in front of the Large Magellanic Cloud: 10 other Gaia sources within 12\", the nearest at 2.1\" and 3.1\", and a dense star field in the Legacy image. The excess cannot be assigned to this star.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "5359376259147782784": {
+  "status": "rejected",
+  "reason": "Crowded field: 5 other Gaia sources within 12\" (nearest 7.2\" and 8.0\"), and AllWISE already had to split the source in two (nb=2, na=1). No Legacy image here.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
+ },
+ "5541649727694018816": {
+  "status": "rejected",
+  "reason": "Second source in the beam: Gaia lists a G=21.0 source at 3.8\" and a G=19.7 source at 8.8\", and the W3 light is a poor fit to a single point (reduced chi2 2.3). No Legacy image here.",
+  "checked_by": "Claude weekly run",
+  "date": "2026-12-28"
  }
 }
