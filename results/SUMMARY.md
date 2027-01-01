@@ -1,22 +1,22 @@
 # Results summary
 
-Sky units done: **767 / 768**. Stars analysed: **1,084,962**.
+Sky units done: **768 / 768**. Stars analysed: **1,086,489**.
 
-Candidates with a >= 5 sigma mid-infrared excess: 8964 (5228 not yet rejected; 154 of those fit the swarm template better than dust).
+Candidates with a >= 5 sigma mid-infrared excess: 8967 (5231 not yet rejected; 154 of those fit the swarm template better than dust).
 
 None of these is a detection. Most infrared excesses are background galaxies, dust or bad photometry; see docs/cautions.md.
 
 ## 95 % upper limit on the fraction of nearby stars hosting a swarm (vetted)
 
-Every candidate not rejected by the automated vetting (5831 of 8964, 4121 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
+Every candidate not rejected by the automated vetting (5834 of 8967, 4124 still pending) counts as a possible host. Sensitivity uses injection recovery (T_arr = 250 K) and the fraction of 2445 random control stars passing the same vetting (49%; 95 % lower bound 47% used). See pipeline/track_a/limits.py.
 
 | T_rad (K) | f>=0.001 | f>=0.003 | f>=0.01 | f>=0.03 | f>=0.1 |
 |---|---|---|---|---|---|
-| 300 | 0.055 (k=4337) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
-| 320 | 0.055 (k=4337) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
-| 340 | 0.055 (k=4337) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
-| 360 | 0.055 (k=4337) | 0.03 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
-| 380 | 0.055 (k=4337) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
+| 300 | 0.055 (k=4338) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
+| 320 | 0.055 (k=4338) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
+| 340 | 0.055 (k=4338) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
+| 360 | 0.055 (k=4338) | 0.03 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
+| 380 | 0.055 (k=4338) | 0.031 (k=4116) | 0.018 (k=3726) | 0.013 (k=3199) | 0.0081 (k=2086) |
 
 ## Candidates
 
@@ -492,6 +492,7 @@ Every candidate not rejected by the automated vetting (5831 of 8964, 4121 still 
 | A-0674 | 6072342483875171456 | 105 | 22.2 | 4.1 | 0.046 | no | wise_variability_w3w4 | unvetted |
 | A-0018 | 162259814291151616 | 153 | 22.2 | 3.7 | 0.045 | no | - | rejected |
 | A-0642 | 5788625396770225152 | 103 | 22.2 | 1.8 | 0.055 | no | - | unvetted |
+| A-0742 | 6683754133816032640 | 161 | 18.4 | 22.2 | 0.00082 | no | - | unvetted |
 | A-0586 | 5282908184679640576 | 251 | 22.1 | 16.6 | 0.11 | no | wise_variability_w3w4 | unvetted |
 | A-0016 | 146767764173923328 | 127 | 22.1 | 3.0 | 0.065 | no | wise_variability_w3w4 | rejected |
 | A-0693 | 6243135156913242496 | 143 | 22.1 | 4.0 | 0.039 | no | elevated_ruwe_possible_binary | unvetted |
@@ -2876,6 +2877,7 @@ Every candidate not rejected by the automated vetting (5831 of 8964, 4121 still 
 | A-0334 | 3012156290916130816 | 116 | 8.7 | 5.4 | 0.1 | no | - | rejected |
 | A-0181 | 1633450387081523328 | 271 | 8.7 | 3.6 | 0.011 | no | wise_variability_w3w4 | rejected |
 | A-0236 | 2128919910295471616 | 204 | 1.1 | 8.7 | 0.0002 | no | - | needs_followup |
+| A-0742 | 6687567033982621056 | 89 | -0.7 | 8.7 | 4.4e-05 | no | - | unvetted |
 | A-0082 | 739162432827797632 | 183 | 3.1 | 8.7 | 0.0001 | no | wise_variability_w3w4 | needs_followup |
 | A-0187 | 1691356304394578816 | 102 | 8.7 | -0.4 | 0.00066 | no | wise_variability_w3w4 | rejected |
 | A-0623 | 5620018277954745856 | 265 | 8.7 | 2.2 | 0.034 | no | wise_variability_w3w4 | unvetted |
@@ -6541,6 +6543,7 @@ Every candidate not rejected by the automated vetting (5831 of 8964, 4121 still 
 | A-0038 | 349071547134765824 | 224 | 1.4 | 5.8 | 0.00021 | no | - | rejected |
 | A-0272 | 2457628016743545856 | 158 | 5.8 | nan | 0.013 | no | - | rejected |
 | A-0244 | 2197888323342084736 | 116 | 5.8 | 2.2 | 0.16 | no | - | rejected |
+| A-0742 | 6691536717636617344 | 197 | -0.7 | 5.8 | 6.1e-05 | no | - | unvetted |
 | A-0613 | 5523857254427847040 | 244 | 5.8 | 3.3 | 0.34 | no | - | unvetted |
 | A-0384 | 3464445179302409472 | 207 | 0.4 | 5.8 | 0.00011 | no | - | needs_followup |
 | A-0245 | 2209827095467449856 | 191 | 5.8 | 0.8 | 0.0028 | no | - | rejected |
@@ -8989,7 +8992,7 @@ Every candidate not rejected by the automated vetting (5831 of 8964, 4121 still 
 
 ## Stars too faint for their colour
 
-38913 stars sit 0.75–3 mag below the main sequence at > 4 sigma (subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). See results/catalogue/underluminous.csv.
+38965 stars sit 0.75–3 mag below the main sequence at > 4 sigma (subdwarfs, unresolved white-dwarf pairs and bad parallaxes are the usual causes). See results/catalogue/underluminous.csv.
 
 ## Irregular dimming (Gaia DR4)
 
