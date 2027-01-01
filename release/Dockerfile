@@ -4,7 +4,7 @@
 # no .git, no CLAUDE.md or .claude/, no credentials.
 
 # python:3.12-slim, pinned by digest so a release can be rebuilt from the same base.
-FROM python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3
 
 ARG TS_GIT_COMMIT=unknown
 ENV TS_GIT_COMMIT=${TS_GIT_COMMIT} \
