@@ -180,12 +180,15 @@ def test_candidates_report_chi_w2():
     assert res["candidates"] and all("chi_W2" in c for c in res["candidates"])
 
 
-def test_next_unit_skips_failed_units(monkeypatch, capsys):
+def test_next_unit_skips_failed_units(monkeypatch, capsys, tmp_path):
     """A unit that failed earlier in a run is skipped, so `next` moves on instead of retrying it."""
     from pipeline import next_unit
+    (tmp_path / "work_units").mkdir()
+    (tmp_path / "work_units" / "track_a_units.csv").write_text("unit_id\nA-0001\nA-0002\nA-0003\n")
+    (tmp_path / "results" / "units").mkdir(parents=True)
+    (tmp_path / "results" / "units" / "A-0001.json").write_text("{}")
+    monkeypatch.setattr(next_unit, "ROOT", tmp_path)  # not the real units: those run out as the search finishes
     monkeypatch.setattr(next_unit, "claimed", lambda: set())
-    next_unit.main(["--list", "1"])
-    first = capsys.readouterr().out.split()[0]
-    next_unit.main(["--list", "1", "--skip", first])
-    second = capsys.readouterr().out.split()[0]
-    assert second != first and second.startswith("A-")
+    for skip, expected in ([], "A-0002"), (["A-0002"], "A-0003"), (["A-0002", "A-0003"], "ALL_DONE"):
+        next_unit.main(["--list", "1", "--skip", *skip])
+        assert capsys.readouterr().out.split() == [expected]
